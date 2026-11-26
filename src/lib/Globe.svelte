@@ -40,6 +40,11 @@
      * it are both on the near side.
      */
     focusCities = [],
+    /** Category as shape (circle = big destination, diamond = hidden gem)
+        rather than as the ring's tone. The main page's globe uses it. */
+    shapes = false,
+    /** Name -> fill, so a marker wears its ticket's colour. */
+    colorOf = null,
     onhovercity = () => {},
     onpickcity = () => {},
     /** Reports how many cities are on the near hemisphere right now. */
@@ -288,6 +293,7 @@
       viewBox="0 0 {size} {size}"
       class:dragging
       class:light
+      class:shapes
       role="application"
       aria-label="Rotatable globe of 50 tourism-board cities. Click a city to select it for comparison."
       onpointerdown={down}
@@ -325,10 +331,13 @@
       {#each visible as c (c.city)}
         {@const p = projection([c.lon, c.lat])}
         {#if p}
-          <circle
-            style={c.hue !== undefined ? `--dot-city: hsl(${c.hue} 70% 58%);` : undefined}
-            cx={p[0]} cy={p[1]}
-            r={picks.includes(c.city) ? 7.5 : 5}
+          {@const r = picks.includes(c.city) ? 7.5 : shapes ? 5.5 : 5}
+          {@const fill = colorOf?.(c) ?? (c.hue !== undefined ? `hsl(${c.hue} 70% 58%)` : null)}
+          <path
+            style={fill ? `--dot-city: ${fill};` : undefined}
+            d={shapes && c.category === 'hidden'
+              ? `M${p[0]} ${p[1] - r * 1.3}L${p[0] + r * 1.3} ${p[1]}L${p[0]} ${p[1] + r * 1.3}L${p[0] - r * 1.3} ${p[1]}Z`
+              : `M${p[0] - r} ${p[1]}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`}
             class="dot"
             class:gem={c.category === 'hidden'}
             class:faded={faded(c)}
@@ -346,7 +355,7 @@
             onmouseleave={() => onhovercity(null)}
             onfocus={() => onhovercity(c.city)}
             onblur={() => onhovercity(null)}
-          ><title>{c.city}, {c.country} — {c.archetype}</title></circle>
+          ></path>
         {/if}
       {/each}
 
@@ -373,7 +382,7 @@
   {#if showCaption}
     <figcaption>
       <p class="note">
-        <strong>Drag to spin.</strong> Click a city to select it — the globe turns
+        <strong>Drag to spin.</strong> Click a city to select it, and the globe turns
         to bring it to the front. Pick two to compare them below.
         <span class="count">{visible.length} of {cities.length} cities on this face</span>
       </p>
@@ -495,7 +504,17 @@
   svg.light .arc { stroke: var(--ticket, var(--text-primary)); stroke-width: 2.4; stroke-dasharray: 2 6; }
   svg.light .dot.picked { filter: drop-shadow(0 0 1.6px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 5px rgba(25, 30, 59, 0.45)); }
   svg.light .dot.gem.picked { filter: drop-shadow(0 0 1.6px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 5px rgba(25, 30, 59, 0.45)); }
+  /* Shapes: the category is the outline's shape, so every marker gets the
+     same thin white edge and a soft dark halo, readable on sea and land. */
+  svg.shapes .dot, svg.shapes .dot.gem { stroke: #ffffff; stroke-width: 1.6; filter: drop-shadow(0 0 1.4px rgba(0, 0, 0, 0.55)); }
+  svg.shapes .dot.picked, svg.shapes .dot.hovered { stroke-width: 2.6; }
+  svg.shapes .dot.picked, svg.shapes .dot.gem.picked { filter: drop-shadow(0 0 1.6px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 5px rgba(25, 30, 59, 0.45)); }
   svg.light .label, svg.light .arclabel { fill: var(--text-primary); stroke: rgba(255, 255, 255, 0.92); }
+  /* The main page's globe is drawn 720 units wide and shown at roughly
+     450-550px, so its labels are set larger in drawing units to land at
+     about 14px on screen. */
+  svg.light .label { font-size: 21px; }
+  svg.light .arclabel { font-size: 18px; }
 
   figcaption { max-width: 60ch; text-align: center; }
   .count { display: block; color: var(--text-muted); margin-top: 3px; }

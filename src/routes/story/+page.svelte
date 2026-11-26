@@ -400,7 +400,7 @@
           <header>
             <span class="chip built">Built</span>
             <h3>Browse everything</h3>
-            <p class="q">Sort fifty cities by any theme, by obscurity, by cliché rate.</p>
+            <p class="q">Sort fifty cities by any theme or by cliché rate.</p>
             <a class="jump" href="../prototype-a/">Open →</a>
           </header>
         </article>

@@ -51,13 +51,23 @@
       };
     }).sort((a, b) => (b.ticks.length > 0) - (a.ticks.length > 0) || a.rank - b.rank || b.value - a.value)
   );
+  let top = $derived(rows[0]);
 </script>
 
 <section class="profile">
   <h2>What {city.city} talks about</h2>
-  <p class="lede">Each mark is a word from {city.city}’s description, placed where it appears. Hover a tick to see the sentence.</p>
+  <!-- Above the card, the result; inside it, the title and how to read it. -->
+  <p class="lede">
+    {#if top && top.ticks.length}
+      Its highest-ranked theme is {top.theme.replace('&', 'and').toLowerCase()}: {top.value.toFixed(1)} mentions per 1,000 words, #{top.rank} of 50.
+    {:else}
+      It barely names any of the ten themes.
+    {/if}
+  </p>
 
   <div class="board">
+  <h3 class="card-title">Theme words through {city.city}’s description</h3>
+  <p class="card-hint">Each mark is a word from the description, placed where it appears, first word to last. Hover a tick to see the sentence.</p>
   <div class="head" aria-hidden="true">
     <span></span>
     <span class="ends"><span>first word</span><span>last word</span></span>
@@ -202,7 +212,7 @@
 
   /* The words sit under the strip, in its column, so they read as its evidence. */
   .words { grid-column: 2; grid-row: 2; display: flex; flex-wrap: wrap; gap: 4px; }
-  .words span { font-size: 0.78rem; padding: 1px 8px; border-radius: 6px; background: #e8edf5; color: var(--text-secondary); }
+  .words span { font-size: 0.78rem; padding: calc(1px + 0.14em) 8px calc(1px - 0.14em); border-radius: 6px; background: #e8edf5; color: var(--text-secondary); }
   .words .more, .words .none { background: none; padding-inline: 2px; color: var(--text-muted); }
 
 

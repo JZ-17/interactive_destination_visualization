@@ -21,7 +21,7 @@ counts are inflated by markup and punctuation that survived scraping.
 Columns are grouped by *kind* within each family: for word types, vocabulary
 categories and themes alike, every extraction comes first, then every
 most-common, then every count, then every rate. Overall the order runs:
-identity → Wikipedia popularity → raw input → word types → tagged vocabulary →
+identity → raw input → word types → tagged vocabulary →
 personality → themes → archetype → comparisons → similarity. The order is an
 explicit list in `story.py`; any column missing from that list is appended at
 the end rather than dropped.
@@ -102,8 +102,8 @@ All patterns are in `2-word-extraction/vocab.py` and exported in full to
 | category | what it captures | coverage |
 | --- | --- | --- |
 | `Rank words` | position claims: `largest`, `second largest`, `top ten`, `one of the best` | 33/50 |
-| `Authority borrowing` | outside validation: UNESCO, Michelin, Lonely Planet, `voted`, `award-winning` | 24/50 |
-| `Defensive qualifiers` | pre-empting a low opinion: `authentic`, `underrated`, `hidden gem`, `more than just` | 22/50 |
+| `Authority borrowing` | outside validation: UNESCO, Michelin, Lonely Planet, `voted`, `award-winning` | 25/50 |
+| `Defensive qualifiers` | pre-empting a low opinion: `authentic`, `underrated`, `hidden gem`, `more than just` | 26/50 |
 | `Second person` | direct address: `you`, `your`, `you'll` | 44/50 |
 | `Sensory` | taste, smell, sound, touch, sight words | 41/50 |
 | `Imperatives` | sentence-initial commands: `Discover`, `Explore`, `Wander` | 35/50 |
@@ -112,32 +112,22 @@ All patterns are in `2-word-extraction/vocab.py` and exported in full to
 | `Urgency` | scarcity: `don't miss`, `must-see`, `book now` | 15/50 |
 | `Price and value` | cost framing: `free`, `affordable`, `budget` | 14/50 |
 | `Sustainability` | green credentials: `sustainable`, `eco-friendly`, `car-free` | 7/50 |
-| `UNESCO` | World Heritage and related designations: `UNESCO`, `World Heritage Site`, `biosphere reserve`, `geopark` | 13/50 |
-| `Surprise` | conceding low expectations: `surprising`, `unexpected`, `who knew`, `defies expectation` | 13/50 |
+| `UNESCO` | World Heritage and related designations: `UNESCO`, `World Heritage Site`, `biosphere reserve`, `geopark` | 15/50 |
+| `Surprise` | conceding low expectations: `surprising`, `unexpected`, `who knew`, `defies expectation` | 14/50 |
 
-`UNESCO` and `Surprise` are counted twice on purpose — they also sit inside
-`Authority borrowing` and `Defensive qualifiers` respectively, which measure the
-broader move. Do not add those columns together.
+`UNESCO` and `Surprise` each sit inside a broader parent: every UNESCO pattern
+is also an `Authority borrowing` pattern, and every Surprise pattern a
+`Defensive qualifiers` one (`vocab.py` folds the child's patterns into the
+parent's single regex, so a phrase both would match is counted once). The two
+child columns exist so a city can be filtered on them directly. **Never add a
+child to its parent**: that counts the same words twice. Luxembourg City's one
+"Unesco World Heritage" came out as four mentions when the sales pitch added
+them, two in each column.
 
 Two exclusions worth knowing. **Centuries are not rank words**: "19th century"
 and "19th and 20th century" are dates, but "14th greenest city in the world" is
 kept. **"first-time visitors"** is not a rank claim. Imperatives need sentence
 anchors, so they compile without word boundaries (`RAW_CATEGORIES` in `vocab.py`).
-
-## Popularity (3)
-
-An external measure of how known each city actually is, so claims can be tested
-against something other than the hand-assigned `Category`.
-
-| column | meaning |
-| --- | --- |
-| `Annual pageviews` | English Wikipedia views over the last 12 complete months |
-| `Wikipedia title` | the article the views were read from, after redirects |
-| `Obscurity` | 0–1, log-scaled on fixed anchors: 0.0 at 10M views/yr, 1.0 at 10k |
-
-Redirects are resolved first, disambiguation pages are refused, and a handful of
-ambiguous names are pinned by hand in `places.py` (`Mendoza` → *Mendoza,
-Argentina*). All 50 cities resolved.
 
 ## Clichés, personality and story measures (33)
 
@@ -158,7 +148,7 @@ Argentina*). All 50 cities resolved.
 | `Comparisons`, `Comparison count` | sentences measuring the city against a named rival, and how many |
 | `Compared to` | the rival places named |
 | `Nickname claims` | borrowed identities ("the Silicon Valley of the East") |
-| `Signature word` | most over-used word vs the rest of the corpus |
+| `Signature word` | the word it repeats most that few other sites use |
 | `Vocabulary richness` | unique lemmas ÷ total lemmas |
 | `Rare word share` | share of a city's words no other city uses |
 | `Theme focus` | 1.0 = single-theme specialist, 0.1 = even generalist |
@@ -196,11 +186,11 @@ defined by the columns that characterise it:
 | personality | built from |
 | --- | --- |
 | The Braggart | rank words + numeric scale |
-| The Name-Dropper | authority borrowing + UNESCO |
+| The Name-Dropper | authority borrowing (UNESCO included) |
 | The Closer | urgency + imperatives |
 | The Host | second person |
 | The Sensualist | sensory + high-sentiment nouns |
-| The Underdog | defensive qualifiers + surprise |
+| The Underdog | defensive qualifiers (surprise included) |
 | The Bargain | price and value |
 | The Good Citizen | sustainability + inclusivity |
 | The Cliche Machine | cliché rate |
@@ -232,10 +222,18 @@ Name-Dropper), Ghent (Bargain → Good Citizen) and Luxembourg City (Host →
 Name-Dropper). The z-scores are still computed for the personality twin, which
 measures distance on the z-scored profile.
 
+The Name-Dropper and The Underdog used to add their child column to their
+parent (authority borrowing + UNESCO, defensive qualifiers + surprise), which
+counted every UNESCO or surprise phrase twice. Each now reads its parent alone,
+with the child's patterns folded into it. Six cities changed: Prague (Name-
+Dropper → Cliche Machine), Hamburg (Name-Dropper → Braggart), Luxembourg City
+(Name-Dropper → Underdog), Rome (Braggart → Underdog), Marrakech (Underdog →
+Good Citizen) and Almaty (Sensualist → Underdog).
+
 > Berlin is The Host, on 46 uses of "you": 3.79× the average site. Ottawa is
 > The Good Citizen at 2.42×. Hamburg's "2,500 bridges — outnumbering even
-> Amsterdam and Venice combined" is Braggart language, but its borrowed
-> authorities run higher still (3.22×), so it is The Name-Dropper.
+> Amsterdam and Venice combined" makes it The Braggart, at 2.99× the average
+> site on rank words and big numbers.
 
 **Four definitions of "twin", and they disagree.** The original — cosine on
 TF-IDF vectors — asks which cities use the same words. Three alternatives ask
@@ -272,9 +270,26 @@ it compares pitches rather than place names.
 > Ghent → Sydney at 0.200 (Europe/Oceania) is the strongest pair in the data.
 > Mecca → Bucharest at 0.083 is better read as *Mecca has no twin*.
 
-**Signature word** is chosen by lift: the word's share of this city ÷ its share of all other
-cities, with add-one smoothing (without it, a word no other city uses divides by
-near-zero and reports lifts in the tens of millions). Mecca → `pilgrim` (264×).
+**Signature word** is the noun or adjective a city repeats most, among words that
+3 or fewer other sites use. A word must appear at least twice. A tie goes to the
+word fewer other sites use, then to the one the description uses first. If no
+repeated word is that rare, the repeated word the fewest other sites use stands
+in (Istanbul's `spirit`, on 7 other sites). Praise words such as `incredible`,
+`stunning` and `excellent` never count: they say nothing about the city's
+subject, and the sales-pitch measures already count them.
+
+This replaced a lift score (the word's share of this city ÷ its share of all
+other cities). Lift gave any word used exactly twice and nowhere else the top
+score, so short sites were decided by ties: Tasmania's word was `epic`, tied
+with `abundant`, over `wildlife` (4 uses) and `wilderness` (3). Verbs were
+dropped earlier for the same kind of reason (Istanbul's two "Let …" sentences
+made its word `let`). The new rule changed eleven cities: Tasmania (epic →
+wildlife), Mecca (pilgrim → mosque), Sydney (mate → ferry), Taipei (sorghum →
+delicacy), Mendoza (snowy → winery), Marseille (aperitif → fish), Prague
+(excellent → castle), Belgrade (confluence → film), Bucharest (romanian →
+institution), Malmö (melting → contrast) and Vilnius (republic → eye). Seoul's
+`gil` is a leak from street names ("Songridan gil"), and Bangkok has no
+signature word, because no noun or adjective on its site appears twice.
 
 **Theme focus** is a Herfindahl index: the sum of squared theme shares.
 
@@ -375,21 +390,6 @@ Identical procedure for all 13 categories:
 Longest-first ordering matters: it makes "second largest" match as one rank claim
 rather than as "second" plus "largest".
 
-### Popularity (3)
-
-An external measure of how known each city actually is, so claims can be tested
-against something other than the hand-assigned `Category`.
-
-| column | meaning |
-| --- | --- |
-| `Annual pageviews` | English Wikipedia views over the last 12 complete months |
-| `Wikipedia title` | the article the views were read from, after redirects |
-| `Obscurity` | 0–1, log-scaled on fixed anchors: 0.0 at 10M views/yr, 1.0 at 10k |
-
-Redirects are resolved first, disambiguation pages are refused, and a handful of
-ambiguous names are pinned by hand in `places.py` (`Mendoza` → *Mendoza,
-Argentina*). All 50 cities resolved.
-
 ### Clichés, personality and story measures (33)
 
 | column | procedure |
@@ -418,7 +418,7 @@ Argentina*). All 50 cities resolved.
 | `Personality profile distance` | that distance |
 | `Cliches used` | for each of the 12 cliché groups, test whether any of its patterns matches the `Description`; emit the group labels that hit |
 | `Cliche count` | how many distinct groups hit (0–12) |
-| `Signature word` | over descriptive lemmas appearing >= 2 times in this city: `lift = (count / this city's total) ÷ ((occurrences in all other cities + 1) / (all other cities' total + 1))`. The highest-lift lemma |
+| `Signature word` | the noun or adjective repeated most (>= 2 uses) among words on <= 3 other sites, praise words excluded; ties to fewer other sites, then first in the text; if none qualifies, the repeated word on the fewest other sites |
 | `Vocabulary richness` | distinct lemmas ÷ total lemmas, over the fingerprint token list (proper nouns included) |
 | `Rare word share` | of this city's distinct **descriptive** lemmas, the fraction whose corpus document frequency is exactly 1 |
 | `Self reference per 1k words` | case-insensitive count of the `City` string inside the `Description` × 1000 / `Word count` |
@@ -432,21 +432,15 @@ Argentina*). All 50 cities resolved.
 1. **Popular vs hidden does not separate on most measures.** Frequency metrics,
    per-word log-odds and vector distinctiveness were each tested on the balanced
    25/25 corpus; none reached significance.
-2. **The `Category` label is hand-assigned and ~20% inconsistent with the
-   external measure.** Ten of the 50 cities sit on the wrong side of the median
-   `Annual pageviews` for their label — Chicago is marked hidden with 3.6M
-   views/year; Marrakech, Zurich, Taipei, Reykjavik, Cusco, The Hague and Sao
-   Paulo also disagree. Group medians do separate (1.43M vs 675k), so the labels
-   are not noise, but any finding stated against `Category` is partly measuring
-   the labelling.
-3. **Tested against continuous obscurity, most category signals disappear.**
-   Correlations between `Obscurity` and per-1k-word rates: UNESCO +0.26,
-   urgency -0.30, second person +0.18, numeric scale **+0.13**, surprise +0.10.
-   Numeric scale looked like the strongest binary split (0.48 sd) and is near
-   zero against the real measure — it was largely an artifact of which cities
-   went in which bucket. Only urgency (famous cities push it) and UNESCO
-   (obscure cities cite it) survive in the expected direction, both weakly.
-   Prefer `Obscurity` over `Category` for any claim you intend to defend.
+2. **The `Category` label is hand-assigned.** We chose which 25 cities are big
+   destinations and which 25 are hidden gems, so any finding stated against
+   `Category` is partly measuring that choice. An earlier version of the dataset
+   checked the labels against Wikipedia pageviews and found about one city in
+   five on the wrong side of the median (Chicago, marked hidden, had 3.6M views a
+   year); that measure has since been removed from the data.
+3. **No external measure of how known a city is.** Without it, a claim about
+   hidden gems against big destinations is a claim about our labels, and the
+   site says so wherever the two groups are compared.
 4. **Pooled and per-city rates disagree, and per-city is the honest one.**
    Pooled rates (total hits / total characters) over-weight long descriptions;
    imperatives looked like a split when pooled but are level per-city.

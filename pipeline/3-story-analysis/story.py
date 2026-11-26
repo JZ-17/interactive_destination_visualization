@@ -37,7 +37,6 @@ import vocab
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "..", "1-scraping-and-ranking"))
 from countries import COUNTRY_OF
-import wikipedia
 
 SEP = " | "
 
@@ -241,11 +240,13 @@ def find_comparisons(doc, city: str, country: str, gazetteer: set[str]) -> list[
 # over-indexes on most relative to the corpus.
 VOICE = {
     "The Braggart":     ["Rank words per 1k words", "Numeric scale per 1k words"],
-    "The Name-Dropper": ["Authority borrowing per 1k words", "UNESCO per 1k words"],
+    # UNESCO and Surprise are folded into these two parents in vocab.py, so the
+    # parent alone counts each mention once; adding the child counted it twice.
+    "The Name-Dropper": ["Authority borrowing per 1k words"],
     "The Closer":       ["Urgency per 1k words", "Imperatives per 1k words"],
     "The Host":         ["Second person per 1k words"],
     "The Sensualist":   ["Sensory per 1k words", "High sentiment noun per 1k words"],
-    "The Underdog":     ["Defensive qualifiers per 1k words", "Surprise per 1k words"],
+    "The Underdog":     ["Defensive qualifiers per 1k words"],
     "The Bargain":      ["Price and value per 1k words"],
     "The Good Citizen": ["Sustainability per 1k words", "Inclusivity per 1k words"],
     "The Cliche Machine": ["Cliches per 1k words"],
@@ -260,6 +261,21 @@ VOICE_FLOOR = 1.5
 # the same unit, set lower because selling words are much rarer than theme
 # words (price words average ~1 per 1k, theme words ~10).
 VOICE_RATE_FLOOR = 3.0
+
+# Signature word: the most repeated noun or adjective among words this many or
+# fewer other sites use.
+SIGNATURE_MAX_OTHERS = 3
+# Praise carries no subject, and the sales-pitch measures already count it, so
+# it never stands as a city's signature word.
+SIGNATURE_STOP = {
+    "amazing", "awesome", "beautiful", "best", "breathtaking", "charming",
+    "dazzling", "delightful", "enchanting", "epic", "exceptional", "excellent",
+    "exciting", "extraordinary", "fabulous", "famous", "fantastic", "gorgeous",
+    "great", "iconic", "impressive", "incredible", "legendary", "lovely",
+    "magical", "magnificent", "marvellous", "marvelous", "outstanding",
+    "perfect", "remarkable", "renowned", "spectacular", "splendid", "stunning",
+    "superb", "unforgettable", "unique", "unmissable", "vibrant", "wonderful",
+}
 
 
 def assign_voices(rows: list[dict], extra: dict[str, dict[str, float]]) -> dict[str, tuple]:
@@ -325,7 +341,8 @@ def compile_map(mapping: dict[str, list[str]]) -> dict[str, re.Pattern]:
 
 
 def tokenize(text: str, nlp, drop_names: bool = False,
-             skip: set[str] | None = None) -> list[str]:
+             skip: set[str] | None = None,
+             pos: tuple[str, ...] | None = None) -> list[str]:
     """Content lemmas only: the words a city actually chose.
 
     With drop_names, proper nouns are excluded. Without that, a TF-IDF
@@ -334,7 +351,7 @@ def tokenize(text: str, nlp, drop_names: bool = False,
     "sounds like another city" should actually mean.
     """
     skip = skip or set()
-    allowed = ("NOUN", "VERB", "ADJ") if drop_names else ("NOUN", "PROPN", "VERB", "ADJ")
+    allowed = pos or (("NOUN", "VERB", "ADJ") if drop_names else ("NOUN", "PROPN", "VERB", "ADJ"))
     return [t.lemma_.lower() for t in doc_of(text, nlp)
             if t.is_alpha and not t.is_stop and len(t.lemma_) > 2
             and t.pos_ in allowed
@@ -394,6 +411,12 @@ def main() -> int:
     # Descriptive-only vectors: no proper nouns at all.
     desc_tokens = {r["City"]: tokenize(r["Description"], nlp, drop_names=True,
                                        skip=own_names(r)) for r in rows}
+    # The signature word is chosen from nouns and adjectives only: a verb wins
+    # on sentence shape rather than subject ("Let the vibrant spirit...", "Let
+    # Istanbul surround..." made Istanbul's word "let").
+    sig_tokens = {r["City"]: tokenize(r["Description"], nlp, drop_names=True,
+                                      skip=own_names(r), pos=("NOUN", "ADJ")) for r in rows}
+    sig_df = collections.Counter(w for ws in sig_tokens.values() for w in set(ws))
     city_sets = {c: set(t) for c, t in tokens.items()}
 
     # ---------------- Act 1 & 2: shared language and cliches ----------------
@@ -565,14 +588,6 @@ def main() -> int:
         print(f"   {a} <-> {b}: {', '.join(shared_drivers(a, b))}")
 
     # ---------------- extra storytelling metrics ----------------
-    # Wikipedia pageviews: an external, continuous measure of how known a city
-    # actually is, so claims can be tested against something other than the
-    # hand-assigned popular/hidden label. The cache lives with the scraper.
-    wikipedia.CACHE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                        "..", "1-scraping-and-ranking",
-                                        ".cache", "pageviews.json")
-    popularity = wikipedia.fetch_popularity([r["City"] for r in rows])
-    obscurity = wikipedia.obscurity(popularity)
 
     gazetteer = known_places()
     comparisons = {r["City"]: find_comparisons(doc_of(r["Description"], nlp),
@@ -587,20 +602,23 @@ def main() -> int:
         chars = max(len(r["Description"]), 1)
         used = [lab for lab, p in cliche_re.items() if p.search(r["Description"])]
         rare = sum(1 for w in set(dtoks) if desc_df.get(w, 0) == 1)
-        counts = collections.Counter(dtoks)
-        # signature word: most over-used relative to the rest of the corpus
-        signature, best = "", 0.0
-        for w, k in counts.items():
-            if k < 2:
-                continue
-            share = k / max(len(dtoks), 1)
-            elsewhere = sum(collections.Counter(desc_tokens[o])[w] for o in tokens if o != c)
-            other_total = sum(len(desc_tokens[o]) for o in tokens if o != c) or 1
-            # Add-one smoothing: without it, a word no other city uses divides
-            # by ~zero and reports a lift in the tens of millions.
-            lift = share / ((elsewhere + 1) / (other_total + 1))
-            if lift > best:
-                signature, best = w, lift
+        # signature word: the noun or adjective the city repeats most, among
+        # words that 3 or fewer other sites use (SIGNATURE_MAX_OTHERS). A tie
+        # goes to the word fewer other sites use, then to the one the
+        # description uses first. Praise words (SIGNATURE_STOP) never count. If
+        # no repeated word is that rare, the repeated word the fewest other
+        # sites use stands in. A word must appear at least twice.
+        counts = collections.Counter(sig_tokens[c])
+        repeated = [(w, k, sig_df[w] - 1) for w, k in counts.items()
+                    if k >= 2 and w not in SIGNATURE_STOP]
+        uncommon = [t for t in repeated if t[2] <= SIGNATURE_MAX_OTHERS]
+        if uncommon:
+            # max() keeps the first of equal keys: first in the text.
+            signature, best, _ = max(uncommon, key=lambda t: (t[1], -t[2]))
+        elif repeated:
+            signature, best, _ = min(repeated, key=lambda t: (t[2], -t[1]))
+        else:
+            signature, best = "", 0
         theme_vals = [theme_rate[c][t] for t in THEMES]
         total_theme = sum(theme_vals) or 1
         focus = sum((v / total_theme) ** 2 for v in theme_vals)  # 1 = single-theme
@@ -617,7 +635,7 @@ def main() -> int:
             "rare_word_share": rare / max(len(set(dtoks)), 1),
             "theme_focus": focus,
             "signature_word": signature,
-            "signature_lift": best,
+            "signature_count": best,
             "self_reference": 1000 * len(re.findall(re.escape(c), r["Description"], re.I)) / wordcount,
         }
 
@@ -715,9 +733,9 @@ def main() -> int:
                                          for c in by_focus[:5]))
     print("   generalists: " + ", ".join(f"{c} ({metrics[c]['theme_focus']:.2f})" for c in by_focus[-5:]))
 
-    print("\nEXTRA -- signature words (most over-used vs the rest of the corpus):")
-    for c in sorted(cities, key=lambda c: -metrics[c]["signature_lift"])[:12]:
-        print(f"   {c:<16}{metrics[c]['signature_word']:<16}{metrics[c]['signature_lift']:>6.1f}x")
+    print("\nEXTRA -- signature words (most repeated word few other sites use):")
+    for c in sorted(cities, key=lambda c: -metrics[c]["signature_count"])[:12]:
+        print(f"   {c:<16}{metrics[c]['signature_word']:<16}{metrics[c]['signature_count']:>3}x")
 
     if args.inspect:
         wanted = [c.strip().lower() for c in args.inspect.split(",")]
@@ -730,7 +748,7 @@ def main() -> int:
             print(f"  archetype        {personality[c][1]} / {personality[c][0]} "
                   f"({personality[c][2]:.1f}x corpus avg)")
             print(f"  signature word   {metrics[c]['signature_word']} "
-                  f"({metrics[c]['signature_lift']:.0f}x)")
+                  f"({metrics[c]['signature_count']}x)")
             print(f"  fingerprint      {', '.join(desc_fingerprints[c])}")
             print(f"  distinctiveness  {distinctiveness[c]:.3f}")
             print(f"  sounds most like {nearest[c][1]} ({nearest[c][0]:.3f})")
@@ -765,9 +783,6 @@ def main() -> int:
             "Cliche count": len(used),
             "Personality": voices[c][0],
             "Personality strength": f"{voices[c][1]:.2f}",
-            "Annual pageviews": (popularity.get(c) or {}).get("views") or "",
-            "Wikipedia title": (popularity.get(c) or {}).get("title") or "",
-            "Obscurity": "" if obscurity.get(c) is None else f"{obscurity[c]:.4f}",
             "Comparisons": SEP.join(v["sentence"] for v in comparisons[c]
                                     if v["kind"] == "head-to-head"),
             "Comparison count": len([v for v in comparisons[c] if v["kind"] == "head-to-head"]),
@@ -805,7 +820,6 @@ def main() -> int:
                       "Sustainability", "Inclusivity"]
 
     order: list[str] = ["City", "Country", "Category"]
-    order += ["Annual pageviews", "Wikipedia title", "Obscurity"]
     order += ["Site link", "Annual tourists", "Annual international tourists",
               "Specific attractions?", "Word count", "Description"]
 
@@ -891,7 +905,6 @@ def main() -> int:
                     "Fingerprint words", "Descriptive fingerprint",
                     "Cliches used", "Cliche count",
                     "Personality", "Personality strength",
-                    "Annual pageviews", "Wikipedia title", "Obscurity",
                     "Comparisons", "Comparison count", "Compared to",
                     "Nickname claims",
                     "Comparisons per 1k words", "Cliches per 1k words",

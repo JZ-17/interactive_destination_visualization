@@ -73,8 +73,8 @@
 </script>
 
 <figure class="board">
-  <h3>The words they share, and who leans on them</h3>
-  <p class="sub">
+  <h3 class="card-title">The words they share, and who leans on them</h3>
+  <p class="card-hint">
     Each dot is a word both sites write, placed by how much more often each uses it than the
     fifty do on average. On the dashed line they lean on it equally.
   </p>
@@ -116,9 +116,7 @@
     box-shadow: var(--card-shadow);
     text-align: left;
   }
-  h3 { font-family: var(--display); font-size: 1.45rem; font-weight: 400; line-height: 1.15; }
-  .sub { margin-top: 6px; font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); }
-  .plot { width: 100%; margin-top: 14px; }
+  .plot { width: 100%; }
   svg { display: block; overflow: visible; }
   .grid { stroke: rgba(25, 30, 59, 0.08); }
   .grid.one { stroke: rgba(25, 30, 59, 0.3); }

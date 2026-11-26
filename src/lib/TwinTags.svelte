@@ -178,7 +178,7 @@
   .how { font-size: 0.76rem; color: var(--text-muted); }
   .who { font-family: var(--display); font-size: 1.55rem; line-height: 1.1; }
   .why { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 2px; }
-  .why span { font-size: 0.76rem; padding: 1px 7px; border-radius: 6px; background: #eef2f8; color: var(--text-secondary); }
+  .why span { font-size: 0.76rem; padding: calc(1px + 0.14em) 7px calc(1px - 0.14em); border-radius: 6px; background: #eef2f8; color: var(--text-secondary); }
   .tag[aria-pressed='true'] .why span, .tag.on .why span { background: rgba(255, 255, 255, 0.2); color: #fff; }
 
   @media (prefers-reduced-motion: reduce) {

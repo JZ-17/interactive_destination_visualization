@@ -85,11 +85,14 @@ caches are not committed; rebuild them from `pipeline/requirements.txt`.
   and contrast — run the dataviz skill's `validate_palette.js` before changing
   either. Expedia's own yellow `#ffc94d` fails (1.49:1, lightness 0.863) and
   must not be used for data.
-- **On the globe a marker is its city's hue, ringed white for a big
-  destination and near-black for a hidden gem**, each with an
-  opposite-toned halo so the ring reads on dark ocean and pale desert alike.
-  Luminance is the one channel that survives any terrain underneath and any
-  colour blindness, which is why category sits there rather than in a hue.
+- **On the main page's globe, category is the marker's shape**: circle = big
+  destination, diamond = hidden gem, as in Rank the 50. Each marker wears its
+  city's ticket colour (`ticketPanel` in `data.js`, or the reader's
+  `VOICE_TICKET`), the same colour as its pass in the deck, so a pass and its
+  dot read as one city. That colour is identity only, with no legend; a thin
+  white edge and soft dark halo keep every marker readable on sea and land.
+  (Prototype B's dark globe keeps the older rule: hue fill, white ring for a
+  big destination, near-black for a hidden gem.)
 - **The reader's own cities are the one exception to "colour is category".**
   The boarding pass, the personality cards and the reader's two cities (their
   deck cards and comparison marks) wear `VOICE_TICKET` from `data.js`, chosen by
@@ -105,12 +108,15 @@ caches are not committed; rebuild them from `pipeline/requirements.txt`.
   value bar, with category moved to a translucent border round the card. Same
   device as the country tints: identity only, no legend, no meaning. Hues are
   assigned off alphabetical order so they never shift when the deck re-sorts.
-  Rank the 50's dot strip on the main page uses the same device: each dot is
-  the city's hue inside a ring in its category colour (white gap between), and
-  the reader's cities have their ticket colour inside the ring.
-  Its deck draws each city as a small sideways boarding pass (`ticket` on CityCard):
-  the left panel in the city's hue at low saturation, darkened until white type
-  clears 5:1, with category in the outline. The last row is centred.
+  Rank the 50's dot strip on the main page is the exception to colour-as-
+  category: category is the mark's SHAPE (circle = big destination, diamond =
+  hidden gem) in one neutral ink, and the reader's cities alone carry colour
+  (their ticket colour inside a ring).
+  The globe's deck draws each city as a small sideways boarding pass (`ticket`
+  on CityCard), kept sparse: its code and name on a left panel in its ticket
+  colour (the city's hue at low saturation, darkened until white type clears
+  5:1), and on the stub its rank, its category as a circle or diamond, and its
+  value with a bar. The last row is centred.
 - **Country tints are basemap separation, not an encoding.** Golden-angle hues
   at fixed low saturation / high lightness, the way a political map gives
   neighbours different colours. There is no legend for them and nothing in the
@@ -127,13 +133,12 @@ caches are not committed; rebuild them from `pipeline/requirements.txt`.
 
 ## Data constraints (from data/METHODOLOGY.md — read it before adding a measure)
 
-- 50 cities, 25 `popular` / 25 `hidden`, one row each. 139 columns.
-- **Prefer `Obscurity` over `Category`** for any claim we intend to defend.
-  `Category` is hand-assigned and ~20% disagrees with Wikipedia pageviews
-  (Chicago is labelled hidden on 3.6M views/yr). We still *show* Category
-  because the project's question is framed around it — but any quantitative
-  claim about "hidden gems vs big destinations" is partly measuring the labels.
-  Say so in the UI.
+- 50 cities, 25 `popular` / 25 `hidden`, one row each. 136 columns.
+- **`Category` is hand-assigned, and the dataset has no external measure of
+  how known a city is** (the Wikipedia pageview and obscurity columns were
+  removed). We still *show* Category because the project's question is framed
+  around it, but any claim about "hidden gems vs big destinations" is a claim
+  about our labels. Say so in the UI.
 - **Similarity is cosine on descriptive TF-IDF and its corpus maximum is 0.169.**
   It is a *ranking*, not a percentage. Never render it as "95% similar" or as a
   percentage of anything. Show rank and the shared words instead.
@@ -159,12 +164,16 @@ caches are not committed; rebuild them from `pipeline/requirements.txt`.
 - `Personality` is the rhetorical counterpart: how a city sells, from the tagged
   vocabulary rates: the move with the highest ratio to the fifty-city average,
   among moves at 3+ per 1,000 words (`VOICE_RATE_FLOOR`), if it reaches 1.5×
-  (`VOICE_FLOOR`). 9 personalities + **The Understated** (12 of 50 cities). Charts draw moves and themes as × the
-  average from zero, never as signed z-scores.
+  (`VOICE_FLOOR`). 9 personalities + **The Understated** (12 of 50 cities). A single city's charts draw moves and
+  themes as × the average from zero, never as signed z-scores. The round
+  trip's two comparison charts draw mentions per 1,000 words from zero, with no
+  average or 1.5× line: they compare two cities, they do not assign a label.
 - `Annual tourists` and `Annual international tourists` are **empty for all 50
   rows**. Do not build a view on them.
 - `UNESCO` is also inside `Authority borrowing`; `Surprise` is also inside
-  `Defensive qualifiers`. **Never sum those columns together.**
+  `Defensive qualifiers` (the pipeline folds each child's patterns into its
+  parent). **Never sum those columns together**: The Name-Dropper reads
+  Authority borrowing alone and The Underdog Defensive qualifiers alone.
 - `<Theme> count` counts repeats; `<Theme> words` lists distinct matches only.
   They are expected to differ.
 - `Sustainability` appears for 7/50 cities — a flag, not a rate.

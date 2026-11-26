@@ -16,8 +16,8 @@
   {#if markers}<span class="key">card border, then globe ring</span>{/if}
   {#if note}
     <span class="caveat">
-      Hand-assigned labels — about 10 of the 50 sit on the wrong side of their
-      own Wikipedia traffic (Chicago is tagged "hidden" on 3.6M views a year).
+      Labels we gave by hand, so a gap between the two may come from how we
+      labelled them.
     </span>
   {/if}
 </div>

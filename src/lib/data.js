@@ -7,6 +7,7 @@
 import { csv, json } from 'd3-fetch';
 import { feature } from 'topojson-client';
 import { median } from 'd3-array';
+import { hsl } from 'd3-color';
 import { base } from '$app/paths';
 import { COORDS } from './coords.js';
 
@@ -124,20 +125,22 @@ export function voiceQuotes(city, personality, n = 3) {
   const inWord = (ch) => /[\p{L}\p{N}]/u.test(ch ?? '');
   const PAD = 70;
 
-  // Every distinct phrase, located and widened.
+  // Every occurrence of every distinct phrase, located and widened, so a
+  // phrase the site repeats can fill a second quote of its own.
   const hits = [];
   const seen = new Set();
   for (const term of city.voiceTerms?.[personality] ?? []) {
     for (const w of term.words) {
       const key = w.toLowerCase();
-      if (seen.has(key)) continue;
+      if (!key || seen.has(key)) continue;
       seen.add(key);
-      let at = lower.indexOf(key);
-      if (at < 0) continue;
-      let end = at + w.length;
-      while (at > 0 && (inWord(text[at - 1]) || (/[,.]/.test(text[at - 1]) && /\d/.test(text[at - 2] ?? '')))) at--;
-      while (end < text.length && inWord(text[end])) end++;
-      if (!hits.some((h) => at < h.end && end > h.at)) hits.push({ at, end });
+      for (let from = lower.indexOf(key); from >= 0; from = lower.indexOf(key, from + key.length)) {
+        let at = from;
+        let end = at + w.length;
+        while (at > 0 && (inWord(text[at - 1]) || (/[,.]/.test(text[at - 1]) && /\d/.test(text[at - 2] ?? '')))) at--;
+        while (end < text.length && inWord(text[end])) end++;
+        if (!hits.some((h) => at < h.end && end > h.at)) hits.push({ at, end });
+      }
     }
   }
   hits.sort((x, y) => x.at - y.at);
@@ -193,11 +196,13 @@ export function mentionWords(list) {
  */
 export const VOICE = {
   'The Braggart':       ['Rank words per 1k words', 'Numeric scale per 1k words'],
-  'The Name-Dropper':   ['Authority borrowing per 1k words', 'UNESCO per 1k words'],
+  // UNESCO and Surprise are folded into these two parents by the pipeline
+  // (vocab.py), so the parent alone counts each mention once.
+  'The Name-Dropper':   ['Authority borrowing per 1k words'],
   'The Closer':         ['Urgency per 1k words', 'Imperatives per 1k words'],
   'The Host':           ['Second person per 1k words'],
   'The Sensualist':     ['Sensory per 1k words', 'High sentiment noun per 1k words'],
-  'The Underdog':       ['Defensive qualifiers per 1k words', 'Surprise per 1k words'],
+  'The Underdog':       ['Defensive qualifiers per 1k words'],
   'The Bargain':        ['Price and value per 1k words'],
   'The Good Citizen':   ['Sustainability per 1k words', 'Inclusivity per 1k words'],
   'The Cliche Machine': ['Cliches per 1k words']
@@ -229,11 +234,11 @@ export const VOICE_BLURB = {
   'The Closer': 'pushes urgency and tells you to act',
   'The Host': 'talks straight to "you"',
   'The Sensualist': 'leans on the senses and warm, charged nouns',
-  'The Underdog': 'pre-empts low expectations — "underrated", "more than just"',
+  'The Underdog': 'pre-empts low expectations with words like "underrated" and "more than just"',
   'The Bargain': 'frames itself on price and value',
   'The Good Citizen': 'sells sustainability and who it is for',
   'The Cliche Machine': 'reaches for the stock travel phrases',
-  'The Understated': 'leans on no particular move — nothing reaches 1.5× the average'
+  'The Understated': 'leans on no particular move; nothing reaches 1.5× the average'
 };
 
 /**
@@ -297,6 +302,23 @@ export const VOICE_TICKET = {
   'The Understated': '#7b6a60'
 };
 export const TICKET_DEFAULT = VOICE_TICKET['The Understated'];
+
+/**
+ * A city's own ticket colour in the globe's deck: its hue at low saturation,
+ * darkened only as far as white type needs for 5:1. The globe's marker for the
+ * city wears the same colour, so a ticket and its dot read as one thing.
+ * Identity only, never meaning: no legend. The reader's own cities wear their
+ * VOICE_TICKET instead.
+ */
+const srgbLum = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+export function ticketPanel(h) {
+  for (let l = 0.46; l > 0.2; l -= 0.01) {
+    const c = hsl(h, 0.34, l).rgb();
+    const L = 0.2126 * srgbLum(c.r) + 0.7152 * srgbLum(c.g) + 0.0722 * srgbLum(c.b);
+    if (1.05 / (L + 0.05) >= 5) return c.formatHex();
+  }
+  return '#3d4466';
+}
 
 /**
  * The archetype's bar, matching VOICE_FLOOR: the strongest theme must reach
@@ -377,6 +399,36 @@ export const TWIN_METHODS = [
  * (-0.72) are deliberately absent: they largely measure how long the scrape
  * was. `Rare word share` is the robust stand-in. See CLAUDE.md.
  */
+/**
+ * What the globe's deck can be sorted by: every measure that is a rate per
+ * 1,000 words, so the numbers on the passes always mean the same kind of
+ * thing. The ten themes; the nine sales pitches (each its tagged columns
+ * summed, as the personality rule reads them); and the per-1,000 rates that sit
+ * inside no pitch. The vocabulary columns behind the pitches (rank words,
+ * UNESCO, second person...) are covered by their pitch, and Clichés is the
+ * Cliche Machine pitch itself, so neither is listed twice.
+ */
+export const RATE_OPTIONS = [
+  ...THEMES.map((t) => ({
+    id: `theme:${t}`,
+    label: t,
+    group: 'Theme',
+    unit: 'mentions per 1,000 words',
+    get: (c) => c.themes[t]
+  })),
+  ...PERSONALITIES.filter((p) => p !== 'The Understated').map((p) => ({
+    id: `pitch:${p}`,
+    label: p.replace(/^The /, ''),
+    group: 'Sales pitch',
+    unit: 'uses per 1,000 words',
+    get: (c) => voiceRate(c, p)
+  })),
+  { id: 'superlativesPer1k', label: 'Superlatives', group: 'Other selling words', unit: 'per 1,000 words', get: (c) => c.superlativesPer1k },
+  { id: 'adjectivesPer1k', label: 'Adjectives', group: 'Other selling words', unit: 'per 1,000 words', get: (c) => c.adjectivesPer1k },
+  { id: 'comparisonsPer1k', label: 'Comparisons with other places', group: 'Other selling words', unit: 'per 1,000 words', get: (c) => c.comparisonsPer1k },
+  { id: 'selfReferencePer1k', label: 'Names itself', group: 'Other selling words', unit: 'per 1,000 words', get: (c) => c.selfReferencePer1k }
+];
+
 export const AXIS_OPTIONS = [
   ...THEMES.map((t) => ({
     id: `theme:${t}`,
@@ -385,13 +437,6 @@ export const AXIS_OPTIONS = [
     unit: 'mentions per 1,000 words',
     get: (c) => c.themes[t]
   })),
-  {
-    id: 'obscurity',
-    label: 'Obscurity',
-    group: 'How known it is',
-    unit: '0 = famous, 1 = obscure',
-    get: (c) => c.obscurity
-  },
   {
     id: 'rareWordShare',
     label: 'Rare word share',
@@ -551,9 +596,6 @@ export async function loadCities(fetchImpl = fetch) {
       siteLink: r['Site link'],
 
       // External popularity — the defensible version of "hidden gem".
-      pageviews: num(r['Annual pageviews']),
-      obscurity: num(r.Obscurity), // 0 = famous, 1 = obscure
-      wikipediaTitle: r['Wikipedia title'],
 
       wordCount: num(r['Word count']),
 
@@ -592,6 +634,7 @@ export async function loadCities(fetchImpl = fetch) {
       superlativesPer1k: num(r['Superlatives per 1k words']),
       adjectivesPer1k: num(r['Adjectives per 1k words']),
       selfReferencePer1k: num(r['Self reference per 1k words']),
+      comparisonsPer1k: num(r['Comparisons per 1k words']),
 
       comparisons: list(r.Comparisons),
       comparedTo: list(r['Compared to']),
@@ -624,6 +667,7 @@ export async function loadCities(fetchImpl = fetch) {
   THEMES.forEach((t) => {
     themeStats[t] = meanSd(cities.map((c) => c.themes[t]));
   });
+  const themeMean = Object.fromEntries(THEMES.map((t) => [t, themeStats[t].mean]));
 
   // Each personality dimension = mean of the z-scores of its source columns.
   const colStats = {};
@@ -643,6 +687,9 @@ export async function loadCities(fetchImpl = fetch) {
     THEMES.forEach((t) => {
       c.themeRatio[t] = themeStats[t].mean ? c.themes[t] / themeStats[t].mean : 0;
     });
+    // The fifty-city mean for each theme, per 1,000 words: the dashed mark the
+    // round trip's comparison draws on each row. One shared object.
+    c.themeMean = themeMean;
 
     c.voice = {};
     PERSONALITIES.forEach((p) => {
@@ -983,13 +1030,24 @@ export function corpusWords(index, mentions, n = 0) {
  * Almaty writes "cultural" a handful of times, all fifty write it 69. The
  * card that shows `own` therefore gets its own axis, and the UI says so.
  */
-export function cityWords(city, corpus, counts) {
+export function cityWords(city, corpus, counts, index = null) {
   const mine = new Set(
     DESCRIBING_POOL.get(city).map((w) => w.trim().toLowerCase())
   );
   const rows = corpus
     .filter((w) => mine.has(w.word))
     .map((w) => ({ ...w, own: counts?.get(w.word) ?? 0 }));
+  // The city's own words, which no other site writes: on its board too, so
+  // the board really is its most-written words, marked `only` because the
+  // all-fifty board (shared words) cannot list them.
+  if (index) {
+    for (const word of mine) {
+      const users = index.get(word);
+      if (users?.length !== 1 || users[0] !== city.city) continue;
+      const own = counts?.get(word) ?? 0;
+      if (own > 0) rows.push({ word, cities: 1, mentions: own, own, only: true });
+    }
+  }
 
   return rows.sort(
     (a, b) => b.own - a.own || b.mentions - a.mentions || a.word.localeCompare(b.word)

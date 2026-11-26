@@ -29,13 +29,23 @@
   let scrolled = $state(0);
 
   let own = $derived(new Set(ranked.map((w) => w.word)));
+  /** Every word tied at the top of the city's board, for the result line. */
+  let top = $derived(ranked.length ? ranked.filter((w) => w.own === ranked[0].own) : []);
+  const quote = (ws) => ws.map((w) => `“${w.word}”`);
+  const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
   let cityMax = $derived(Math.max(1, ...ranked.map((w) => w.own)));
   let corpusMax = $derived(corpus.length ? corpus[0].mentions : 1);
   let wcol = $derived(`${Math.max(9, ...corpus.map((w) => w.word.length)) + 1}ch`);
+  /** The city's board widens its word column when it carries "only here" tags. */
+  let wcolCity = $derived(
+    ranked.some((w) => w.only)
+      ? `${Math.max(9, ...ranked.map((w) => w.word.length + (w.only ? 9 : 0))) + 1}ch`
+      : wcol
+  );
 
   let boards = $derived([
-    { id: 'city', title: city.city, unit: '# times', rows: ranked, value: (w) => w.own, max: cityMax },
-    { id: 'all', title: 'All fifty', unit: '# times', rows: corpus, value: (w) => w.mentions, max: corpusMax }
+    { id: 'city', title: `${city.city}’s most-written words`, unit: '# times', hint: `Hover a word to find it on both boards. “Only here” marks words no other site writes.`, rows: ranked, value: (w) => w.own, max: cityMax },
+    { id: 'all', title: 'All fifty’s most-written words', unit: '# times', hint: `Faded words are ones ${city.city} doesn’t use.`, rows: corpus, value: (w) => w.mentions, max: corpusMax }
   ]);
 
   /** The lit word's row on this board, if it is scrolled out of view. */
@@ -63,7 +73,20 @@
 <div class="wrap">
   <header class="scene-head">
     <h2>The words {city.city} writes most</h2>
-    <p class="lede">Compared to the words all fifty cities write most.</p>
+    <p class="lede">
+      {#if ranked.length && corpus.length}
+        {#if top[0].own === 1}
+          No describing word appears more than once.
+        {:else if top.length === 1}
+          Its most-written word is “{top[0].word}”, {top[0].own} times.
+        {:else if top.length <= 4}
+          Its most-written words are {list(quote(top))}, {top[0].own} times each.
+        {:else}
+          Its most-written words appear {top[0].own} times each: {list([...quote(top.slice(0, 3)), `${top.length - 3} others`])}.
+        {/if}
+        Across all fifty it is “{corpus[0].word}”.
+      {/if}
+    </p>
   </header>
 
   <div class="boards" onmouseleave={() => (lit = null)} role="presentation">
@@ -71,9 +94,10 @@
       {@const pin = pinned(b)}
       <article class="board" class:mine={b.id === 'city'}>
         <header>
-          <h3>{b.title}</h3>
+          <h3 class="card-title">{b.title}</h3>
           <p>{b.unit}</p>
         </header>
+        <p class="card-hint">{b.hint}</p>
         <ol bind:this={lists[b.id]} onscroll={() => scrolled++} aria-label="{b.title}, all {b.rows.length} words">
           {#each b.rows as w, i (w.word)}
             <li>
@@ -84,10 +108,10 @@
                 onmouseenter={() => (lit = w.word)}
                 onfocus={() => (lit = w.word)}
                 onclick={() => (lit = w.word)}
-                style="--wcol:{wcol}"
+                style="--wcol:{b.id === 'city' ? wcolCity : wcol}"
               >
                 <span class="n">{i + 1}</span>
-                <span class="w">{w.word}</span>
+                <span class="w">{w.word}{#if w.only}<small class="only">only here</small>{/if}</span>
                 <span class="bar"><span style="width:{(b.value(w) / b.max) * 100}%"></span></span>
                 <span class="c">{b.value(w)}</span>
               </button>
@@ -96,14 +120,14 @@
         </ol>
         <div class="pin" class:on={!!pin} aria-live="polite">
           {#if pin}
-            <button class="row lit" style="--wcol:{wcol}" onclick={() => reveal(b, pin.n)} title="Scroll to #{pin.n}">
+            <button class="row lit" style="--wcol:{b.id === 'city' ? wcolCity : wcol}" onclick={() => reveal(b, pin.n)}>
               <span class="n">{pin.n}</span>
               <span class="w">{pin.w.word}</span>
               <span class="bar"><span style="width:{(b.value(pin.w) / b.max) * 100}%"></span></span>
               <span class="c">{b.value(pin.w)}</span>
             </button>
           {:else if lit && !b.rows.some((w) => w.word === lit)}
-            <span class="pin-hint">{city.city} never writes “{lit}”</span>
+            <span class="pin-hint">{b.id === 'all' && own.has(lit) ? `Only ${city.city} writes “${lit}”, so it isn’t on this board` : `${city.city} never writes “${lit}”`}</span>
           {/if}
         </div>
       </article>
@@ -111,9 +135,7 @@
   </div>
 
   <p class="foot">
-    Hover over a word to find it on both boards. Faded words on the right are ones
-    {city.city} doesn’t use. Keep in mind: these are raw counts, so longer sites add more
-    words. {city.city}’s runs {city.wordCount.toLocaleString('en-US')} words, which is
+    These are raw counts, so longer sites add more words. {city.city}’s runs {city.wordCount.toLocaleString('en-US')} words, which is
     {lengthPhrase} description of the fifty.
   </p>
 
@@ -133,7 +155,6 @@
     box-shadow: var(--card-shadow);
   }
   header:not(.scene-head) { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
-  h3 { font-family: var(--display); font-size: 1.45rem; font-weight: 400; }
   header:not(.scene-head) p { font-size: 0.76rem; color: var(--text-muted); text-align: right; }
 
   /* Twelve rows tall: each row is --row-h plus its 2px gap. Positioned so a
@@ -142,7 +163,7 @@
     --row-h: 30px;
     position: relative;
     max-height: calc(12 * (var(--row-h) + 2px) - 2px);
-    margin: 14px 0 0;
+    margin: 0;
     padding: 0 4px 0 0;
     list-style: none;
     overflow-y: auto;
@@ -172,6 +193,7 @@
   .row:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 1px; }
   .n { color: var(--text-muted); text-align: right; font-size: 0.84rem; }
   .w { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .only { margin-left: 7px; padding: calc(1px + 0.14em) 6px calc(1px - 0.14em); border-radius: 6px; background: #eef1f7; font-size: 0.68rem; font-weight: 400; color: var(--text-secondary); }
   .bar { display: block; height: 8px; border-radius: 4px; background: #eef1f7; }
   .bar span { display: block; height: 100%; border-radius: 4px; background: #b8c1d4; }
   .mine .bar span, .row.lit .bar span { background: var(--ticket); }

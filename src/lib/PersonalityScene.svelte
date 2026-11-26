@@ -42,7 +42,8 @@
   let counted = $derived(moves.filter((m) => m.ok));
   let lead = $derived(under ? (counted[0] ?? moves[0]).p : city.personality);
   let leadScore = $derived(city.voiceRatio[lead]);
-  let quotes = $derived(under ? [] : voiceQuotes(city, lead, 3));
+  // At most two quotes; the rest are counted, not shown.
+  let quotes = $derived(under ? [] : voiceQuotes(city, lead, 2));
 
   /** The source column that most sets the city apart on its leading move. */
   let best = $derived(
@@ -51,9 +52,20 @@
       .sort((a, b) => b.rate / (b.avg || 1) - a.rate / (a.avg || 1))[0] ?? null
   );
   let thin = $derived(!!best && best.count <= 2 && city.wordCount < 400);
+
+  /**
+   * The whole move, the same figures its bar in the chart below shows: every
+   * matched word across the move's columns, its rate, and that rate against
+   * the fifty-city average. Named by the columns that actually matched.
+   */
+  let distinct = $derived(under ? [] : (city.voiceTerms?.[lead] ?? []));
+  let used = $derived(distinct.filter((t) => t.count > 0));
+  let total = $derived(used.reduce((s, t) => s + t.count, 0));
+  let passRate = $derived(distinct.reduce((s, t) => s + t.rate, 0));
+  let moveAvg = $derived(distinct.reduce((s, t) => s + t.avg, 0));
+  let shownHits = $derived(quotes.reduce((n, parts) => n + parts.filter((p) => p.hit).length, 0));
+  let more = $derived(Math.max(0, total - shownHits));
   const words = (n) => n.toLocaleString('en-US');
-  /** "surprise words" -> "surprise word" when there is exactly one. */
-  const unit = (label, n) => (n === 1 ? label.replace(/ies$/, 'y').replace(/s$/, '') : label);
 
   // --- the profile chart (D3 margin convention, marks drawn by Svelte) -----
   // Drawn at the card's real width, so labels keep their size at any width.
@@ -91,50 +103,57 @@
     <h2>{city.city} is <span class="persona">{city.personality}</span></h2>
     <p class="lede">
       {#if under}
-        No selling move stands out. Its strongest, <strong>{lead}</strong>, runs only
-        {leadScore.toFixed(1)}× the average site, short of the {THRESHOLD}× that would make it a personality.
+        No sales pitch stands out. Its strongest, <strong>{lead}</strong>, comes up {leadScore.toFixed(1)}× as
+        often as on the average site, under the {THRESHOLD}× bar we set for calling a pitch a city’s own.
       {:else}
-        It {VOICE_BLURB[lead]}{#if best}, using {best.label} at {(best.rate / best.avg).toFixed(1)}
-        times the fifty-city average{/if}.
+        It {VOICE_BLURB[lead]}, {city.voiceRatio[lead].toFixed(1)} times as often as the average site.
       {/if}
     </p>
   </header>
 
-  {#if quotes.length || best}
-    <div class="evidence">
-      <div class="quotes">
-        {#each quotes as parts, i (i)}
-          <blockquote>
-            {#each parts as part, j (j)}{#if part.hit}<strong>{part.text}</strong>{:else}{part.text}{/if}{/each}
-          </blockquote>
-        {/each}
+  {#if quotes.length && total}
+    <!-- The evidence as a boarding pass, built the way the gate's is: a
+         rounded coloured panel laid over a rounded white stub, the panel's
+         heading, its big figure, a rule edge to edge, and a row of small
+         labelled fields under it. The multiple is in the line above, so the
+         pass carries the count and the two rates behind it. -->
+    <div class="pass" style="--pass:var(--ticket)">
+      <div class="pass-stub">
+        <div class="stub-top">
+          <p class="count">{words(total)}</p>
+          <p class="what">mentioned in {words(city.wordCount)} words</p>
+        </div>
+        <div class="fields">
+          <div><span class="k">Per 1,000 words</span><span class="v">{passRate.toFixed(1)}</span></div>
+          <div><span class="k">Average site</span><span class="v">{moveAvg.toFixed(1)}</span></div>
+        </div>
       </div>
-
-      <aside class="facts">
-        {#if best}
-          <!-- One headline count, then what it means in a sentence: three big
-               numbers in a column read as three separate facts. -->
-          <dl class="stats">
-            <div><dt>{unit(best.label, best.count)} in {words(city.wordCount)} words</dt><dd>{words(best.count)}</dd></div>
-          </dl>
-          <p class="translate">
-            That translates to <strong>{best.rate.toFixed(1)}</strong> per 1,000 words,
-            <strong>{(best.rate / best.avg).toFixed(1)}×</strong> the fifty-city average of
-            {best.avg.toFixed(1)}.
-          </p>
+      <div class="pass-body">
+        <p class="k">In its own words</p>
+        {#each quotes as parts, i (i)}
+          <blockquote>“{#each parts as part, j (j)}{#if part.hit}<strong>{part.text}</strong>{:else}{part.text}{/if}{/each}”</blockquote>
+        {/each}
+        {#if more}
+          <p class="more">and {more} more like {more === 1 ? 'this' : 'these'} on {city.city}’s site</p>
         {/if}
-        {#if thin}
-          <p class="caveat">
-            Keep in mind that {city.city}’s description is {words(city.wordCount)} words long, so
-            {best.count === 1 ? 'a single word' : 'two words'} can carry the whole label.
-          </p>
-        {/if}
-      </aside>
+      </div>
     </div>
+    {#if thin}
+      <p class="caveat">
+        {city.city}’s description is {words(city.wordCount)} words long, so
+        {best.count === 1 ? 'a single word' : 'two words'} can carry the whole label.
+      </p>
+    {/if}
   {/if}
 
   <figure class="profile">
-    <figcaption>Each bar is how often {city.city} uses one selling move, as a multiple of the fifty-city average.</figcaption>
+    <figcaption>
+      <h3 class="card-title">Each sales pitch against the fifty-city average</h3>
+      <p class="card-hint">
+        Each bar is how often {city.city} uses a sales pitch (per 1,000 words), as a multiple of
+        the fifty-city average for that pitch.
+      </p>
+    </figcaption>
     <div class="plot" bind:clientWidth={W}>
       <svg width={W} height={H} role="img" aria-label="{city.city} on the nine selling moves, as multiples of the fifty-city average">
         <line class="zero" x1={x(0)} x2={x(0)} y1={M.top} y2={H - M.bottom} />
@@ -148,11 +167,11 @@
           {@const y = barY(i)}
           <g class:lead={m.p === lead} class:rare={!m.ok}>
             <rect class="bar" x={x(0)} y={y} width={Math.max(1.5, x(m.v) - x(0))} height="16" rx="3" />
-            <text class="value" x={x(m.v) + 6} y={y + 12}>{m.v.toFixed(1)}×</text>
+            <text class="value" x={x(m.v) + 6} y={y + 12}>{m.v.toFixed(1)}×<tspan class="rate" dx="5">({voiceRate(city, m.p).toFixed(1)}/1k)</tspan></text>
           </g>
         {/each}
         <text class="tick" x={x(1)} y={H - M.bottom + 16} text-anchor="end">average</text>
-        <text class="tick" x={x(THRESHOLD) + 4} y={H - M.bottom + 16} text-anchor="start">{THRESHOLD}×: a personality</text>
+        <text class="tick" x={x(THRESHOLD) + 4} y={H - M.bottom + 16} text-anchor="start">{THRESHOLD}×: defines its sales pitch</text>
         <text class="axis" x={labelW + 18} y={H - 6}>times the fifty-city average</text>
       </svg>
       {#each moves as m, i (m.p)}
@@ -177,39 +196,44 @@
   .lede { margin-top: 8px; color: var(--text-secondary); line-height: 1.5; }
   .lede strong { color: var(--text-primary); font-weight: 650; }
 
-  /* Quotes on the left, the numbers that back them in a column on the right. */
-  .evidence {
+  /* The evidence pass, built as the gate's boarding pass is: two separate
+     pieces side by side, each with large outer corners and smaller inner
+     ones, under one soft shadow. */
+  .pass {
     margin-top: 28px;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(200px, 260px);
-    gap: clamp(20px, 3.5vw, 44px);
-    align-items: start;
+    grid-template-columns: minmax(230px, 320px) minmax(0, 1fr);
+    filter: drop-shadow(0 6px 16px rgba(25, 30, 59, 0.12));
   }
-  @media (max-width: 760px) { .evidence { grid-template-columns: minmax(0, 1fr); } }
-
-  .quotes { display: grid; gap: 14px; }
-  blockquote {
-    margin: 0;
-    padding: var(--card-pad);
-    border-radius: var(--card-radius);
-    background: #fff;
-    box-shadow: var(--card-shadow);
-    font-size: 0.98rem;
-    line-height: 1.55;
-    color: var(--text-secondary);
+  .pass-stub {
+    display: flex;
+    flex-direction: column;
+    border-radius: 26px 16px 16px 26px;
+    background: var(--pass);
+    color: #fff;
+    text-transform: uppercase;
   }
+  .stub-top { display: flex; flex-direction: column; gap: 6px; padding: 28px 30px 22px; }
+  /* The gate pass's small capitals: letter-spaced, in the display face. */
+  .pass .k { font-family: var(--display); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .count { font-family: var(--display); font-size: 4.4rem; line-height: 0.9; }
+  .what { font-family: var(--display); font-size: 0.95rem; letter-spacing: 0.06em; line-height: 1.35; }
+  /* The rule runs edge to edge across the panel, as the gate pass's does. */
+  .fields { display: flex; flex-wrap: wrap; gap: 10px 34px; margin-top: auto; padding: 18px 30px 24px; border-top: 1.5px solid rgba(255, 255, 255, 0.7); }
+  .fields div { display: flex; flex-direction: column; gap: 4px; }
+  .fields .v { font-family: var(--display); font-size: 1.15rem; letter-spacing: 0.04em; }
+  .pass-body { display: flex; flex-direction: column; gap: 14px; padding: 28px 34px 26px; border-radius: 16px 26px 26px 16px; background: #fff; }
+  .pass-body .k { color: var(--text-primary); font-size: 0.9rem; }
+  blockquote { margin: 0; font-size: 1.02rem; line-height: 1.6; color: var(--text-secondary); }
+  blockquote + blockquote { padding-top: 14px; border-top: 1px solid #edf0f5; }
   blockquote strong { color: var(--text-primary); font-weight: 650; }
-
-  .facts { display: grid; gap: 20px; }
-  .stats { margin: 0; display: grid; gap: 18px; }
-  /* dt before dd, as a <dl> requires; shown number-first. */
-  .stats div { display: flex; flex-direction: column-reverse; gap: 2px; }
-  .stats dd { margin: 0; font-family: var(--display); font-size: 2.2rem; line-height: 1; font-variant-numeric: tabular-nums; }
-  .stats dt { font-size: 0.8rem; line-height: 1.35; color: var(--text-muted); }
-
-  .translate { margin-top: -6px; font-size: 0.95rem; line-height: 1.5; color: var(--text-secondary); }
-  .translate strong { color: var(--text-primary); font-weight: 650; }
-  .caveat { font-size: 0.86rem; line-height: 1.5; color: var(--text-secondary); }
+  .more { font-size: 0.86rem; color: var(--text-muted); }
+  @media (max-width: 680px) {
+    .pass { grid-template-columns: minmax(0, 1fr); }
+    .pass-stub { border-radius: 26px 26px 16px 16px; }
+    .pass-body { border-radius: 16px 16px 26px 26px; }
+  }
+  .caveat { margin-top: 14px; font-size: 0.86rem; line-height: 1.5; color: var(--text-secondary); }
 
   .profile {
     margin: 28px 0 0;
@@ -218,7 +242,7 @@
     background: #fff;
     box-shadow: var(--card-shadow);
   }
-  figcaption { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 14px; }
+  figcaption { margin-bottom: 4px; }
   .plot { position: relative; width: 100%; }
   /* The round trip's row label: emblem, name, and what the move means. */
   .label { position: absolute; left: 0; display: flex; align-items: center; gap: 8px; height: 34px; }
@@ -237,6 +261,9 @@
   .divider-note { font-size: 11px; fill: var(--text-muted); }
   .rare .bar { fill: #e4e8f0; }
   .label.rare strong { color: var(--text-muted); }
+  /* As in the archetype chart: the leading move's multiple in bold, its rate quiet. */
+  .lead .value { fill: var(--text-primary); font-weight: 650; }
+  .rate { fill: var(--text-muted); font-weight: 400; }
   .avg-line { stroke: #a9aebd; stroke-width: 1; stroke-dasharray: 2 4; }
   .bar-line { stroke: #5d6378; stroke-width: 1.2; stroke-dasharray: 6 4; }
   .bar { fill: #c3cbdb; }

@@ -102,3 +102,25 @@ button[aria-pressed='true'] {
   color: var(--surface-1);
   border-color: var(--text-primary);
 }
+
+/* The one tooltip style for the whole main page: a small white card with a
+   soft shadow, secondary ink with the key value in primary. Charts place it
+   absolutely at the hovered mark, centred above it. Never the browser's own
+   title tooltip, which follows the system theme and can come out black. */
+.site-tip {
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  width: max-content;
+  max-width: min(320px, 80vw);
+  padding: calc(7px + 0.14em) 11px calc(7px - 0.14em);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(25, 30, 59, 0.16), 0 0 0 1px rgba(25, 30, 59, 0.08);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 12px));
+}
+.site-tip strong { color: var(--text-primary); font-weight: 650; }

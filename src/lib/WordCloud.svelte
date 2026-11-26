@@ -47,14 +47,15 @@
   <header class="scene-head">
     <h2>Explore {city.city}’s word fingerprint</h2>
     <p class="lede">
-      Every word on {city.city}’s site, sized by how often it appears. Drag the slider to
-      filter out the words other cities use too.
+      {score.total - score.unique} of its {score.total} notable words also show up on other cities’ sites.
     </p>
   </header>
 
   <!-- The slider and the cloud it filters share one box, so the slider stays
        pinned while the cloud scrolls past and lets go before the stamp. -->
   <div class="cloud-area">
+  <h3 class="card-title">Notable words in {city.city}’s site description</h3>
+  <p class="card-hint">Sized by how often it appears. Drag the slider to fade out the words other cities use too.</p>
   <div class="dial">
     <label for="others">
       <span>
@@ -101,13 +102,13 @@
     </div>
     <div>
       <p class="big">
-        {score.unique} of {city.city}’s {score.total} words show up nowhere else.
+        {score.unique} of {city.city}’s {score.total} notable words show up nowhere else.
       </p>
       <p class="rank">
         This is the {shareRank === 1 ? 'highest' : `${ord(shareRank)} highest`} percentage of the fifty.
       </p>
       <p class="small">
-        Keep in mind that its description runs {city.wordCount.toLocaleString('en-US')} words, {score.lengthRank === 1 ? 'the longest' : score.lengthRank === 50 ? 'the shortest' : `the ${ord(score.lengthRank)} longest`} of the fifty.
+        Its description runs {city.wordCount.toLocaleString('en-US')} words, {score.lengthRank === 1 ? 'the longest' : score.lengthRank === 50 ? 'the shortest' : `the ${ord(score.lengthRank)} longest`} of the fifty.
         Longer sites have more room for a word nobody else used.
       </p>
     </div>
@@ -220,11 +221,14 @@
     bottom: calc(100% - 2px);
     left: 50%;
     z-index: 3;
-    padding: 3px 9px 4px;
-    border-radius: 999px;
-    background: var(--text-primary);
-    color: #fff;
-    font-size: 0.7rem;
+    /* The site's one tooltip look (app.css .site-tip): a white card. */
+    padding: calc(7px + 0.14em) 11px calc(7px - 0.14em);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(25, 30, 59, 0.16), 0 0 0 1px rgba(25, 30, 59, 0.08);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    line-height: 1.4;
     white-space: nowrap;
     /* display, not opacity: a transparent tip at the edge still widens the page. */
     display: none;
@@ -232,6 +236,7 @@
     pointer-events: none;
   }
   .cloud li:hover .tip, .cloud li:focus-within .tip { display: block; }
+  .tip strong { color: var(--text-primary); font-weight: 650; }
 
   /* The verdict gets a screen of its own: once the cloud has scrolled away,
      the stamp and its sentence sit alone, centred, with nothing else in view. */

@@ -16,8 +16,7 @@
     /** The reader's cities and their ticket colours. */
     spots = new Map(),
     hoveredCity = null,
-    onhover = () => {},
-    onpick = () => {}
+    onhover = () => {}
   } = $props();
 
   let width = $state(900);
@@ -90,20 +89,26 @@
           role="presentation"
           onmouseenter={() => onhover(d.city.city)}
           onmouseleave={() => onhover(null)}
-          onclick={() => onpick(d.city.city)}
         >
-          <title>{d.city.city}: {measure.get(d.city).toFixed(1)}</title>
-          <circle class="ring" cx={d.x} cy={d.y} r="6.2" />
+          {#if d.city.category === 'hidden'}
+            <path class="ring" d="M{d.x} {d.y - 7} L{d.x + 7} {d.y} L{d.x} {d.y + 7} L{d.x - 7} {d.y} Z" />
+          {:else}
+            <circle class="ring" cx={d.x} cy={d.y} r="6.2" />
+          {/if}
         </g>
       {/if}
     {/each}
 
     {#each flags as f (f.city.city)}
       <line class="flagpole" x1={f.x} x2={f.x} y1={f.y} y2={M.top - 10 - f.lift} />
-      <g class="held" class:gem={f.city.category === 'hidden'} role="presentation" onclick={() => onpick(f.city.city)}>
-        <title>{f.city.city}: {measure.get(f.city).toFixed(1)}</title>
-        <circle class="ring" cx={f.x} cy={f.y} r="9" />
-        <circle class="core" cx={f.x} cy={f.y} r="5.4" style="fill:{spots.get(f.city.city) ?? 'var(--text-primary)'}" />
+      <g class="held" class:gem={f.city.category === 'hidden'} role="presentation">
+        {#if f.city.category === 'hidden'}
+          <path class="ring" d="M{f.x} {f.y - 10} L{f.x + 10} {f.y} L{f.x} {f.y + 10} L{f.x - 10} {f.y} Z" />
+          <path class="core" d="M{f.x} {f.y - 6} L{f.x + 6} {f.y} L{f.x} {f.y + 6} L{f.x - 6} {f.y} Z" style="fill:{spots.get(f.city.city) ?? 'var(--text-primary)'}" />
+        {:else}
+          <circle class="ring" cx={f.x} cy={f.y} r="9" />
+          <circle class="core" cx={f.x} cy={f.y} r="5.4" style="fill:{spots.get(f.city.city) ?? 'var(--text-primary)'}" />
+        {/if}
       </g>
       <text class="flag" x={f.x} y={M.top - 14 - f.lift} text-anchor={f.anchor}>{f.city.city}</text>
     {/each}
@@ -121,11 +126,13 @@
   .tickmark { stroke: var(--axis); }
   .tick, .unit { font-size: 11px; fill: var(--text-secondary); }
   .avg { stroke: var(--axis); stroke-dasharray: 3 3; }
-  /* The dot is the category. The page-coloured edge separates dots that
-     stack; a held city's ticket core sits inside its ring behind a white gap. */
-  .dot, .held { cursor: pointer; }
-  .ring { fill: var(--big); stroke: var(--surface, #f3f6fb); stroke-width: 1.2; }
-  .gem .ring { fill: var(--gem); }
+  /* Category is the mark's shape, circle or diamond, in one quiet ink; the
+     reader's own cities are the only colour, their ticket core inside a ring.
+     The surface-coloured edge separates marks that stack. */
+  /* Read-only: hovering names a city; nothing here starts a comparison. */
+  .dot, .held { cursor: default; }
+  .ring { fill: #8d95aa; stroke: var(--surface, #f3f6fb); stroke-width: 1.2; }
+  .held .ring { fill: #fff; }
   .core { stroke: #fff; stroke-width: 1.1; }
   .dot.hovered .ring { stroke: var(--text-primary); stroke-width: 2; }
   .held .ring { stroke: var(--text-primary); stroke-width: 2.5; }

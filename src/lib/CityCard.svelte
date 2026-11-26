@@ -1,6 +1,5 @@
 <script>
-  import { hsl } from 'd3-color';
-  import { VOICE_BLURB, VOICE_SHORT, IATA } from './data.js';
+  import { VOICE_SHORT, ticketPanel } from './data.js';
 
   /**
    * One city, as a card. The measure currently being sorted on is the card's
@@ -44,24 +43,10 @@
 
   let value = $derived(measure.get(city));
   let pct = $derived(max > 0 ? Math.min(100, (value / max) * 100) : 0);
-  // Obscurity and the share measures read better as 2 dp; rates as 1.
+  // The share measures read better as 2 dp; rates as 1.
   let decimals = $derived(max <= 1.5 ? 2 : 1);
 
-  /**
-   * The ticket's top in the city's own hue, darkened only as far as white type
-   * needs for 5:1. Low saturation, so the deck sits in the same muted range as
-   * the boarding pass without borrowing its colours, which stay the reader's.
-   */
-  const lum = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-  function panelFor(h) {
-    for (let l = 0.46; l > 0.2; l -= 0.01) {
-      const c = hsl(h, 0.34, l).rgb();
-      const L = 0.2126 * lum(c.r) + 0.7152 * lum(c.g) + 0.0722 * lum(c.b);
-      if (1.05 / (L + 0.05) >= 5) return c.formatHex();
-    }
-    return '#3d4466';
-  }
-  let panel = $derived(ticket ? (spot ?? panelFor(city.hue)) : null);
+  let panel = $derived(ticket ? (spot ?? ticketPanel(city.hue)) : null);
 </script>
 
 <!-- A div rather than a <button>: Chrome will not start a native drag from a
@@ -100,24 +85,25 @@
 >
 {#if tag}<span class="tag">{tag}</span>{/if}
 {#if ticket}
+  <!-- Just enough to find the city and read its number: on the coloured
+       panel its name, its country, and its category as the globe draws it (a
+       circle or a diamond); on the stub its rank and value. -->
   <div class="tk-top" style="background:{panel}">
-    <div class="tk-head">
-      <span class="tk-type">{city.archetype}</span>
+    <strong class="tk-city">{city.city}</strong>
+    <span class="tk-country">{city.country}</span>
+    <span class="tk-kind">
+      <svg viewBox="0 0 12 12" aria-hidden="true">{#if city.category === 'hidden'}<path d="M6 0.8 11.2 6 6 11.2 0.8 6Z" />{:else}<circle cx="6" cy="6" r="5" />{/if}</svg>
+      {city.category === 'hidden' ? 'Hidden gem' : 'Big destination'}
+    </span>
+  </div>
+  <div class="tk-stub">
+    <div class="tk-row">
       <span class="tk-rank">#{rank}</span>
     </div>
-    <strong class="tk-code">{IATA[city.city] ?? ''}</strong>
-    <span class="tk-city">{city.city}</span>
-    <span class="tk-country">{city.country}</span>
-  </div>
-  <div class="tk-perf" aria-hidden="true"></div>
-  <div class="tk-stub">
     <div class="value">
       <strong>{value.toFixed(decimals)}</strong>
-      <span class="unit">{measure.label}</span>
     </div>
-    <div class="track"><div class="fill" style="width:{pct}%{spot ? `; background:${spot}` : ''}"></div></div>
-    <span class="chip muted" title="{city.personality} — {VOICE_BLURB[city.personality] ?? ''}">{city.personality}</span>
-    {#if showVoice}<p class="voice">{VOICE_SHORT[city.personality] ?? ''}</p>{/if}
+    <div class="track"><div class="fill" style="width:{pct}%; background:{panel}"></div></div>
   </div>
 {:else if portrait}
   <p class="type">{city.archetype}</p>
@@ -131,14 +117,14 @@
   </div>
   <div class="track"><div class="fill" style="width:{pct}%"></div></div>
   <footer class="pfoot">
-    <span class="chip muted" title="{city.personality} — {VOICE_BLURB[city.personality] ?? ''}">{city.personality}</span>
+    <span class="chip muted">{city.personality}</span>
     <span class="rank">#{rank}</span>
   </footer>
   {#if showVoice}<p class="voice">{VOICE_SHORT[city.personality] ?? ''}</p>{/if}
 {:else if dense}
   <div class="row">
     <div class="ident">
-      <p class="type" title="{city.archetype} — over-indexes on {city.dominantTheme}">{city.archetype}</p>
+      <p class="type">{city.archetype}</p>
       <h3>{city.city}<span class="country">{city.country}</span></h3>
     </div>
     <div class="metric">
@@ -149,7 +135,7 @@
   <div class="track"><div class="fill" style="width:{pct}%"></div></div>
 {:else}
   {#if typeFirst}
-    <p class="type" title="{city.archetype} — over-indexes on {city.dominantTheme}">{city.archetype}</p>
+    <p class="type">{city.archetype}</p>
   {/if}
 
   <header>
@@ -168,9 +154,9 @@
 
   <footer>
     {#if !typeFirst}
-      <span class="chip" title="{city.archetype} — over-indexes on {city.dominantTheme}">{city.archetype}</span>
+      <span class="chip">{city.archetype}</span>
     {/if}
-    <span class="chip muted" title="{city.personality} — {VOICE_BLURB[city.personality] ?? ''}">{city.personality}</span>
+    <span class="chip muted">{city.personality}</span>
   </footer>
 {/if}
 </div>
@@ -274,7 +260,7 @@
     position: absolute;
     top: -9px;
     right: 10px;
-    padding: 1px 8px 2px;
+    padding: calc(1px + 0.14em) 8px calc(2px - 0.14em);
     border-radius: 999px;
     background: var(--text-primary);
     color: var(--surface-1);
@@ -333,73 +319,52 @@
     gap: 6px; margin-top: 7px;
   }
   .card.portrait .chip {
-    font-size: 0.58rem; padding: 2px 5px;
+    font-size: 0.58rem; padding: calc(2px + 0.14em) 5px calc(2px - 0.14em);
     max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
 
-  /* Ticket: the boarding pass in miniature, lying the same way as the big one.
-     Coloured panel on the left in the city's hue (or the reader's ticket
-     colour) with the code the way the pass prints it, a perforation with a
-     notch top and bottom, then a white stub on the right with the number.
-     Category stays where the dot strip puts it, in the outline. */
+  /* Ticket: the boarding pass in miniature, built like the evidence pass and
+     the gate pass: two separate pieces side by side, rounded on every corner,
+     the coloured panel on the left in the city's hue (or the reader's ticket
+     colour) and a white stub on the right with the number. Where the two
+     pieces meet, their smaller inner corners leave a notch top and bottom.
+     Category sits in the stub as a marked line (and in the bar's colour). */
   .card.ticket {
     flex-direction: row;
     aspect-ratio: auto;
     gap: 0;
     padding: 0;
     min-height: 100%;
-    background: #fff;
-    border: 2px solid rgba(22, 104, 227, 0.55);
-    border-radius: 12px;
-    box-shadow: 0 6px 16px rgba(25, 30, 59, 0.07);
+    background: transparent;
+    border: none;
+    border-radius: 16px;
+    box-shadow: none;
     font-family: var(--display);
   }
-  .card.ticket.gem { border-color: rgba(199, 122, 0, 0.6); }
-  /* The tag hangs over the coloured panel, clear of the top notch, and above
-     it: on the right it ran across the perforation and the notch bit into
-     its first letters. */
   .card.ticket .tag { left: 12px; right: auto; z-index: 3; }
-  .card.ticket.picked { border-color: var(--text-primary); box-shadow: 0 0 0 1px var(--text-primary), 0 10px 22px rgba(25, 30, 59, 0.16); }
-  .card.ticket:hover, .card.ticket.hovered { border-color: var(--text-muted); }
-  .card.ticket.picked:hover, .card.ticket.picked.hovered { border-color: var(--text-primary); }
+  .card.ticket:hover, .card.ticket.hovered { transform: translateY(-2px); box-shadow: none; }
+  /* A seated ticket keeps its plain look: the deck dims the others instead. */
+  .card.ticket.picked, .card.ticket.picked:hover, .card.ticket.picked.hovered { transform: none; box-shadow: none; }
   .tk-top {
     flex: 1 1 56%;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    padding: 10px 12px 11px;
-    border-radius: 10px 0 0 10px;
+    justify-content: center;
+    padding: 12px 12px 11px;
+    border-radius: 16px 9px 9px 16px;
     color: #fff;
     -webkit-font-smoothing: antialiased;
   }
-  .tk-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: auto; padding-bottom: 10px; }
-  .tk-type { font-size: 0.58rem; letter-spacing: 0.07em; text-transform: uppercase; opacity: 0.92; }
-  .tk-rank { font-size: 0.72rem; font-variant-numeric: tabular-nums; }
-  .tk-code { font-size: 1.85rem; font-weight: 400; line-height: 1; letter-spacing: 0.01em; }
-  .tk-city { margin-top: 5px; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; overflow-wrap: anywhere; }
-  .tk-country { font-size: 0.56rem; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.85; }
-  /* The tear line, upright, with a half-circle bitten out of the top and
-     bottom edges. Each notch is a page-coloured circle in the outline's
-     colour, centred on the outline and clipped to its inner half (plus the
-     outline's width, so the straight outline does not run across the bite).
-     The perforation is inset 9px, and the outline's middle sits 1px further
-     out: 8px radius + 10px = 18px. */
-  .tk-perf { position: relative; flex: none; width: 0; border-left: 1.5px dashed rgba(25, 30, 59, 0.2); margin: 9px 0; }
-  .tk-perf::before, .tk-perf::after {
-    content: '';
-    position: absolute;
-    left: -9px;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: #f3f6fb;
-    border: 2px solid rgba(22, 104, 227, 0.55);
-    box-sizing: border-box;
-  }
-  .card.ticket.gem .tk-perf::before, .card.ticket.gem .tk-perf::after { border-color: rgba(199, 122, 0, 0.6); }
-  .card.ticket.picked .tk-perf::before, .card.ticket.picked .tk-perf::after { border-color: var(--text-primary); }
-  .tk-perf::before { top: -18px; clip-path: inset(calc(50% - 1.5px) 0 0 0); }
-  .tk-perf::after { bottom: -18px; clip-path: inset(0 0 calc(50% - 1.5px) 0); }
+  /* The stub's figures sit flush right, so the values line up down the deck;
+     the category mark takes the left of the rank's row. */
+  .tk-row { display: flex; justify-content: flex-end; align-items: center; }
+  .tk-rank { font-size: 0.72rem; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+  /* Category as the globe draws it: a circle or a diamond, in one ink. */
+  .tk-kind { display: flex; align-items: center; gap: 6px; margin-top: 9px; font-size: 0.6rem; letter-spacing: 0.07em; text-transform: uppercase; opacity: 0.92; }
+  .tk-kind svg { width: 10px; height: 10px; flex: none; fill: #fff; }
+  .tk-city { font-size: 1.2rem; font-weight: 400; line-height: 1.1; overflow-wrap: anywhere; }
+  .tk-country { margin-top: 3px; font-size: 0.76rem; opacity: 0.88; }
   .tk-stub {
     flex: 1 1 44%;
     min-width: 0;
@@ -408,12 +373,15 @@
     justify-content: center;
     gap: 6px;
     padding: 10px 12px;
+    border-radius: 9px 16px 16px 9px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px #e3e8f0;
     font-family: var(--font);
   }
-  .tk-stub .value { margin-top: 0; }
+  .tk-stub .value { margin-top: 0; justify-content: flex-end; }
   .tk-stub .value strong { font-size: 1.3rem; }
   .tk-stub .unit { font-size: 0.6rem; }
-  .tk-stub .chip { align-self: flex-start; font-size: 0.58rem; padding: 2px 6px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .tk-stub .chip { align-self: flex-start; font-size: 0.58rem; padding: calc(2px + 0.14em) 6px calc(2px - 0.14em); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
   .tk-stub .voice { margin-top: 0; min-height: 0; }
 
   /* Dense: one line of identity, one number, one bar. Built to stack. */
@@ -461,7 +429,7 @@
   footer { display: flex; flex-wrap: wrap; gap: 4px; }
   .chip {
     font-size: 0.63rem;
-    padding: 2px 6px;
+    padding: calc(2px + 0.14em) 6px calc(2px - 0.14em);
     border: 1px solid var(--border);
     border-radius: 999px;
     color: var(--text-secondary);

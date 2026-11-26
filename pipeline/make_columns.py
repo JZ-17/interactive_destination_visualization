@@ -41,10 +41,7 @@ THEMES = ["Food", "History", "Art & Culture", "Nature", "Beach & Water", "Nightl
 EXACT = {
  "City": ("City name", "From the input CSV, unmodified."),
  "Country": ("Country", "From the input CSV, unmodified."),
- "Category": ("popular or hidden", "Hand-assigned in the input. ~20% disagrees with Annual pageviews — prefer Obscurity for claims you intend to defend."),
- "Annual pageviews": ("English Wikipedia views, last 12 complete months", "Wikimedia pageviews API, all-access, all-agents, summed over 12 months."),
- "Wikipedia title": ("Article the views came from", "MediaWiki query with redirects=1; disambiguation pages refused; ambiguous names pinned in places.py."),
- "Obscurity": ("0 = famous, 1 = obscure", "clamp01((log 10^7 − log views) / (log 10^7 − log 10^4)). Fixed anchors, so values compare across corpora."),
+ "Category": ("popular or hidden", "Hand-assigned in the input, so a gap between the two groups may come from how they were labelled."),
  "Site link": ("Official tourism site scraped", "From the input CSV."),
  "Annual tourists": ("Visitor count", "From the input CSV (currently empty)."),
  "Annual international tourists": ("International visitor count", "From the input CSV (currently empty)."),
@@ -93,7 +90,7 @@ EXACT = {
  "Personality profile distance": ("That distance", "In standard deviations. Lower is closer."),
  "Fingerprint words": ("Top distinctive words, names included", "TF-IDF top 8. Mostly proper nouns, so trivially unique."),
  "Descriptive fingerprint": ("Top distinctive words, names stripped", "Same with PROPN excluded and IDF recomputed. This is the similarity vector."),
- "Signature word": ("Most over-used word vs the rest of the corpus", "Highest lift: (share here) ÷ ((occurrences elsewhere + 1)/(other total + 1)); needs ≥2 uses."),
+ "Signature word": ("The word it repeats most that few other sites use", "Noun or adjective with the most uses (≥2) among words on ≤3 other sites, praise words excluded; ties to fewer sites, then first in the text; else the repeated word on the fewest other sites."),
  "Vocabulary richness": ("Distinct ÷ total lemmas", "Type-token ratio. Length-sensitive (−0.72)."),
  "Rare word share": ("Share of words no other city uses", "Distinct descriptive lemmas with document frequency 1, ÷ distinct lemmas."),
  "Self reference per 1k words": ("How often it names itself", "Case-insensitive count of the City string × 1000 / Word count."),
@@ -133,12 +130,11 @@ def entry(col: str) -> tuple[str, str]:
 def block_of(index: int, col: str) -> str:
     """Which section a column belongs to, by position then by pattern."""
     if index < 3: return "Identity"
-    if index < 6: return "Wikipedia popularity"
-    if index < 12: return "Raw input"
-    if index < 19: return "Word types — extractions"
-    if index < 29: return "Word types — most common"
-    if index < 33: return "Word types — counts"
-    if index < 37: return "Word types — rates"
+    if index < 9: return "Raw input"
+    if index < 16: return "Word types — extractions"
+    if index < 26: return "Word types — most common"
+    if index < 30: return "Word types — counts"
+    if index < 34: return "Word types — rates"
     if col in CATS or col == "Cliches used": return "Vocabulary categories — extractions"
     if col == "Cliche count" or any(col == f"{k} count" for k in CATS):
         return "Vocabulary categories — counts"

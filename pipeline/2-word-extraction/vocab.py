@@ -331,3 +331,18 @@ SURPRISE = [
 
 CATEGORIES["Surprise"] = SURPRISE
 ALL_CATEGORIES["Surprise"] = SURPRISE
+
+
+# Each of those two sits inside its parent, so the parent must match everything
+# the child does. Folding the child's patterns into the parent's one regex makes
+# that exactly true, and a span of text that both would match is counted once.
+# A sales pitch then reads the parent alone (UNESCO is never added to Authority
+# borrowing, nor Surprise to Defensive qualifiers): adding them counted the same
+# words twice -- Luxembourg's single "Unesco World Heritage" came out as four.
+def _fold(parent: list[str], child: list[str]) -> list[str]:
+    return parent + [p for p in child if p not in parent]
+
+
+for _parent, _child in (("Authority borrowing", UNESCO), ("Defensive qualifiers", SURPRISE)):
+    CATEGORIES[_parent] = _fold(CATEGORIES[_parent], _child)
+    ALL_CATEGORIES[_parent] = CATEGORIES[_parent]

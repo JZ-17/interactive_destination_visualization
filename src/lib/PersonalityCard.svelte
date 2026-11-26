@@ -14,7 +14,9 @@
   import { PLANE } from './ticketArt.js';
 
   /** `flipped` is bindable, so a scene can turn its cards over together. */
-  let { city, rotation = 0, tilt = 0, canFlip = true, flipped = $bindable(false) } = $props();
+  /** `color` overrides the personality colour, so the globe's cards wear the
+      same colour as the city's pass and dot there. */
+  let { city, rotation = 0, tilt = 0, canFlip = true, flipped = $bindable(false), color: colorOverride = null } = $props();
 
   let showPattern = $derived(Math.abs(rotation) > 90);
   // Scrolling back turns the card over itself; a flip left on would cancel that out.
@@ -22,7 +24,7 @@
     if (!canFlip) flipped = false;
   });
 
-  let color = $derived(VOICE_TICKET[city.personality] ?? TICKET_DEFAULT);
+  let color = $derived(colorOverride ?? VOICE_TICKET[city.personality] ?? TICKET_DEFAULT);
   let also = $derived(
     [...PERSONALITIES]
       .filter((p) => p !== city.personality)
@@ -126,7 +128,7 @@
               <dt>Sells like</dt>
               <dd class="big">{city.personality}</dd>
               <dd class="also">
-                {#each also as p (p)}<span title={VOICE_SHORT[p]}>{p.replace('The ', '')}</span>{/each}
+                {#each also as p (p)}<span>{p.replace('The ', '')}</span>{/each}
               </dd>
               <dt>Signature word</dt>
               <dd class="big">{city.signatureWord || 'none'}</dd>
@@ -193,17 +195,17 @@
     line-height: 1.02;
     letter-spacing: -0.01em;
   }
-  .sub { margin-top: 0.5cqw; font-size: 3.7cqw; opacity: 0.9; }
+  .sub { margin-top: 2.2cqw; font-size: 5.4cqw; opacity: 0.9; }
   /* Two emblems as equals, joined by ×: what it talks about, how it sells. */
   .duo { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 3cqw; }
   .half { display: flex; flex-direction: column; align-items: center; gap: 2cqw; width: 36cqw; }
   .ring { width: 28cqw; height: 28cqw; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.7); display: grid; place-items: center; }
   .ring :global(svg) { width: 62%; height: 62%; }
-  .name { font-family: var(--display); font-size: 5.6cqw; line-height: 1.1; }
-  .role { font-size: 3.2cqw; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
+  .name { font-family: var(--display); font-size: 6.4cqw; line-height: 1.1; }
+  .role { font-size: 3.8cqw; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
   .times { margin-bottom: 11cqw; font-family: var(--display); font-size: 9cqw; opacity: 0.85; }
   .foot.front-foot { justify-content: center; }
-  .sentence { font-size: 4.6cqw; line-height: 1.35; min-height: 2.7em; }
+  .sentence { font-size: 5.2cqw; line-height: 1.35; min-height: 2.7em; }
   .foot {
     display: flex;
     justify-content: space-between;
@@ -212,7 +214,7 @@
     margin-top: 2.5cqw;
     padding-top: 2.2cqw;
     border-top: 1px solid rgba(255, 255, 255, 0.45);
-    font-size: 3.4cqw;
+    font-size: 4cqw;
   }
 
   .pattern { justify-content: center; }
@@ -228,10 +230,10 @@
   .detail { align-items: flex-start; text-align: left; }
   .small { font-size: 10cqw; margin-bottom: 1cqw; }
   dl { margin: 0; width: 100%; flex: 1; }
-  dt { margin-top: 6cqw; font-size: 3.2cqw; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+  dt { margin-top: 6cqw; font-size: 3.8cqw; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
   dd { margin: 1cqw 0 0; line-height: 1.15; }
-  .big { font-family: var(--display); font-size: 7.4cqw; }
-  .big small { font-family: var(--font, system-ui); font-size: 4cqw; opacity: 0.85; }
+  .big { font-family: var(--display); font-size: 8cqw; }
+  .big small { font-family: var(--font, system-ui); font-size: 4.6cqw; opacity: 0.85; }
   .also { display: flex; flex-wrap: wrap; gap: 1.6cqw; margin-top: 2.2cqw; }
   /* Manjari sits high in its line box (a deep slot below for Malayalam), so
      the pill pads more above than below to centre the letters in it. */
@@ -241,10 +243,10 @@
     border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: 999px;
     padding: calc(0.4cqw + 0.28em) 2.8cqw calc(0.4cqw - 0.02em);
-    font-size: 3.6cqw;
+    font-size: 4.2cqw;
     line-height: 1.1;
   }
-  .site { font-size: 3.7cqw; color: #fff; text-underline-offset: 3px; }
+  .site { font-size: 4.3cqw; color: #fff; text-underline-offset: 3px; }
   .site:hover { color: #fff; }
   .site:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
@@ -253,14 +255,14 @@
     left: 50%;
     bottom: -14px;
     transform: translateX(-50%);
-    padding: 4px 13px;
+    padding: calc(4px + 0.14em) 13px calc(4px - 0.14em);
     border-radius: 999px;
     border: none;
     background: #fff;
     color: #191e3b;
     font-size: 0.74rem;
     font-weight: 650;
-    box-shadow: 0 2px 8px rgba(25, 30, 59, 0.25);
+    box-shadow: 0 2px 8px rgba(25, 30, 59, 0.25), inset 0 -2px 0 rgba(0, 0, 0, 0.14);
     white-space: nowrap;
   }
   .scene .flipper[aria-pressed='true'] { background: #fff; color: #191e3b; }

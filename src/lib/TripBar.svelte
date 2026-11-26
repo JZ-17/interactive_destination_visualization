@@ -45,9 +45,8 @@
         class:on={active === s.id}
         aria-current={active === s.id ? 'true' : undefined}
         aria-label="Go to {s.label}"
-        title={s.label}
         onclick={() => onjump(s.id)}
-      ></button>
+      ><span class="site-tip stop-tip" aria-hidden="true">{s.label}</span></button>
     {/each}
   </nav>
 </div>
@@ -105,6 +104,9 @@
   .stops button:hover::after { background: rgba(255, 255, 255, 0.8); }
   .stops button.on::after { width: 11px; height: 11px; background: #fff; }
   .stops button:focus-visible { outline: 2px solid #fff; }
+  /* The stop's name, in the site's tooltip style, above the dot on hover. */
+  .stops .stop-tip { display: none; left: 50%; top: -4px; }
+  .stops button:hover .stop-tip, .stops button:focus-visible .stop-tip { display: block; }
 
   @media (prefers-reduced-motion: reduce) {
     .bar { transition: none; }

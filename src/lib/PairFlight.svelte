@@ -113,7 +113,7 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 12px 26px;
+    padding: calc(12px + 0.14em) 26px calc(12px - 0.14em);
     border: none;
     border-radius: 999px;
     background: #fff;
@@ -121,7 +121,7 @@
     font-family: var(--display);
     font-size: 0.95rem;
     letter-spacing: 0.06em;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08), inset 0 -2px 0 rgba(0, 0, 0, 0.14);
+    box-shadow: var(--btn-shade);
     opacity: 0;
     transition: opacity 0.5s ease, transform 0.12s ease, box-shadow 0.12s ease;
   }
@@ -129,7 +129,7 @@
   .onward:hover:not(:disabled) {
     background: #fff;
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12), inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+    box-shadow: var(--btn-shade-hover);
   }
   .onward:disabled { cursor: default; }
   .onward[aria-pressed='true'] { background: #fff; color: var(--text-primary); }

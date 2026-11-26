@@ -72,8 +72,8 @@
     <h2>{city.city} is <span class="persona">{city.archetype}</span></h2>
     <p class="lede">
       {#if allRounder}
-        No theme stands out. Its strongest, {lower(city.dominantTheme)}, runs only
-        {times(win.ratio)} the average city, short of the {ARCHETYPE_FLOOR}× that would make it an archetype.
+        No theme stands out. Its strongest, {lower(city.dominantTheme)}, comes up {times(win.ratio)} as often
+        as on the average city’s site, under the {ARCHETYPE_FLOOR}× bar we set for calling a theme a city’s own.
       {:else}
         It talks about {lower(city.dominantTheme)} {times(win.ratio)} as much as the average city{#if mostMentioned.theme !== city.dominantTheme},
         even though {lower(mostMentioned.theme)} comes up more often{/if}.
@@ -83,8 +83,11 @@
 
   <figure class="profile">
     <figcaption>
-      Each bar is a ratio: how often {city.city} mentions a theme, in mentions per 1,000 words,
-      divided by the fifty-city average for that theme.
+      <h3 class="card-title">Each theme against the fifty-city average</h3>
+      <p class="card-hint">
+        Each bar is how often {city.city} mentions a theme (per 1,000 words), as a multiple of
+        the fifty-city average for that theme.
+      </p>
     </figcaption>
     <div class="plot" bind:clientWidth={W}>
       <svg width={W} height={H} role="img" aria-label="{city.city}’s ten themes as multiples of the fifty-city average">
@@ -105,8 +108,8 @@
         {/each}
         <line class="zero" x1={x(0)} x2={x(0)} y1={M.top} y2={H - M.bottom} />
         <text class="tick" x={x(1)} y={H - M.bottom + 16} text-anchor="end">average</text>
-        <text class="tick" x={x(ARCHETYPE_FLOOR) + 4} y={H - M.bottom + 16} text-anchor="start">{ARCHETYPE_FLOOR}×: an archetype</text>
-        <text class="axis" x={M.left} y={H - 6}>times the fifty-city average for that theme</text>
+        <text class="tick" x={x(ARCHETYPE_FLOOR) + 4} y={H - M.bottom + 16} text-anchor="start">{ARCHETYPE_FLOOR}×: defines its theme</text>
+        <text class="axis" x={M.left} y={H - 6}>times the fifty-city average</text>
       </svg>
       {#each layout.rows as r (r.theme)}
         <div class="row-label" class:narrow class:under={!r.eligible} style="top:{narrow ? r.y + 2 : r.y + ROW / 2 - 17}px">
@@ -136,7 +139,7 @@
     background: #fff;
     box-shadow: var(--card-shadow);
   }
-  figcaption { font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary); margin-bottom: 14px; }
+  figcaption { margin-bottom: 4px; }
   .plot { position: relative; width: 100%; }
   /* The personality chart's row label: emblem, theme, archetype. */
   .row-label { position: absolute; left: 0; display: flex; align-items: center; gap: 8px; height: 34px; }

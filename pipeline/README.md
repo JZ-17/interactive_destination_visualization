@@ -28,7 +28,7 @@ wheels. Run every script through `.venv/bin/python`.
 | --- | --- |
 | `hidden_gems.py` | ranks the cities a Reddit thread agrees on |
 | `reddit_api.py` | read-only Reddit client (see the stage README on access) |
-| `wikipedia.py` | pageview lookups, used as the obscurity signal |
+| `wikipedia.py` | pageview lookups, used only to rank hidden-gem candidates in this stage |
 | `places.py` | city aliases, country/region filters, ambiguous-name rules |
 | `site_scraper.py` | finds each city's official tourism site and scrapes its homepage |
 | `countries.py` | city→country map and hand-pinned tourism site URLs |
@@ -41,7 +41,7 @@ cd 1-scraping-and-ranking
 
 Reddit blocks scripted access, so threads are saved from a logged-in browser and
 read with `--from-file`. `1-scraping-and-ranking/README.md` has the detail.
-Wikipedia pageviews and scraped site text are cached under `.cache/`, so re-runs
+Stage 1's Wikipedia pageviews and scraped site text are cached under `.cache/`, so re-runs
 are fast. Rankings are in `out/`, `out1/`, `out2/`; scraped site text is
 `city_sites.csv`.
 
@@ -99,9 +99,9 @@ cp pipeline/3-story-analysis/pair_ranks.csv static/pair_ranks.csv
 `pair_ranks.csv` is every ordered pair's rank (1 = closest of 49) on the four
 twin measures; each city's rank-1 rows are its twin columns in the master CSV.
 
-A full re-run fetches fresh Wikipedia pageviews, so `Annual pageviews` and the
-columns built on it will drift from the committed CSV even when nothing else
-changed.
+The story stage no longer reads Wikipedia: the master CSV has no pageview or
+obscurity columns. Some list columns (`Shared with twin`, `Shared distinctive
+words`) can still come out in a different order on a re-run.
 
 ## Documentation
 
