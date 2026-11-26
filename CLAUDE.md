@@ -139,6 +139,8 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
   so the disagreement is visible.
 - **`Archetype` is not the most-mentioned theme.** It is the theme with the
   highest rate ÷ corpus-mean ratio, among themes clearing 9.0 mentions/1k words.
+  A city with no theme over that floor (only São Paulo, The Architect) takes the
+  highest ratio across all ten.
   History, Nature and Food lead corpus-wide (13 cities each by raw rate), so raw
   counts would split nearly everyone between three labels.
 - `Personality` is the rhetorical counterpart: how a city sells, from the tagged

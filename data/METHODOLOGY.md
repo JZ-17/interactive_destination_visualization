@@ -175,8 +175,13 @@ Owl" on a handful of nightlife mentions while its history rate was far higher.
 The floor was rescaled from an earlier character-based 1.5 when rates moved to a
 word denominator; no city's archetype changed as a result.
 
-> Ghent: Nightlife 1.71/1k vs corpus average 0.20 = **8.70×**, clears the floor →
-> The Night Owl. Its Food rate is higher absolutely (2.57) but unremarkable.
+> Ghent: Nightlife 8.16/1k vs corpus average 1.28 = **6.37×**, but under the floor.
+> Shopping 12.24/1k vs 2.74 = **4.47×** clears it → The Shopper.
+
+A city with no theme over the floor takes the same over-index across all ten
+themes: its longest bar. Only São Paulo does (Architecture 8.13/1k, **1.18×** →
+The Architect). The fallback used to be the most-mentioned theme, which for São
+Paulo was a five-way tie at one mention each settled by list order (The Gourmand).
 
 **Personality is the rhetorical counterpart to Archetype.** Archetype is built
 from the ten theme lexicons and says what a city discusses; Personality is built

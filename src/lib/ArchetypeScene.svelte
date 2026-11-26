@@ -9,10 +9,10 @@
    * the average, and the themes under the floor paler, since they could not
    * win however high they reach. The winner wears the ticket colour.
    *
-   * One city, São Paulo, clears the floor on nothing. The pipeline then falls
-   * back to its most-mentioned theme, and there five themes tie at one mention
-   * each, so the label comes down to list order. The lede says so rather than
-   * dressing a tie-break up as a finding.
+   * A theme under the floor can still draw the longest bar, so those themes
+   * sit in their own labelled group below the ones that count: the longest
+   * bar in the top group is always the archetype. A city with nothing over the
+   * floor (only São Paulo) has one group, and its longest bar wins.
    */
   import { scaleLinear } from 'd3-scale';
   import { THEMES } from './data.js';
@@ -32,20 +32,28 @@
       eligible: city.themes[t] >= FLOOR
     })).sort((a, b) => b.ratio - a.ratio || b.rate - a.rate)
   );
+  let counted = $derived(rows.filter((r) => r.eligible));
+  let under = $derived(rows.filter((r) => !r.eligible));
   let win = $derived(rows.find((r) => r.theme === city.dominantTheme));
   let fallback = $derived(!rows.some((r) => r.eligible));
-  let topRate = $derived(Math.max(...rows.map((r) => r.rate)));
-  let tied = $derived(rows.filter((r) => r.rate === topRate));
   let mostMentioned = $derived([...rows].sort((a, b) => b.rate - a.rate)[0]);
   const times = (v) => `${v.toFixed(1)}×`;
-  const WORDS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
   const lower = (t) => t.replace('&', 'and').toLowerCase();
 
   // --- the chart (D3 margin convention, marks drawn by Svelte) ---------------
   let W = $state(900);
   const ROW = 30;
   const M = { top: 4, right: 64, bottom: 44, left: 140 };
-  let H = $derived(M.top + rows.length * ROW + M.bottom);
+  const GAP = 34; // the divider row between the two groups
+  /** Every row's top, with the under-the-floor group pushed down past its divider. */
+  let layout = $derived.by(() => {
+    if (fallback) return { rows: rows.map((r, i) => ({ ...r, y: M.top + i * ROW })), divider: null };
+    const top = counted.map((r, i) => ({ ...r, y: M.top + i * ROW }));
+    const divider = M.top + counted.length * ROW + 6;
+    const rest = under.map((r, i) => ({ ...r, y: divider + GAP - 6 + i * ROW }));
+    return { rows: [...top, ...rest], divider };
+  });
+  let H = $derived(M.top + rows.length * ROW + (layout.divider ? GAP : 0) + M.bottom);
   let x = $derived(
     scaleLinear()
       .domain([0, Math.max(2, ...rows.map((r) => r.ratio))])
@@ -58,9 +66,8 @@
     <h2>{city.city} is <span class="persona">{city.archetype}</span></h2>
     <p class="lede">
       {#if fallback}
-        No theme comes up often enough to define it, so it takes its most-mentioned one. {tied.length > 1
-          ? `${WORDS[tied.length] ?? tied.length} themes tie at ${topRate.toFixed(1)} per 1,000 words, and ${city.dominantTheme} is listed first.`
-          : `That is ${city.dominantTheme}, at ${topRate.toFixed(1)} per 1,000 words.`}
+        No theme comes up {FLOOR} times per 1,000 words, the bar every other city clears, so
+        it goes by its longest bar: {lower(city.dominantTheme)}, at {times(win.ratio)} the average city.
       {:else}
         It talks about {lower(city.dominantTheme)} {times(win.ratio)} as much as the average city{#if mostMentioned.theme !== city.dominantTheme},
         even though {lower(mostMentioned.theme)} comes up more often{/if}.
@@ -70,18 +77,22 @@
 
   <figure class="profile">
     <figcaption>
-      Each bar is how often {city.city} mentions a theme, against the fifty-city average.
-      Pale bars come up fewer than {FLOOR} times per 1,000 words, too rarely to define a city.
+      Each bar is a ratio: how often {city.city} mentions a theme, in mentions per 1,000 words,
+      divided by the fifty-city average for that theme.
     </figcaption>
     <div class="plot" bind:clientWidth={W}>
       <svg width={W} height={H} role="img" aria-label="{city.city}’s ten themes as multiples of the fifty-city average">
         <line class="avg" x1={x(1)} x2={x(1)} y1={M.top} y2={H - M.bottom} />
-        {#each rows as r, i (r.theme)}
-          {@const y = M.top + i * ROW}
+        {#if layout.divider}
+          <text class="divider" x={M.left - 12} y={layout.divider + 16} text-anchor="end">Too rare to count</text>
+          <text class="divider-note" x={x(0)} y={layout.divider + 16}>under {FLOOR} mentions per 1,000 words</text>
+        {/if}
+        {#each layout.rows as r (r.theme)}
+          {@const y = r.y}
           <g class:win={r.theme === city.dominantTheme} class:under={!r.eligible}>
             <text class="label" x={M.left - 12} y={y + 19} text-anchor="end">{r.theme}</text>
             <rect class="bar" x={x(0)} y={y + 7} width={Math.max(1.5, x(r.ratio) - x(0))} height="16" rx="3" />
-            <text class="value" x={x(r.ratio) + 6} y={y + 19}>{times(r.ratio)}<tspan class="rate" dx="6">{r.rate.toFixed(1)}/1k</tspan></text>
+            <text class="value" x={x(r.ratio) + 6} y={y + 19}>{times(r.ratio)}<tspan class="rate" dx="5">({r.rate.toFixed(1)}/1k)</tspan></text>
           </g>
         {/each}
         <line class="zero" x1={x(0)} x2={x(0)} y1={M.top} y2={H - M.bottom} />
@@ -123,6 +134,8 @@
   .value { font-size: 11px; fill: var(--text-muted); paint-order: stroke; stroke: #fff; stroke-width: 4; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
   .win .value { fill: var(--text-primary); font-weight: 650; }
   .rate { font-weight: 400; fill: var(--text-muted); }
+  .divider { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--text-muted); }
+  .divider-note { font-size: 11px; fill: var(--text-muted); }
   .tick { font-size: 11px; fill: var(--text-muted); }
   .axis { font-size: 11px; fill: var(--text-secondary); }
 </style>
