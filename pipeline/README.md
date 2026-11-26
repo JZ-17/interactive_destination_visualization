@@ -92,7 +92,12 @@ over both (from the repo root):
 ```bash
 cp pipeline/3-story-analysis/city_master.csv data/city_master.csv
 cp pipeline/3-story-analysis/city_master.csv static/city_master.csv
+cp pipeline/3-story-analysis/pair_ranks.csv data/pair_ranks.csv
+cp pipeline/3-story-analysis/pair_ranks.csv static/pair_ranks.csv
 ```
+
+`pair_ranks.csv` is every ordered pair's rank (1 = closest of 49) on the four
+twin measures; each city's rank-1 rows are its twin columns in the master CSV.
 
 A full re-run fetches fresh Wikipedia pageviews, so `Annual pageviews` and the
 columns built on it will drift from the committed CSV even when nothing else

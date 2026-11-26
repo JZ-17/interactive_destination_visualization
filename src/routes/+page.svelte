@@ -21,7 +21,7 @@
   import { afterNavigate } from '$app/navigation';
   import { base } from '$app/paths';
   import {
-    loadCities, loadCountries, wordIndex, commonWords, corpusWords, cityWords, mentionIndex,
+    loadCities, loadCountries, loadPairRanks, wordIndex, commonWords, corpusWords, cityWords, mentionIndex,
     descriptionIndex, greatCircleKm, DESCRIBING_POOL, VOICE_TICKET, TICKET_DEFAULT, SCRAPED,
     TWIN_METHODS, IATA, THEMES, PERSONALITIES, axisById, rankCities
   } from '$lib/data.js';
@@ -36,8 +36,9 @@
   import WordBoards from '$lib/WordBoards.svelte';
   import WordCloud from '$lib/WordCloud.svelte';
   import PersonalityCard from '$lib/PersonalityCard.svelte';
+  import SharedWordScatter from '$lib/SharedWordScatter.svelte';
+  import PairCloseness from '$lib/PairCloseness.svelte';
   import TwinTags from '$lib/TwinTags.svelte';
-  import TwinGrid from '$lib/TwinGrid.svelte';
   import ThemeProfile from '$lib/ThemeProfile.svelte';
   import PersonalityScene from '$lib/PersonalityScene.svelte';
   import ArchetypeScene from '$lib/ArchetypeScene.svelte';
@@ -50,6 +51,7 @@
 
   let cities = $state([]);
   let land = $state(null);        // country polygons, for the atlas map
+  let pairRanks = $state(null);   // every pair's rank on the four twin measures
   let error = $state(null);
 
   // --- shared selection state, one owner each ---------------------------
@@ -92,6 +94,19 @@
   });
   let ranked = $derived(solo ? cityWords(solo, corpus, mentions.per.get(solo.city)) : []);
 
+  /** Its sound-alikes with the measures that name each, for the round trip's buttons. */
+  let twinButtons = $derived.by(() => {
+    if (!solo) return [];
+    const by = new Map();
+    for (const m of TWIN_METHODS) {
+      const name = solo.twins[m.id].partner;
+      if (!byName.has(name)) continue;
+      if (!by.has(name)) by.set(name, []);
+      by.get(name).push(m.label.replace(/^Same /, ''));
+    }
+    return [...by].map(([name, labels]) => ({ name, labels }));
+  });
+
   /** Its sound-alikes, offered at the arrival for anyone without a city in mind. */
   let suggestions = $derived(
     solo ? [...new Set(TWIN_METHODS.map((m) => solo.twins[m.id].partner))].filter((n) => byName.has(n)) : []
@@ -116,9 +131,9 @@
     { id: 'talk', label: 'What it talks about' },
     { id: 'arch', label: 'Its archetype' },
     { id: 'sells', label: 'How it sells' },
-    { id: 'twins', label: 'Who it sounds like' },
     { id: 'rank', label: 'Rank the 50' },
     { id: 'arrive', label: 'Arrival' },
+    { id: 'twins', label: 'Who it sounds like' },
     ...(other ? PAIR_STOPS : []),
     { id: 'globe', label: 'All fifty on the globe' }
   ]);
@@ -159,7 +174,7 @@
   let topVoice = $derived.by(() => {
     if (!solo) return PERSONALITIES[0];
     if (solo.personality !== 'The Understated') return solo.personality;
-    return [...PERSONALITIES].sort((p, q) => solo.voice[q] - solo.voice[p])[0];
+    return [...PERSONALITIES].sort((p, q) => solo.voiceRatio[q] - solo.voiceRatio[p])[0];
   });
   let rankFresh = $derived(rankPick.dest === dest);
   let rankTheme = $derived(rankFresh && rankPick.theme ? rankPick.theme : topTheme);
@@ -277,9 +292,10 @@
     try {
       // In parallel: the map is useless without the cities and the cities
       // have nothing to sit on without the map.
-      const [loaded, geo] = await Promise.all([loadCities(), loadCountries()]);
+      const [loaded, geo, ranks] = await Promise.all([loadCities(), loadCountries(), loadPairRanks()]);
       cities = loaded.cities;
       land = geo;
+      pairRanks = ranks;
     } catch (e) {
       error = e.message;
     }
@@ -450,18 +466,6 @@
       <PersonalityScene city={solo} />
     </div>
 
-    <Interlude line="What other places does {solo.city} sound like?" route="climb" />
-
-    <div id="stop-twins" class="scene twin-scene">
-      <div class="own-card">{#key solo.city}<PersonalityCard city={solo} />{/key}</div>
-      <div class="twin-side">
-        <h2>Who {solo.city} sounds like</h2>
-        <!-- Read-only here: the comparison is offered at the arrival, where
-             these same cities come back as one-click suggestions. -->
-        <TwinGrid city={solo} />
-      </div>
-    </div>
-
     <Interlude line="Now find {solo.city} among the fifty." route="swoop" />
 
     <div id="stop-rank" class="scene">
@@ -476,7 +480,7 @@
     </div>
 
     <!-- The end of the first leg, and the only place a second city is asked for. -->
-    <section id="stop-arrive" class="arrive" class:boarding={other}>
+    <section id="stop-arrive" class="arrive">
       <div class="arrive-stamp">
         <Stamp value={IATA[solo.city]} rim="ARRIVED • {solo.city.toUpperCase()} • ARRIVED • {solo.city.toUpperCase()} •" code="FROM {origin ? IATA[origin] : 'BOS'}" />
       </div>
@@ -536,6 +540,20 @@
         <button class="board" disabled>Choose your next city</button>
       {/if}
     </section>
+
+    <Interlude line="What other places does {solo.city} sound like?" route="climb" />
+
+    <div id="stop-twins" class="scene twin-scene" class:boarding={other}>
+      <div class="own-card">{#key solo.city}<PersonalityCard city={solo} />{/key}</div>
+      <div class="twin-side">
+        <h2>Who {solo.city} sounds like</h2>
+        <!-- The four measures as luggage tags on one rail, right after landing:
+             the cities a reader might fly on to or compare with next. Read-only;
+             the arrival's passes above do the booking. With a comparison
+             picked, this scene fades into the sky the second leg flies in. -->
+        <TwinTags city={solo} {cities} />
+      </div>
+    </div>
   {/if}
 
   {#if other}
@@ -555,11 +573,29 @@
 
     <div id="stop-meet" class="scene">
       <PairWords a={solo} b={other} {index} />
+      <div class="pair-charts">
+        {#if cloudIndex}<SharedWordScatter a={solo} b={other} {cloudIndex} />{/if}
+        <PairCloseness a={solo} b={other} {pairRanks} />
+      </div>
       <div class="pair-twins">
         <h2>Who {solo.city} sounds like instead</h2>
-        <!-- Read-only, like the first leg's: a new comparison starts from the
-             arrival's round-trip pass. The one being compared stays filled. -->
-        <TwinTags city={solo} current={compare} />
+        <!-- Its twins as plain buttons: each one swaps the comparison over to
+             that city. The measures that name it sit inside the button, and
+             the city already being compared is pressed. -->
+        <div class="twin-buttons">
+          {#each twinButtons as t (t.name)}
+            <button
+              class="board twin-btn"
+              aria-pressed={t.name === compare}
+              disabled={t.name === compare}
+              onclick={() => setCompare(t.name)}
+            >
+              <span class="twin-name">{t.name}</span>
+              <span class="twin-by">{t.labels.join(' · ')}</span>
+            </button>
+          {/each}
+        </div>
+        <p class="twin-note">Four measures of sounding alike. Each is a closest match, not a percentage.</p>
       </div>
     </div>
   {/if}
@@ -822,6 +858,9 @@
     scroll-margin-top: 16px;
     min-height: 100svh;
     display: grid;
+    /* minmax(0, 1fr), not auto: a chart that starts wider than a phone (it
+       measures its card after first paint) must not stretch the scene. */
+    grid-template-columns: minmax(0, 1fr);
     align-content: center;
     padding-block: clamp(56px, 9vh, 104px);
   }
@@ -846,7 +885,15 @@
   .globe-scene {
     background: linear-gradient(180deg, #f3f6fb 0, #fff 180px, #fff calc(100% - 180px), #f3f6fb 100%);
   }
+  .pair-charts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 56px; padding-inline: 16px; }
   .pair-twins { width: min(var(--scene-w), 100%); margin: 88px auto 0; padding-inline: 16px; }
+  .twin-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .twin-btn { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 24px; }
+  .twin-name { font-size: 1.15rem; }
+  .twin-by { font-family: var(--font); font-size: 0.74rem; letter-spacing: 0.02em; color: var(--text-secondary); }
+  .twin-btn[aria-pressed='true'] { background: var(--ticket); color: #fff; opacity: 1; }
+  .twin-btn[aria-pressed='true'] .twin-by { color: rgba(255, 255, 255, 0.85); }
+  .twin-note { margin-top: 14px; font-size: 0.82rem; color: var(--text-muted); }
 
   /* --- the arrival ---------------------------------------------------------- */
   /* A second gate. With a comparison picked it fades into the sky's first stop,
@@ -861,7 +908,10 @@
     text-align: center;
     scroll-margin-top: 16px;
   }
-  .arrive.boarding { background: linear-gradient(180deg in oklab, #f3f6fb 0%, #fbeef0 50%, #e8ebf7 100%); }
+  /* With a comparison picked, the last scene before the second leg (the twins,
+     after the arrival) fades into the sky's first stop, so the next flight
+     takes off without a seam. */
+  .twin-scene.boarding { background: linear-gradient(180deg in oklab, #f3f6fb 0%, #f3f6fb 45%, #fbeef0 75%, #e8ebf7 100%); }
   .arrive-stamp { width: clamp(130px, 18vw, 180px); margin-bottom: 6px; }
   .arrive h2 { font-size: clamp(2.1rem, 5.6vw, 3.6rem); letter-spacing: -0.015em; line-height: 1.1; }
   .arrive-lede { max-width: 46ch; font-size: 1.04rem; line-height: 1.5; color: var(--text-secondary); }

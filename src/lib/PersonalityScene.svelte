@@ -14,26 +14,34 @@
    * description can earn a strong label from a single word, so when the count
    * is one or two on a site under 400 words, the scene says so.
    *
-   * The profile: every move as a bar from the fifty-city average, left for moves it
-   * avoids, right for moves it leans on. The dashed line at 0.5 sd is where a
-   * move becomes a personality (data/METHODOLOGY.md). Only the leading move
+   * The profile: every move as a bar from zero, its length how many times as
+   * often the city uses that move's vocabulary as the average site does. One
+   * dashed line marks the average (1×), another the 1.5× a move needs to be a
+   * personality (data/METHODOLOGY.md), so the longest bar past it is the
+   * label, the same reading as the archetype chart. Only the leading move
    * wears the ticket colour; for The Understated that is the move it comes
    * closest on, which stops short of the line. An Understated city gets no
    * quotes or numbers: proving a move it barely makes would overstate it.
    */
   import { scaleLinear } from 'd3-scale';
-  import { PERSONALITIES, VOICE_BLURB, voiceQuotes } from './data.js';
+  import { PERSONALITIES, VOICE_BLURB, VOICE_SHORT, VOICE_FLOOR, VOICE_RATE_FLOOR, voiceRate, voiceQuotes } from './data.js';
+  import Emblem from './Emblem.svelte';
 
   let { city } = $props();
 
-  const THRESHOLD = 0.5;
+  const THRESHOLD = VOICE_FLOOR;
 
   let under = $derived(city.personality === 'The Understated');
+  // Moves used under VOICE_RATE_FLOOR per 1,000 words cannot define the city, so
+  // they sit in their own group under a dashed rule, as the archetype chart
+  // sets rare themes apart: the longest bar above the rule is the label.
   let moves = $derived(
-    PERSONALITIES.map((p) => ({ p, v: city.voice[p] })).sort((a, b) => b.v - a.v)
+    PERSONALITIES.map((p) => ({ p, v: city.voiceRatio[p], ok: voiceRate(city, p) >= VOICE_RATE_FLOOR }))
+      .sort((a, b) => b.ok - a.ok || b.v - a.v)
   );
-  let lead = $derived(under ? moves[0].p : city.personality);
-  let leadScore = $derived(city.voice[lead]);
+  let counted = $derived(moves.filter((m) => m.ok));
+  let lead = $derived(under ? (counted[0] ?? moves[0]).p : city.personality);
+  let leadScore = $derived(city.voiceRatio[lead]);
   let quotes = $derived(under ? [] : voiceQuotes(city, lead, 3));
 
   /** The source column that most sets the city apart on its leading move. */
@@ -49,19 +57,33 @@
 
   // --- the profile chart (D3 margin convention, marks drawn by Svelte) -----
   // Drawn at the card's real width, so labels keep their size at any width.
+  // Each row is labelled the way the round trip's selling chart labels it:
+  // the move's emblem, its name, and what it means underneath, so nothing
+  // waits behind a hover. On a narrow screen the label sits above its bar.
   let W = $state(900);
-  const ROW = 30;
-  const M = { top: 4, right: 44, bottom: 44, left: 112 };
-  let H = $derived(M.top + moves.length * ROW + M.bottom);
+  let narrow = $derived(W < 620);
+  let labelW = $derived(narrow ? 0 : 240);
+  let ROW = $derived(narrow ? 58 : 44);
+  const M = { top: 4, right: 44, bottom: 44 };
+  const GAP = 62; // the divider band between the two groups
+  /** Every row's top; with both groups present the rare ones drop below a rule. */
+  let layout = $derived.by(() => {
+    const split = counted.length > 0 && counted.length < moves.length;
+    const divider = split ? M.top + counted.length * ROW + 10 : null;
+    return {
+      divider,
+      tops: moves.map((m, i) => M.top + i * ROW + (split && !m.ok ? GAP : 0))
+    };
+  });
+  let H = $derived(M.top + moves.length * ROW + (layout.divider ? GAP : 0) + M.bottom);
   let x = $derived(
     scaleLinear()
-      .domain([Math.min(-1.5, ...moves.map((m) => m.v)), Math.max(3, ...moves.map((m) => m.v))])
-      .range([M.left, W - M.right])
+      .domain([0, Math.max(2.5, ...moves.map((m) => m.v)) * 1.04])
+      .range([labelW + 18, W - M.right])
   );
+  /** Where a row's bar sits: centred beside its label, or under it when narrow. */
+  const barY = (i) => layout.tops[i] + (narrow ? ROW - 24 : ROW / 2 - 8);
   const name = (p) => p.replace(/^The /, '');
-
-  /** The move whose name is being pointed at, for its definition card. */
-  let tipMove = $state(null);
 </script>
 
 <section class="persona-scene">
@@ -69,9 +91,8 @@
     <h2>{city.city} is <span class="persona">{city.personality}</span></h2>
     <p class="lede">
       {#if under}
-        No selling move stands out. Its strongest, <strong>{lead}</strong>, sits only
-        {leadScore.toFixed(1)} standard deviations above the average site, short of the 0.5
-        that would make it a personality.
+        No selling move stands out. Its strongest, <strong>{lead}</strong>, runs only
+        {leadScore.toFixed(1)}× the average site, short of the {THRESHOLD}× that would make it a personality.
       {:else}
         It {VOICE_BLURB[lead]}{#if best}, using {best.label} at {(best.rate / best.avg).toFixed(1)}
         times the fifty-city average{/if}.
@@ -113,50 +134,36 @@
   {/if}
 
   <figure class="profile">
-    <figcaption>Each bar is one selling move, against the fifty-city average.</figcaption>
+    <figcaption>Each bar is how often {city.city} uses one selling move, as a multiple of the fifty-city average.</figcaption>
     <div class="plot" bind:clientWidth={W}>
-      <svg width={W} height={H} role="img" aria-label="{city.city} on the nine selling moves, in standard deviations from the fifty-city average">
+      <svg width={W} height={H} role="img" aria-label="{city.city} on the nine selling moves, as multiples of the fifty-city average">
         <line class="zero" x1={x(0)} x2={x(0)} y1={M.top} y2={H - M.bottom} />
+        <line class="avg-line" x1={x(1)} x2={x(1)} y1={M.top} y2={H - M.bottom} />
         <line class="bar-line" x1={x(THRESHOLD)} x2={x(THRESHOLD)} y1={M.top} y2={H - M.bottom} />
+        {#if layout.divider}
+          <text class="divider" x="0" y={layout.divider + 21}>Too rare to count</text>
+          <text class="divider-note" x="0" y={layout.divider + 38}>&lt;{VOICE_RATE_FLOOR} mentions/1,000 words</text>
+        {/if}
         {#each moves as m, i (m.p)}
-          {@const y = M.top + i * ROW}
-          {@const left = Math.min(x(0), x(m.v))}
-          <g class:lead={m.p === lead}>
-            <text class="label" class:on={tipMove === m.p} x={M.left - 12} y={y + 19} text-anchor="end">{name(m.p)}</text>
-            <!-- A wide, invisible target over the name, for its definition card. -->
-            <rect
-              class="hit"
-              x="0" y={y} width={M.left - 4} height={ROW}
-              role="button"
-              tabindex="0"
-              aria-label="{name(m.p)}: {VOICE_BLURB[m.p]}"
-              onmouseenter={() => (tipMove = m.p)}
-              onmouseleave={() => { if (tipMove === m.p) tipMove = null; }}
-              onfocus={() => (tipMove = m.p)}
-              onblur={() => { if (tipMove === m.p) tipMove = null; }}
-              onclick={() => (tipMove = tipMove === m.p ? null : m.p)}
-              onkeydown={(e) => { if (e.key === 'Escape') tipMove = null; }}
-            />
-            <rect class="bar" x={left} y={y + 7} width={Math.max(1.5, Math.abs(x(m.v) - x(0)))} height="16" rx="3" />
-            <text
-              class="value"
-              x={m.v >= 0 ? x(m.v) + 6 : x(m.v) - 6}
-              y={y + 19}
-              text-anchor={m.v >= 0 ? 'start' : 'end'}
-            >{m.v >= 0 ? '+' : '−'}{Math.abs(m.v).toFixed(1)}</text>
+          {@const y = barY(i)}
+          <g class:lead={m.p === lead} class:rare={!m.ok}>
+            <rect class="bar" x={x(0)} y={y} width={Math.max(1.5, x(m.v) - x(0))} height="16" rx="3" />
+            <text class="value" x={x(m.v) + 6} y={y + 12}>{m.v.toFixed(1)}×</text>
           </g>
         {/each}
-        <text class="tick" x={x(0)} y={H - M.bottom + 16} text-anchor="middle">average</text>
-        <text class="tick" x={x(THRESHOLD) + 4} y={H - M.bottom + 16} text-anchor="start">0.5: a personality</text>
-        <text class="axis" x={M.left} y={H - 6}>standard deviations from the fifty-city average</text>
+        <text class="tick" x={x(1)} y={H - M.bottom + 16} text-anchor="end">average</text>
+        <text class="tick" x={x(THRESHOLD) + 4} y={H - M.bottom + 16} text-anchor="start">{THRESHOLD}×: a personality</text>
+        <text class="axis" x={labelW + 18} y={H - 6}>times the fifty-city average</text>
       </svg>
-      {#if tipMove}
-        {@const i = moves.findIndex((m) => m.p === tipMove)}
-        <!-- The same card as the theme strips' sentence tips. -->
-        <span class="tip" style="top:{M.top + i * ROW}px">
-          <strong>{tipMove}</strong> {VOICE_BLURB[tipMove]}.
-        </span>
-      {/if}
+      {#each moves as m, i (m.p)}
+        <div class="label" class:narrow class:rare={!m.ok} style="top:{narrow ? layout.tops[i] + 2 : barY(i) - 9}px">
+          <span class="mini"><Emblem name={m.p} /></span>
+          <span class="text">
+            <strong class:lead={m.p === lead}>{name(m.p)}</strong>
+            <small>{VOICE_SHORT[m.p]}</small>
+          </span>
+        </div>
+      {/each}
     </div>
   </figure>
 </section>
@@ -213,33 +220,27 @@
   }
   figcaption { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 14px; }
   .plot { position: relative; width: 100%; }
-  .hit { fill: transparent; cursor: default; outline: none; }
-  .label.on { fill: var(--text-primary); text-decoration: underline; text-decoration-color: rgba(25, 30, 59, 0.35); text-underline-offset: 3px; }
-  /* Floated just above the name, from the chart's left edge. */
-  .tip {
-    position: absolute;
-    z-index: 5;
-    width: max-content;
-    max-width: min(300px, 80vw);
-    padding: 8px 11px;
-    border-radius: 10px;
-    background: #fff;
-    box-shadow: 0 6px 20px rgba(25, 30, 59, 0.16), 0 0 0 1px rgba(25, 30, 59, 0.08);
-    font-size: 0.82rem;
-    line-height: 1.4;
-    color: var(--text-secondary);
-    left: 0;
-    transform: translateY(calc(-100% + 4px));
-    pointer-events: none;
-  }
-  .tip strong { color: var(--text-primary); font-weight: 650; }
+  /* The round trip's row label: emblem, name, and what the move means. */
+  .label { position: absolute; left: 0; display: flex; align-items: center; gap: 8px; height: 34px; }
+  .label.narrow { height: 24px; padding-right: 6px; background: #fff; }
+  .mini { flex: none; width: 24px; height: 24px; color: var(--text-secondary); }
+  .text { display: flex; flex-direction: column; line-height: 1.15; }
+  .narrow .text { flex-direction: row; align-items: baseline; gap: 6px; }
+  .text strong { font-size: 0.86rem; font-weight: 500; color: var(--text-primary); }
+  .text strong.lead { font-weight: 700; }
+  .text small { font-size: 0.72rem; color: var(--text-secondary); }
   svg { display: block; overflow: visible; }
   .zero { stroke: #8b90a3; stroke-width: 1; }
-  .bar-line { stroke: #8b90a3; stroke-width: 1; stroke-dasharray: 3 3; }
+  /* Two dashed lines, told apart by dash and weight: the average is the
+     quieter one, the personality threshold the stronger. */
+  .divider { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--text-secondary); }
+  .divider-note { font-size: 11px; fill: var(--text-muted); }
+  .rare .bar { fill: #e4e8f0; }
+  .label.rare strong { color: var(--text-muted); }
+  .avg-line { stroke: #a9aebd; stroke-width: 1; stroke-dasharray: 2 4; }
+  .bar-line { stroke: #5d6378; stroke-width: 1.2; stroke-dasharray: 6 4; }
   .bar { fill: #c3cbdb; }
   .lead .bar { fill: var(--ticket); transition: fill 0.4s ease; }
-  .label { font-size: 13px; fill: var(--text-secondary); }
-  .lead .label { fill: var(--text-primary); font-weight: 650; }
   /* A white halo, so the threshold line passes behind a value, not through it. */
   .value { font-size: 11px; fill: var(--text-muted); paint-order: stroke; stroke: #fff; stroke-width: 4; stroke-linejoin: round; }
   .tick { font-size: 11px; fill: var(--text-muted); }

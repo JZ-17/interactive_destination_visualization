@@ -135,6 +135,11 @@ REGION = {
 # define a city's personality. Rescaled from the old character-based floor of
 # 1.5 by the corpus median of ~6.2 characters per word.
 THEME_FLOOR = 9.0
+# And the winning theme must reach this many times the corpus average, the
+# same bar a personality must clear (VOICE_FLOOR). A city whose strongest
+# theme falls short is The All-Rounder: it spreads its attention evenly.
+ARCHETYPE_FLOOR = 1.5
+ALL_ROUNDER = "The All-Rounder"
 
 ARCHETYPES = {
     "Food": "The Gourmand", "History": "The Historian",
@@ -246,17 +251,31 @@ VOICE = {
     "The Cliche Machine": ["Cliches per 1k words"],
 }
 
-# Below this many standard deviations above the corpus mean, a city is not
-# really leaning on anything and is called understated instead.
-VOICE_FLOOR = 0.5
+# A move counts as a city's personality only if it uses that move's vocabulary
+# at least this many times as often as the average city does. Below it, the
+# city is not really leaning on anything and is called understated instead.
+VOICE_FLOOR = 1.5
+# And the move must come up at least this often (per 1,000 words), so a stray
+# word cannot decide a city's personality. The counterpart of THEME_FLOOR, in
+# the same unit, set lower because selling words are much rarer than theme
+# words (price words average ~1 per 1k, theme words ~10).
+VOICE_RATE_FLOOR = 3.0
 
 
 def assign_voices(rows: list[dict], extra: dict[str, dict[str, float]]) -> dict[str, tuple]:
     """Label each city by the rhetorical move it over-uses most.
 
-    Every dimension is z-scored across the corpus first, so categories with very
-    different base rates (second person averages ~13 per 1k words, sustainability
-    ~0.5) are comparable. A personality made of two columns takes their mean z.
+    The label is the move with the highest ratio to the corpus: the city's rate
+    on the move's columns over the average city's (summed when a move has two
+    columns), so "3x" means three times as often as the average site. The move
+    must reach VOICE_FLOOR times the average to count. This is the same rule
+    as the archetype -- the longest bar against the average -- and it is what
+    the site draws.
+
+    The z-scores are still computed and returned: the personality twin measures
+    distance on the z-scored profile, so categories with very different base
+    rates (second person ~13 per 1k words, sustainability ~0.5) weigh the same.
+    A personality made of two columns takes their mean z.
     """
     def value(r, col):
         if col in r:
@@ -273,15 +292,19 @@ def assign_voices(rows: list[dict], extra: dict[str, dict[str, float]]) -> dict[
 
     out = {}
     for r in rows:
-        scores = {}
+        scores, ratios = {}, {}
         for label, cols in VOICE.items():
             zs = [(value(r, c) - stats[c][0]) / stats[c][1] for c in cols]
             scores[label] = sum(zs) / len(zs)
-        best = max(scores, key=lambda k: scores[k])
-        if scores[best] < VOICE_FLOOR:
-            out[r["City"]] = ("The Understated", scores[best], scores)
+            avg = sum(stats[c][0] for c in cols)
+            ratios[label] = sum(value(r, c) for c in cols) / avg if avg else 0.0
+        eligible = [k for k, cols in VOICE.items()
+                    if sum(value(r, c) for c in cols) >= VOICE_RATE_FLOOR]
+        best = max(eligible or list(ratios), key=lambda k: ratios[k])
+        if not eligible or ratios[best] < VOICE_FLOOR:
+            out[r["City"]] = ("The Understated", ratios[best], scores)
         else:
-            out[r["City"]] = (best, scores[best], scores)
+            out[r["City"]] = (best, ratios[best], scores)
     return out
 
 
@@ -348,6 +371,8 @@ def main() -> int:
     ap.add_argument("--inspect", help="comma-separated cities: print detail, write nothing")
     ap.add_argument("--master", default="city_master.csv",
                     help="combined CSV: every input column plus every story column")
+    ap.add_argument("--pairs", default="pair_ranks.csv",
+                    help="every ordered pair's rank on the four twin measures")
     args = ap.parse_args()
 
     import spacy
@@ -413,14 +438,14 @@ def main() -> int:
         # 5.0, because the corpus baseline for nightlife is tiny.
         rel = {t: (scores[t] / corpus_mean[t] if corpus_mean[t] else 0) for t in scores}
         eligible = [t for t in scores if scores[t] >= THEME_FLOOR]
-        if eligible:
-            best = max(eligible, key=lambda t: rel[t])
-        else:
-            # Nothing clears the floor: fall back to the same over-index, the
-            # theme furthest above its corpus average. Most-mentioned would
-            # pick by list order whenever several themes tie on one mention.
-            best = max(scores, key=lambda t: rel[t])
-        personality[city] = (best, ARCHETYPES[best], rel[best], scores[best])
+        # The strongest theme: furthest above its corpus average among themes
+        # the city discusses enough, or across all ten when none does. It
+        # names the archetype only if it reaches ARCHETYPE_FLOOR times the
+        # average; otherwise the city is an all-rounder, and Dominant theme
+        # still records the theme it leans on most.
+        best = max(eligible or list(scores), key=lambda t: rel[t])
+        label = ARCHETYPES[best] if eligible and rel[best] >= ARCHETYPE_FLOOR else ALL_ROUNDER
+        personality[city] = (best, label, rel[best], scores[best])
 
     print("\nACT 3 -- theme mix across the corpus (mean mentions per 1k words):")
     for t, v in sorted(corpus_mean.items(), key=lambda kv: -kv[1]):
@@ -834,6 +859,29 @@ def main() -> int:
             merged.update(story_columns[r["City"]])
             mw.writerow({f: merged.get(f, "") for f in master_fields})
     print(f"wrote {args.master}: {len(rows)} rows x {len(master_fields)} columns")
+
+    # Every ordered pair's rank on the four twin measures: where Other falls
+    # among City's 49 matches, 1 = closest. The twin columns above are each
+    # city's rank-1 row of this; the site uses the rest to say how close any
+    # two picked cities are. Ties share the better rank.
+    def ranks(c: str, score, closer_is_higher: bool) -> dict[str, int]:
+        vals = {o: score(c, o) for o in cities if o != c}
+        ordered = sorted(vals.values(), reverse=closer_is_higher)
+        return {o: ordered.index(v) + 1 for o, v in vals.items()}
+
+    with open(args.pairs, "w", newline="", encoding="utf-8") as fh:
+        pw = csv.writer(fh)
+        pw.writerow(["City", "Other", "Same words", "Same distinctive words",
+                     "Same themes", "Same sales pitch"])
+        for c in cities:
+            rw = ranks(c, lambda a, b: round(cosine(desc_tfidf[a], desc_tfidf[b]), 10), True)
+            rj = ranks(c, lambda a, b: round(jaccard(a, b), 10), True)
+            rt = ranks(c, lambda a, b: round(euclid(theme_profile[a], theme_profile[b]), 10), False)
+            rp = ranks(c, lambda a, b: round(euclid(voice_profile[a], voice_profile[b]), 10), False)
+            for o in cities:
+                if o != c:
+                    pw.writerow([c, o, rw[o], rj[o], rt[o], rp[o]])
+    print(f"wrote {args.pairs}: {len(cities) * (len(cities) - 1)} ordered pairs")
     with open(args.out, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["City", "Country", "Category", "Archetype", "Dominant theme",

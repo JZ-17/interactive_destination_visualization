@@ -22,6 +22,8 @@
   let lit = $derived(litWords(field, { maxOthers }));
   let top = $derived(Math.max(1, ...field.map((w) => w.count)));
   let score = $derived(cloudIndex.scores.get(city.city));
+  /** Where its share of words-only-it-writes ranks among the fifty, 1 = highest. */
+  let shareRank = $derived(1 + [...cloudIndex.scores.values()].filter((s) => s.share > score.share).length);
   // A big site's cloud shrinks, but the floor stays readable.
   let zoom = $derived(Math.min(1, Math.max(0.55, Math.sqrt(170 / Math.max(1, field.length)))));
 
@@ -100,6 +102,9 @@
     <div>
       <p class="big">
         {score.unique} of {city.city}’s {score.total} words show up nowhere else.
+      </p>
+      <p class="rank">
+        This is the {shareRank === 1 ? 'highest' : `${ord(shareRank)} highest`} percentage of the fifty.
       </p>
       <p class="small">
         Keep in mind that its description runs {city.wordCount.toLocaleString('en-US')} words, {score.lengthRank === 1 ? 'the longest' : score.lengthRank === 50 ? 'the shortest' : `the ${ord(score.lengthRank)} longest`} of the fifty.
@@ -243,6 +248,7 @@
        jump straight past the cloud to here. The section scrolls freely. */
   }
   .big { font-family: var(--display); font-size: clamp(1.5rem, 3.2vw, 2.3rem); line-height: 1.16; letter-spacing: -0.012em; }
+  .rank { margin-top: 14px; font-size: 1.05rem; line-height: 1.45; color: var(--text-primary); }
   .small { margin-top: 12px; font-size: 0.86rem; line-height: 1.5; color: var(--text-secondary); }
 
   @media (max-width: 620px) {

@@ -144,7 +144,7 @@ Argentina*). All 50 cities resolved.
 | column | meaning |
 | --- | --- |
 | `Archetype`, `Dominant theme`, `Theme over-index` | what a city talks *about*: the theme it over-indexes on, and by how much |
-| `Personality`, `Personality strength` | *how* it talks: the rhetorical move it over-uses, and the z-score behind it |
+| `Personality`, `Personality strength` | *how* it talks: the rhetorical move it over-uses, and how many times the average site it uses it |
 | `Distinctiveness` | how unlike the average city's pitch |
 | `Sounds most like`, `Similarity to twin` | nearest city by descriptive language, and the score |
 | `Shared with twin` | the words doing the most work in that pairing |
@@ -178,10 +178,15 @@ word denominator; no city's archetype changed as a result.
 > Ghent: Nightlife 8.16/1k vs corpus average 1.28 = **6.37×**, but under the floor.
 > Shopping 12.24/1k vs 2.74 = **4.47×** clears it → The Shopper.
 
-A city with no theme over the floor takes the same over-index across all ten
-themes: its longest bar. Only São Paulo does (Architecture 8.13/1k, **1.18×** →
-The Architect). The fallback used to be the most-mentioned theme, which for São
-Paulo was a five-way tie at one mention each settled by list order (The Gourmand).
+The winning theme must also reach **1.5×** its corpus average, the same bar a
+personality must clear. A city whose strongest eligible theme falls short (or
+that has no theme over the floor at all) is **The All-Rounder**: it spreads its
+attention evenly, and `Dominant theme` still records the theme it leans on
+most. Seven cities are All-Rounders: Zagreb (Food 0.72×), Rome (Food 0.75×),
+Cusco (History 1.11×), London (History 1.12×), Dubai (History 1.14×), São Paulo
+(Architecture 1.18×, nothing over the floor) and Berlin (Food 1.43×). Before
+this bar, Zagreb and Rome were "The Gourmand" while mentioning food less than
+the average city.
 
 **Personality is the rhetorical counterpart to Archetype.** Archetype is built
 from the ten theme lexicons and says what a city discusses; Personality is built
@@ -200,16 +205,37 @@ defined by the columns that characterise it:
 | The Good Citizen | sustainability + inclusivity |
 | The Cliche Machine | cliché rate |
 
-Every input is z-scored across the corpus before comparison, because the base
-rates are wildly different — second person averages ~13 per 1,000 words,
-sustainability ~0.5 — so raw values would make one dimension win every time. A
-personality built from two columns takes the mean of their z-scores. If a city's
-best score is below 0.5 standard deviations it is not really leaning on
-anything, and it is labelled **The Understated** (8 of 50 cities).
+Each move is scored as a ratio to the corpus: the city's rate on the move's
+columns over the average city's rate (summed when a move has two columns), so
+2× means twice as often as the average site. Dividing by the average puts moves
+with very different base rates on one scale — second person averages ~13 per
+1,000 words, sustainability ~0.5. The personality is the move with the highest
+ratio, the same "longest bar" rule as the archetype, among moves the city uses
+at least **3 times per 1,000 words** — the same unit as the archetype's
+9-per-1,000 floor, set lower because selling words are far rarer (price words
+average ~1 per 1,000 words; a 9-per-1,000 floor would rule out The Bargain, The
+Good Citizen and The Underdog everywhere). If no such move reaches **1.5×** the
+average, the city is not really leaning on anything and is labelled **The
+Understated** (12 of 50 cities).
 
-> Hamburg is The Braggart: "2,500 bridges — outnumbering even Amsterdam and
-> Venice combined" is rank and numeric language together. Berlin is The Host,
-> on 46 uses of "you". Ottawa is The Good Citizen.
+The floor moved three cities whose leading move was too rare to count: Tokyo
+(Bargain → Understated), Reykjavík (Bargain → Sensualist) and Helsinki (Good
+Citizen → Understated).
+
+This replaced an earlier rule (highest mean z-score, cut at 0.5 standard
+deviations) so that the chart the site draws, bars from zero against the
+average, always shows the label as its longest bar past the 1.5× line. Nine
+cities changed: Dubai (Closer → Understated), Singapore and Prague (Cliche
+Machine → Name-Dropper), Taipei (Cliche Machine → Understated), Reykjavík
+(Sensualist → Bargain), Helsinki (Braggart → Good Citizen), Hamburg (Braggart →
+Name-Dropper), Ghent (Bargain → Good Citizen) and Luxembourg City (Host →
+Name-Dropper). The z-scores are still computed for the personality twin, which
+measures distance on the z-scored profile.
+
+> Berlin is The Host, on 46 uses of "you": 3.79× the average site. Ottawa is
+> The Good Citizen at 2.42×. Hamburg's "2,500 bridges — outnumbering even
+> Amsterdam and Venice combined" is Braggart language, but its borrowed
+> authorities run higher still (3.22×), so it is The Name-Dropper.
 
 **Four definitions of "twin", and they disagree.** The original — cosine on
 TF-IDF vectors — asks which cities use the same words. Three alternatives ask
@@ -371,8 +397,8 @@ Argentina*). All 50 cities resolved.
 | `theme: X` (10 columns) | run theme X's regex over the `Description`, count matches, multiply by 1000, divide by `Word count`. Every theme pattern starts at a word boundary (`\beat`, not `eat`), so a pattern never matches from inside another word; five carry an exclusion: `opera(?!tion)`, `trail(?!er)`, `tech(?!niqu)`, `design(?!at)`, `canal(?!etto)` |
 | `Dominant theme` | divide each of the 10 theme rates by that theme's corpus-wide mean. Among themes whose own rate is >= `THEME_FLOOR` (9.0 per 1k words), take the highest ratio. If no theme clears the floor, fall back to the highest raw rate |
 | `Archetype` | the fixed label mapped to `Dominant theme` (History → The Historian, and so on) |
-| `Personality` | z-score every city on each column named in the `VOICE` map; average the z-scores within each personality; take the highest. If that value is < 0.5, return `The Understated` |
-| `Personality strength` | that highest mean z-score, in standard deviations above the corpus mean |
+| `Personality` | for each personality, sum the city's values on the columns named in the `VOICE` map and divide by the sum of their corpus means; among personalities whose summed rate is at least 3 per 1,000 words, take the highest. If none qualifies or that ratio is < 1.5, return `The Understated` |
+| `Personality strength` | that highest ratio: how many times the average site's rate |
 | `Theme over-index` | the winning theme's rate divided by that theme's corpus mean |
 | `Theme focus` | divide each theme rate by the sum of all ten, square each share, sum them (Herfindahl). 1.0 = one theme only |
 | `Fingerprint words` | tokenize to content lemmas **including** `PROPN`, excluding stopwords, `GENERIC_WORDS`, `NAV_WORDS` and the city's own name/country. TF-IDF = (lemma count / total lemmas) × `log(50 / cities using that lemma)`. Take the top 8 |

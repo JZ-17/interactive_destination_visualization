@@ -204,6 +204,20 @@ export const VOICE = {
 };
 export const PERSONALITIES = Object.keys(VOICE);
 
+/** A move must reach this many times the fifty-city average to be a personality. */
+export const VOICE_FLOOR = 1.5;
+/**
+ * And the move must come up at least this often, per 1,000 words: the same
+ * unit as the archetype's 9-per-1,000 floor, set lower because selling words
+ * are far rarer than theme words.
+ */
+export const VOICE_RATE_FLOOR = 3;
+
+/** How often a city uses a move, per 1,000 words (its columns summed). */
+export function voiceRate(city, p) {
+  return (city.voiceTerms[p] ?? []).reduce((s, t) => s + t.rate, 0);
+}
+
 /**
  * Plain-English gloss for each personality, so the labels mean something on
  * screen. These restate what the pipeline actually measured — see the VOICE
@@ -219,7 +233,7 @@ export const VOICE_BLURB = {
   'The Bargain': 'frames itself on price and value',
   'The Good Citizen': 'sells sustainability and who it is for',
   'The Cliche Machine': 'reaches for the stock travel phrases',
-  'The Understated': 'leans on no particular move — nothing clears 0.5 sd'
+  'The Understated': 'leans on no particular move — nothing reaches 1.5× the average'
 };
 
 /**
@@ -283,6 +297,13 @@ export const VOICE_TICKET = {
   'The Understated': '#7b6a60'
 };
 export const TICKET_DEFAULT = VOICE_TICKET['The Understated'];
+
+/**
+ * The archetype's bar, matching VOICE_FLOOR: the strongest theme must reach
+ * this many times the fifty-city average, or the city is The All-Rounder.
+ */
+export const ARCHETYPE_FLOOR = 1.5;
+export const ALL_ROUNDER = 'The All-Rounder';
 
 /** What an archetype means: the theme that city over-indexes on. */
 export const ARCHETYPE_OF_THEME = {
@@ -417,7 +438,7 @@ export const AXIS_OPTIONS = [
     id: 'personalityStrength',
     label: 'Personality strength',
     group: 'Sales pressure',
-    unit: 'sd above the corpus mean',
+    unit: '× the fifty-city average, on its leading move',
     get: (c) => c.personalityStrength
   }
 ];
@@ -616,6 +637,12 @@ export async function loadCities(fetchImpl = fetch) {
       const { mean, sd } = themeStats[t];
       c.themeZ[t] = (c.themes[t] - mean) / sd;
     });
+    // Each theme against the fifty-city average: 2 = twice as often. The
+    // archetype chart and the theme comparison draw this, from zero.
+    c.themeRatio = {};
+    THEMES.forEach((t) => {
+      c.themeRatio[t] = themeStats[t].mean ? c.themes[t] / themeStats[t].mean : 0;
+    });
 
     c.voice = {};
     PERSONALITIES.forEach((p) => {
@@ -644,6 +671,17 @@ export async function loadCities(fetchImpl = fetch) {
       });
     });
 
+    // Each selling move against the fifty-city average: the city's rate on the
+    // move's columns over the average city's, summed when a move has two. The
+    // personality is the highest of these if it reaches VOICE_FLOOR (the
+    // pipeline's rule), so the chart's longest bar is always the label.
+    c.voiceRatio = {};
+    PERSONALITIES.forEach((p) => {
+      const terms = c.voiceTerms[p];
+      const avg = terms.reduce((s, t) => s + t.avg, 0);
+      c.voiceRatio[p] = avg ? terms.reduce((s, t) => s + t.rate, 0) / avg : 0;
+    });
+
     delete c._raw;
   });
 
@@ -651,8 +689,8 @@ export async function loadCities(fetchImpl = fetch) {
   // dimensions are NOT on a common scale yet. The pipeline z-scores them a
   // second time before measuring distance — verified against the
   // `Twin (personality profile)` column, which this reproduces 50/50 (it is
-  // 39/50 without this step). `voice` stays un-rescaled because the label and
-  // the 0.5 sd "The Understated" cutoff are defined on the mean-of-z value.
+  // 39/50 without this step). These z-scores serve only that twin measure:
+  // the label comes from `voiceRatio` (see VOICE_FLOOR).
   const voiceStats = {};
   PERSONALITIES.forEach((p) => {
     voiceStats[p] = meanSd(cities.map((c) => c.voice[p]));
@@ -703,6 +741,21 @@ export async function loadCountries(fetchImpl = fetch) {
 }
 
 // --- pairwise measures, for any two cities the user picks ----------------
+
+/**
+ * Every ordered pair's rank on the four twin measures, from the pipeline's
+ * `pair_ranks.csv`: where `other` falls among `city`'s 49 matches, 1 = the
+ * closest. Each city's rank-1 row is its twin column in city_master.csv, so the
+ * two never disagree. Ties share the better rank. Keyed `"city|other"`.
+ */
+export async function loadPairRanks(fetchImpl = fetch) {
+  const rows = await csv(asset('pair_ranks.csv'), { fetch: fetchImpl });
+  const byPair = new Map();
+  for (const r of rows) {
+    byPair.set(`${r.City}|${r.Other}`, Object.fromEntries(TWIN_METHODS.map((m) => [m.id, +r[m.label]])));
+  }
+  return byPair;
+}
 
 /** Euclidean distance on the 10 z-scored theme rates. Lower is closer. */
 export function themeProfileDistance(a, b) {

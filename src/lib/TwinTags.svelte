@@ -6,33 +6,83 @@
    * city; without it the tags are for reading only, as in the one-city
    * journey, where comparing waits for the arrival.
    */
-  import { TWIN_METHODS } from './data.js';
+  import { TWIN_METHODS, THEMES, PERSONALITIES } from './data.js';
 
-  let { city, current = '', onpick = null } = $props();
+  let { city, cities = [], current = '', onpick = null } = $props();
+
+  let byName = $derived(new Map(cities.map((c) => [c.city, c])));
+
+  /**
+   * What the two have in common on the measures with no word list: the themes
+   * both talk about most (ranked by the smaller of the two rates, so a theme
+   * only ranks high when BOTH mention it a lot), and likewise the selling
+   * moves both lean on hardest (by the smaller of their × average).
+   */
+  function sharedBy(id, partner) {
+    if (!partner) return [];
+    if (id === 'theme') {
+      return THEMES.map((t) => ({ t, v: Math.min(city.themes[t], partner.themes[t]) }))
+        .filter((x) => x.v > 0)
+        .sort((a, b) => b.v - a.v)
+        .slice(0, 3)
+        .map((x) => x.t);
+    }
+    if (id === 'personality') {
+      return PERSONALITIES.map((p) => ({ p, v: Math.min(city.voiceRatio[p], partner.voiceRatio[p]) }))
+        .filter((x) => x.v > 0)
+        .sort((a, b) => b.v - a.v)
+        .slice(0, 3)
+        .map((x) => x.p.replace(/^The /, ''));
+    }
+    return [];
+  }
+
+  /**
+   * Brushing past the tags sets them swinging, like luggage tags on a rail.
+   * Each tag swings away from the way the pointer came in, so sweeping across
+   * all four sends them all the same way, one after another. Each tag keeps
+   * its own swing: which way (`dir`) and a counter that restarts the motion
+   * (two identical keyframes alternate, since re-adding one would not replay).
+   */
+  let swings = $state([{ dir: 1, n: 0 }, { dir: 1, n: 0 }, { dir: 1, n: 0 }, { dir: 1, n: 0 }]);
+  let lastX = null;
+  function track(e) {
+    lastX = e.clientX;
+  }
+  function brush(i, e) {
+    const dx = lastX === null ? 0 : e.clientX - lastX;
+    const dir = dx < 0 ? -1 : 1;
+    swings[i] = { dir, n: swings[i].n + 1 };
+  }
 
   let tags = $derived(
-    TWIN_METHODS.map((m) => ({
-      ...m,
-      partner: city.twins[m.id].partner,
-      shared: city.twins[m.id].shared.slice(0, 3)
-    }))
+    TWIN_METHODS.map((m) => {
+      const partner = city.twins[m.id].partner;
+      const words = city.twins[m.id].shared.slice(0, 3);
+      return { ...m, partner, shared: words.length ? words : sharedBy(m.id, byName.get(partner)) };
+    })
   );
 </script>
 
 {#snippet face(t)}
   <span class="how">{t.label}</span>
   <span class="who">{t.partner}</span>
-  <!-- The shared words as chips where the measure has them; the two profile
-       measures have none, and the method label already says what they match. -->
+  <!-- What they share, as chips: the words for the two word measures, the
+       themes and the selling moves both lean on for the other two. -->
   {#if t.shared.length}
     <span class="why">{#each t.shared as w (w)}<span>{w}</span>{/each}</span>
   {/if}
 {/snippet}
 
 <div class="rail">
-  <ul class:live={!!onpick}>
+  <ul class:live={!!onpick} onpointermove={track} onpointerleave={() => (lastX = null)}>
     {#each tags as t, i (t.id)}
-      <li style="--swing:{[-2.5, 1.8, -1.4, 2.6][i]}deg">
+      <li
+        style="--swing:{[-2.5, 1.8, -1.4, 2.6][i]}deg; --dir:{swings[i].dir}"
+        class:swish-a={swings[i].n % 2 === 1}
+        class:swish-b={swings[i].n > 0 && swings[i].n % 2 === 0}
+        onpointerenter={(e) => brush(i, e)}
+      >
         {#if onpick}
           <button class="tag" aria-pressed={current === t.partner} onclick={() => onpick(t.partner)}>{@render face(t)}</button>
         {:else}
@@ -42,7 +92,6 @@
     {/each}
   </ul>
 </div>
-<p class="caveat">Four measures, rarely in agreement. Each is a closest match, not a percentage.</p>
 
 <style>
   /* The dashed rail the four tags hang from. */
@@ -57,20 +106,40 @@
   }
   li {
     position: relative;
-    padding-top: 26px;
+    padding-top: 34px;
     transform: rotate(var(--swing));
     transform-origin: 50% 0;
     transition: transform 0.25s ease;
+    /* A soft lift instead of an outline; the clip-path would cut a box-shadow. */
+    filter: drop-shadow(0 4px 10px rgba(25, 30, 59, 0.08));
   }
-  /* Only a tag that does something straightens up when pointed at. */
-  .live li:hover { transform: rotate(0deg); }
+  /* A damped swing from where it hangs: out away from the pointer, back past
+     rest, and settling. --dir is which way it was brushed. */
+  @keyframes swish-a {
+    0% { transform: rotate(var(--swing)); }
+    18% { transform: rotate(calc(var(--swing) - var(--dir) * 13deg)); }
+    40% { transform: rotate(calc(var(--swing) + var(--dir) * 8deg)); }
+    60% { transform: rotate(calc(var(--swing) - var(--dir) * 4deg)); }
+    80% { transform: rotate(calc(var(--swing) + var(--dir) * 1.5deg)); }
+    100% { transform: rotate(var(--swing)); }
+  }
+  @keyframes swish-b {
+    0% { transform: rotate(var(--swing)); }
+    18% { transform: rotate(calc(var(--swing) - var(--dir) * 13deg)); }
+    40% { transform: rotate(calc(var(--swing) + var(--dir) * 8deg)); }
+    60% { transform: rotate(calc(var(--swing) - var(--dir) * 4deg)); }
+    80% { transform: rotate(calc(var(--swing) + var(--dir) * 1.5deg)); }
+    100% { transform: rotate(var(--swing)); }
+  }
+  li.swish-a { animation: swish-a 1.4s cubic-bezier(0.3, 0.6, 0.4, 1); }
+  li.swish-b { animation: swish-b 1.4s cubic-bezier(0.3, 0.6, 0.4, 1); }
   /* The string. */
   li::before {
     content: '';
     position: absolute;
     left: 50%;
     top: 0;
-    height: 36px;
+    height: 44px;
     border-left: 1.5px solid var(--ticket);
   }
   .tag {
@@ -81,12 +150,12 @@
     gap: 3px;
     width: 100%;
     height: 100%;
-    min-height: 118px;
+    min-height: 138px;
     padding: 30px 12px 14px;
-    border: 1px solid rgba(25, 30, 59, 0.16);
+    border: none;
     border-radius: 14px 14px 10px 10px;
     clip-path: polygon(16% 0, 84% 0, 100% 13%, 100% 100%, 0 100%, 0 13%);
-    background: #fffdfa;
+    background: #fff;
     text-align: center;
   }
   /* The eyelet. */
@@ -111,9 +180,9 @@
   .why { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 2px; }
   .why span { font-size: 0.76rem; padding: 1px 7px; border-radius: 6px; background: #eef2f8; color: var(--text-secondary); }
   .tag[aria-pressed='true'] .why span, .tag.on .why span { background: rgba(255, 255, 255, 0.2); color: #fff; }
-  .caveat { margin-top: 18px; max-width: 76ch; font-size: 0.8rem; line-height: 1.45; color: var(--text-secondary); }
 
   @media (prefers-reduced-motion: reduce) {
     li { transition: none; }
+    li.swish-a, li.swish-b { animation: none; }
   }
 </style>

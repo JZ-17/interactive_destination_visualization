@@ -145,15 +145,22 @@ caches are not committed; rebuild them from `pipeline/requirements.txt`.
   `Twin (personality profile)` (Euclidean, **lower is closer**). They agree for
   at most 8 of 50 cities. Never present one as "the" twin; show them together
   so the disagreement is visible.
+- `pair_ranks.csv` (pipeline output, copied to `data/` and `static/`) holds every
+  ordered pair's rank on those four measures (1 = closest of 49). Its rank-1
+  rows reproduce the twin columns for all 50 cities; the round trip's "How close
+  they are among the fifty" reads it. Ranks, never scores.
 - **`Archetype` is not the most-mentioned theme.** It is the theme with the
   highest rate ÷ corpus-mean ratio, among themes clearing 9.0 mentions/1k words.
-  A city with no theme over that floor (only São Paulo, The Architect) takes the
-  highest ratio across all ten.
+  The winner must also reach 1.5× its average (`ARCHETYPE_FLOOR`, matching
+  `VOICE_FLOOR`); otherwise the city is **The All-Rounder** (7 of 50), with
+  `Dominant theme` still naming the theme it leans on most.
   History, Nature and Food lead corpus-wide (13 cities each by raw rate), so raw
   counts would split nearly everyone between three labels.
 - `Personality` is the rhetorical counterpart: how a city sells, from the tagged
-  vocabulary rates. 9 personalities + **The Understated** (8 of 50 cities scored
-  below 0.5 sd and are not leaning on anything).
+  vocabulary rates: the move with the highest ratio to the fifty-city average,
+  among moves at 3+ per 1,000 words (`VOICE_RATE_FLOOR`), if it reaches 1.5×
+  (`VOICE_FLOOR`). 9 personalities + **The Understated** (12 of 50 cities). Charts draw moves and themes as × the
+  average from zero, never as signed z-scores.
 - `Annual tourists` and `Annual international tourists` are **empty for all 50
   rows**. Do not build a view on them.
 - `UNESCO` is also inside `Authority borrowing`; `Surprise` is also inside

@@ -4,9 +4,8 @@
    * selling move.
    *
    * The mode, theme and move are the route's; this section reports changes
-   * through `onby`, `ontheme` and `onvoice`. A selling move is scored in
-   * standard deviations from the fifty-city average, so it runs below zero
-   * where a theme rate cannot.
+   * through `onby`, `ontheme` and `onvoice`. A selling move is scored as a
+   * multiple of the fifty-city average (2× = twice as often), from zero.
    *
    *   mode toggle   --SWAP---->  which chips show, and the measure
    *   chips         --SORT---->  strip, standing line, summary, list
@@ -51,13 +50,13 @@
   const voiceMeasure = (p) => ({
     id: `voice:${p}`,
     label: p,
-    unit: 'standard deviations from the fifty-city average',
-    get: (c) => c.voice[p]
+    unit: '× the fifty-city average',
+    get: (c) => c.voiceRatio[p]
   });
   let measure = $derived(isTheme ? axisById(`theme:${theme}`) : voiceMeasure(voice));
   let filtered = $derived(cities.filter((c) => show[c.category]));
   let summary = $derived(rankSummary(filtered, measure));
-  const fmt = (v) => (isTheme ? v.toFixed(1) : `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}`);
+  const fmt = (v) => (isTheme ? v.toFixed(1) : `${v.toFixed(1)}×`);
 
   // Ranks stay out of all fifty whatever is filtered, so a city's number never
   // changes under it; the filter only takes rows away.
@@ -133,7 +132,7 @@
     {#if isTheme}
       On {theme}, {heldLine} mentions per 1,000 words.
     {:else}
-      On {voice}’s move, {heldLine} standard deviations from the average site.
+      On {voice}’s move, {heldLine} the average site.
     {/if}
   </p>
 

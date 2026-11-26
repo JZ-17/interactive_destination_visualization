@@ -71,6 +71,7 @@
         return {
           city: c.city,
           country: c.country,
+          gem: c.category === 'hidden',
           link: c.siteLink,
           x: ((x - box.x) / box.w) * 100,
           y: ((y - box.y) / box.h) * 100
@@ -231,6 +232,9 @@
             <div class="card {sideOf(p)} {placeOf(p)}">
               <p class="city">{p.city}</p>
               <p class="country">{p.country}</p>
+              <!-- Category, the one thing colour means across the project:
+                   its colour as a dot, and always its name beside it. -->
+              <p class="kind"><i class:gem={p.gem}></i>{p.gem ? 'Hidden gem' : 'Big destination'}</p>
               {#if p.link}
                 <a href={p.link} target="_blank" rel="noopener noreferrer">
                   {host(p.link)}
@@ -498,6 +502,16 @@
     color: #121212;
     opacity: 0.6;
   }
+  .card .kind {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: 0.76rem;
+    color: #121212;
+  }
+  .kind i { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--big, #1668e3); }
+  .kind i.gem { background: var(--gem, #c77a00); }
   .card a {
     display: inline-flex;
     align-items: center;

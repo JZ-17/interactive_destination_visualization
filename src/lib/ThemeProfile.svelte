@@ -13,8 +13,11 @@
    * as the lexicon's stems ("history", not "histor"). The theme's rate sits
    * under its name; the rank that rate earns among all fifty stands alone and
    * large at the right, because it is the one number comparable across rows.
-   * Rows are ordered by that rank, so the themes the city out-talks the others
-   * on come first. Nothing is emphasised beyond that order.
+   * Themes the city mentions come first, then the ones it never does; within
+   * each group rows run by that rank, so the themes the city out-talks the
+   * others on lead. A never-mentioned theme can still rank well when most
+   * sites skip it too, which is why it would otherwise sit near the top.
+   * Nothing is emphasised beyond that order.
    *
    * The ticks wear the ticket colour because they are this city's own words,
    * the same as its other marks. Positions are a share of its own text, so a
@@ -46,7 +49,7 @@
         words: mentionWords(mentions[theme]),
         ticks: mentions[theme].map((m, i) => ({ ...m, i, x: PAD + m.at * (W - 2 * PAD) }))
       };
-    }).sort((a, b) => a.rank - b.rank || b.value - a.value)
+    }).sort((a, b) => (b.ticks.length > 0) - (a.ticks.length > 0) || a.rank - b.rank || b.value - a.value)
   );
 </script>
 
@@ -63,7 +66,7 @@
 
   <ul>
     {#each rows as r (r.theme)}
-      <li class="row" aria-label="{r.theme}: {r.ticks.length} {r.ticks.length === 1 ? 'mention' : 'mentions'}, {r.value.toFixed(1)} per 1,000 words, number {r.rank} of 50">
+      <li class="row" class:silent={r.ticks.length === 0} aria-label="{r.theme}: {r.ticks.length} {r.ticks.length === 1 ? 'mention' : 'mentions'}, {r.value.toFixed(1)} per 1,000 words, number {r.rank} of 50">
         <span class="label" aria-hidden="true">
           <span class="theme">{r.theme}</span>
           <span class="rate">{r.value.toFixed(1)} per 1,000 words</span>
@@ -147,6 +150,8 @@
     color: var(--text-primary);
   }
 
+  /* Themes the site never mentions step back, so the ones it does lead. */
+  .row.silent { opacity: 0.42; }
   .label { grid-row: 1 / 3; display: flex; flex-direction: column; gap: 2px; padding-top: 1px; }
   .theme { font-size: 0.98rem; line-height: 1.25; }
   .rate { font-size: 0.76rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }

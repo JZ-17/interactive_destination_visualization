@@ -40,9 +40,14 @@
   {:else if name === 'The Executive'}
     <rect x="16" y="34" width="68" height="46" rx="5" />
     <path d="M38 34 V25 H62 V34 M16 54 H84" />
-  {:else}
+  {:else if name === 'The Family Host'}
     <path d="M16 48 L50 20 L84 48" />
     <path d="M26 41 V82 H74 V41" />
     <path d="M44 82 V62 H56 V82" />
+  {:else}
+    <!-- The All-Rounder: attention spread evenly, one ring of equal dots. -->
+    <circle cx="50" cy="50" r="28" />
+    <circle cx="50" cy="22" r="5" /><circle cx="74.2" cy="36" r="5" /><circle cx="74.2" cy="64" r="5" />
+    <circle cx="50" cy="78" r="5" /><circle cx="25.8" cy="64" r="5" /><circle cx="25.8" cy="36" r="5" />
   {/if}
 </svg>

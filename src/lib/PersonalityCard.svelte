@@ -10,12 +10,12 @@
    */
   import Emblem from './Emblem.svelte';
   import ArchetypeEmblem from './ArchetypeEmblem.svelte';
-  import { PERSONALITIES, VOICE_SHORT, VOICE_TICKET, TICKET_DEFAULT } from './data.js';
+  import { PERSONALITIES, THEMES, VOICE_SHORT, VOICE_TICKET, TICKET_DEFAULT } from './data.js';
   import { PLANE } from './ticketArt.js';
 
-  let { city, rotation = 0, tilt = 0, canFlip = true } = $props();
+  /** `flipped` is bindable, so a scene can turn its cards over together. */
+  let { city, rotation = 0, tilt = 0, canFlip = true, flipped = $bindable(false) } = $props();
 
-  let flipped = $state(false);
   let showPattern = $derived(Math.abs(rotation) > 90);
   // Scrolling back turns the card over itself; a flip left on would cancel that out.
   $effect(() => {
@@ -26,7 +26,13 @@
   let also = $derived(
     [...PERSONALITIES]
       .filter((p) => p !== city.personality)
-      .sort((x, y) => city.voice[y] - city.voice[x])
+      .sort((x, y) => city.voiceRatio[y] - city.voiceRatio[x])
+      .slice(0, 2)
+  );
+  /** The next two themes after the one it stands out for, by × the average. */
+  let alsoThemes = $derived(
+    THEMES.filter((t) => t !== city.dominantTheme && city.themeRatio[t] > 0)
+      .sort((x, y) => city.themeRatio[y] - city.themeRatio[x])
       .slice(0, 2)
   );
   /**
@@ -53,7 +59,10 @@
     'The Cliche Machine': 'sells in stock travel phrases',
     'The Understated': 'leans on no one selling move'
   };
-  let sentence = $derived(`Talks ${TALKS[city.dominantTheme] ?? city.dominantTheme.toLowerCase()}, ${SELLS[city.personality] ?? ''}.`);
+  let talks = $derived(
+    city.archetype === 'The All-Rounder' ? 'a little of everything' : (TALKS[city.dominantTheme] ?? city.dominantTheme.toLowerCase())
+  );
+  let sentence = $derived(`Talks ${talks}, ${SELLS[city.personality] ?? ''}.`);
   const short = (n) => n.replace(/^The /, '');
 
   /** A click on the card itself, unless it landed on the back's site link. */
@@ -90,9 +99,8 @@
             </div>
           </div>
           <p class="sentence">{sentence}</p>
-          <p class="foot">
+          <p class="foot front-foot">
             <span>{city.category === 'hidden' ? 'Hidden gem' : 'Big destination'}</span>
-            {#if canFlip}<span>Flip for the evidence</span>{/if}
           </p>
         </div>
       </div>
@@ -110,12 +118,15 @@
                  not "talks most about": the dominant theme is the highest
                  rate against the corpus mean, not the most-mentioned theme. -->
             <dl>
-              <dt>Stands out for</dt>
+              <dt>{city.archetype === 'The All-Rounder' ? 'Leans most on' : 'Stands out for'}</dt>
               <dd class="big">{city.dominantTheme} <small>{city.themeOverIndex.toFixed(1)}× the average</small></dd>
+              {#if alsoThemes.length}
+                <dd class="also">{#each alsoThemes as t (t)}<span>{t}</span>{/each}</dd>
+              {/if}
               <dt>Sells like</dt>
               <dd class="big">{city.personality}</dd>
               <dd class="also">
-                {#each also as p (p)}<span title={VOICE_SHORT[p]}>also {p.replace('The ', '')}</span>{/each}
+                {#each also as p (p)}<span title={VOICE_SHORT[p]}>{p.replace('The ', '')}</span>{/each}
               </dd>
               <dt>Signature word</dt>
               <dd class="big">{city.signatureWord || 'none'}</dd>
@@ -191,6 +202,7 @@
   .name { font-family: var(--display); font-size: 5.6cqw; line-height: 1.1; }
   .role { font-size: 3.2cqw; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
   .times { margin-bottom: 11cqw; font-family: var(--display); font-size: 9cqw; opacity: 0.85; }
+  .foot.front-foot { justify-content: center; }
   .sentence { font-size: 4.6cqw; line-height: 1.35; min-height: 2.7em; }
   .foot {
     display: flex;
@@ -221,7 +233,17 @@
   .big { font-family: var(--display); font-size: 7.4cqw; }
   .big small { font-family: var(--font, system-ui); font-size: 4cqw; opacity: 0.85; }
   .also { display: flex; flex-wrap: wrap; gap: 1.6cqw; margin-top: 2.2cqw; }
-  .also span { border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 999px; padding: 0.6cqw 2.6cqw; font-size: 3.6cqw; }
+  /* Manjari sits high in its line box (a deep slot below for Malayalam), so
+     the pill pads more above than below to centre the letters in it. */
+  .also span {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 999px;
+    padding: calc(0.4cqw + 0.28em) 2.8cqw calc(0.4cqw - 0.02em);
+    font-size: 3.6cqw;
+    line-height: 1.1;
+  }
   .site { font-size: 3.7cqw; color: #fff; text-underline-offset: 3px; }
   .site:hover { color: #fff; }
   .site:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

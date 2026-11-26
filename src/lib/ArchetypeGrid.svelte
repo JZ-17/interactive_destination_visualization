@@ -67,8 +67,8 @@
         theme it mentions most: history, nature or food leads almost everywhere.
       {:else}
         Its <strong>personality</strong> — the rhetorical move it over-uses, from
-        the tagged vocabulary rates. <em>The Understated</em> means no move scored
-        above 0.5 sd: that city is not leaning on anything.
+        the tagged vocabulary rates. <em>The Understated</em> means no move reached
+        1.5× the average: that city is not leaning on anything.
       {/if}
     </p>
   </figcaption>

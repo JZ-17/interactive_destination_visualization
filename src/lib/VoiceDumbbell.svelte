@@ -1,13 +1,14 @@
 <script>
   /**
-   * How two cities sell: nine moves, one row each, a dot per city at its
-   * distance from the fifty-city average. A small dot and a wider open ring, so
+   * How two cities sell: nine moves, one row each, a dot per city at how many
+   * times as often it uses that move as the average site, from zero. Dashed
+   * lines mark the average (1×) and the 1.5× a move needs to be a personality. A small dot and a wider open ring, so
    * the two differ by shape as well as colour, and when both land on one value
    * the dot shows inside the ring instead of hiding behind it.
    */
   import { scaleLinear } from 'd3-scale';
   import Emblem from './Emblem.svelte';
-  import { PERSONALITIES, VOICE_SHORT, VOICE_TICKET } from './data.js';
+  import { PERSONALITIES, VOICE_SHORT, VOICE_TICKET, VOICE_FLOOR } from './data.js';
 
   let { a, b } = $props();
 
@@ -19,13 +20,13 @@
 
   let rows = $derived(
     [...PERSONALITIES].sort(
-      (p, q) => Math.max(b.voice[q], a.voice[q]) - Math.max(b.voice[p], a.voice[p])
+      (p, q) => Math.max(b.voiceRatio[q], a.voiceRatio[q]) - Math.max(b.voiceRatio[p], a.voiceRatio[p])
     )
   );
 
   let extent = $derived.by(() => {
-    const vals = PERSONALITIES.flatMap((p) => [a.voice[p], b.voice[p]]);
-    return [Math.min(-1, ...vals), Math.max(1, ...vals)];
+    const vals = PERSONALITIES.flatMap((p) => [a.voiceRatio[p], b.voiceRatio[p]]);
+    return [0, Math.max(2.5, ...vals)];
   });
   let x = $derived(
     scaleLinear().domain(extent).range([labelW + M.left, width - M.right]).nice()
@@ -37,11 +38,11 @@
 
   /** The move the two cities differ on most, for the heading. */
   let gap = $derived(
-    [...PERSONALITIES].sort((p, q) => Math.abs(a.voice[q] - b.voice[q]) - Math.abs(a.voice[p] - b.voice[p]))[0]
+    [...PERSONALITIES].sort((p, q) => Math.abs(a.voiceRatio[q] - b.voiceRatio[q]) - Math.abs(a.voiceRatio[p] - b.voiceRatio[p]))[0]
   );
-  let ahead = $derived(a.voice[gap] >= b.voice[gap] ? a : b);
+  let ahead = $derived(a.voiceRatio[gap] >= b.voiceRatio[gap] ? a : b);
   let behind = $derived(ahead === a ? b : a);
-  const sd = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}`;
+  const times = (v) => `${v.toFixed(1)}×`;
 
   let colorA = $derived(VOICE_TICKET[a.personality]);
   let colorB = $derived(VOICE_TICKET[b.personality]);
@@ -50,12 +51,12 @@
 <div class="voices">
   <!-- Headed by a finding, the way the theme duel before it is. -->
   <h2 class="headline">
-    The widest gap is <strong>{gap.replace(/^The /, '')}</strong>: {ahead.city} at {sd(ahead.voice[gap])},
-    {behind.city} at {sd(behind.voice[gap])}.
+    The widest gap is <strong>{gap.replace(/^The /, '')}</strong>: {ahead.city} at {times(ahead.voiceRatio[gap])},
+    {behind.city} at {times(behind.voiceRatio[gap])}.
   </h2>
   <p class="intro">
-    Each row is one way of selling. Right of the line means the site does it more
-    than the average city.
+    Each row is one way of selling, as a multiple of the average site. Past the darker
+    dashed line ({VOICE_FLOOR}×), a move used at least 3 times per 1,000 words is strong enough to be a personality.
   </p>
 
   <div class="board">
@@ -65,21 +66,23 @@
   </p>
 
   <div class="plot" bind:clientWidth={width} style="height:{height}px">
-    <svg {width} {height} role="img" aria-label="{a.city} and {b.city} on nine selling moves, in standard deviations from the fifty-city average">
+    <svg {width} {height} role="img" aria-label="{a.city} and {b.city} on nine selling moves, as multiples of the fifty-city average">
       {#each ticks as t (t)}
         <line class="grid" class:zero={t === 0} x1={x(t)} x2={x(t)} y1={M.top - 8} y2={height - M.bottom + 4} />
-        <text class="tick" x={x(t)} y={height - M.bottom + 18} text-anchor="middle">{t > 0 ? `+${t}` : t}</text>
+        <text class="tick" x={x(t)} y={height - M.bottom + 18} text-anchor="middle">{t}×</text>
       {/each}
-      <text class="axis" x={x(0)} y={height - 6} text-anchor="middle">standard deviations from the fifty-city average</text>
+      <line class="avg-line" x1={x(1)} x2={x(1)} y1={M.top - 8} y2={height - M.bottom + 4} />
+      <line class="bar-line" x1={x(VOICE_FLOOR)} x2={x(VOICE_FLOOR)} y1={M.top - 8} y2={height - M.bottom + 4} />
+      <text class="axis" x={(x.range()[0] + x.range()[1]) / 2} y={height - 6} text-anchor="middle">times the fifty-city average</text>
 
       {#each rows as p, i (p)}
         {@const y = rowY(i, rowH)}
-        <line class="link" x1={x(a.voice[p])} x2={x(b.voice[p])} y1={y} y2={y} />
-        <circle cx={x(a.voice[p])} cy={y} r="5.5" fill={colorA}>
-          <title>{a.city}, {p}: {a.voice[p].toFixed(2)} sd</title>
+        <line class="link" x1={x(a.voiceRatio[p])} x2={x(b.voiceRatio[p])} y1={y} y2={y} />
+        <circle cx={x(a.voiceRatio[p])} cy={y} r="5.5" fill={colorA}>
+          <title>{a.city}, {p}: {a.voiceRatio[p].toFixed(1)}× the average</title>
         </circle>
-        <circle cx={x(b.voice[p])} cy={y} r="9" fill="none" stroke={colorB} stroke-width="2.5">
-          <title>{b.city}, {p}: {b.voice[p].toFixed(2)} sd</title>
+        <circle cx={x(b.voiceRatio[p])} cy={y} r="9" fill="none" stroke={colorB} stroke-width="2.5">
+          <title>{b.city}, {p}: {b.voiceRatio[p].toFixed(1)}× the average</title>
         </circle>
       {/each}
     </svg>
@@ -130,6 +133,8 @@
   .grid.zero { stroke: rgba(25, 30, 59, 0.5); }
   .tick, .axis { font-size: 11px; fill: var(--text-secondary); }
   .link { stroke: rgba(25, 30, 59, 0.3); stroke-width: 2; }
+  .avg-line { stroke: #a9aebd; stroke-width: 1; stroke-dasharray: 2 4; }
+  .bar-line { stroke: #5d6378; stroke-width: 1.2; stroke-dasharray: 6 4; }
   .label { position: absolute; left: 0; display: flex; align-items: center; gap: 8px; height: 34px; }
   .label.narrow { height: 24px; }
   .mini { flex: none; width: 24px; height: 24px; color: var(--text-secondary); }
