@@ -32,7 +32,7 @@ export const THEMES = [
  * they reproduce every `<Theme> count` in the CSV. Change a pattern here only
  * together with the pipeline.
  */
-export const THEME_PATTERNS = {
+const THEME_PATTERNS = {
   'Food': ['\\brestaurant', '\\bcuisine', '\\bfood', '\\bdish', '\\bchef', '\\bmarket', '\\bstreet food', '\\bculinary', '\\bgastronom', '\\bdining', '\\beat', '\\bbar\\b', '\\bcafe', '\\bcaf[eé]', '\\bbeer', '\\bwine', '\\bbrewery', '\\bmichelin', '\\btaste', '\\bflavou?r', '\\bdelicac'],
   'History': ['\\bhistor', '\\bcentur', '\\bmedieval', '\\bancient', '\\bheritage', '\\bmonument', '\\bcastle', '\\bpalace', '\\bruins', '\\bempire', '\\bdynasty', '\\bwar\\b', '\\bold town', '\\bunesco', '\\btradition', '\\bfounded', '\\bbaroque', '\\bgothic', '\\brenaissance'],
   'Art & Culture': ['\\bmuseum', '\\bgallery', '\\bart\\b', '\\bartist', '\\btheatre', '\\btheater', '\\bopera(?!tion)', '\\bconcert', '\\bmusic', '\\bfestival', '\\bexhibition', '\\bsculpture', '\\bcultural', '\\bliterature', '\\bcinema', '\\bfilm'],
@@ -66,7 +66,7 @@ export const THEME_PATTERNS = {
  * edge here and the two languages would disagree on words like "caféeat".
  */
 const WORD = '[\\p{L}\\p{M}\\p{N}_]';
-export function themeRegex(theme) {
+function themeRegex(theme) {
   const parts = THEME_PATTERNS[theme].map((p) =>
     `(?:${p.replace(/^\\b/, `(?<!${WORD})`).replace(/\\b$/, `(?!${WORD})`)})`
   );
@@ -194,7 +194,7 @@ export function mentionWords(list) {
  * built from (the pipeline's VOICE map). A dimension built from two columns
  * takes the mean of their z-scores.
  */
-export const VOICE = {
+const VOICE = {
   'The Braggart':       ['Rank words per 1k words', 'Numeric scale per 1k words'],
   // UNESCO and Surprise are folded into these two parents by the pipeline
   // (vocab.py), so the parent alone counts each mention once.
@@ -271,7 +271,7 @@ export const VOICE_SHORT = {
  * column's stem: where its matched words are listed, where they are counted,
  * and what to call them in a sentence ("1 surprise word in 123 words").
  */
-export const VOICE_TERMS = {
+const VOICE_TERMS = {
   'Rank words': { list: 'Rank words', count: 'Rank words count', label: 'ranking words' },
   'Numeric scale': { list: 'Numeric scale', count: 'Numeric scale count', label: 'big-number claims' },
   'Authority borrowing': { list: 'Authority borrowing', count: 'Authority borrowing count', label: 'borrowed authorities' },
@@ -676,11 +676,6 @@ export async function loadCities(fetchImpl = fetch) {
   });
 
   cities.forEach((c) => {
-    c.themeZ = {};
-    THEMES.forEach((t) => {
-      const { mean, sd } = themeStats[t];
-      c.themeZ[t] = (c.themes[t] - mean) / sd;
-    });
     // Each theme against the fifty-city average: 2 = twice as often. The
     // archetype chart and the theme comparison draw this, from zero.
     c.themeRatio = {};
@@ -732,23 +727,6 @@ export async function loadCities(fetchImpl = fetch) {
     delete c._raw;
   });
 
-  // A dimension averaged from two correlated z-scores has sd < 1, so the nine
-  // dimensions are NOT on a common scale yet. The pipeline z-scores them a
-  // second time before measuring distance — verified against the
-  // `Twin (personality profile)` column, which this reproduces 50/50 (it is
-  // 39/50 without this step). These z-scores serve only that twin measure:
-  // the label comes from `voiceRatio` (see VOICE_FLOOR).
-  const voiceStats = {};
-  PERSONALITIES.forEach((p) => {
-    voiceStats[p] = meanSd(cities.map((c) => c.voice[p]));
-  });
-  cities.forEach((c) => {
-    c.voiceZ = {};
-    PERSONALITIES.forEach((p) => {
-      const { mean, sd } = voiceStats[p];
-      c.voiceZ[p] = (c.voice[p] - mean) / sd;
-    });
-  });
 
   // A stable hue per city, for identity only — the same device the globe uses
   // for countries. Assigned off the alphabetical order so it never shifts when
@@ -804,18 +782,6 @@ export async function loadPairRanks(fetchImpl = fetch) {
   return byPair;
 }
 
-/** Euclidean distance on the 10 z-scored theme rates. Lower is closer. */
-export function themeProfileDistance(a, b) {
-  return Math.sqrt(THEMES.reduce((s, t) => s + (a.themeZ[t] - b.themeZ[t]) ** 2, 0));
-}
-
-/** Euclidean distance on the 9 z-scored personality dimensions. Lower is closer. */
-export function personalityProfileDistance(a, b) {
-  return Math.sqrt(
-    PERSONALITIES.reduce((s, p) => s + (a.voiceZ[p] - b.voiceZ[p]) ** 2, 0)
-  );
-}
-
 /** Great-circle distance in km. */
 export function greatCircleKm(a, b) {
   const R = 6371;
@@ -832,19 +798,6 @@ export function greatCircleKm(a, b) {
 export function sharedDescriptiveWords(a, b) {
   const other = new Set(b.descriptiveFingerprint);
   return a.descriptiveFingerprint.filter((w) => other.has(w));
-}
-
-/**
- * The cities closest to `city` by theme profile, nearest first.
- * Recomputes method 3 for every pair, so it extends the single `Twin (theme
- * profile)` column to a full ranking.
- */
-export function nearestByTheme(city, cities, n = 5) {
-  return cities
-    .filter((c) => c.city !== city.city)
-    .map((c) => ({ city: c, distance: themeProfileDistance(city, c) }))
-    .sort((x, y) => x.distance - y.distance)
-    .slice(0, n);
 }
 
 // --- the boarding-pass frame --------------------------------------------

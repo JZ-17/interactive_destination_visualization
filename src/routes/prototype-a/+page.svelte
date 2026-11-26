@@ -434,7 +434,6 @@
     font-size: 1.02rem; line-height: 1.55;
     letter-spacing: -0.01em;
   }
-  nav { display: flex; gap: 14px; font-size: 0.78rem; white-space: nowrap; }
 
   .controls { display: flex; gap: 22px; align-items: flex-end; flex-wrap: wrap; }
   .field { display: flex; flex-direction: column; gap: 5px; }

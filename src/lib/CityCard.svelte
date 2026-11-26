@@ -380,9 +380,6 @@
   }
   .tk-stub .value { margin-top: 0; justify-content: flex-end; }
   .tk-stub .value strong { font-size: 1.3rem; }
-  .tk-stub .unit { font-size: 0.6rem; }
-  .tk-stub .chip { align-self: flex-start; font-size: 0.58rem; padding: calc(2px + 0.14em) 6px calc(2px - 0.14em); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-  .tk-stub .voice { margin-top: 0; min-height: 0; }
 
   /* Dense: one line of identity, one number, one bar. Built to stack. */
   .card.draggable { cursor: grab; }

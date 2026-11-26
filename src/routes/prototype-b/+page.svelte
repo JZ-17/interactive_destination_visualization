@@ -639,17 +639,7 @@
     background: var(--wash);
     border-style: solid;
   }
-  .slot-rank {
-    height: 4px; width: 34px; border-radius: 2px;
-    background: var(--big); flex: none; margin-bottom: 4px;
-  }
-  .slot-rank.gem { background: var(--gem); }
-  .slot-name { font-weight: 650; }
-  .slot-sub { color: var(--text-muted); font-size: 0.68rem; max-width: 100%;
-              overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .slot-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .slot { position: relative; }
-  .slot:hover .slot-x { color: var(--text-primary); }
   .slot-empty { color: var(--text-muted); font-size: 0.75rem; }
 
   /* Its own scroller too, so a long comparison never pushes the deck off. */
@@ -779,8 +769,6 @@
     text-align: center;
     max-width: 620px;
   }
-  .pill { font-size: 0.68rem; padding: 3px 8px; border-radius: 999px; }
-  .clear-pill { color: var(--text-muted); }
 
   .hint { border-top: 1px solid var(--border); padding-top: 9px; margin-top: 10px; }
   .error { color: var(--text-primary); }

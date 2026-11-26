@@ -1423,20 +1423,6 @@
     opacity: 0.65;
   }
 
-  /* The outer block holds the deck's left edge; the span keeps the measure
-     readable without pulling the text into the middle of the page. */
-  .legend {
-    width: min(1060px, 100%);
-    margin: 22px auto 0;
-    font-size: 0.8rem;
-    line-height: 1.55;
-    opacity: 0.7;
-  }
-  .legend span {
-    display: block;
-    max-width: 74ch;
-  }
-
   /* Centred, and matched to frame 4's heading: the two are a question and
      its answer across a section break, so they sit on the same axis. */
   .beyond {

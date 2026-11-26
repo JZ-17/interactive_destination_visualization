@@ -191,7 +191,4 @@
 
   .caveat { margin-top: 12px; font-size: 0.8rem; line-height: 1.5; color: var(--text-muted); }
 
-  @media (max-width: 520px) {
-    .r { grid-template-columns: 2.4em 7em minmax(0, 1fr) 2.8em; gap: 8px; }
-  }
 </style>

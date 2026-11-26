@@ -10,7 +10,7 @@
    */
   import Emblem from './Emblem.svelte';
   import ArchetypeEmblem from './ArchetypeEmblem.svelte';
-  import { PERSONALITIES, THEMES, VOICE_SHORT, VOICE_TICKET, TICKET_DEFAULT } from './data.js';
+  import { PERSONALITIES, THEMES, VOICE_TICKET, TICKET_DEFAULT } from './data.js';
   import { PLANE } from './ticketArt.js';
 
   /** `flipped` is bindable, so a scene can turn its cards over together. */
