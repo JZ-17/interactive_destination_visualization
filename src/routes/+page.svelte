@@ -40,6 +40,7 @@
   import TwinGrid from '$lib/TwinGrid.svelte';
   import ThemeProfile from '$lib/ThemeProfile.svelte';
   import PersonalityScene from '$lib/PersonalityScene.svelte';
+  import ArchetypeScene from '$lib/ArchetypeScene.svelte';
   import ThemeDuel from '$lib/ThemeDuel.svelte';
   import VoiceDumbbell from '$lib/VoiceDumbbell.svelte';
   import PairWords from '$lib/PairWords.svelte';
@@ -113,6 +114,7 @@
     { id: 'boards', label: 'Most common words' },
     { id: 'left', label: 'What is left' },
     { id: 'talk', label: 'What it talks about' },
+    { id: 'arch', label: 'Its archetype' },
     { id: 'sells', label: 'How it sells' },
     { id: 'twins', label: 'Who it sounds like' },
     { id: 'rank', label: 'Rank the 50' },
@@ -433,6 +435,11 @@
          the ground its way of selling stands on. -->
     <div id="stop-talk" class="scene">
       <ThemeProfile {cities} city={solo} />
+    </div>
+
+    <!-- What the themes add up to: the one the city leans on hardest. -->
+    <div id="stop-arch" class="scene">
+      <ArchetypeScene {cities} city={solo} />
     </div>
 
     <Interlude line="What kind of salesperson is {solo.city}?" route="loop" />
