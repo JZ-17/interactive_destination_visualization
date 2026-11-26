@@ -310,6 +310,11 @@ STRIP_HINTS = frozenset({
 KEEP_TAGS = frozenset({"html", "body", "main", "article", "section"})
 
 
+# Some pages put an API key in their markup (Marrakech's Google Maps loader).
+# The key is the site's, not ours, but it is removed before saving.
+API_KEY = re.compile(r"AIza[0-9A-Za-z_\-]{35}")
+
+
 def extract_text(html: str) -> str:
     """Pull the readable prose out of a page, dropping navigation and buttons."""
     from bs4 import BeautifulSoup
@@ -565,7 +570,8 @@ def main() -> int:
                          "confidence", "chars", "note"])
         for r in rows:
             writer.writerow([r["city"], r["country"], r["category"], r["url"],
-                             r["text"], r["confidence"], r["chars"], r["note"]])
+                             API_KEY.sub("[api key removed]", r["text"]),
+                             r["confidence"], r["chars"], r["note"]])
 
     ok = sum(1 for r in rows if r["chars"] >= THIN_TEXT)
     review = [r["city"] for r in rows if r["note"]]

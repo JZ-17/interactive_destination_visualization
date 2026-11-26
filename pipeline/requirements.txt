@@ -1,2 +1,4 @@
 spacy>=3.7
+vaderSentiment>=3.3
+beautifulsoup4>=4.12
 certifi

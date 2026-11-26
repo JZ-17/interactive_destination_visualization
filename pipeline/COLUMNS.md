@@ -1,4 +1,4 @@
-# Column reference — all 136 columns in CSV order
+# Column reference: all 136 columns in CSV order
 
 `3-story-analysis/city_master.csv`. Within each family (word types, vocabulary categories, themes)
 every extraction comes first, then every count, then every rate. See
@@ -25,7 +25,7 @@ Regenerate with `python make_columns.py` after any pipeline change.
 | 8 | `Word count` | Alphabetic tokens in Description | spaCy tokens where is_alpha is true. Denominator for every "per 1k words" column. |
 | 9 | `Description` | Scraped homepage text | Source column for everything else. |
 
-## Word types — extractions
+## Word types: extractions
 
 | # | Column | What it is | How it is computed |
 | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Regenerate with `python make_columns.py` after any pipeline change.
 | 15 | `Noun modifier phrases` | Each modifier plus its noun | As adjective phrases. |
 | 16 | `High sentiment nouns` | Emotionally charged nouns | NOUN tokens (never PROPN) in VADER ≥1.5 plus a curated travel list, minus an idiom blocklist. |
 
-## Word types — most common
+## Word types: most common
 
 | # | Column | What it is | How it is computed |
 | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ Regenerate with `python make_columns.py` after any pipeline change.
 | 25 | `Most common word` | Most repeated content word | Lemma counts over NOUN/PROPN/VERB/ADJ, minus stopwords, generic words and the city's own name. |
 | 26 | `Most common word count` | Its count | Frequency of that lemma. |
 
-## Word types — counts
+## Word types: counts
 
 | # | Column | What it is | How it is computed |
 | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ Regenerate with `python make_columns.py` after any pipeline change.
 | 29 | `Noun modifier count` | Number of noun modifiers | Length of the Noun modifiers list. |
 | 30 | `High sentiment noun count` | Number of them | Length of that list. |
 
-## Word types — rates
+## Word types: rates
 
 | # | Column | What it is | How it is computed |
 | --- | --- | --- | --- |
@@ -70,7 +70,7 @@ Regenerate with `python make_columns.py` after any pipeline change.
 | 33 | `Noun modifiers per 1k words` | Noun modifier rate | count × 1000 / Word count. |
 | 34 | `High sentiment noun per 1k words` | High-sentiment noun rate | count × 1000 / Word count. |
 
-## Vocabulary categories — extractions
+## Vocabulary categories: extractions
 
 | # | Column | What it is | How it is computed |
 | --- | --- | --- | --- |
@@ -89,7 +89,7 @@ Regenerate with `python make_columns.py` after any pipeline change.
 | 47 | `Inclusivity` | Who the city says it is for | Regex alternation over the raw text, case-insensitive, longest pattern first. |
 | 48 | `Cliches used` | Which of 12 tracked clichés appear | Regex group match; labels of groups that hit. |
 
-## Vocabulary categories — counts
+## Vocabulary categories: counts
 
 | # | Column | What it is | How it is computed |
 | --- | --- | --- | --- |
@@ -108,7 +108,7 @@ Regenerate with `python make_columns.py` after any pipeline change.
 | 61 | `Inclusivity count` | Number of inclusivity matches | Length of that list. |
 | 62 | `Cliche count` | How many distinct clichés (0–12) | Number of groups that hit, not total uses. |
 
-## Vocabulary categories — rates
+## Vocabulary categories: rates
 
 | # | Column | What it is | How it is computed |
 | --- | --- | --- | --- |
@@ -134,7 +134,7 @@ Regenerate with `python make_columns.py` after any pipeline change.
 | 77 | `Personality` | The rhetorical move it over-uses | Z-score each vocabulary rate, average within each of 9 dimensions, take the highest. Below 0.5 sd → The Understated. |
 | 78 | `Personality strength` | That z-score | Standard deviations above the corpus mean. |
 
-## Themes — extractions
+## Themes: extractions
 
 | # | Column | What it is | How it is computed |
 | --- | --- | --- | --- |
@@ -149,7 +149,7 @@ Regenerate with `python make_columns.py` after any pipeline change.
 | 87 | `Modern & Business words` | Modern & Business keywords that matched | Every match of the theme lexicon, de-duplicated, first-seen order. |
 | 88 | `Family words` | Family keywords that matched | Every match of the theme lexicon, de-duplicated, first-seen order. |
 
-## Themes — counts
+## Themes: counts
 
 | # | Column | What it is | How it is computed |
 | --- | --- | --- | --- |
@@ -164,7 +164,7 @@ Regenerate with `python make_columns.py` after any pipeline change.
 | 97 | `Modern & Business count` | Total Modern & Business keyword matches | Counts repeats, unlike the words column. |
 | 98 | `Family count` | Total Family keyword matches | Counts repeats, unlike the words column. |
 
-## Themes — rates
+## Themes: rates
 
 | # | Column | What it is | How it is computed |
 | --- | --- | --- | --- |
@@ -204,7 +204,7 @@ Regenerate with `python make_columns.py` after any pipeline change.
 | --- | --- | --- | --- |
 | 118 | `Distinctiveness` | How unlike the average pitch | 1 − cosine(city, corpus centroid) on descriptive vectors. Correlates −0.73 with length. |
 | 119 | `Sounds most like` | Twin, method 1: same words (weighted) | Highest cosine similarity among the other 49 descriptive TF-IDF vectors. |
-| 120 | `Similarity to twin` | That cosine value | Corpus maximum is 0.169 — treat as a ranking, not a strength. |
+| 120 | `Similarity to twin` | That cosine value | Corpus maximum is 0.169, so treat it as a ranking, not a strength. |
 | 121 | `Shared with twin` | Words driving that pairing | In both vectors, ranked by the product of the two TF-IDF weights, top 10. |
 | 122 | `Twin region` | The twin's world region | Country looked up in the REGION map. |
 | 123 | `Cross-region twin` | yes/no | Whether the two regions differ. |

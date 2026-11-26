@@ -1663,7 +1663,7 @@ Cuisine Noir
 Aditya Chinchure/Unsplash",high,1038,
 Johannesburg,South Africa,popular,https://www.joburgtourism.com/,,pinned,0,homepage could not be fetched
 Marrakech,Morocco,popular,https://www.visitmorocco.com/en,"<button id=""go-to-top""><i class=""fas fa-chevron-up""></i></button> ------------ Information pratique--------
-<script async defer src=""//maps.googleapis.com/maps/api/js?key=AIzaSyCZXTA537K3qsy0Qq2YOl_BMCXKZNgvy2k&libraries=geometry&callback=initMapWidget""></script>
+<script async defer src=""//maps.googleapis.com/maps/api/js?key=[api key removed]&libraries=geometry&callback=initMapWidget""></script>
 panel meteo /. panel meteo panel temps /. panel temps panel localisation /. panel localisation panel aide /. panel aide
 <div class=""close-icon""> <a href=""#"" class=""close""><i class=""fa fa-times"" aria-hidden=""true""></i></a> </div> panel time content
 <div class=""close-icon""> <a href=""#"" class=""close""><i class=""fa fa-times"" aria-hidden=""true""></i></a> </div>

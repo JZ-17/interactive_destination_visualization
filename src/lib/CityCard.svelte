@@ -2,8 +2,9 @@
   import { VOICE_SHORT, ticketPanel } from './data.js';
 
   /**
-   * One city as a card: the sort measure is its headline number and bar,
-   * everything else is identity. Colour is category; selection is a ring.
+   * One city as a card: the sort measure is its headline number and bar, the
+   * rest identifies the city. With `ticket` it is the globe deck's small pass,
+   * in the city's colour, with category as a circle or diamond.
    */
   let {
     city,

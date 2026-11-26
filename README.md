@@ -1,0 +1,64 @@
+# How cities sell themselves
+
+An interactive data story about how 50 cities describe themselves on their
+official tourism websites. Pick a destination and the page shows what its site
+talks about, how it sells itself, which words only it uses, and which cities
+sound like it. You can then compare it with a second city, or explore all fifty
+on a globe.
+
+Live site: https://jz-17.github.io/interactive_destination_visualization/
+
+## Run it locally
+
+You need Node.js 22 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173.
+
+To build the static site into `build/` and preview it:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Libraries
+
+The site:
+
+- SvelteKit 2 and Svelte 5, built as a static site with `@sveltejs/adapter-static`
+- Vite 6
+- D3 7, for scales, CSV loading and map projections
+- `topojson-client` and `world-atlas`, for country outlines on the map and globe
+
+The data pipeline (Python 3.12): spaCy with the `en_core_web_sm` model,
+vaderSentiment, Beautiful Soup and certifi. Setup is in
+[`pipeline/README.md`](pipeline/README.md).
+
+## What's where
+
+| Path | Contents |
+| --- | --- |
+| `src/routes/+page.svelte` | The main page |
+| `src/lib/` | One component per file. `data.js` loads the CSVs and works out everything the charts use. |
+| `src/routes/board`, `prototype-a`, `prototype-b`, `story` | Earlier drafts, still served at their own URLs but not linked from the main page |
+| `static/` | Files the site loads: `city_master.csv`, `pair_ranks.csv` and two map outlines |
+| `data/` | The dataset and its documentation ([`data/README.md`](data/README.md)) |
+| `pipeline/` | The Python that scraped the sites and built the dataset |
+| `docs/` | Process book, screenshots and deploy notes |
+
+## Data
+
+One row per city in `data/city_master.csv` (136 columns), plus
+`data/pair_ranks.csv`, which ranks every city against every other.
+[`data/README.md`](data/README.md) explains each file, and
+[`data/COLUMNS.md`](data/COLUMNS.md) describes every column.
+
+## Deploying
+
+Every push to `main` builds the site and publishes it to GitHub Pages through
+`.github/workflows/deploy.yml`. See [`docs/DEPLOY.md`](docs/DEPLOY.md).

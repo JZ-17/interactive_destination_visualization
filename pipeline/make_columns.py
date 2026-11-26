@@ -74,7 +74,7 @@ EXACT = {
  "Nickname claims": ("Borrowed identities (\"the Silicon Valley of the East\")", "\"known as/nicknamed/dubbed\" + \"the\" + up to 70 chars, then trimmed."),
  "Distinctiveness": ("How unlike the average pitch", "1 − cosine(city, corpus centroid) on descriptive vectors. Correlates −0.73 with length."),
  "Sounds most like": ("Twin, method 1: same words (weighted)", "Highest cosine similarity among the other 49 descriptive TF-IDF vectors."),
- "Similarity to twin": ("That cosine value", "Corpus maximum is 0.169 — treat as a ranking, not a strength."),
+ "Similarity to twin": ("That cosine value", "Corpus maximum is 0.169, so treat it as a ranking, not a strength."),
  "Shared with twin": ("Words driving that pairing", "In both vectors, ranked by the product of the two TF-IDF weights, top 10."),
  "Twin region": ("The twin's world region", "Country looked up in the REGION map."),
  "Cross-region twin": ("yes/no", "Whether the two regions differ."),
@@ -128,19 +128,19 @@ def block_of(index: int, col: str) -> str:
     """Which section a column belongs to, by position then by pattern."""
     if index < 3: return "Identity"
     if index < 9: return "Raw input"
-    if index < 16: return "Word types — extractions"
-    if index < 26: return "Word types — most common"
-    if index < 30: return "Word types — counts"
-    if index < 34: return "Word types — rates"
-    if col in CATS or col == "Cliches used": return "Vocabulary categories — extractions"
+    if index < 16: return "Word types: extractions"
+    if index < 26: return "Word types: most common"
+    if index < 30: return "Word types: counts"
+    if index < 34: return "Word types: rates"
+    if col in CATS or col == "Cliches used": return "Vocabulary categories: extractions"
     if col == "Cliche count" or any(col == f"{k} count" for k in CATS):
-        return "Vocabulary categories — counts"
+        return "Vocabulary categories: counts"
     if col == "Cliches per 1k words" or any(col == f"{k} per 1k words" for k in CATS):
-        return "Vocabulary categories — rates"
+        return "Vocabulary categories: rates"
     if col.startswith("Personality") and "profile" not in col: return "Personality"
-    if any(col == f"{t} words" for t in THEMES): return "Themes — extractions"
-    if any(col == f"{t} count" for t in THEMES): return "Themes — counts"
-    if col.startswith("theme: "): return "Themes — rates"
+    if any(col == f"{t} words" for t in THEMES): return "Themes: extractions"
+    if any(col == f"{t} count" for t in THEMES): return "Themes: counts"
+    if col.startswith("theme: "): return "Themes: rates"
     if col in ("Theme focus", "Archetype", "Dominant theme", "Theme over-index"): return "Theme summary"
     if col in ("Comparisons", "Comparison count", "Comparisons per 1k words",
                "Compared to", "Nickname claims"): return "Comparisons"
@@ -151,7 +151,7 @@ def main() -> int:
     with open(MASTER, encoding="utf-8") as fh:
         cols = list(next(csv.DictReader(fh)))
 
-    lines = [f"# Column reference — all {len(cols)} columns in CSV order\n",
+    lines = [f"# Column reference: all {len(cols)} columns in CSV order\n",
              f"`{MASTER}`. Within each family (word types, vocabulary categories, themes)",
              "every extraction comes first, then every count, then every rate. See",
              "METHODOLOGY.md for reasoning and limitations.",
