@@ -52,7 +52,7 @@
 
 <section class="profile">
   <h2>What {city.city} talks about</h2>
-  <p class="lede">Each tick is one mention, placed where it falls in {city.city}’s description. Hover a tick to read the sentence around it.</p>
+  <p class="lede">Each mark is a word from {city.city}’s description, placed where it appears. Hover a tick to see the sentence.</p>
 
   <div class="board">
   <div class="head" aria-hidden="true">
@@ -116,7 +116,8 @@
 <style>
   .profile { width: min(var(--scene-w), 100%); margin-inline: auto; padding-inline: 16px; }
   h2 { font-family: var(--display); font-size: var(--scene-h2); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; text-wrap: balance; }
-  .lede { margin-top: 8px; color: var(--text-secondary); max-width: 62ch; line-height: 1.5; }
+  /* One line wherever the measure allows; it wraps only on narrow screens. */
+  .lede { margin-top: 8px; color: var(--text-secondary); line-height: 1.5; }
 
   /* One grid template shared by the header and every row, so the columns line
      up: name and rate, the strip and its words, the rank alone at the right. */

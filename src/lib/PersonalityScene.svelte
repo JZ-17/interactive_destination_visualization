@@ -59,6 +59,9 @@
       .range([M.left, W - M.right])
   );
   const name = (p) => p.replace(/^The /, '');
+
+  /** The move whose name is being pointed at, for its definition card. */
+  let tipMove = $state(null);
 </script>
 
 <section class="persona-scene">
@@ -70,8 +73,8 @@
         {leadScore.toFixed(1)} standard deviations above the average site, short of the 0.5
         that would make it a personality.
       {:else}
-        It {VOICE_BLURB[lead]}. That puts it {leadScore.toFixed(1)} standard deviations above
-        the average site.
+        It {VOICE_BLURB[lead]}{#if best}, using {best.label} at {(best.rate / best.avg).toFixed(1)}
+        times the fifty-city average{/if}.
       {/if}
     </p>
   </header>
@@ -88,11 +91,16 @@
 
       <aside class="facts">
         {#if best}
+          <!-- One headline count, then what it means in a sentence: three big
+               numbers in a column read as three separate facts. -->
           <dl class="stats">
             <div><dt>{unit(best.label, best.count)} in {words(city.wordCount)} words</dt><dd>{words(best.count)}</dd></div>
-            <div><dt>per 1,000 words</dt><dd>{best.rate.toFixed(1)}</dd></div>
-            <div><dt>the fifty-city average of {best.avg.toFixed(1)}</dt><dd>{(best.rate / best.avg).toFixed(1)}×</dd></div>
           </dl>
+          <p class="translate">
+            That translates to <strong>{best.rate.toFixed(1)}</strong> per 1,000 words,
+            <strong>{(best.rate / best.avg).toFixed(1)}×</strong> the fifty-city average of
+            {best.avg.toFixed(1)}.
+          </p>
         {/if}
         {#if thin}
           <p class="caveat">
@@ -114,7 +122,21 @@
           {@const y = M.top + i * ROW}
           {@const left = Math.min(x(0), x(m.v))}
           <g class:lead={m.p === lead}>
-            <text class="label" x={M.left - 12} y={y + 19} text-anchor="end">{name(m.p)}</text>
+            <text class="label" class:on={tipMove === m.p} x={M.left - 12} y={y + 19} text-anchor="end">{name(m.p)}</text>
+            <!-- A wide, invisible target over the name, for its definition card. -->
+            <rect
+              class="hit"
+              x="0" y={y} width={M.left - 4} height={ROW}
+              role="button"
+              tabindex="0"
+              aria-label="{name(m.p)}: {VOICE_BLURB[m.p]}"
+              onmouseenter={() => (tipMove = m.p)}
+              onmouseleave={() => { if (tipMove === m.p) tipMove = null; }}
+              onfocus={() => (tipMove = m.p)}
+              onblur={() => { if (tipMove === m.p) tipMove = null; }}
+              onclick={() => (tipMove = tipMove === m.p ? null : m.p)}
+              onkeydown={(e) => { if (e.key === 'Escape') tipMove = null; }}
+            />
             <rect class="bar" x={left} y={y + 7} width={Math.max(1.5, Math.abs(x(m.v) - x(0)))} height="16" rx="3" />
             <text
               class="value"
@@ -128,6 +150,13 @@
         <text class="tick" x={x(THRESHOLD) + 4} y={H - M.bottom + 16} text-anchor="start">0.5: a personality</text>
         <text class="axis" x={M.left} y={H - 6}>standard deviations from the fifty-city average</text>
       </svg>
+      {#if tipMove}
+        {@const i = moves.findIndex((m) => m.p === tipMove)}
+        <!-- The same card as the theme strips' sentence tips. -->
+        <span class="tip" style="top:{M.top + i * ROW}px">
+          <strong>{tipMove}</strong> {VOICE_BLURB[tipMove]}.
+        </span>
+      {/if}
     </div>
   </figure>
 </section>
@@ -137,7 +166,8 @@
 
   h2 { font-family: var(--display); font-size: var(--scene-h2); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; text-wrap: balance; }
   .persona { color: var(--ticket); transition: color 0.4s ease; }
-  .lede { margin-top: 8px; max-width: 62ch; color: var(--text-secondary); line-height: 1.5; }
+  /* One line wherever the measure allows; it wraps only on narrow screens. */
+  .lede { margin-top: 8px; color: var(--text-secondary); line-height: 1.5; }
   .lede strong { color: var(--text-primary); font-weight: 650; }
 
   /* Quotes on the left, the numbers that back them in a column on the right. */
@@ -170,6 +200,8 @@
   .stats dd { margin: 0; font-family: var(--display); font-size: 2.2rem; line-height: 1; font-variant-numeric: tabular-nums; }
   .stats dt { font-size: 0.8rem; line-height: 1.35; color: var(--text-muted); }
 
+  .translate { margin-top: -6px; font-size: 0.95rem; line-height: 1.5; color: var(--text-secondary); }
+  .translate strong { color: var(--text-primary); font-weight: 650; }
   .caveat { font-size: 0.86rem; line-height: 1.5; color: var(--text-secondary); }
 
   .profile {
@@ -180,7 +212,27 @@
     box-shadow: var(--card-shadow);
   }
   figcaption { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 14px; }
-  .plot { width: 100%; }
+  .plot { position: relative; width: 100%; }
+  .hit { fill: transparent; cursor: default; outline: none; }
+  .label.on { fill: var(--text-primary); text-decoration: underline; text-decoration-color: rgba(25, 30, 59, 0.35); text-underline-offset: 3px; }
+  /* Floated just above the name, from the chart's left edge. */
+  .tip {
+    position: absolute;
+    z-index: 5;
+    width: max-content;
+    max-width: min(300px, 80vw);
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(25, 30, 59, 0.16), 0 0 0 1px rgba(25, 30, 59, 0.08);
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: var(--text-secondary);
+    left: 0;
+    transform: translateY(calc(-100% + 4px));
+    pointer-events: none;
+  }
+  .tip strong { color: var(--text-primary); font-weight: 650; }
   svg { display: block; overflow: visible; }
   .zero { stroke: #8b90a3; stroke-width: 1; }
   .bar-line { stroke: #8b90a3; stroke-width: 1; stroke-dasharray: 3 3; }

@@ -78,9 +78,9 @@
 
     <div class="foot">
       <p class="line payoff" class:in={landed}>
-        But <strong>{echoes}</strong> of the other 49 reach for the same words.
+        But <strong>{echoes}</strong> of the other 49 cities reach for the same words.
       </p>
-      <p class="note-line">Bigger word = more of the fifty cities use it. The small number is how many.</p>
+      <p class="note-line">Bigger word = more of the fifty cities use it, with how many shown in the superscript.</p>
     </div>
   </div>
 </section>

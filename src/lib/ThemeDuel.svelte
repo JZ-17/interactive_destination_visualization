@@ -6,7 +6,8 @@
    */
   import { THEMES, VOICE_TICKET } from './data.js';
 
-  let { a, b } = $props();
+  /** compact: a narrow column beside the globe, with no card of its own. */
+  let { a, b, compact = false } = $props();
 
   let top = $derived(Math.max(1, ...THEMES.flatMap((t) => [a.themes[t], b.themes[t]])));
   let gap = $derived(
@@ -18,7 +19,7 @@
   let behind = $derived(ahead === a ? b : a);
 </script>
 
-<div class="duel">
+<div class="duel" class:compact>
   <p class="headline">
     The widest gap is <strong>{gap}</strong>: {ahead.city} at {ahead.themes[gap].toFixed(1)},
     {behind.city} at {behind.themes[gap].toFixed(1)}.
@@ -99,6 +100,17 @@
   .fill { display: block; height: 100%; border-radius: 0 4px 4px 0; transition: width 0.45s ease; }
   .left .fill { border-radius: 4px 0 0 4px; }
   .key { margin-top: 14px; font-size: 0.78rem; color: var(--text-secondary); text-align: center; }
+
+  /* Beside the globe: already on the globe's white card, so no second card,
+     and sized to a column a third as wide. */
+  .compact { width: 100%; padding-inline: 0; }
+  .compact .headline { max-width: none; font-size: clamp(1.15rem, 1.6vw, 1.4rem); }
+  .compact .board { margin-top: 16px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  .compact .names { font-size: 1.1rem; }
+  .compact li { grid-template-columns: 2.4em 1fr 88px 1fr 2.4em; gap: 6px; padding: 4px 0; }
+  .compact .theme { font-size: 0.8rem; }
+  .compact .track { height: 14px; }
+  .compact .key { text-align: left; }
 
   @media (prefers-reduced-motion: reduce) {
     .fill { transition: none; }

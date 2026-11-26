@@ -31,10 +31,13 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
   ONE WAY flies on and starts a fresh journey with the next city, its stamp
   and strip reading FROM the city just left. Do not reintroduce a second city at the gate: offering
   the comparison up front was found overwhelming. A stacked one-way /
-  round-trip pair of passes was tried at the gate and moved to the arrival. Add new views slowly; the globe is out for now.
-- `/board`, `/prototype-a`, `/prototype-b` and `/story` are earlier drafts, kept
-  in the menu bar for reference. Prototype B's dark skin predates the light-only
-  rule and stays with the draft.
+  round-trip pair of passes was tried at the gate and moved to the arrival. Add new views slowly.
+  The journey ends on Prototype B's globe ("Pick any two of the fifty",
+  `GlobeExplorer`), in the light skin, just before the data caveats; its two
+  seats open on the reader's own cities. The caveats link `city_master.csv`.
+- `/board`, `/prototype-a`, `/prototype-b` and `/story` are earlier drafts, still
+  served at their URLs but no longer linked: there is no menu bar. Prototype B's
+  dark skin predates the light-only rule and stays with the draft.
 
 ## Stack
 
@@ -85,6 +88,11 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
   personality. It is stationery, not an encoding: the personality is printed
   beside it, there is no legend, and the other 48 cards never use it. Every
   colour must keep white type at 4.5:1 or better.
+  The ten ticket colours FAIL as a categorical palette (Bargain/Understated
+  collapse under protanopia, Bargain/Good Citizen are near-identical even in
+  full colour), so wherever two cities' ticket colours meet, identity must
+  ride on something else too: position with names (theme duel), shape (the
+  dumbbell's dot vs ring), or a name flag (Rank the 50).
 - **In Prototype A each city carries its own hue** for its card wash and its
   value bar, with category moved to a translucent border round the card. Same
   device as the country tints: identity only, no legend, no meaning. Hues are

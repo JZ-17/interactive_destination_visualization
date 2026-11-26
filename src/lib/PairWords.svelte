@@ -20,7 +20,7 @@
         <li style="font-size:{sizeOf(w.cities)}px">{w.word}<span>{w.cities}</span></li>
       {/each}
     </ul>
-    <p class="key">Both cities write these. Bigger word = fewer of the fifty use it. The small number is how many do.</p>
+    <p class="key">Both cities write these. Bigger word = fewer of the fifty cities use it, with how many shown in the superscript.</p>
   {:else}
     <p class="none">{a.city} and {b.city} have no describing words in common.</p>
   {/if}

@@ -29,6 +29,12 @@
     /** The hero layout floats its own caption, so it turns this one off. */
     showCaption = true,
     /**
+     * The main page's skin: pale sea and the atlas's flat pink land, so the
+     * globe reads as the same map the journey opened on. The drafts keep the
+     * lit planet on deep space.
+     */
+    light = false,
+    /**
      * City names the globe should turn to show. One name faces that city; two
      * face the midpoint between them, so a selected pair and the arc joining
      * it are both on the near side.
@@ -281,6 +287,7 @@
     <svg
       viewBox="0 0 {size} {size}"
       class:dragging
+      class:light
       role="application"
       aria-label="Rotatable globe of 50 tourism-board cities. Click a city to select it for comparison."
       onpointerdown={down}
@@ -305,7 +312,7 @@
 
       {#if countries}
         {#each countries.features as f, i (f.id ?? i)}
-          <path class="country" d={path(f)} fill={countryFill(i)} stroke={countryStroke(i)} />
+          <path class="country" d={path(f)} fill={light ? null : countryFill(i)} stroke={light ? null : countryStroke(i)} />
         {/each}
       {/if}
 
@@ -474,6 +481,21 @@
     stroke-width: 3.5;
     pointer-events: none;
   }
+
+  /* --- the main page's skin ---------------------------------------------
+     The atlas's land on a pale sea. The rings keep their opposite-toned
+     halos, so white still reads on pale land and near-black on pale sea.
+     Labels flip to ink on a white halo. */
+  svg.light { --ocean-hi: #f4f8fd; --ocean-lo: #d3e0f0; }
+  svg.light .glow { stroke: #b9cde6; stroke-opacity: 0.5; stroke-width: 8; }
+  svg.light .glow-inner { stroke: #ffffff; stroke-opacity: 0.7; }
+  svg.light .rim { stroke: rgba(25, 30, 59, 0.12); }
+  svg.light .grat { stroke: #5d7aa3; stroke-opacity: 0.14; }
+  svg.light .country { fill: #e0c5c5; stroke: #f1e3e3; stroke-width: 0.6; }
+  svg.light .arc { stroke: var(--ticket, var(--text-primary)); stroke-width: 2.4; stroke-dasharray: 2 6; }
+  svg.light .dot.picked { filter: drop-shadow(0 0 1.6px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 5px rgba(25, 30, 59, 0.45)); }
+  svg.light .dot.gem.picked { filter: drop-shadow(0 0 1.6px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 5px rgba(25, 30, 59, 0.45)); }
+  svg.light .label, svg.light .arclabel { fill: var(--text-primary); stroke: rgba(255, 255, 255, 0.92); }
 
   figcaption { max-width: 60ch; text-align: center; }
   .count { display: block; color: var(--text-muted); margin-top: 3px; }

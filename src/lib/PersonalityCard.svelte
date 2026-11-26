@@ -9,7 +9,8 @@
    * button stays as the keyboard's way in and as the visible hint.
    */
   import Emblem from './Emblem.svelte';
-  import { PERSONALITIES, VOICE_BLURB, VOICE_SHORT, VOICE_TICKET, TICKET_DEFAULT } from './data.js';
+  import ArchetypeEmblem from './ArchetypeEmblem.svelte';
+  import { PERSONALITIES, VOICE_SHORT, VOICE_TICKET, TICKET_DEFAULT } from './data.js';
   import { PLANE } from './ticketArt.js';
 
   let { city, rotation = 0, tilt = 0, canFlip = true } = $props();
@@ -28,7 +29,32 @@
       .sort((x, y) => city.voice[y] - city.voice[x])
       .slice(0, 2)
   );
-  const rays = Array.from({ length: 28 }, (_, i) => (i * 360) / 28);
+  /**
+   * The front pairs the two labels as equals: what the city talks about (its
+   * archetype) and how it sells (its personality), with one plain sentence
+   * that says both. Each label alone confused readers; side by side, named
+   * "talks" and "sells", each explains the other.
+   */
+  const TALKS = {
+    'Food': 'food', 'History': 'history', 'Art & Culture': 'art and culture',
+    'Nature': 'nature', 'Beach & Water': 'beach and water', 'Nightlife': 'nightlife',
+    'Shopping': 'shopping', 'Architecture': 'architecture',
+    'Modern & Business': 'business and modern life', 'Family': 'family'
+  };
+  const SELLS = {
+    'The Braggart': 'sells with rankings and big numbers',
+    'The Name-Dropper': 'sells on awards and UNESCO status',
+    'The Closer': 'sells with urgency and commands',
+    'The Host': 'sells by talking straight to you',
+    'The Sensualist': 'sells through the senses',
+    'The Underdog': 'sells by heading off low expectations',
+    'The Bargain': 'sells on price and value',
+    'The Good Citizen': 'sells on sustainability',
+    'The Cliche Machine': 'sells in stock travel phrases',
+    'The Understated': 'leans on no one selling move'
+  };
+  let sentence = $derived(`Talks ${TALKS[city.dominantTheme] ?? city.dominantTheme.toLowerCase()}, ${SELLS[city.personality] ?? ''}.`);
+  const short = (n) => n.replace(/^The /, '');
 
   /** A click on the card itself, unless it landed on the back's site link. */
   function flipFromCard(e) {
@@ -50,19 +76,23 @@
             <h3>{city.city}</h3>
             <p class="sub">{city.country}</p>
           </header>
-          <div class="crest">
-            <svg class="rays" viewBox="0 0 100 100" aria-hidden="true">
-              {#each rays as a (a)}
-                <line x1="50" y1="6" x2="50" y2={a % 25.7 < 6 ? 15 : 11} transform="rotate({a} 50 50)" />
-              {/each}
-            </svg>
-            <div class="emblem"><Emblem name={city.personality} /></div>
+          <div class="duo">
+            <div class="half">
+              <div class="ring"><ArchetypeEmblem name={city.archetype} /></div>
+              <p class="name">{short(city.archetype)}</p>
+              <p class="role">talks</p>
+            </div>
+            <span class="times" aria-hidden="true">×</span>
+            <div class="half">
+              <div class="ring"><Emblem name={city.personality} /></div>
+              <p class="name">{short(city.personality)}</p>
+              <p class="role">sells</p>
+            </div>
           </div>
-          <p class="title">{city.personality}</p>
-          <p class="blurb">{VOICE_BLURB[city.personality]}</p>
+          <p class="sentence">{sentence}</p>
           <p class="foot">
             <span>{city.category === 'hidden' ? 'Hidden gem' : 'Big destination'}</span>
-            <span>{city.archetype}</span>
+            {#if canFlip}<span>Flip for the evidence</span>{/if}
           </p>
         </div>
       </div>
@@ -153,12 +183,15 @@
     letter-spacing: -0.01em;
   }
   .sub { margin-top: 0.5cqw; font-size: 3.7cqw; opacity: 0.9; }
-  .crest { position: relative; flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; }
-  .rays { position: absolute; height: 100%; max-width: 100%; aspect-ratio: 1; }
-  .rays line { stroke: #fff; stroke-width: 0.5; stroke-linecap: round; opacity: 0.75; }
-  .emblem { width: 34cqw; height: 34cqw; }
-  .title { font-family: var(--display); font-size: 8.4cqw; line-height: 1.05; }
-  .blurb { margin-top: 1cqw; min-height: 2.6em; font-size: 3.9cqw; line-height: 1.3; opacity: 0.95; }
+  /* Two emblems as equals, joined by ×: what it talks about, how it sells. */
+  .duo { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 3cqw; }
+  .half { display: flex; flex-direction: column; align-items: center; gap: 2cqw; width: 36cqw; }
+  .ring { width: 28cqw; height: 28cqw; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.7); display: grid; place-items: center; }
+  .ring :global(svg) { width: 62%; height: 62%; }
+  .name { font-family: var(--display); font-size: 5.6cqw; line-height: 1.1; }
+  .role { font-size: 3.2cqw; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
+  .times { margin-bottom: 11cqw; font-family: var(--display); font-size: 9cqw; opacity: 0.85; }
+  .sentence { font-size: 4.6cqw; line-height: 1.35; min-height: 2.7em; }
   .foot {
     display: flex;
     justify-content: space-between;

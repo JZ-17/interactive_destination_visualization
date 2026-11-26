@@ -27,7 +27,7 @@
   --land: #e8e2d6;
 
   --radius: 8px;
-  --nav-h: 44px;         /* the site menu; full-screen drafts subtract it */
+  --nav-h: 0px;          /* there is no site menu now; the drafts still subtract it */
   --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 

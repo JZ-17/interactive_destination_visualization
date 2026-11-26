@@ -19,6 +19,7 @@
    */
   import { onMount, tick, untrack } from 'svelte';
   import { afterNavigate } from '$app/navigation';
+  import { base } from '$app/paths';
   import {
     loadCities, loadCountries, wordIndex, commonWords, corpusWords, cityWords, mentionIndex,
     descriptionIndex, greatCircleKm, DESCRIBING_POOL, VOICE_TICKET, TICKET_DEFAULT, SCRAPED,
@@ -44,6 +45,7 @@
   import PairWords from '$lib/PairWords.svelte';
   import RankSection from '$lib/RankSection.svelte';
   import Stamp from '$lib/Stamp.svelte';
+  import GlobeExplorer from '$lib/GlobeExplorer.svelte';
 
   let cities = $state([]);
   let land = $state(null);        // country polygons, for the atlas map
@@ -115,8 +117,24 @@
     { id: 'twins', label: 'Who it sounds like' },
     { id: 'rank', label: 'Rank the 50' },
     { id: 'arrive', label: 'Arrival' },
-    ...(other ? PAIR_STOPS : [])
+    ...(other ? PAIR_STOPS : []),
+    { id: 'globe', label: 'All fifty on the globe' }
   ]);
+
+  // --- the globe at the end ----------------------------------------------
+  // Its two seats open on the reader's own cities. Picks made there are kept
+  // with the trip they were made on, so a new journey reopens on its cities.
+  let explore = $state({ dest: '', compare: '', slots: null });
+  let exploreSlots = $derived(
+    explore.dest === dest && explore.compare === compare && explore.slots
+      ? explore.slots
+      : [dest || null, compare || null]
+  );
+  const setExplore = (slots) => (explore = { dest, compare, slots });
+  /** The reader's own cities wear their ticket colours in the globe's deck and seats. */
+  let spots = $derived(
+    new Map([solo, other].filter(Boolean).map((c) => [c.city, VOICE_TICKET[c.personality]]))
+  );
 
   // --- the theme Rank the 50 opens on ------------------------------------
   // It opens on the destination's strongest theme. A pick is
@@ -306,7 +324,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
   <link
     rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;650;700&family=Manjari:wght@400;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Manjari:wght@100;400;700&display=swap"
   />
 </svelte:head>
 
@@ -368,7 +386,7 @@
           around the world to answer:
         </h2>
         <p class="question">
-          How do the ways cities describe themselves reveal how they wish to be perceived?
+          What does each city want to be known for?
         </p>
       </header>
 
@@ -380,7 +398,8 @@
         TAKE OFF
       </button>
 
-      <PinMap {cities} {land} selected={solo.city} />
+      <!-- The map takes whatever height the words and the button leave. -->
+      <div class="map-box"><PinMap {cities} {land} selected={solo.city} /></div>
 
       <!-- When, which every claim downstream rests on: a tourism board can
            rewrite its front page any week, so the corpus is a reading taken
@@ -395,7 +414,7 @@
     </div>
 
     <div id="stop-boards" class="scene">
-      <WordBoards city={solo} {ranked} {corpus} />
+      <WordBoards city={solo} {cities} {ranked} {corpus} />
     </div>
 
     <Interlude line="But what lies beyond these words?" route="loop" />
@@ -424,7 +443,7 @@
       <PersonalityScene city={solo} />
     </div>
 
-    <Interlude line="So who does {solo.city} really sound like?" route="climb" />
+    <Interlude line="What other places does {solo.city} sound like?" route="climb" />
 
     <div id="stop-twins" class="scene twin-scene">
       <div class="own-card">{#key solo.city}<PersonalityCard city={solo} />{/key}</div>
@@ -539,6 +558,19 @@
   {/if}
 
   {#if solo}
+    <Interlude line="See all fifty on the globe." route="loop" />
+
+    <div id="stop-globe" class="scene globe-scene">
+      <GlobeExplorer
+        {cities}
+        countries={land}
+        slots={exploreSlots}
+        {spots}
+        start="theme:{topTheme}"
+        onslots={setExplore}
+      />
+    </div>
+
     <footer class="sunset">
       <h2>What this data can and can’t tell you</h2>
       <ul>
@@ -547,6 +579,10 @@
         <li>“Big destination” and “hidden gem” are our own labels, and 10 of the 50 sit on the wrong side of the median for Wikipedia traffic. Chicago is tagged hidden on 3.6M views a year, so any gap between the two groups partly reflects how we labelled them.</li>
         <li>Each “sounds like” measure only ranks cities against each other. None of them is a percentage of similarity.</li>
       </ul>
+      <p class="data-link">
+        All of it is in one table, one row per city:
+        <a href="{base}/city_master.csv" download>download city_master.csv</a>.
+      </p>
     </footer>
 
     {#if ticketGone}
@@ -572,9 +608,17 @@
   :global(html:has(main.trip)),
   :global(body:has(main.trip)) { background: #f3f6fb; }
 
+  /* One scroll, one section. Every section's top is a snap point, so a flick
+     lands on the next one instead of stopping between two. A section taller
+     than the screen (the flight, the fingerprint, the globe) still scrolls
+     freely inside, and snaps again once its end is reached. */
+  :global(html:has(main.trip)) { scroll-snap-type: y mandatory; }
+  main.trip > :global(*) { scroll-snap-align: start; }
+
   main.trip {
     --display: 'Manjari', system-ui, sans-serif;
-    --font: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    /* One typeface for the whole page: headings and body alike. */
+    --font: 'Manjari', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --text-muted: #5d6378;
     /* One set of measures for every scene, read by the components through the
        cascade: the same width, the same heading size, and the same white card
@@ -631,11 +675,10 @@
     max-width: 640px;
   }
   .setup {
-    font-size: 0.74rem;
-    font-weight: 650;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-secondary);
     text-wrap: balance;
   }
   .question {
@@ -644,15 +687,6 @@
     line-height: 1.3;
     color: var(--text-secondary);
     text-wrap: balance;
-  }
-  .premise::after {
-    content: '';
-    width: 44px;
-    height: 2px;
-    margin-top: 8px;
-    border-radius: 2px;
-    background: var(--ticket);
-    transition: background 0.4s ease;
   }
   /* The scrape date qualifies the corpus rather than saying anything about a
      city, so it sits small and set back under the button. */
@@ -696,32 +730,52 @@
    * here there is nothing to ramp.) Change either neighbour and this moves
    * with it.
    */
+  /* One screen, exactly: the question, the fifty and the way on are taken in
+     at once. The bottom padding keeps the button and the footnote clear of
+     the trip strip, which floats over the foot of the screen. */
   .atlas {
+    /* The gate's last colour and the sky's first, so the three run as one. */
     background: #e8ebf7;
-    padding: clamp(44px, 6vw, 76px) 16px clamp(52px, 7vw, 88px);
+    height: 100svh;
+    min-height: 540px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(24px, 4.5vh, 48px) 16px 78px;
     text-align: center;
-    /* Everything in this frame that is not the map, plus room for the trip
-       strip: the map sizes itself against what is left of the screen. */
-    --atlas-reserve: 430px;
   }
   .atlas > :global(*) {
-    width: min(1180px, 100%);
+    width: min(1280px, 100%);
     margin-inline: auto;
   }
   /* Still an h2 — this is the section's heading and the document outline and
      screen readers both rely on that — but set as the same quiet lead-in the
      gate used to carry, because the three lines are one spoken sentence. */
   .atlas .premise { align-items: center; }
-  .atlas h2 { font-weight: 650; }
+  .atlas h2 { font-weight: 400; }
   /* The frame is meant to be taken in at once — the fifty, the question and
      the way on — so the map is sized to whatever height the rest of the
      section leaves rather than to the page width. The plate is 2:1, so the
      width it can afford is twice that leftover height; on a tall window the
      1180px box still wins and nothing shrinks. */
-  .atlas :global(.atlas-map) {
-    margin-top: clamp(18px, 3vw, 40px);
-    max-width: min(1180px, calc((100svh - var(--atlas-reserve)) * 2));
-    margin-inline: auto;
+  .map-box {
+    flex: 1 1 0;
+    min-height: 0;
+    margin-top: clamp(20px, 3.5vh, 40px);
+    container-type: size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* As wide as the box allows, or as wide as the box's height lets the
+     plate's own proportions (--aspect, set by the map) go, whichever runs
+     out first. */
+  .atlas :global(.atlas-map) { width: min(100cqw, calc(var(--aspect, 2) * 100cqh)); }
+  /* Portrait screens: the map is width-bound, so let the section grow. */
+  @media (max-aspect-ratio: 1 / 1) {
+    .atlas { height: auto; min-height: 100svh; justify-content: center; }
+    .map-box { flex: none; container-type: normal; }
+    .atlas :global(.atlas-map) { width: 100%; }
   }
   .atlas .source { margin-top: 14px; opacity: 0.8; }
   /* Raised a little and off the text's weight, so it reads as a marker
@@ -736,7 +790,7 @@
     display: inline-flex;
     align-items: center;
     gap: 11px;
-    margin: clamp(22px, 3.6vw, 40px) auto 0;
+    margin: clamp(18px, 3vh, 32px) auto 0;
     padding: 12px 26px;
     font-size: 0.95rem;
     letter-spacing: 0.06em;
@@ -779,6 +833,11 @@
     font-weight: 400;
     letter-spacing: -0.01em;
     line-height: 1.1;
+  }
+  /* The globe's scene is the one white band on the pale page, edge to edge,
+     faded in and out of the page colour rather than cut. */
+  .globe-scene {
+    background: linear-gradient(180deg, #f3f6fb 0, #fff 180px, #fff calc(100% - 180px), #f3f6fb 100%);
   }
   .pair-twins { width: min(var(--scene-w), 100%); margin: 88px auto 0; padding-inline: 16px; }
 
@@ -859,6 +918,9 @@
   }
   .sunset ul { margin: 12px 0 0; padding-left: 18px; }
   .sunset li { margin-bottom: 7px; font-size: 0.86rem; line-height: 1.5; color: var(--text-secondary); }
+  .data-link { margin-top: 18px; font-size: 0.92rem; line-height: 1.5; color: var(--text-secondary); }
+  .data-link a { color: var(--text-primary); font-weight: 650; text-underline-offset: 3px; }
+  .data-link a:hover { color: var(--text-primary); text-decoration-thickness: 2px; }
 
   @media (max-width: 760px) {
     .twin-scene { grid-template-columns: 1fr; justify-items: center; }

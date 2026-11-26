@@ -7,11 +7,15 @@
    * tourism sites, scattered far enough apart that "they all say the same
    * thing" is a finding rather than a sampling accident.
    *
-   * Pins are one colour, deliberately. Colour across this project encodes
-   * city category and nothing else, and nothing here encodes category — so
-   * the pins take the intro palette's brown, the same ink as the boarding
-   * pass, and carry identity only. Same reasoning as the country tints on
-   * the globe.
+   * Pins are one neutral grey, deliberately. Colour across this project
+   * encodes city category and nothing else, and nothing here encodes
+   * category, so the forty-nine carry identity only. The one exception is
+   * the reader's own destination, which wears their ticket colour as every
+   * other mark of their own city does.
+   *
+   * The destination's name tag shows without being asked, and carries the
+   * link to its tourism site, so the source of everything that follows is
+   * one click from the first map.
    *
    * Each pin is a real <button> in an HTML layer over the map rather than a
    * shape inside the SVG: it gets keyboard focus, a hover state and a card
@@ -37,6 +41,20 @@
   let shapes = $derived(land ? land.features.map((f) => path(f)).filter(Boolean) : []);
 
   /**
+   * The plate is cropped to the land, not the whole sphere. With Antarctica
+   * dropped, the sphere's box left a band of empty sea under South America
+   * and Australia that read as a gap between the map and whatever follows.
+   */
+  const PAD = 8;
+  let box = $derived.by(() => {
+    if (!land) return { x: 0, y: 0, w: W, h: H };
+    const [[x0, y0], [x1, y1]] = path.bounds(land);
+    const x = Math.max(0, x0 - PAD);
+    const y = Math.max(0, y0 - PAD);
+    return { x, y, w: Math.min(W, x1 + PAD) - x, h: Math.min(H, y1 + PAD) - y };
+  });
+
+  /**
    * Projected, then sorted north to south.
    *
    * Fifty pins on one world map means Europe is a pile — twenty of the fifty
@@ -54,8 +72,8 @@
           city: c.city,
           country: c.country,
           link: c.siteLink,
-          x: (x / W) * 100,
-          y: (y / H) * 100
+          x: ((x - box.x) / box.w) * 100,
+          y: ((y - box.y) / box.h) * 100
         };
       })
       .sort((a, b) => a.y - b.y)
@@ -92,7 +110,7 @@
 
   function aim(e) {
     if (held) return;                        // a card clicked open stays put
-    if (e.target.closest?.('.card')) return; // reading one, not picking another
+    if (e.target.closest?.('.card, .tag')) return; // reading one, not picking another
     const r = plate.getBoundingClientRect();
     const mx = e.clientX - r.left;
     const my = e.clientY - r.top;
@@ -138,6 +156,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <figure
   class="atlas-map"
+  style="--aspect: {box.w / box.h}"
   onmouseleave={() => (hovered = null)}
   onkeydown={(e) => {
     if (e.key === 'Escape') {
@@ -149,11 +168,11 @@
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div
     class="plate"
-    style="aspect-ratio: {W} / {H}"
+    style="aspect-ratio: {box.w} / {box.h}"
     bind:this={plate}
     onmousemove={aim}
   >
-    <svg class="land" viewBox="0 0 {W} {H}" role="img" aria-label="World map">
+    <svg class="land" viewBox="{box.x} {box.y} {box.w} {box.h}" role="img" aria-label="World map">
       {#each shapes as d, i (i)}
         <!-- A hairline stroke in the fill colour closes the antialiased gaps
              between neighbouring countries, so the land reads as one shape
@@ -197,6 +216,14 @@
             <span class="tag {sideOf(p)} {placeOf(p)}">
               <span class="tag-kicker">Your destination</span>
               <span class="tag-city">{p.city}</span>
+              {#if p.link}
+                <a href={p.link} target="_blank" rel="noopener noreferrer">
+                  {host(p.link)}
+                  <svg class="out" viewBox="0 0 12 12" aria-hidden="true">
+                    <path d="M4 2h6v6M10 2 2.6 9.4" />
+                  </svg>
+                </a>
+              {/if}
             </span>
           {/if}
 
@@ -286,7 +313,7 @@
     display: block;
     width: 100%;
     height: auto;
-    fill: var(--ink-pin, #5f3f2c);
+    fill: var(--ink-pin, #6b7084);
     /* The drop shadow from the design, as a CSS filter so it scales with the
        pin instead of being baked at one size. */
     filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.22));
@@ -319,31 +346,33 @@
    * land and 4.80:1 on ocean, and still reads as plainly stepped back
    * from the chosen pin's 7.70:1.
    */
+  /* Grey at 3.03:1 on the land and 4.13:1 on the sea, so every pin still
+     holds an edge; the destination steps forward in the reader's ticket
+     colour instead of by being darker. */
   .pins.picked .pin-at:not(.chosen) {
-    --ink-pin: #7d6355;
+    --ink-pin: #6b7084;
   }
   .pin-at.chosen {
-    --ink-pin: #4a2d1c;
+    --ink-pin: var(--ticket, #4a2d1c);
   }
   /* …and whichever one you point at comes straight back to full ink. Keyed
      off the open card rather than `:hover`, since hover here resolves by
      nearest centre and the pointer is often not over the art at all. */
-  .pins.picked .pin-at.open {
-    --ink-pin: #2f1b0f;
+  .pins.picked .pin-at.open:not(.chosen) {
+    --ink-pin: #191e3b;
   }
   .pin:hover,
   .pin.lit {
     transform: translate(-50%, -84.15%) scale(1.34);
   }
-  .pin.lit svg {
-    fill: #2f1b0f;
+  .pin-at:not(.chosen) .pin.lit svg {
+    fill: #191e3b;
   }
   .pin:focus-visible {
     outline: none;
   }
   .pin:focus-visible svg {
-    fill: #40281a;
-    filter: drop-shadow(0 0 0 2px #40281a) drop-shadow(0 0 4px rgba(0, 0, 0, 0.3));
+    filter: drop-shadow(0 0 0 2px #191e3b) drop-shadow(0 0 4px rgba(0, 0, 0, 0.3));
   }
 
   /*
@@ -365,7 +394,7 @@
     aspect-ratio: 1;
     transform: translate(-50%, -50%) translateY(calc(var(--pw) * -0.47));
     border-radius: 50%;
-    border: 2px solid rgba(74, 45, 28, 0.42);
+    border: 2px solid color-mix(in srgb, var(--ticket, #4a2d1c) 42%, transparent);
     /* Part-filled, not solid: it has to lift the pin off both the pink land
        and the pale ocean without becoming a white dot of its own, and the
        land's detail should still read through it. It also carries the mark
@@ -373,8 +402,8 @@
        swaps that tag for the city's card. */
     background: rgba(255, 255, 255, 0.5);
     box-shadow:
-      0 0 0 5px rgba(95, 63, 44, 0.07),
-      0 6px 18px rgba(95, 63, 44, 0.14);
+      0 0 0 5px rgba(25, 30, 59, 0.05),
+      0 6px 18px rgba(25, 30, 59, 0.12);
     pointer-events: none;
   }
 
@@ -394,8 +423,20 @@
     font-family: var(--display);
     text-align: center;
     white-space: nowrap;
-    pointer-events: none;
+    /* Live, for its link. */
+    pointer-events: auto;
   }
+  .tag a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+    font-size: 0.74rem;
+    color: var(--text-secondary, #4a5068);
+    text-decoration-color: rgba(25, 30, 59, 0.35);
+    text-underline-offset: 2px;
+  }
+  .tag a:hover { color: var(--text-primary, #191e3b); text-decoration-color: currentColor; }
   /* Says what the marker IS, so the halo needs no legend. */
   .tag-kicker {
     display: block;
@@ -410,7 +451,7 @@
     margin-top: 1px;
     font-size: 0.86rem;
     font-weight: 700;
-    color: #4a2d1c;
+    color: var(--ticket, #4a2d1c);
   }
   .tag.above { bottom: calc(var(--pw) * 1.3); }
   .tag.below { top: calc(var(--pw) * 0.42); }
@@ -463,8 +504,8 @@
     gap: 4px;
     margin-top: 5px;
     font-size: 0.76rem;
-    color: #5f3f2c;
-    text-decoration-color: rgba(95, 63, 44, 0.4);
+    color: var(--text-secondary, #4a5068);
+    text-decoration-color: rgba(25, 30, 59, 0.35);
     text-underline-offset: 2px;
   }
   .card a:hover {

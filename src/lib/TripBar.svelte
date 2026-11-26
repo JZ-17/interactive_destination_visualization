@@ -75,6 +75,11 @@
     transition: background-color 0.4s ease;
   }
   .leg { display: inline-flex; align-items: center; gap: 7px; }
+  /* Manjari leaves a deep slot under its letters, so a line box centred in
+     the strip carries its capitals about 0.15em high. These nudges put every
+     word's cap band, the jet and the dots on the strip's one centre line. */
+  .word, .home { position: relative; top: 0.15em; }
+  .bar :global(.holder .name) { position: relative; top: -0.05em; }
   .word { font-size: 0.8rem; opacity: 0.9; }
   .home { font-weight: 700; }
   .jet { width: 20px; flex: none; fill: #fff; }

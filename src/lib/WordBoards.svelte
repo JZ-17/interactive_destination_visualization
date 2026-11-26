@@ -10,7 +10,17 @@
    * on the other one, it gets a row of its own at that board's foot with its
    * true rank, and clicking that row scrolls the board to it.
    */
-  let { city, ranked = [], corpus = [] } = $props();
+  let { city, cities = [], ranked = [], corpus = [] } = $props();
+
+  /** Where its description's length sits among the fifty, 1 = longest. */
+  let lengthRank = $derived(1 + cities.filter((c) => c.wordCount > city.wordCount).length);
+  const ord = (n) => {
+    const teen = n % 100 >= 11 && n % 100 <= 13;
+    return n + (teen ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th');
+  };
+  let lengthPhrase = $derived(
+    lengthRank === 1 ? 'the longest' : lengthRank >= cities.length ? 'the shortest' : `the ${ord(lengthRank)} longest`
+  );
 
   let lit = $state(null);
   /** Each board's scrolling list, to tell whether a row is in view. */
@@ -24,8 +34,8 @@
   let wcol = $derived(`${Math.max(9, ...corpus.map((w) => w.word.length)) + 1}ch`);
 
   let boards = $derived([
-    { id: 'city', title: city.city, unit: `times ${city.city} writes it`, rows: ranked, value: (w) => w.own, max: cityMax },
-    { id: 'all', title: 'All fifty', unit: 'times all fifty write it', rows: corpus, value: (w) => w.mentions, max: corpusMax }
+    { id: 'city', title: city.city, unit: '# times', rows: ranked, value: (w) => w.own, max: cityMax },
+    { id: 'all', title: 'All fifty', unit: '# times', rows: corpus, value: (w) => w.mentions, max: corpusMax }
   ]);
 
   /** The lit word's row on this board, if it is scrolled out of view. */
@@ -53,11 +63,7 @@
 <div class="wrap">
   <header class="scene-head">
     <h2>The words {city.city} writes most</h2>
-    <p class="lede">
-      Beside the words all fifty write most. These are raw counts, so longer sites add
-      more: {city.city}’s runs {city.wordCount.toLocaleString('en-US')} words. Faded words
-      on the right are ones {city.city} doesn’t use.
-    </p>
+    <p class="lede">Compared to the words all fifty cities write most.</p>
   </header>
 
   <div class="boards" onmouseleave={() => (lit = null)} role="presentation">
@@ -98,13 +104,18 @@
             </button>
           {:else if lit && !b.rows.some((w) => w.word === lit)}
             <span class="pin-hint">{city.city} never writes “{lit}”</span>
-          {:else}
-            <span class="pin-hint">Point at a word to find it on both boards. Scroll for all {b.rows.length}.</span>
           {/if}
         </div>
       </article>
     {/each}
   </div>
+
+  <p class="foot">
+    Hover over a word to find it on both boards. Faded words on the right are ones
+    {city.city} doesn’t use. Keep in mind: these are raw counts, so longer sites add more
+    words. {city.city}’s runs {city.wordCount.toLocaleString('en-US')} words, which is
+    {lengthPhrase} description of the fifty.
+  </p>
 
 </div>
 
@@ -165,11 +176,14 @@
   .bar span { display: block; height: 100%; border-radius: 4px; background: #b8c1d4; }
   .mine .bar span, .row.lit .bar span { background: var(--ticket); }
   .c { text-align: right; }
-  .row.theirs:not(.lit) .w, .row.theirs:not(.lit) .c { color: #a3a9ba; }
+  /* Faded by lightness, not hue, so it reads the same to every eye; dark
+     enough (3.4:1 on white) to stay legible. */
+  .row.theirs:not(.lit) .w, .row.theirs:not(.lit) .c { color: #858a9c; }
   .row.theirs:not(.lit) .bar span { background: #d3d9e5; }
 
   .pin { min-height: 32px; margin-top: 10px; }
   .pin-hint { display: block; padding: 3px 8px; font-size: 0.76rem; color: var(--text-muted); }
+  .foot { margin-top: 24px; font-size: 0.82rem; line-height: 1.5; color: var(--text-secondary); }
 
   @media (max-width: 520px) {
     .row { grid-template-columns: 1.8em minmax(0, 10ch) minmax(0, 1fr) 2.2em; gap: 7px; }
