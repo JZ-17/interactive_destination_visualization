@@ -1,23 +1,13 @@
 <script>
   /**
-   * Christine's sketch 15: a hub-and-spoke graph of shared vocabulary.
-   *
-   * The fifty cities sit on a ring. Inside it float the words the most cities
-   * share, sized by how many use them. Clicking a word draws a line to every
-   * city that wrote it, which is the whole point of the view: you can see at a
-   * glance that "cultural" reaches thirty of the fifty, and that the boards
-   * calling themselves "unique" are, in fact, twenty-six of them.
-   *
-   * Layout is deterministic rather than a force simulation: a word sits at the
-   * circular mean of the cities that use it, so it drifts toward its own
-   * cluster, and its distance from the centre falls as more cities share it.
-   * The same input always draws the same picture, which matters for a figure
-   * that goes in a report.
+   * A hub-and-spoke graph of shared vocabulary: cities on a ring, the most
+   * shared words inside, and clicking a word draws a spoke to each city using it.
+   * Layout is deterministic, not a force simulation, so the same data always
+   * draws the same picture.
    */
   import { WORD_POOLS, wordIndex } from './data.js';
   import { cubicOut } from 'svelte/easing';
 
-  /** Grow a node out of the centre of the graph as it appears. */
   function spawn(node, { delay = 0, duration = 320 } = {}) {
     return {
       delay,
@@ -33,7 +23,6 @@
     selectedWord = null,
     hoveredCity = null,
     picks = [],
-    /** How many word hubs to draw. */
     topN = 16,
     onselectword = () => {},
     onhovercity = () => {},
@@ -48,7 +37,7 @@
 
   let pool = $derived(WORD_POOLS.find((p) => p.id === poolId) ?? WORD_POOLS[0]);
 
-  // Cities on the ring, alphabetical so the arrangement is stable and findable.
+  // Alphabetical, so the ring is stable and a city is easy to find.
   let ring = $derived.by(() => {
     const sorted = [...cities].sort((a, b) => a.city.localeCompare(b.city));
     return sorted.map((c, i) => {
@@ -88,11 +77,9 @@
       const angle = Math.atan2(sy, sx);
       const share = d.used.length / max;
       const r = Math.max(6, Math.sqrt(d.used.length) * 7.5);
-      // The more cities share it, the closer to the middle it sits.
       let dist = RING * (0.68 - 0.42 * share);
 
-      // Nudge outward until it clears the hubs already placed. Deterministic,
-      // so the same data always lays out the same way.
+      // Nudge outward until it clears the hubs already placed.
       for (let guard = 0; guard < 60; guard++) {
         const x = CX + Math.cos(angle) * dist;
         const y = CY + Math.sin(angle) * dist;
@@ -118,12 +105,7 @@
 
   let byName = $derived(new Map(cities.map((c) => [c.city, c])));
 
-  /**
-   * When a word is chosen, only its cities are drawn — and they are spaced
-   * evenly around the whole ring rather than left in their fifty-city slots.
-   * With all fifty on screen the names collided badly; a subset given the
-   * full circumference never does.
-   */
+  // A chosen word's cities are respaced around the whole ring, so their names never collide.
   let spokeCities = $derived.by(() => {
     if (!active) return [];
     const used = active.used
@@ -165,8 +147,6 @@
     <circle cx={CX} cy={CY} r={RING} class="ring" class:live={!!active} />
 
     {#if active}
-      <!-- Only this word's cities, spaced evenly around the whole ring, each
-           one growing out of the middle as it arrives. -->
       {#each spokeCities as n, i (n.city.city)}
         <g in:spawn={{ delay: i * 14 }}>
           <line class="spoke" x1={CX} y1={CY} x2={n.x} y2={n.y} />
@@ -189,8 +169,7 @@
           onfocus={() => onhovercity(n.city.city)}
           onblur={() => onhovercity(null)}
         >
-          <!-- A 6px dot is too small to hit; this invisible disc gives the
-               city a real target without changing how it looks. -->
+          <!-- An invisible hit target; the 6px dot is too small to click. -->
           <circle class="hit" cx={n.x} cy={n.y} r="14" />
           <circle
             cx={n.x} cy={n.y}
@@ -212,7 +191,6 @@
       {/each}
     {/if}
 
-    <!-- word hubs -->
     {#each active ? [active] : hubs as h (h.word)}
       {@const on = selectedWord === h.word}
       {@const hx = on ? CX : h.x}
@@ -286,13 +264,11 @@
   .cityname {
     font-size: 9.5px;
     fill: var(--text-muted);
-    /* The name is a natural thing to aim at, so let it take the click too. */
     pointer-events: auto;
   }
   .cityname.lit { fill: var(--text-primary); font-weight: 650; }
   .citynode:hover .cityname { fill: var(--text-primary); }
-  /* The default focus box draws a rectangle around a round node; ring the
-     node itself instead. */
+  /* Ring the dot on focus instead of the default rectangle. */
   .citynode:focus { outline: none; }
   .citynode:focus-visible .citydot { stroke: var(--text-primary); stroke-width: 2.5; }
 

@@ -1,17 +1,14 @@
 #!/usr/bin/env python3
 """Story analysis for the city-marketing piece.
 
-Produces the numbers behind a five-act narrative:
-
   Act 1  the shared sales language every city uses
-  Act 2  the cliches -- how many different cities use the same word
-  Act 3  thematic personalities (the Historian, the Foodie, ...)
-  Act 4  each city's linguistic fingerprint once shared language is removed,
-         and which other city it most sounds like
+  Act 2  the cliches: how many cities use the same word
+  Act 3  thematic archetypes (the Historian, the Gourmand, ...)
+  Act 4  each city's descriptive fingerprint and which city it sounds most like
   Act 5  whether hidden cities sound more distinctive than famous ones
 
-Writes city_story_data.csv with per-city themes, fingerprints and similarity.
-TF-IDF and cosine similarity are implemented directly; no sklearn needed.
+Writes city_master.csv, pair_ranks.csv and city_story_data.csv. TF-IDF and
+cosine similarity are implemented directly, without sklearn.
 """
 
 from __future__ import annotations
@@ -24,16 +21,13 @@ import os
 import re
 import sys
 
-# vocab.py lives with the word extractor, one stage upstream in the pipeline.
-# The folder name is not a valid identifier, so it is added to the path rather
-# than imported as a package.
+# Upstream stage folders are not valid package names, so they go on the path.
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "..", "2-word-extraction"))
 import vocab
 
-# The city/country gazetteer lives with the scraper, two stages upstream. It is
-# used to tell a rival city ("outnumbering Amsterdam") from a neighbourhood
-# ("markets like the Naschmarkt"), which spaCy tags identically as GPE.
+# The gazetteer tells a rival city ("outnumbering Amsterdam") from a
+# neighbourhood ("the Naschmarkt"), which spaCy tags alike as GPE.
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "..", "1-scraping-and-ranking"))
 from countries import COUNTRY_OF
@@ -57,15 +51,9 @@ CLICHES = {
     "bustling": [r"bustling", r"lively"],
 }
 
-# Thematic lexicons. A city's personality is whichever theme it over-indexes on
-# relative to the corpus, not simply whichever it mentions most -- food words are
-# common everywhere, so raw counts would make every city a Foodie.
-# Every theme pattern starts at a word boundary. Without it a pattern matched
-# from the middle of a word: "eat" in great/features/theatre, "art" in heart,
-# "port" in airport, "shop" in bishop, "mall" in small -- 172 of 512 Food
-# matches were of that kind. A pattern is still a stem ("histor" finds history
-# and historic); five carry an exclusion for a word the stem would otherwise
-# catch: operations, trailer, techniques, designated, Canaletto.
+# Thematic lexicons. Every pattern starts at a word boundary, or "eat" would
+# match great and theatre and "art" heart. Patterns are stems ("histor"); five
+# carry a lookahead for a word the stem would wrongly catch.
 THEMES = {
     "Food": [r"\brestaurant", r"\bcuisine", r"\bfood", r"\bdish", r"\bchef", r"\bmarket",
              r"\bstreet food", r"\bculinary", r"\bgastronom", r"\bdining", r"\beat",
@@ -130,13 +118,11 @@ REGION = {
 }
 
 
-# A theme must be mentioned at least this often (per 1,000 words) before it can
-# define a city's personality. Rescaled from the old character-based floor of
-# 1.5 by the corpus median of ~6.2 characters per word.
+# A theme must reach this rate (per 1,000 words) before it can define a city's
+# archetype.
 THEME_FLOOR = 9.0
-# And the winning theme must reach this many times the corpus average, the
-# same bar a personality must clear (VOICE_FLOOR). A city whose strongest
-# theme falls short is The All-Rounder: it spreads its attention evenly.
+# The winner must also reach this many times the corpus average, the same bar
+# as VOICE_FLOOR; otherwise the city is The All-Rounder.
 ARCHETYPE_FLOOR = 1.5
 ALL_ROUNDER = "The All-Rounder"
 
@@ -157,22 +143,16 @@ COMPARISON_CUE = re.compile(
     r"comparable to|on par with|second only to|surpass\w*|unlike|combined)\b",
     re.IGNORECASE)
 
-# Borrowing another place's identity outright: "the Silicon Valley of the East".
-# Capture generously, then trim: nicknames contain commas and abbreviations
-# ("the learned, the fat and the red", "The Pearl of L.A.'s South Bay"), so
-# stopping at the first punctuation mark cuts them in half.
+# Borrowed identity: "the Silicon Valley of the East". Capture generously, then
+# trim, since nicknames contain commas and abbreviations ("L.A.'s South Bay").
 NICKNAME_CUE = re.compile(
     r"(?:known as|nicknamed|dubbed|called)\s+[\"\u201c\']?the\s+.{3,70}",
     re.IGNORECASE)
 
 
 def trim_nickname(text: str) -> str:
-    """Cut a captured nickname at its natural end.
-
-    Nicknames run on into the rest of the sentence, so the capture has to be
-    trimmed rather than bounded. A comma ends it -- unless the next fragment
-    also starts with "the", which means a list of nicknames ("the learned, the
-    fat and the red"). Apostrophes are never a boundary: "L.A.'s South Bay".
+    """Cut a captured nickname at its natural end. A comma ends it unless the
+    next fragment starts with "the" (a list of nicknames); apostrophes never do.
     """
     # Drop the opening quote first, or splitting on the closing one truncates
     # at the opening: 'known as "The Pearl of L.A.'s South Bay"'.
@@ -234,14 +214,12 @@ def find_comparisons(doc, city: str, country: str, gazetteer: set[str]) -> list[
     return out
 
 
-# Rhetorical personality: not what a city talks about (that is Archetype, driven
-# by themes) but how it talks. Each personality is defined by the tagged
-# vocabulary rates that characterise it, and a city is assigned the one it
-# over-indexes on most relative to the corpus.
+# Rhetorical personality: how a city talks, not what about (that is Archetype).
+# Each is defined by the tagged vocabulary rates that characterise it.
 VOICE = {
     "The Braggart":     ["Rank words per 1k words", "Numeric scale per 1k words"],
-    # UNESCO and Surprise are folded into these two parents in vocab.py, so the
-    # parent alone counts each mention once; adding the child counted it twice.
+    # UNESCO and Surprise are already folded into these parents in vocab.py;
+    # adding them again would count the same words twice.
     "The Name-Dropper": ["Authority borrowing per 1k words"],
     "The Closer":       ["Urgency per 1k words", "Imperatives per 1k words"],
     "The Host":         ["Second person per 1k words"],
@@ -252,14 +230,11 @@ VOICE = {
     "The Cliche Machine": ["Cliches per 1k words"],
 }
 
-# A move counts as a city's personality only if it uses that move's vocabulary
-# at least this many times as often as the average city does. Below it, the
-# city is not really leaning on anything and is called understated instead.
+# A move is a city's personality only at this many times the average city's
+# rate; below it the city is The Understated.
 VOICE_FLOOR = 1.5
-# And the move must come up at least this often (per 1,000 words), so a stray
-# word cannot decide a city's personality. The counterpart of THEME_FLOOR, in
-# the same unit, set lower because selling words are much rarer than theme
-# words (price words average ~1 per 1k, theme words ~10).
+# And at least this rate per 1,000 words, so a stray word cannot decide it.
+# Lower than THEME_FLOOR because selling words are far rarer than theme words.
 VOICE_RATE_FLOOR = 3.0
 
 # Signature word: the most repeated noun or adjective among words this many or
@@ -281,17 +256,10 @@ SIGNATURE_STOP = {
 def assign_voices(rows: list[dict], extra: dict[str, dict[str, float]]) -> dict[str, tuple]:
     """Label each city by the rhetorical move it over-uses most.
 
-    The label is the move with the highest ratio to the corpus: the city's rate
-    on the move's columns over the average city's (summed when a move has two
-    columns), so "3x" means three times as often as the average site. The move
-    must reach VOICE_FLOOR times the average to count. This is the same rule
-    as the archetype -- the longest bar against the average -- and it is what
-    the site draws.
-
-    The z-scores are still computed and returned: the personality twin measures
-    distance on the z-scored profile, so categories with very different base
-    rates (second person ~13 per 1k words, sustainability ~0.5) weigh the same.
-    A personality made of two columns takes their mean z.
+    The label is the move with the highest ratio of the city's rate to the
+    average city's (columns summed), as for the archetype. Z-scores are also
+    returned for the personality twin, so moves with very different base rates
+    weigh the same; a two-column move takes their mean z.
     """
     def value(r, col):
         if col in r:
@@ -343,13 +311,8 @@ def compile_map(mapping: dict[str, list[str]]) -> dict[str, re.Pattern]:
 def tokenize(text: str, nlp, drop_names: bool = False,
              skip: set[str] | None = None,
              pos: tuple[str, ...] | None = None) -> list[str]:
-    """Content lemmas only: the words a city actually chose.
-
-    With drop_names, proper nouns are excluded. Without that, a TF-IDF
-    fingerprint is just the city's own name and its landmarks -- true but
-    trivially so. Dropping them leaves the descriptive language, which is what
-    "sounds like another city" should actually mean.
-    """
+    """Content lemmas only. drop_names excludes proper nouns, which would
+    otherwise make a fingerprint just the city's name and landmarks."""
     skip = skip or set()
     allowed = pos or (("NOUN", "VERB", "ADJ") if drop_names else ("NOUN", "PROPN", "VERB", "ADJ"))
     return [t.lemma_.lower() for t in doc_of(text, nlp)
@@ -411,9 +374,8 @@ def main() -> int:
     # Descriptive-only vectors: no proper nouns at all.
     desc_tokens = {r["City"]: tokenize(r["Description"], nlp, drop_names=True,
                                        skip=own_names(r)) for r in rows}
-    # The signature word is chosen from nouns and adjectives only: a verb wins
-    # on sentence shape rather than subject ("Let the vibrant spirit...", "Let
-    # Istanbul surround..." made Istanbul's word "let").
+    # Signature words come from nouns and adjectives only: a verb wins on
+    # sentence shape rather than subject ("Let the vibrant spirit...").
     sig_tokens = {r["City"]: tokenize(r["Description"], nlp, drop_names=True,
                                       skip=own_names(r), pos=("NOUN", "ADJ")) for r in rows}
     sig_df = collections.Counter(w for ws in sig_tokens.values() for w in set(ws))
@@ -454,18 +416,12 @@ def main() -> int:
     corpus_mean = {t: sum(theme_rate[c][t] for c in theme_rate) / n for t in THEMES}
     personality = {}
     for city, scores in theme_rate.items():
-        # Over-index against the corpus average, so the theme that makes a city
-        # unusual wins rather than the theme everyone writes about -- but only
-        # among themes the city actually discusses. Pure lift labelled Athens a
-        # Night Owl on 0.6 nightlife mentions per 1k while its history rate was
-        # 5.0, because the corpus baseline for nightlife is tiny.
+        # Ratio to the corpus average, so the theme that makes a city unusual
+        # wins. THEME_FLOOR stops a rare theme winning on a few mentions.
         rel = {t: (scores[t] / corpus_mean[t] if corpus_mean[t] else 0) for t in scores}
         eligible = [t for t in scores if scores[t] >= THEME_FLOOR]
-        # The strongest theme: furthest above its corpus average among themes
-        # the city discusses enough, or across all ten when none does. It
-        # names the archetype only if it reaches ARCHETYPE_FLOOR times the
-        # average; otherwise the city is an all-rounder, and Dominant theme
-        # still records the theme it leans on most.
+        # Below ARCHETYPE_FLOOR the city is The All-Rounder; Dominant theme
+        # still names the theme it leans on most.
         best = max(eligible or list(scores), key=lambda t: rel[t])
         label = ARCHETYPES[best] if eligible and rel[best] >= ARCHETYPE_FLOOR else ALL_ROUNDER
         personality[city] = (best, label, rel[best], scores[best])
@@ -527,13 +483,8 @@ def main() -> int:
         nearest[c] = best
 
     def shared_terms(a: str, b: str, k: int = 10) -> list[str]:
-        """Words doing the most work in a pairing.
-
-        Ranked by the product of the two cities' TF-IDF weights, so a word only
-        scores when both use it more than the corpus does. This is what makes a
-        twin legible: Paris and Bucharest pair on "palace, residence, grandeur",
-        not on the fact that both are cities.
-        """
+        """Words doing the most work in a pairing, ranked by the product of the
+        two TF-IDF weights, so a word scores only when both cities lean on it."""
         if not b:
             return []
         common = set(desc_tfidf[a]) & set(desc_tfidf[b])
@@ -563,7 +514,7 @@ def main() -> int:
     print(f"   most generic    : " +
           ", ".join(f"{c} ({cat[c][:3]})" for c in ranked[-8:]))
 
-    # ---------------- Act 5 (reworked): surprising twins ----------------
+    # ---------------- Act 5: surprising twins ----------------
     region = {r["City"]: REGION.get(r["Country"].strip(), "Other") for r in rows}
     country = {r["City"]: r["Country"].strip() for r in rows}
 
@@ -580,7 +531,6 @@ def main() -> int:
     for sim, a, b in sorted(same_region)[:6]:
         print(f"   {sim:.3f}  {a} <-> {b}  (both {country[a]})")
 
-    # words that drive each surprising pair, for annotation in the viz
     def shared_drivers(a, b, k=6):
         return shared_terms(a, b, k)
     print("\n   drivers for the top 5 surprising pairs:")
@@ -602,12 +552,10 @@ def main() -> int:
         chars = max(len(r["Description"]), 1)
         used = [lab for lab, p in cliche_re.items() if p.search(r["Description"])]
         rare = sum(1 for w in set(dtoks) if desc_df.get(w, 0) == 1)
-        # signature word: the noun or adjective the city repeats most, among
-        # words that 3 or fewer other sites use (SIGNATURE_MAX_OTHERS). A tie
-        # goes to the word fewer other sites use, then to the one the
-        # description uses first. Praise words (SIGNATURE_STOP) never count. If
-        # no repeated word is that rare, the repeated word the fewest other
-        # sites use stands in. A word must appear at least twice.
+        # Signature word: the most repeated (2+) noun or adjective among words on
+        # SIGNATURE_MAX_OTHERS or fewer other sites, praise excluded. Ties go to
+        # fewer sites, then first in the text. Failing that, the repeated word
+        # on the fewest other sites.
         counts = collections.Counter(sig_tokens[c])
         repeated = [(w, k, sig_df[w] - 1) for w, k in counts.items()
                     if k >= 2 and w not in SIGNATURE_STOP]
@@ -622,8 +570,7 @@ def main() -> int:
         theme_vals = [theme_rate[c][t] for t in THEMES]
         total_theme = sum(theme_vals) or 1
         focus = sum((v / total_theme) ** 2 for v in theme_vals)  # 1 = single-theme
-        # Word count comes from the extraction stage; fall back to a split when
-        # story.py is run on a CSV that predates that column.
+        # Word count comes from the extraction stage; split as a fallback.
         wordcount = int(r.get("Word count") or 0) or max(len(r["Description"].split()), 1)
         metrics[c] = {
             "comparison_per_1kw": 1000 * len([v for v in comparisons[c]
@@ -643,13 +590,11 @@ def main() -> int:
                                   for c in metrics})
 
     # ---- alternative twin definitions -------------------------------------
-    # The TF-IDF cosine above asks "which cities use the same words". These ask
-    # three different questions, and disagree with it often enough to be worth
-    # having side by side.
+    # Three questions besides the cosine's "same words"; they disagree often
+    # enough to be worth showing side by side.
 
     # 1. Vocabulary overlap: Jaccard on each city's 50 most distinctive words.
-    #    Unweighted, so it is blunter than cosine but the shared set IS the
-    #    explanation -- no weighting to justify in a caption.
+    #    Blunter than cosine, but the shared set is the whole explanation.
     top50 = {c: {w for w, _ in sorted(desc_tfidf[c].items(), key=lambda kv: -kv[1])[:50]}
              for c in cities}
 
@@ -659,8 +604,7 @@ def main() -> int:
 
     # 2. Theme profile: which cities sell the same THINGS, ignoring wording.
     # 3. Personality profile: which cities TALK the same way, ignoring subject.
-    #    Both are z-scored per dimension first, or Food (mean ~20 per 1k words)
-    #    would drown out Family (mean ~0.9) purely on scale.
+    #    Both are z-scored per dimension, or Food would drown out Family on scale.
     def zprofile(vectors: dict[str, dict[str, float]]) -> dict[str, dict[str, float]]:
         dims = sorted({d for v in vectors.values() for d in v})
         stats = {}
@@ -803,11 +747,8 @@ def main() -> int:
         for t in THEMES:
             story_columns[c][f"{t} count"] = len(theme_words[c][t])
 
-    # One big CSV: everything the word extractor produced, plus everything here.
-    # Description goes last so the wide analysis columns stay readable.
-    # Explicit column order, grouped by KIND of column rather than by item:
-    # every extraction first, then every most-common, then every count, then
-    # every rate. Within each kind the items stay in a fixed order.
+    # Master column order, grouped by kind: every extraction, then most-common,
+    # count and rate, with items in a fixed order within each.
     word_types = ["Adjective", "Superlative", "Noun modifier", "High sentiment noun"]
     extraction_cols = ["Adjectives", "Adjective phrases",
                        "Superlatives", "Superlative phrases",
@@ -863,8 +804,6 @@ def main() -> int:
     master_fields = [c for c in order if c in available]
     master_fields += [c for c in available if c not in master_fields]
 
-    # One big CSV: every extraction column plus every story column, in the
-    # order defined above.
     with open(args.master, "w", newline="", encoding="utf-8") as fh:
         mw = csv.DictWriter(fh, fieldnames=master_fields)
         mw.writeheader()
@@ -874,10 +813,8 @@ def main() -> int:
             mw.writerow({f: merged.get(f, "") for f in master_fields})
     print(f"wrote {args.master}: {len(rows)} rows x {len(master_fields)} columns")
 
-    # Every ordered pair's rank on the four twin measures: where Other falls
-    # among City's 49 matches, 1 = closest. The twin columns above are each
-    # city's rank-1 row of this; the site uses the rest to say how close any
-    # two picked cities are. Ties share the better rank.
+    # Every ordered pair's rank on the four twin measures, 1 = closest of 49.
+    # Rank 1 reproduces the twin columns. Ties share the better rank.
     def ranks(c: str, score, closer_is_higher: bool) -> dict[str, int]:
         vals = {o: score(c, o) for o in cities if o != c}
         ordered = sorted(vals.values(), reverse=closer_is_higher)

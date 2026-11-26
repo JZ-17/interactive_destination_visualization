@@ -1,11 +1,8 @@
 <script>
   /**
-   * What is left of a city once the words everyone shares go out.
-   *
-   * Every word the site writes, in a fixed scatter. The slider only lights and
-   * dims them, so a word never moves while you watch it. This one view dims
-   * where the rest of the site filters because watching the common words go out
-   * is the point, and nothing downstream reads from it.
+   * Every word a city's site writes, in a fixed scatter. The slider dims rather
+   * than filters, so a word never moves while you watch it; nothing downstream
+   * reads from this view.
    */
   import Stamp from './Stamp.svelte';
   import { cloudField, litWords, IATA } from './data.js';
@@ -22,7 +19,7 @@
   let lit = $derived(litWords(field, { maxOthers }));
   let top = $derived(Math.max(1, ...field.map((w) => w.count)));
   let score = $derived(cloudIndex.scores.get(city.city));
-  /** Where its share of words-only-it-writes ranks among the fifty, 1 = highest. */
+  /** Rank of its unique-word share among the fifty, 1 = highest. */
   let shareRank = $derived(1 + [...cloudIndex.scores.values()].filter((s) => s.share > score.share).length);
   // A big site's cloud shrinks, but the floor stays readable.
   let zoom = $derived(Math.min(1, Math.max(0.55, Math.sqrt(170 / Math.max(1, field.length)))));
@@ -42,8 +39,6 @@
 </script>
 
 <div class="cloud-scene">
-  <!-- What the cloud is and what the slider does, said once, before either:
-       the same heading-and-line opening as every other scene. -->
   <header class="scene-head">
     <h2>Explore {city.city}’s word fingerprint</h2>
     <p class="lede">
@@ -51,8 +46,7 @@
     </p>
   </header>
 
-  <!-- The slider and the cloud it filters share one box, so the slider stays
-       pinned while the cloud scrolls past and lets go before the stamp. -->
+  <!-- One box, so the slider stays pinned over the cloud and lets go before the stamp. -->
   <div class="cloud-area">
   <h3 class="card-title">Notable words in {city.city}’s site description</h3>
   <p class="card-hint">Sized by how often it appears. Drag the slider to fade out the words other cities use too.</p>
@@ -117,18 +111,11 @@
 
 <style>
   .cloud-scene { width: min(1180px, 100%); margin-inline: auto; padding-inline: 16px; }
-  /* The heading keeps the shared scene measure even though the cloud runs wider. */
+  /* The heading keeps the shared scene measure; the cloud runs wider. */
   .scene-head { width: min(calc(var(--scene-w) - 32px), 100%); margin: 0 auto 8px; }
   h2 { font-family: var(--display); font-size: var(--scene-h2); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; text-wrap: balance; }
-  /* One line wherever the measure allows it; it wraps only on narrow screens. */
   .lede { margin-top: 8px; line-height: 1.5; color: var(--text-secondary); }
 
-  /* Pinned to the top of the screen while the cloud below it is in view: the
-     reader can drag the threshold and watch words drop out without scrolling
-     back up. The page colour behind it, fading out at its foot, keeps the
-     words passing underneath from showing through its labels. */
-  /* The slider and the cloud share one white card, like every other chart
-     on the page. The slider stays pinned inside it while the cloud scrolls. */
   .cloud-area {
     --surface: #fff;
     margin-top: 28px;
@@ -141,8 +128,7 @@
     position: sticky;
     top: 0;
     z-index: 4;
-    /* The band spans the whole cloud so no word shows beside the slider; the
-       slider and its labels keep their own narrower measure inside it. */
+    /* Full width with a white fade, so no word shows beside or through the slider. */
     width: 100%;
     padding: 14px 0 22px;
     display: flex;
@@ -238,8 +224,6 @@
   .cloud li:hover .tip, .cloud li:focus-within .tip { display: block; }
   .tip strong { color: var(--text-primary); font-weight: 650; }
 
-  /* The verdict gets a screen of its own: once the cloud has scrolled away,
-     the stamp and its sentence sit alone, centred, with nothing else in view. */
   .verdict {
     display: grid;
     grid-template-columns: minmax(150px, 230px) minmax(0, 560px);
@@ -249,8 +233,7 @@
     gap: clamp(20px, 4vw, 48px);
     min-height: 100svh;
     padding-block: 48px;
-    /* No snap point of its own: one inside this tall section made the page
-       jump straight past the cloud to here. The section scrolls freely. */
+    /* No snap point: one here would make the page jump past the cloud. */
   }
   .big { font-family: var(--display); font-size: clamp(1.5rem, 3.2vw, 2.3rem); line-height: 1.16; letter-spacing: -0.012em; }
   .rank { margin-top: 14px; font-size: 1.05rem; line-height: 1.45; color: var(--text-primary); }

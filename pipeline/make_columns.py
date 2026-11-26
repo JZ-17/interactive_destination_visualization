@@ -1,9 +1,6 @@
 #!/usr/bin/env python3
-"""Regenerate COLUMNS.md from the live master CSV header.
-
-The column set has changed often enough that a hand-written reference goes stale
-immediately. This reads the actual header, so the document cannot drift from the
-data: run it after any change to the pipeline.
+"""Regenerate COLUMNS.md from the master CSV header, so the reference cannot
+drift from the data. Run it after any pipeline change.
 
     python make_columns.py
 """

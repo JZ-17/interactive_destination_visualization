@@ -1,12 +1,10 @@
-/* Design tokens. Colour encodes city category and nothing else — see CLAUDE.md.
-   Light only: the Expedia-derived palette is a light-mode brand look and the
-   tan page is the point of it, so there is no dark theme to go out of sync. */
+/* Design tokens. Colour encodes city category and nothing else (CLAUDE.md).
+   Light only: the Expedia-derived palette is a light-mode look. */
 :root {
   color-scheme: light;
 
   --surface-1: #fffdfa;      /* warm white panels, so they lift off the tan */
-  --page: #f7f1e8;           /* Expedia's warm sand — the darkest tan that
-                                still keeps the amber data colour at 3:1 */
+  --page: #f7f1e8;           /* the darkest tan that keeps amber at 3:1 */
   --text-primary: #191e3b;   /* Expedia navy */
   --text-secondary: #4a5068;
   --text-muted: #6b7186;
@@ -16,9 +14,8 @@
   --wash: rgba(25, 30, 59, 0.05);
   --accent: #1668e3;         /* Expedia blue, chrome only */
 
-  /* The only two data colours in the project. Expedia blue, plus the darkest
-     amber in Expedia's yellow family that still clears the contrast and CVD
-     gates — their actual #FFC94D measures 1.49:1 and cannot carry data. */
+  /* The only two data colours. The amber is the darkest in Expedia's yellow
+     family that clears the contrast and CVD gates; #FFC94D is 1.49:1. */
   --big: #1668e3;        /* big destination (Category = popular) */
   --gem: #c77a00;        /* hidden gem      (Category = hidden)  */
   --big-soft: rgba(22, 104, 227, 0.12);
@@ -27,7 +24,7 @@
   --land: #e8e2d6;
 
   --radius: 8px;
-  --nav-h: 0px;          /* there is no site menu now; the drafts still subtract it */
+  --nav-h: 0px;          /* no site menu; the drafts still subtract it */
   --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
@@ -103,10 +100,8 @@ button[aria-pressed='true'] {
   border-color: var(--text-primary);
 }
 
-/* The one tooltip style for the whole main page: a small white card with a
-   soft shadow, secondary ink with the key value in primary. Charts place it
-   absolutely at the hovered mark, centred above it. Never the browser's own
-   title tooltip, which follows the system theme and can come out black. */
+/* The one tooltip style for the main page, placed above the hovered mark.
+   Never the browser's title tooltip, which follows the system theme. */
 .site-tip {
   position: absolute;
   z-index: 20;

@@ -1,7 +1,7 @@
 <script>
   /**
-   * The one colour legend the project needs. Colour means category and nothing
-   * else, in every view, in both prototypes — so there is exactly one of these.
+   * The one colour legend: colour means category and nothing else in every
+   * view, so there is exactly one of these.
    */
   let {
     note = true,

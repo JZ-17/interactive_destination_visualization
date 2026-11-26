@@ -1,10 +1,8 @@
 <script>
   /**
-   * Who a city sounds like, four ways, as luggage tags hung from one rail. Four
-   * tags on purpose: the definitions rarely agree, and seeing them disagree is
-   * the honest answer. With `onpick` a tag is a button that flies on to that
-   * city; without it the tags are for reading only, as in the one-city
-   * journey, where comparing waits for the arrival.
+   * Who a city sounds like, four ways, as luggage tags on one rail. Four on
+   * purpose: the definitions rarely agree, and showing that is the honest answer.
+   * With `onpick` a tag flies on to that city; without it the tags are read-only.
    */
   import { TWIN_METHODS, THEMES, PERSONALITIES } from './data.js';
 
@@ -38,11 +36,9 @@
   }
 
   /**
-   * Brushing past the tags sets them swinging, like luggage tags on a rail.
-   * Each tag swings away from the way the pointer came in, so sweeping across
-   * all four sends them all the same way, one after another. Each tag keeps
-   * its own swing: which way (`dir`) and a counter that restarts the motion
-   * (two identical keyframes alternate, since re-adding one would not replay).
+   * Brushing past a tag swings it away from the pointer. Each keeps its own `dir`
+   * and a counter that restarts the motion (two identical keyframes alternate,
+   * since re-adding one would not replay).
    */
   let swings = $state([{ dir: 1, n: 0 }, { dir: 1, n: 0 }, { dir: 1, n: 0 }, { dir: 1, n: 0 }]);
   let lastX = null;

@@ -1,21 +1,16 @@
 <script>
   /**
-   * A city's personality card: tarot on the front, the fine print on the back.
-   *
-   * The card takes its personality's colour, like the ticket. Type is sized in
-   * cqw against each face, so the same card reads at any size. `rotation` lets
-   * a scene turn it with scrolling; a click flips it on its own inner axis, so
-   * the two never fight. Clicking anywhere on the card flips it; the Flip
-   * button stays as the keyboard's way in and as the visible hint.
+   * A city's personality card, in its ticket colour. Type is sized in cqw so it
+   * reads at any size. `rotation` lets a scene turn it on scroll; a click flips
+   * it on its own inner axis, so the two never fight.
    */
   import Emblem from './Emblem.svelte';
   import ArchetypeEmblem from './ArchetypeEmblem.svelte';
   import { PERSONALITIES, THEMES, VOICE_TICKET, TICKET_DEFAULT } from './data.js';
   import { PLANE } from './ticketArt.js';
 
-  /** `flipped` is bindable, so a scene can turn its cards over together. */
-  /** `color` overrides the personality colour, so the globe's cards wear the
-      same colour as the city's pass and dot there. */
+  /** `flipped` is bindable so a scene can turn its cards together; `color`
+      overrides the personality colour to match a city's pass and dot. */
   let { city, rotation = 0, tilt = 0, canFlip = true, flipped = $bindable(false), color: colorOverride = null } = $props();
 
   let showPattern = $derived(Math.abs(rotation) > 90);
@@ -31,18 +26,14 @@
       .sort((x, y) => city.voiceRatio[y] - city.voiceRatio[x])
       .slice(0, 2)
   );
-  /** The next two themes after the one it stands out for, by × the average. */
+  /** The next two themes after the one it stands out for, by times the average. */
   let alsoThemes = $derived(
     THEMES.filter((t) => t !== city.dominantTheme && city.themeRatio[t] > 0)
       .sort((x, y) => city.themeRatio[y] - city.themeRatio[x])
       .slice(0, 2)
   );
-  /**
-   * The front pairs the two labels as equals: what the city talks about (its
-   * archetype) and how it sells (its personality), with one plain sentence
-   * that says both. Each label alone confused readers; side by side, named
-   * "talks" and "sells", each explains the other.
-   */
+  // The front pairs archetype ("talks") and personality ("sells") as equals,
+  // since each label alone confused readers.
   const TALKS = {
     'Food': 'food', 'History': 'history', 'Art & Culture': 'art and culture',
     'Nature': 'nature', 'Beach & Water': 'beach and water', 'Nightlife': 'nightlife',
@@ -67,7 +58,6 @@
   let sentence = $derived(`Talks ${talks}, ${SELLS[city.personality] ?? ''}.`);
   const short = (n) => n.replace(/^The /, '');
 
-  /** A click on the card itself, unless it landed on the back's site link. */
   function flipFromCard(e) {
     if (!canFlip || e.target.closest('a')) return;
     flipped = !flipped;
@@ -75,12 +65,10 @@
 </script>
 
 <div class="scene" class:can-flip={canFlip} style="--c:{color}; transform: rotate({tilt}deg)">
-  <!-- Mouse and touch only: the Flip button below is the same action for
-       the keyboard, so the card itself is not a second tab stop. -->
+  <!-- Mouse and touch only; the Flip button is the keyboard's way in. -->
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
   <div class="turn" style="transform: rotateY({rotation}deg)" onclick={flipFromCard}>
     <div class="flip" class:flipped>
-      <!-- FRONT -->
       <div class="face front">
         <div class="frame">
           <header>
@@ -107,7 +95,6 @@
         </div>
       </div>
 
-      <!-- BACK -->
       <div class="face back">
         {#if showPattern}
           <div class="frame pattern" aria-hidden="true">
@@ -116,9 +103,8 @@
         {:else}
           <div class="frame detail">
             <h3 class="small">{city.city}</h3>
-            <!-- Three facts, each a label and one big value. "Stands out for",
-                 not "talks most about": the dominant theme is the highest
-                 rate against the corpus mean, not the most-mentioned theme. -->
+            <!-- "Stands out for", not "talks most about": the dominant theme is
+                 the highest rate against the corpus mean, not the most mentioned. -->
             <dl>
               <dt>{city.archetype === 'The All-Rounder' ? 'Leans most on' : 'Stands out for'}</dt>
               <dd class="big">{city.dominantTheme} <small>{city.themeOverIndex.toFixed(1)}× the average</small></dd>
@@ -196,7 +182,6 @@
     letter-spacing: -0.01em;
   }
   .sub { margin-top: 2.2cqw; font-size: 5.4cqw; opacity: 0.9; }
-  /* Two emblems as equals, joined by ×: what it talks about, how it sells. */
   .duo { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 3cqw; }
   .half { display: flex; flex-direction: column; align-items: center; gap: 2cqw; width: 36cqw; }
   .ring { width: 28cqw; height: 28cqw; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.7); display: grid; place-items: center; }
@@ -235,8 +220,7 @@
   .big { font-family: var(--display); font-size: 8cqw; }
   .big small { font-family: var(--font, system-ui); font-size: 4.6cqw; opacity: 0.85; }
   .also { display: flex; flex-wrap: wrap; gap: 1.6cqw; margin-top: 2.2cqw; }
-  /* Manjari sits high in its line box (a deep slot below for Malayalam), so
-     the pill pads more above than below to centre the letters in it. */
+  /* Manjari sits high in its line box, so the pill pads more above than below. */
   .also span {
     display: inline-flex;
     align-items: center;
@@ -267,8 +251,7 @@
   }
   .scene .flipper[aria-pressed='true'] { background: #fff; color: #191e3b; }
   .scene.can-flip .turn { cursor: pointer; }
-  /* Pointing anywhere on the card wakes the button, so it is clear what a
-     click will do. */
+  /* Hovering the card wakes the button, so it is clear what a click does. */
   .scene.can-flip:hover .flipper { background: #191e3b; color: #fff; }
   .scene .flipper:focus-visible { outline: 2px solid #191e3b; outline-offset: 2px; }
 

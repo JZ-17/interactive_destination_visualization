@@ -1,15 +1,9 @@
 <script>
   /**
-   * What each of two cities talks about, drawn the same way as how they sell:
-   * ten themes, one row each, a dot per city at how often it mentions the
-   * theme per 1,000 words, from zero. A comparison, not a label, so there is
-   * no average line and no 1.5× bar. A filled dot and an open ring of the same size, so the two differ
-   * by shape as well as colour (two cities can share a ticket colour); the
-   * ring widens only when both land on one value, so the dot shows inside it.
-   *
-   * Each row is labelled with the theme's archetype emblem and name, the
-   * labels the personality cards use. `compact` is the globe's narrow column:
-   * a smaller headline and the labels above their rows.
+   * What two cities talk about, drawn like how they sell: one row per theme, a
+   * dot per city at mentions per 1,000 words, from zero. A comparison, not a
+   * label, so no 1.5× bar. Filled dot vs open ring, since two cities can share a
+   * ticket colour. `compact` is the globe's narrow column, labels above rows.
    */
   import { scaleLinear } from 'd3-scale';
   import ArchetypeEmblem from './ArchetypeEmblem.svelte';
@@ -34,17 +28,12 @@
 
   let x = $derived(
     scaleLinear()
-      /* Mentions per 1,000 words from zero, as the city's own theme chart
-         reads them: a comparison, so no 1.5× bar; each row carries its own
-         fifty-city average as a short dashed mark. */
       .domain([0, Math.max(10, ...THEMES.flatMap((t) => [a.themeMean[t], ...both.map((c) => c.themes[t])]))])
       .range([labelW + M.left, width - M.right])
       .nice()
   );
-  /* The two marks: a filled dot for the first city and an open ring of the
-     same size for the second. Only when the two land on top of each other
-     does the ring widen, so the dot shows inside it. The link runs between
-     their edges and never into either mark. */
+  /* The ring widens only when the two marks overlap, so the dot shows inside
+     it. The link runs between their edges, never into either mark. */
   const R = 5.5;
   const RING = 4.5;
   const RING_W = 2;
@@ -85,8 +74,6 @@
 </script>
 
 <div class="duel" class:compact>
-  <!-- Above the card, the heading and the result; inside, title, how to read
-       it with the key, then the chart. -->
   <h2 class="headline">{b ? `What ${a.city} and ${b.city} talk about` : `What ${a.city} talks about`}</h2>
   <p class="intro">
     {#if b}
@@ -140,7 +127,6 @@
       </div>
     {/each}
   </div>
-  <!-- The key, under the chart it explains. -->
   <p class="who">
     <span><i class="dot" style="background:{colorA}"></i>{a.city}</span>
     {#if b}<span><i class="dot ring" style="border-color:{colorB}"></i>{b.city}</span>{/if}
@@ -160,8 +146,7 @@
     line-height: 1.1;
     text-wrap: balance;
   }
-  /* inherit: the row labels below set `strong` small, and that must not reach the heading. */
-  /* inherit: the row labels set `strong` small, and that must not reach the result line. */
+  /* inherit: the row labels set `strong` small, and that must not reach the intro. */
   .intro strong { font-size: inherit; font-weight: 700; color: var(--text-primary); }
   .intro { margin-top: 8px; font-size: 1rem; line-height: 1.5; color: var(--text-secondary); }
   .board {

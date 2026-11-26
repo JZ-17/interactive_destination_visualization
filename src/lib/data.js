@@ -1,9 +1,8 @@
-// Loading and derivation for city_master.csv. Components never load anything
-// themselves — they take plain objects through props.
+// Loading and derivation for city_master.csv. Components never load anything;
+// they take plain objects through props.
 //
-// Everything here follows data/METHODOLOGY.md. Where we recompute something the
-// pipeline already computed (theme-profile and personality-profile distance),
-// we use the same definition so our numbers and its `Twin (...)` columns agree.
+// Follows data/METHODOLOGY.md. Where we recompute a pipeline measure we use its
+// definition, so our numbers and its `Twin (...)` columns agree.
 import { csv, json } from 'd3-fetch';
 import { feature } from 'topojson-client';
 import { median } from 'd3-array';
@@ -11,10 +10,8 @@ import { hsl } from 'd3-color';
 import { base } from '$app/paths';
 import { COORDS } from './coords.js';
 
-// Static files sit next to the app, not at the domain root. A leading-slash
-// path only works when the site is served from "/", so it breaks the moment
-// the build is hosted under a sub-path. `base` is '' locally and the app's
-// own prefix when hosted.
+// A leading-slash path breaks under a hosting sub-path. `base` is '' locally
+// and the app's prefix when hosted.
 const asset = (file) => `${base}/${file}`;
 
 /** The ten theme lexicons, in the order the pipeline lists them. */
@@ -24,13 +21,11 @@ export const THEMES = [
 ];
 
 /**
- * The ten theme lexicons, verbatim from the pipeline (THEMES in
- * 3-story-analysis/story.py, also listed in vocabulary.csv), written as Python
- * patterns. Every one starts at a word boundary, so "eat" no longer matches
- * inside "great"; five carry an exclusion (operations, trailer, techniques,
- * designated, Canaletto). Joined in this order and matched case-insensitive,
- * they reproduce every `<Theme> count` in the CSV. Change a pattern here only
- * together with the pipeline.
+ * The theme lexicons, verbatim from the pipeline (THEMES in
+ * 3-story-analysis/story.py) as Python patterns. Each starts at a word
+ * boundary; five carry an exclusion (operations, trailer, techniques,
+ * designated, Canaletto). Joined in this order, case-insensitive, they
+ * reproduce every `<Theme> count` in the CSV. Change only with the pipeline.
  */
 const THEME_PATTERNS = {
   'Food': ['\\brestaurant', '\\bcuisine', '\\bfood', '\\bdish', '\\bchef', '\\bmarket', '\\bstreet food', '\\bculinary', '\\bgastronom', '\\bdining', '\\beat', '\\bbar\\b', '\\bcafe', '\\bcaf[eé]', '\\bbeer', '\\bwine', '\\bbrewery', '\\bmichelin', '\\btaste', '\\bflavou?r', '\\bdelicac'],
@@ -46,24 +41,9 @@ const THEME_PATTERNS = {
 };
 
 /**
- * Where in its own description a city mentions each theme.
- *
- * For every theme, one entry per match: `at` is the match's position in the
- * text from 0 (first character) to 1 (last), `word` the whole word the match
- * sits in, and `context` the words around it split as `{ pre, hit, post }` so
- * a tooltip can set the matched word apart. A pattern is a
- * stem ("histor") or can land mid-word ("eat" in "great"), so `word` widens
- * the match to its word: the reader sees "history", and sees "great" counted
- * as food if that is what the lexicon did. Positions are relative to the
- * city's own description, so a long site and a short one both run 0 to 1.
- */
-/**
- * A theme's patterns as one JavaScript regex.
- *
- * Python's `\b` knows accented letters and JavaScript's does not, so a
- * boundary at either end of a pattern becomes an explicit look-around on
- * letters, marks, digits and underscore. Without it "é" would count as a word
- * edge here and the two languages would disagree on words like "caféeat".
+ * A theme's patterns as one JavaScript regex. JavaScript's `\b` ignores
+ * accented letters and Python's does not, so each boundary becomes a
+ * look-around on letters, marks, digits and underscore.
  */
 const WORD = '[\\p{L}\\p{M}\\p{N}_]';
 function themeRegex(theme) {
@@ -73,6 +53,11 @@ function themeRegex(theme) {
   return new RegExp(parts.join('|'), 'giu');
 }
 
+/**
+ * Where in its own description a city mentions each theme: per match, `at`
+ * (0 to 1 through the text), `word` (the match widened to its whole word, since
+ * a pattern can be a stem like "histor") and `context` as { pre, hit, post }.
+ */
 export function themeMentions(city) {
   const text = city.description ?? '';
   const len = Math.max(1, text.length);
@@ -101,7 +86,7 @@ export function themeMentions(city) {
   for (const theme of THEMES) {
     out[theme] = [...text.matchAll(themeRegex(theme))].map((m) => {
       const word = wordAt(m.index, m.index + m[0].length);
-      // Widen to the whole word here too, so the bold in the tooltip is the word.
+      // Widen to the whole word so the tooltip bolds the word.
       const start = text.lastIndexOf(word, m.index + m[0].length - 1);
       const from = start >= 0 && start <= m.index ? start : m.index;
       return { at: m.index / len, word, context: around(from, from + word.length) };
@@ -112,11 +97,8 @@ export function themeMentions(city) {
 
 /**
  * Up to `n` passages from a city's description showing one personality at
- * work. Each distinct matched phrase is found again in the text and widened to
- * whole words and numbers ("000 years" reads "3,000 years"), then given about
- * ten words either side. Passages that overlap are merged into one, so two
- * phrases from the same sentence are quoted once with both set bold. Each
- * passage is a list of `{ text, hit }` parts.
+ * work, each a list of `{ text, hit }` parts. Hits widen to whole words and
+ * numbers ("000 years" reads "3,000 years"); overlapping passages merge.
  */
 export function voiceQuotes(city, personality, n = 3) {
   const text = city.description ?? '';
@@ -125,8 +107,7 @@ export function voiceQuotes(city, personality, n = 3) {
   const inWord = (ch) => /[\p{L}\p{N}]/u.test(ch ?? '');
   const PAD = 70;
 
-  // Every occurrence of every distinct phrase, located and widened, so a
-  // phrase the site repeats can fill a second quote of its own.
+  // Every occurrence, so a phrase the site repeats can fill a second quote.
   const hits = [];
   const seen = new Set();
   for (const term of city.voiceTerms?.[personality] ?? []) {
@@ -196,8 +177,8 @@ export function mentionWords(list) {
  */
 const VOICE = {
   'The Braggart':       ['Rank words per 1k words', 'Numeric scale per 1k words'],
-  // UNESCO and Surprise are folded into these two parents by the pipeline
-  // (vocab.py), so the parent alone counts each mention once.
+  // UNESCO sits inside Authority borrowing and Surprise inside Defensive
+  // qualifiers (vocab.py), so the parent alone counts each mention once.
   'The Name-Dropper':   ['Authority borrowing per 1k words'],
   'The Closer':         ['Urgency per 1k words', 'Imperatives per 1k words'],
   'The Host':           ['Second person per 1k words'],
@@ -212,9 +193,8 @@ export const PERSONALITIES = Object.keys(VOICE);
 /** A move must reach this many times the fifty-city average to be a personality. */
 export const VOICE_FLOOR = 1.5;
 /**
- * And the move must come up at least this often, per 1,000 words: the same
- * unit as the archetype's 9-per-1,000 floor, set lower because selling words
- * are far rarer than theme words.
+ * The move must also reach this many uses per 1,000 words. Lower than the
+ * archetype's 9 because selling words are far rarer than theme words.
  */
 export const VOICE_RATE_FLOOR = 3;
 
@@ -223,11 +203,7 @@ export function voiceRate(city, p) {
   return (city.voiceTerms[p] ?? []).reduce((s, t) => s + t.rate, 0);
 }
 
-/**
- * Plain-English gloss for each personality, so the labels mean something on
- * screen. These restate what the pipeline actually measured — see the VOICE
- * map above and data/METHODOLOGY.md.
- */
+/** Plain-English gloss for each personality, restating what VOICE measures. */
 export const VOICE_BLURB = {
   'The Braggart': 'ranks itself and quotes big numbers',
   'The Name-Dropper': 'cites outside authorities and UNESCO status',
@@ -241,10 +217,7 @@ export const VOICE_BLURB = {
   'The Understated': 'leans on no particular move; nothing reaches 1.5× the average'
 };
 
-/**
- * Very short gloss, for the secondary moves listed under each city where
- * there is no room for the full sentence.
- */
+/** Very short gloss, for secondary moves where the full sentence won't fit. */
 export const VOICE_SHORT = {
   'The Braggart': 'rankings, big numbers',
   'The Name-Dropper': 'outside authorities, UNESCO',
@@ -258,14 +231,6 @@ export const VOICE_SHORT = {
   'The Understated': 'no strong move'
 };
 
-/**
- * A colour for each personality, worn by the boarding pass, the personality
- * cards and the reader's own two cities on the main page. Stationery, not an
- * encoding: the personality is always printed beside it, there is no legend,
- * and the other 48 cards never use these. Every one carries the
- * ticket's white type at 5:1 or better, and none sits near the two category
- * colours. The Understated keeps the ticket's original brown.
- */
 /**
  * The tagged-vocabulary columns behind each personality, keyed by the rate
  * column's stem: where its matched words are listed, where they are counted,
@@ -289,6 +254,11 @@ const VOICE_TERMS = {
   'Cliches': { list: 'Cliches used', count: 'Cliche count', label: 'stock phrases' }
 };
 
+/**
+ * A colour per personality for the boarding pass, personality cards and the
+ * reader's two cities. Stationery, not an encoding (CLAUDE.md). Each keeps
+ * white type at 5:1 or better and sits away from the category colours.
+ */
 export const VOICE_TICKET = {
   'The Braggart': '#8a3a4a',
   'The Name-Dropper': '#5d4f7d',
@@ -304,11 +274,9 @@ export const VOICE_TICKET = {
 export const TICKET_DEFAULT = VOICE_TICKET['The Understated'];
 
 /**
- * A city's own ticket colour in the globe's deck: its hue at low saturation,
- * darkened only as far as white type needs for 5:1. The globe's marker for the
- * city wears the same colour, so a ticket and its dot read as one thing.
- * Identity only, never meaning: no legend. The reader's own cities wear their
- * VOICE_TICKET instead.
+ * A city's ticket colour in the globe's deck, also worn by its globe marker:
+ * its hue at low saturation, darkened until white type clears 5:1. Identity
+ * only, no legend. The reader's own cities wear VOICE_TICKET instead.
  */
 const srgbLum = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
 export function ticketPanel(h) {
@@ -342,8 +310,8 @@ export const ARCHETYPE_OF_THEME = {
 };
 
 /**
- * The four twin definitions. They disagree on purpose — see METHODOLOGY.md.
- * `lowerIsCloser` matters: two are similarities, two are distances.
+ * The four twin definitions, which disagree on purpose (METHODOLOGY.md).
+ * Two are similarities and two are distances, hence `lowerIsCloser`.
  */
 export const TWIN_METHODS = [
   {
@@ -393,20 +361,10 @@ export const TWIN_METHODS = [
 ];
 
 /**
- * What the scatter plot is allowed to put on an axis.
- *
- * `Distinctiveness` (-0.76 with description length) and `Vocabulary richness`
- * (-0.72) are deliberately absent: they largely measure how long the scrape
- * was. `Rare word share` is the robust stand-in. See CLAUDE.md.
- */
-/**
- * What the globe's deck can be sorted by: every measure that is a rate per
- * 1,000 words, so the numbers on the passes always mean the same kind of
- * thing. The ten themes; the nine sales pitches (each its tagged columns
- * summed, as the personality rule reads them); and the per-1,000 rates that sit
- * inside no pitch. The vocabulary columns behind the pitches (rank words,
- * UNESCO, second person...) are covered by their pitch, and Clichés is the
- * Cliche Machine pitch itself, so neither is listed twice.
+ * What the globe's deck can sort by: only rates per 1,000 words. The themes,
+ * the sales pitches (tagged columns summed, as the personality rule reads
+ * them) and the rates inside no pitch. A pitch's own columns, and Clichés,
+ * are covered by the pitch, so none is listed twice.
  */
 export const RATE_OPTIONS = [
   ...THEMES.map((t) => ({
@@ -429,6 +387,11 @@ export const RATE_OPTIONS = [
   { id: 'selfReferencePer1k', label: 'Names itself', group: 'Other selling words', unit: 'per 1,000 words', get: (c) => c.selfReferencePer1k }
 ];
 
+/**
+ * What a scatter plot may put on an axis. `Distinctiveness` (-0.76 with
+ * length) and `Vocabulary richness` (-0.72) are left out; `Rare word share`
+ * stands in. See CLAUDE.md.
+ */
 export const AXIS_OPTIONS = [
   ...THEMES.map((t) => ({
     id: `theme:${t}`,
@@ -491,11 +454,9 @@ export const AXIS_OPTIONS = [
 export const axisById = (id) => AXIS_OPTIONS.find((a) => a.id === id);
 
 /**
- * Cities in measure order, highest first, plus each one's rank.
- *
- * Tied cities share a rank: 34 sites never mention families, and numbering
- * them 17th to 50th would invent an order the data does not have. Ties list
- * alphabetically so the order never depends on the CSV's.
+ * Cities in measure order, highest first, plus each one's rank. Ties share a
+ * rank so no order is invented (34 sites never mention families), and list
+ * alphabetically so the CSV's order never shows.
  */
 export function rankCities(cities, measure) {
   const sorted = [...cities].sort(
@@ -524,9 +485,8 @@ export function rankSummary(cities, measure) {
 }
 
 /**
- * The word pools the shared-vocabulary graph can switch between. Each is a
- * raw extraction from the scrape, so a word here is one a tourism board
- * actually wrote — not a lemma we invented.
+ * The word pools the shared-vocabulary graph can switch between. Raw
+ * extractions, so every word is one a tourism board actually wrote.
  */
 export const WORD_POOLS = [
   { id: 'adjectives', label: 'Adjectives', get: (c) => c.adjectives },
@@ -589,13 +549,11 @@ export async function loadCities(fetchImpl = fetch) {
     return {
       city: r.City,
       country: r.Country,
-      category: r.Category, // popular | hidden — hand-assigned, see CLAUDE.md
+      category: r.Category, // popular | hidden; hand-assigned, see CLAUDE.md
       lat: place.lat,
       lon: place.lon,
       region: place.region,
       siteLink: r['Site link'],
-
-      // External popularity — the defensible version of "hidden gem".
 
       wordCount: num(r['Word count']),
 
@@ -682,8 +640,8 @@ export async function loadCities(fetchImpl = fetch) {
     THEMES.forEach((t) => {
       c.themeRatio[t] = themeStats[t].mean ? c.themes[t] / themeStats[t].mean : 0;
     });
-    // The fifty-city mean for each theme, per 1,000 words: the dashed mark the
-    // round trip's comparison draws on each row. One shared object.
+    // The fifty-city mean per theme: the dashed mark in the round trip's
+    // comparison. One shared object.
     c.themeMean = themeMean;
 
     c.voice = {};
@@ -713,10 +671,9 @@ export async function loadCities(fetchImpl = fetch) {
       });
     });
 
-    // Each selling move against the fifty-city average: the city's rate on the
-    // move's columns over the average city's, summed when a move has two. The
-    // personality is the highest of these if it reaches VOICE_FLOOR (the
-    // pipeline's rule), so the chart's longest bar is always the label.
+    // Each move's rate over the fifty-city average (columns summed when a move
+    // has two). The personality is the highest if it reaches VOICE_FLOOR, so
+    // the chart's longest bar is always the label.
     c.voiceRatio = {};
     PERSONALITIES.forEach((p) => {
       const terms = c.voiceTerms[p];
@@ -728,11 +685,9 @@ export async function loadCities(fetchImpl = fetch) {
   });
 
 
-  // A stable hue per city, for identity only — the same device the globe uses
-  // for countries. Assigned off the alphabetical order so it never shifts when
-  // the deck is re-sorted, and stepped by the golden angle so neighbouring
-  // cities land far apart on the wheel. It carries no meaning: category is on
-  // the card's border. See CLAUDE.md.
+  // A stable hue per city, identity only (CLAUDE.md). Assigned in alphabetical
+  // order so it never shifts when the deck re-sorts, stepped by the golden
+  // angle so neighbours land far apart.
   [...cities]
     .sort((a, b) => a.city.localeCompare(b.city))
     .forEach((c, i) => {
@@ -746,21 +701,14 @@ export async function loadCities(fetchImpl = fetch) {
 }
 
 /**
- * Country polygons for the globe, as GeoJSON.
- *
- * Countries rather than one landmass so each can be tinted separately. Those
- * tints are basemap separation — the way a political map gives neighbours
- * different colours — not an encoding: there is no legend for them and nothing
- * invites reading meaning into them. City category is carried by the marker
- * ring instead. See CLAUDE.md.
+ * Country polygons for the globe, as GeoJSON, so each country can take a
+ * basemap tint. The tints are not an encoding (CLAUDE.md).
  */
 export async function loadCountries(fetchImpl = fetch) {
   const topo = await json(asset('countries-110m.json'), { fetch: fetchImpl });
   const fc = feature(topo, topo.objects.countries);
-  // Antarctica's ring does not close around the pole, so an orthographic clip
-  // collapses it into a sliver smeared along the limb — it reads as a
-  // rendering fault rather than a continent. No city in the corpus is there,
-  // so it is dropped rather than patched.
+  // Antarctica's ring does not close around the pole, so the orthographic clip
+  // smears it along the limb. No city is there, so it is dropped.
   fc.features = fc.features.filter((f) => f.id !== '010');
   return fc;
 }
@@ -803,20 +751,15 @@ export function sharedDescriptiveWords(a, b) {
 // --- the boarding-pass frame --------------------------------------------
 
 /**
- * When the descriptions were read. Not in the CSV or data/METHODOLOGY.md, and
- * stated in the UI because a tourism site can rewrite itself any week. If the
- * corpus is ever re-scraped this is the one place to change.
+ * When the descriptions were read. Not in the CSV; stated in the UI because a
+ * tourism site can rewrite itself any week. Update on a re-scrape.
  */
 export const SCRAPED = 'September 2026';
 
 /**
- * The airport each city flies into, for the ticket. Not in the CSV — these
- * are real IATA codes, added here because a made-up code reads as a bug to
- * anyone who has ever flown.
- *
- * Four cities have no airport of their own and take the one you would
- * actually land at: Mecca → Jeddah, The Hague → Rotterdam The Hague,
- * Ghent → Brussels, Tasmania → Hobart.
+ * Real IATA codes for the ticket (not in the CSV); a made-up code reads as a
+ * bug. Cities without an airport take the one you would land at: Mecca →
+ * Jeddah, The Hague → Rotterdam The Hague, Ghent → Brussels, Tasmania → Hobart.
  */
 export const IATA = {
   'Bangkok': 'BKK', 'Athens': 'ATH', 'London': 'LHR', 'Istanbul': 'IST',
@@ -835,12 +778,9 @@ export const IATA = {
 };
 
 /**
- * One pool of every describing word a city actually wrote — its adjectives,
- * its charged nouns and its superlatives together. Shaped like the entries in
- * WORD_POOLS so `wordIndex` can index it unchanged.
- *
- * These are raw extractions, so a word here is one a tourism board really
- * used. Theme and personality labels are our inferences; these are not.
+ * Every describing word a city wrote (adjectives, charged nouns,
+ * superlatives), shaped like WORD_POOLS for `wordIndex`. Raw extractions,
+ * unlike our theme and personality labels.
  */
 export const DESCRIBING_POOL = {
   id: 'describing',
@@ -849,12 +789,9 @@ export const DESCRIBING_POOL = {
 };
 
 /**
- * This city's describing words, ranked by how many of the fifty cities use
- * the same word — the evidence behind "cities love using the same words".
- *
- * A word only one city uses is dropped: the point of the view is overlap, and
- * a count of 1 is the absence of it. `index` comes from
- * `wordIndex(cities, DESCRIBING_POOL)`, built once rather than per selection.
+ * A city's describing words, ranked by how many of the fifty use each. Words
+ * only it uses are dropped, since the view is about overlap. `index` is
+ * `wordIndex(cities, DESCRIBING_POOL)`, built once.
  */
 export function commonWords(city, index, n = 14) {
   const seen = new Set();
@@ -888,9 +825,8 @@ export function sharedWords(a, b, index, n = 14) {
 }
 
 /**
- * Words as the descriptions write them: letters, digits and apostrophes.
- * Both apostrophes — the sites use the curly one, and leaving it out split
- * "isn’t" into a bare "isn" that then showed up in the clouds as a word.
+ * Words as the descriptions write them: letters, digits and both apostrophes.
+ * The sites use the curly one; without it "isn’t" splits into a bare "isn".
  */
 const TOKENS = /[a-z0-9\u00e0-\u00ff'\u2019]+/g;
 
@@ -912,14 +848,9 @@ function phraseCount(text, phrase) {
 }
 
 /**
- * How often each word is actually written, counted two ways:
- *
- *   `total` — across all fifty descriptions put together.
- *   `per`   — inside one city's own description, keyed by city name.
- *
- * Both are RAW counts. Across the corpus that matters a lot, because the
- * descriptions differ about seventeenfold in length and the longest sites
- * contribute more of everything; the UI says so where it shows these.
+ * Raw counts of each word: `total` across all fifty descriptions, `per` within
+ * each city's own, keyed by city. Raw, so long sites (lengths differ ~17x)
+ * contribute more; the UI says so where it shows these.
  */
 export function mentionIndex(cities) {
   const total = new Map();
@@ -952,15 +883,8 @@ export function mentionIndex(cities) {
 }
 
 /**
- * Every describing word that more than one of the fifty cities uses. 406 of
- * them, which is why the view that shows this scrolls.
- *
- * Ranked by times used: how often the word appears across all fifty
- * descriptions put together. Every row still carries `cities`, how many of
- * the fifty use the word at all, because the sky frame sizes the cloud by it.
- *
- * A word only one city uses is dropped: the subject is shared vocabulary,
- * and a count of one city is the absence of it.
+ * Every describing word more than one city uses, ranked by times used across
+ * all fifty. Each row also carries `cities`, which the sky frame sizes by.
  */
 export function corpusWords(index, mentions, n = 0) {
   const out = [];
@@ -975,13 +899,9 @@ export function corpusWords(index, mentions, n = 0) {
 }
 
 /**
- * One city's share of that list. Same words as the corpus list, so anything
- * here can be found over there — but each row also carries `own`, how many
- * times THIS city writes the word, which is what this list ranks by.
- *
- * Which is a different number from the corpus's, on a much smaller scale:
- * Almaty writes "cultural" a handful of times, all fifty write it 69. The
- * card that shows `own` therefore gets its own axis, and the UI says so.
+ * One city's share of the corpus list, ranked by `own`: how often THIS city
+ * writes the word. That scale is far smaller than the corpus count, so the
+ * card showing `own` gets its own axis.
  */
 export function cityWords(city, corpus, counts, index = null) {
   const mine = new Set(
@@ -990,9 +910,8 @@ export function cityWords(city, corpus, counts, index = null) {
   const rows = corpus
     .filter((w) => mine.has(w.word))
     .map((w) => ({ ...w, own: counts?.get(w.word) ?? 0 }));
-  // The city's own words, which no other site writes: on its board too, so
-  // the board really is its most-written words, marked `only` because the
-  // all-fifty board (shared words) cannot list them.
+  // Words no other site writes go on the board too, marked `only`, so it shows
+  // the city's most-written words; the all-fifty board cannot list them.
   if (index) {
     for (const word of mine) {
       const users = index.get(word);
@@ -1010,10 +929,8 @@ export function cityWords(city, corpus, counts, index = null) {
 // --- the word cloud: what is left once the shared words are gone ---------
 
 /**
- * Function words and the thinnest connective tissue. Deliberately short: the
- * subject of the cloud is what a tourism board chose to say, so anything that
- * carries a choice — "best", "hidden", "must" — stays in. Only words that
- * every English sentence needs regardless of its subject are removed.
+ * Function words only, kept short on purpose: words that carry a choice
+ * ("best", "hidden", "must") stay in the cloud.
  */
 const STOPWORDS = new Set(
   `a an the and or but if then than that this these those with without within
@@ -1035,14 +952,10 @@ const STOPWORDS = new Set(
 );
 
 /**
- * The four vocabulary columns the pipeline tagged, as word types a reader can
- * filter by. A word can carry more than one tag — "grand" is both an
- * adjective and a noun modifier — so these are sets, not a single label.
- *
- * `other` is not a column: it is everything the pipeline did not tag, which
- * is most of the text. Place names, landmarks and ordinary nouns live there,
- * and they are the words a city is likeliest to own outright, so the cloud
- * would be pointless without them.
+ * The four tagged vocabulary columns as word types a reader can filter by. A
+ * word can carry several tags ("grand" is adjective and noun modifier).
+ * `other` is everything untagged: place names, landmarks and plain nouns,
+ * the words a city is likeliest to own outright.
  */
 export const WORD_TYPES = [
   {
@@ -1053,9 +966,7 @@ export const WORD_TYPES = [
   },
   {
     id: 'modifier',
-    // "Noun modifier" is a linguist's term for a noun doing an adjective's
-    // job — the "tourist" in "tourist attractions". The examples carry it
-    // better than any definition would.
+    // A noun doing an adjective's job, like "tourist" in "tourist attractions".
     label: 'Nouns used as adjectives',
     eg: 'tourist attractions, wine region',
     col: 'nounModifiers'
@@ -1086,13 +997,11 @@ export const WORD_TYPES = [
  *   `perCity`  city -> Map(word -> times that city writes it)
  *   `docFreq`  word -> how many of the fifty descriptions contain it
  *   `typesOf`  word -> Set of WORD_TYPES ids
- *   `scores`   city -> { unique, total, share, rank }
+ *   `scores`   city -> { unique, total, share, rank, lengthRank }
  *
- * The pool is the description itself minus stopwords, bare numbers, words
- * under three letters, and the city's own name and country — a city naming
- * itself is not a distinctive word, it is a header. Tags are assigned
- * corpus-wide, so "vibrant" is an adjective in every city's cloud and not
- * only in the ones whose row happened to list it.
+ * The pool drops stopwords, numbers, words under three letters and the city's
+ * own name and country (a header, not a distinctive word). Tags are assigned
+ * corpus-wide, so a word has the same type in every city's cloud.
  */
 export function descriptionIndex(cities) {
   const typesOf = new Map();
@@ -1126,11 +1035,9 @@ export function descriptionIndex(cities) {
     for (const w of counts.keys()) docFreq.set(w, (docFreq.get(w) ?? 0) + 1);
   }
 
-  // Uniqueness: of the distinct words a city writes, what share does no other
-  // city write at all. A share of words, not of meaning — and emphatically
-  // not the cosine similarity in METHODOLOGY.md, which has no percentage
-  // reading. Computed over the same pool the cloud draws, so sliding the
-  // threshold to "no other cities" leaves exactly the words it counts.
+  // Uniqueness: the share of a city's distinct words no other city writes. Not
+  // the cosine similarity, which has no percentage reading. Same pool as the
+  // cloud, so "no other cities" lights exactly these words.
   const scores = new Map();
   for (const c of cities) {
     const counts = perCity.get(c.city);
@@ -1149,10 +1056,8 @@ export function descriptionIndex(cities) {
     .sort((a, b) => b[1].share - a[1].share)
     .forEach(([, s], i) => (s.rank = i + 1));
 
-  // How long this description runs against the other forty-nine, longest
-  // first. The share above climbs with length — a longer site has more room
-  // for a word nobody else reached for — so the two numbers are only honest
-  // next to each other.
+  // Length rank, longest first. The share above climbs with length, so the
+  // two numbers are only honest side by side.
   [...cities]
     .sort((a, b) => (b.wordCount ?? 0) - (a.wordCount ?? 0))
     .forEach((c, i) => (scores.get(c.city).lengthRank = i + 1));
@@ -1161,18 +1066,9 @@ export function descriptionIndex(cities) {
 }
 
 /**
- * Every word one city writes, in a fixed scattered order.
- *
- * The field never changes once a city is picked: the filters below only
- * light words up and dim them down, so a word must stay exactly where it
- * was or the reader loses the one they were watching. Which means the order
- * is set here, once, and the size ramp is measured over the whole field
- * rather than over whatever currently survives.
- *
- * Order is a hash of the word, not its count. Scattering the big ones
- * through the small ones is the point — ranked by size the cloud is just a
- * list with a bad left margin, and the thing worth watching is common words
- * going out all over the field at once, like lights in a building.
+ * Every word one city writes, in a fixed scattered order. Filters only light
+ * and dim words, so each must stay put; order and size ramp are set once over
+ * the whole field. Order is a hash of the word so big and small words mix.
  */
 export function cloudField(city, idx) {
   if (!city) return [];
@@ -1185,10 +1081,8 @@ export function cloudField(city, idx) {
       count,
       others: (idx.docFreq.get(word) ?? 1) - 1,
       types: tags && tags.size ? [...tags] : ['other'],
-      // Deterministic per word, so the scatter holds across filter changes
-      // and across reloads — and so two cities sharing a word put it in the
-      // same relative place, which makes switching destinations read as the
-      // same cloud rearranging rather than a whole new one.
+      // Deterministic per word, so the scatter holds across filters and
+      // reloads, and a word two cities share sits in the same relative place.
       seed: hash01(word)
     });
   }
@@ -1206,13 +1100,9 @@ function hash01(str) {
 }
 
 /**
- * Which words in the field are still lit.
- *
- * `maxOthers` keeps words at most that many OTHER cities also write, so 0 is
- * "only this city" and 49 is "everything stays lit". `types` is the set of
- * WORD_TYPES ids to keep. Nothing is removed either way — see the note in
- * the view about why this one section highlights where the rest of the
- * project filters.
+ * Which words in the field are still lit. `maxOthers` keeps words at most
+ * that many OTHER cities write (0 = only this city, 49 = all). `types` is the
+ * set of WORD_TYPES ids to keep. Nothing is removed: this section highlights.
  */
 export function litWords(field, { maxOthers = 2, types } = {}) {
   const lit = new Set();

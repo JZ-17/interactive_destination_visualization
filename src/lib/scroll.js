@@ -1,5 +1,3 @@
-// The two things every scroll-driven scene on the main page needs to know.
-
 export const prefersStill = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -8,11 +6,9 @@ export const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
 /**
  * Report how far `el` has been scrolled, 0..1. Returns a cleanup.
- *
- *   'pin'  — a tall track with a sticky stage: 0 as its top reaches the top of
- *            the screen, 1 as its bottom reaches the bottom.
- *   'pass' — an ordinary block: 0 as it enters at the foot of the screen, 1 as
- *            it leaves past the top.
+ * 'pin': a tall track with a sticky stage; 0 when its top meets the top of
+ * the screen, 1 when its bottom meets the bottom.
+ * 'pass': an ordinary block; 0 as it enters at the foot, 1 as it leaves the top.
  */
 export function trackScroll(el, mode, report) {
   const read = () => {

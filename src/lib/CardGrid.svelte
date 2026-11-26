@@ -1,11 +1,8 @@
 <script>
   /**
-   * All 50 cities as cards, ordered by whichever measure is selected.
-   *
-   * Sorting (rather than plotting) is the point: it answers "who leads on
-   * food?" by reading down a column, which needs no chart literacy at all.
-   * The ranks are computed over the full 50 so a card keeps its true standing
-   * even when the category filter hides some of its neighbours.
+   * All 50 cities as cards, sorted by the selected measure: reading down a
+   * column answers "who leads on food?" with no chart literacy. Ranks are over
+   * the full 50, so a card keeps its standing when the filter hides neighbours.
    */
   import { flip } from 'svelte/animate';
   import CityCard from './CityCard.svelte';
@@ -14,7 +11,7 @@
   let {
     /** All 50, for ranking. */
     cities = [],
-    /** The subset that survives the filter — others are dimmed or dropped. */
+    /** The subset that survives the filter; others are dimmed or dropped. */
     visibleNames = null,
     measure,
     direction = 'desc',
@@ -50,7 +47,6 @@
     onpickcity = () => {}
   } = $props();
 
-  // Rank over all 50, descending on the measure: rank 1 = the highest value.
   let ranked = $derived.by(() => {
     const { sorted, rank } = rankCities(cities, measure);
     const ordered = direction === 'desc'
@@ -126,9 +122,8 @@
     grid-template-columns: repeat(auto-fill, minmax(var(--card-min, 188px), 1fr));
     gap: 10px;
   }
-  /* A fixed column count only once there is room for it. Forcing ten columns
-     at phone width pushed the page to 442px of horizontal scroll, because the
-     cards cannot shrink below their content. */
+  /* A fixed column count only once there is room: cards cannot shrink below
+     their content, so ten columns at phone width would scroll sideways. */
   @media (min-width: 1100px) {
     .grid.fixed-cols {
       grid-template-columns: repeat(var(--cols), minmax(0, 1fr));

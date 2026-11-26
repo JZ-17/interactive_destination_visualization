@@ -2,11 +2,8 @@
   import { VOICE_SHORT, ticketPanel } from './data.js';
 
   /**
-   * One city, as a card. The measure currently being sorted on is the card's
-   * headline number, with a bar giving it a length the eye can compare down
-   * the column; everything else is identity.
-   *
-   * Colour is category, as everywhere else. Selection is a ring, not a hue.
+   * One city as a card: the sort measure is its headline number and bar,
+   * everything else is identity. Colour is category; selection is a ring.
    */
   let {
     city,
@@ -23,19 +20,17 @@
     typeFirst = false,
     /** Compact horizontal row, for a single-column list. */
     dense = false,
-    /** Portrait, playing-card proportions. */
     portrait = false,
-    /** Allow the card to be dragged into a comparison slot. */
     draggable = false,
     /** Tint the card with the city's own hue; category moves to the border. */
     cityColor = false,
-    /** A short label hung off the card's top edge, like a luggage tag. */
+    /** A short label hung off the card's top edge. */
     tag = null,
     /** A solid colour for this card: the reader's own cities wear their ticket. */
     spot = null,
-    /** Portrait only: print the selling style in words, not just on hover. */
+    /** Portrait only: print the selling style in words. */
     showVoice = false,
-    /** A small boarding pass: coloured top with the code, perforation, white stub. */
+    /** A small sideways boarding pass: coloured panel and white stub. */
     ticket = false,
     onhover = () => {},
     onpick = () => {}
@@ -43,14 +38,13 @@
 
   let value = $derived(measure.get(city));
   let pct = $derived(max > 0 ? Math.min(100, (value / max) * 100) : 0);
-  // The share measures read better as 2 dp; rates as 1.
+  // Share measures read better at 2 dp, rates at 1.
   let decimals = $derived(max <= 1.5 ? 2 : 1);
 
   let panel = $derived(ticket ? (spot ?? ticketPanel(city.hue)) : null);
 </script>
 
-<!-- A div rather than a <button>: Chrome will not start a native drag from a
-     form control, so draggable="true" on a button fires no dragstart at all.
+<!-- A div, not a <button>: Chrome fires no dragstart from a form control.
      role/tabindex/keydown restore the button behaviour. -->
 <div
   {draggable}
@@ -85,9 +79,7 @@
 >
 {#if tag}<span class="tag">{tag}</span>{/if}
 {#if ticket}
-  <!-- Just enough to find the city and read its number: on the coloured
-       panel its name, its country, and its category as the globe draws it (a
-       circle or a diamond); on the stub its rank and value. -->
+  <!-- Category as the globe draws it: circle or diamond. -->
   <div class="tk-top" style="background:{panel}">
     <strong class="tk-city">{city.city}</strong>
     <span class="tk-country">{city.country}</span>
@@ -165,7 +157,6 @@
   .card {
     box-sizing: border-box;
     text-align: left;
-    /* So the card can size its own type against its own width. */
     container-type: inline-size;
     cursor: pointer;
     display: flex;
@@ -182,26 +173,21 @@
   }
   .card.gem { border-left-color: var(--gem); }
 
-  /* Identity tint: every city gets its own hue for its wash and its bar, and
-     the category moves to a translucent border all the way round. The hue says
-     "a different city", nothing more — there is no legend for it. */
+  /* Identity tint: the hue means only "a different city" and has no legend.
+     Category moves to a translucent border. */
   .card.city-color {
-    /* Saturation and lightness come from the theme, so a dark skin can
-       re-light the same hue instead of carrying a second palette. */
+    /* Saturation and lightness come from the theme, so a skin can re-light the hue. */
     --city: hsl(var(--city-h) var(--city-s, 58%) var(--city-l, 47%));
     --city-wash: hsl(var(--city-h) var(--city-ws, 62%) var(--city-wl, 97%));
     border: 2px solid var(--cat-border, rgba(22, 104, 227, 0.45));
     background: var(--city-wash);
   }
   .card.city-color.gem { border-color: var(--cat-border-gem, rgba(199, 122, 0, 0.5)); }
-  /* .gem .fill sets the category colour at equal specificity and earlier in
-     the file, so the gem selector is repeated here to win on specificity
-     rather than order. Without it all 25 gems shared one bar colour. */
+  /* The .gem selector is repeated to outrank `.card.gem .fill` on specificity. */
   .card.city-color .fill,
   .card.city-color.gem .fill { background: var(--city); }
   .card.city-color .track { background: var(--track-bg, rgba(0, 0, 0, 0.06)); }
-  /* Hover grows the card. transform-origin:center keeps it from shoving its
-     neighbours around, and the raised z-index stops the grid clipping it. */
+  /* The raised z-index stops the grid clipping a scaled card. */
   .card:hover, .card.hovered {
     transform: scale(1.045);
     border-color: var(--text-muted);
@@ -218,8 +204,7 @@
   .card.dimmed { opacity: 0.3; }
   .card:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
 
-  /* Type-led layout: the archetype reads first, the way a personality result
-     does. Colour still carries category only, so the type is set in ink. */
+  /* Archetype in ink: colour carries category only. */
   .type {
     font-size: 0.62rem;
     font-weight: 700;
@@ -228,8 +213,7 @@
     color: var(--text-secondary);
   }
 
-  /* Narrow default cards: drop to the essentials rather than wrapping into a
-     mess. The archetype stays; the personality is the first thing cut. */
+  /* Narrow cards drop the personality first rather than wrap. */
   @container (max-width: 150px) {
     .card:not(.portrait):not(.dense) { padding: 9px 9px 8px; gap: 6px; }
     .card:not(.portrait):not(.dense) h3 { font-size: 0.78rem; line-height: 1.15; }
@@ -241,8 +225,7 @@
     .card:not(.portrait):not(.dense) .chip.muted { display: none; }
   }
 
-  /* The card's own colours all read from these, so re-pointing them turns the
-     whole card over to white on the ticket's colour. */
+  /* Re-pointing the card's colour tokens turns it white on the ticket colour. */
   .card.spot {
     --text-primary: #fff;
     --text-secondary: rgba(255, 255, 255, 0.92);
@@ -276,9 +259,7 @@
     color: var(--text-secondary);
   }
 
-  /* Portrait: playing-card proportions, read top to bottom. The card sizes
-     its own type against its width, so the same component works as a small
-     deck card and as a larger one sitting in a drop slot. */
+  /* Portrait sizes its type against its own width, so it works small or large. */
   .card.portrait {
     aspect-ratio: 5 / 7;
     gap: 0;
@@ -295,7 +276,6 @@
     .card.portrait .value strong { font-size: 1.02rem; }
     .card.portrait .unit { font-size: 0.54rem; }
     .card.portrait .rank { font-size: 0.58rem; }
-    /* No room for the personality at this size; the archetype is the headline. */
     .card.portrait .chip { display: none; }
     .pfoot { justify-content: flex-end; margin-top: 5px; }
   }
@@ -323,12 +303,8 @@
     max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
 
-  /* Ticket: the boarding pass in miniature, built like the evidence pass and
-     the gate pass: two separate pieces side by side, rounded on every corner,
-     the coloured panel on the left in the city's hue (or the reader's ticket
-     colour) and a white stub on the right with the number. Where the two
-     pieces meet, their smaller inner corners leave a notch top and bottom.
-     Category sits in the stub as a marked line (and in the bar's colour). */
+  /* Ticket: two rounded pieces side by side, a coloured panel and a white
+     stub; their smaller inner corners leave a notch where they meet. */
   .card.ticket {
     flex-direction: row;
     aspect-ratio: auto;
@@ -356,11 +332,9 @@
     color: #fff;
     -webkit-font-smoothing: antialiased;
   }
-  /* The stub's figures sit flush right, so the values line up down the deck;
-     the category mark takes the left of the rank's row. */
+  /* Flush right, so values line up down the deck. */
   .tk-row { display: flex; justify-content: flex-end; align-items: center; }
   .tk-rank { font-size: 0.72rem; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
-  /* Category as the globe draws it: a circle or a diamond, in one ink. */
   .tk-kind { display: flex; align-items: center; gap: 6px; margin-top: 9px; font-size: 0.6rem; letter-spacing: 0.07em; text-transform: uppercase; opacity: 0.92; }
   .tk-kind svg { width: 10px; height: 10px; flex: none; fill: #fff; }
   .tk-city { font-size: 1.2rem; font-weight: 400; line-height: 1.1; overflow-wrap: anywhere; }
@@ -381,7 +355,6 @@
   .tk-stub .value { margin-top: 0; justify-content: flex-end; }
   .tk-stub .value strong { font-size: 1.3rem; }
 
-  /* Dense: one line of identity, one number, one bar. Built to stack. */
   .card.draggable { cursor: grab; }
   .card.draggable:active { cursor: grabbing; }
   .card.dense { gap: 5px; padding: 8px 10px 7px; }

@@ -1,19 +1,8 @@
 <script>
   /**
-   * Prototype B's globe, brought onto the main page in its style: every one
-   * of the fifty where it really is, after the reader's own journey is over.
-   *
-   *   globe dot or deck pass --SELECT--> the two seats, the arc, the comparison
-   *   two cities picked -------LINK----> globe and deck fade the rest
-   *   hover -------------------LINK----> globe, deck and seats
-   *
-   * The two seats belong to the page, which opens them on the reader's own
-   * cities. Sorting and hovering only steer this
-   * section, so they live here.
-   *
-   * The deck is the same small boarding pass Rank the 50's draft used, and it
-   * matters more here than there: half the globe is always round the back,
-   * and the deck is how a city on the far side is reached.
+   * The fifty on a globe, with a deck and two seats. Picking two fades the
+   * rest on globe and deck (link). The seats belong to the page; sorting and
+   * hovering live here. The deck reaches cities on the globe's far side.
    */
   import { RATE_OPTIONS, greatCircleKm, ticketPanel } from './data.js';
   import Globe from './Globe.svelte';
@@ -45,21 +34,18 @@
   let picks = $derived(slots.filter(Boolean));
   let a = $derived(slots[0] ? byName.get(slots[0]) : null);
   let b = $derived(slots[1] ? byName.get(slots[1]) : null);
-  /** The chart beside the globe opens on one seated city and adds the second. */
   let first = $derived(a ?? b);
   let second = $derived(a ? b : null);
   let km = $derived(a && b ? greatCircleKm(a, b) : null);
 
-  // One subset for the globe and the deck. A seated city stays on the globe
-  // even when filtered out, so the arc always has both ends.
   let shown = $derived(cities);
   /** One colour per city: its ticket's, which its globe marker wears too. */
   const colorOf = (c) => spots?.get(c.city) ?? ticketPanel(c.hue);
   let shownNames = $derived(new Set(shown.map((c) => c.city)));
+  // A seated city stays on the globe even if not shown, so the arc has both ends.
   let onGlobe = $derived([...shown, ...picks.filter((n) => !shownNames.has(n)).map((n) => byName.get(n))]);
 
-  /* With two cities picked, everything else fades, on the deck and the globe
-     alike, so the pair stands out. With one or none, nothing fades. */
+  // Only a full pair fades the rest; with one or none, nothing fades.
   let lit = $derived(picks.length === 2 ? new Set(picks) : null);
 
   function place(name, i) {
@@ -95,8 +81,6 @@
   </header>
 
   <div class="board">
-    <!-- The deck: every city on screen at once, so the ones round the back of
-         the globe can still be reached. -->
     <aside class="deck" aria-label="All cities">
       <div class="controls">
         <label class="field">
@@ -136,9 +120,6 @@
       </div>
     </aside>
 
-    <!-- The two seats, as cards: a seated city shows its personality card in
-         the colour of its pass and its dot, with a button to take it off; an
-         empty seat says what to do, and a pass can be dragged onto it. -->
     <aside class="pair" aria-label="Seated cities">
       <p class="apart" aria-live="polite">
         {#if second}
@@ -199,8 +180,7 @@
         <span class="key"><svg class="mk-key" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" /></svg>Big destination</span>
         <span class="key"><svg class="mk-key" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0.6 11.4 6 6 11.4 0.6 6Z" /></svg>Hidden gem</span>
         <span class="face">{onFace} of {onGlobe.length} on this side</span>
-        <!-- Always in the layout, only shown once a city is seated: appearing
-             would make this line taller and shrink the globe above it. -->
+        <!-- Always in the layout, so appearing never shrinks the globe above. -->
         <button
           class="clear"
           class:hidden={!picks.length}
@@ -220,8 +200,6 @@
 </div>
 
 <style>
-  /* Full width, on the white the page gives this scene: no card, so the deck,
-     the globe and the pair run edge to edge with only the page's gutters. */
   .explore { --surface: #fff; width: 100%; padding-inline: clamp(16px, 3.5vw, 56px); }
   .scene-head { width: 100%; }
   h2 { font-family: var(--display); font-size: var(--scene-h2); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; text-wrap: balance; }
@@ -230,13 +208,11 @@
   .board {
     margin-top: 32px;
     display: grid;
-    /* Deck, the two cards, then the globe in the widest column. */
     grid-template-columns: minmax(220px, 260px) minmax(420px, 540px) minmax(0, 1fr);
     gap: clamp(18px, 3vw, 36px);
     --stage-h: clamp(520px, 84vh, 820px);
   }
 
-  /* --- the deck ------------------------------------------------------------ */
   .deck { display: flex; flex-direction: column; min-height: 0; }
   .deck, .globe-col { height: var(--stage-h); }
   .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 12px; }
@@ -263,16 +239,12 @@
     --card-min: 240px;
   }
 
-  /* The same two-pill toggle as Rank the 50's. */
-  /* A segmented toggle: a soft grey track, and the chosen side lifted out of
-     it as a white button with the page's button shading. Shared with Rank
-     the 50's By theme / By sales pitch, so the two read as one control. */
+  /* The same segmented toggle as Rank the 50's, so the two read as one control. */
   .mode { display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: #e9edf5; }
   .mode button { padding: calc(6px + 0.14em) 15px calc(6px - 0.14em); border: none; border-radius: 999px; background: transparent; color: var(--text-secondary); font-size: 0.86rem; box-shadow: none; transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
   .mode button:hover:not([aria-pressed='true']) { color: var(--text-primary); }
   .mode button[aria-pressed='true'] { background: #fff; color: var(--text-primary); box-shadow: var(--btn-shade); }
 
-  /* --- the globe ------------------------------------------------------------ */
   .globe-col { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; }
   .globe { width: 100%; flex: 1 1 auto; min-height: 0; display: flex; justify-content: center; }
   .globe :global(figure) { height: 100%; }
@@ -281,18 +253,15 @@
 
   .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px; font-size: 0.78rem; color: var(--text-secondary); }
   .key { display: inline-flex; align-items: center; gap: 6px; }
-  /* The key: category is the marker's shape, in one neutral ink. */
+  /* Category is the marker's shape, in one neutral ink. */
   .mk-key { width: 12px; height: 12px; fill: #8d95aa; }
   .face { color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .clear.hidden { visibility: hidden; }
   .clear { padding: 2px 4px; border: none; background: transparent; color: var(--text-primary); font-size: 0.8rem; text-decoration: underline; text-underline-offset: 3px; }
 
-  /* --- the pair, beside the globe --------------------------------------- */
-  /* Two cards always fit, so the column never scrolls: a scrolling box would
-     cut the cards' shadows off at its edges and show as a grey panel. */
+  /* Never a scroll box: it would clip the cards' shadows. */
   .pair { min-width: 0; }
   .apart { margin-bottom: 14px; font-size: 0.82rem; color: var(--text-muted); }
-  /* The two seats side by side, each a card or an empty card-shaped slot. */
   .cards-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 10px 8px 28px; }
   .slot { position: relative; }
   .slot .x {
@@ -315,17 +284,14 @@
   .empty-card small { font-size: 0.76rem; line-height: 1.4; color: var(--text-muted); }
   .slot.over .empty-card { border-color: var(--text-primary); background: rgba(25, 30, 59, 0.04); }
 
-  /* Too narrow for three columns: the cards drop under the deck and globe. */
   @media (max-width: 1180px) {
     .board { grid-template-columns: minmax(250px, 300px) minmax(0, 1fr); }
     .pair { grid-column: 1 / -1; order: 3; height: auto; overflow: visible; max-width: 520px; width: 100%; justify-self: center; }
   }
   .caveat { margin-top: 18px; font-size: 0.76rem; color: var(--text-muted); }
 
-  /* Wide enough for deck, globe and cards side by side: the whole section is
-     one screen. The page gives it the viewport's height; the deck, the globe
-     and the cards share whatever the headings leave, instead of a fixed
-     share of the screen added on top of them. */
+  /* Wide: the section fills the viewport height the page gives it, and the
+     board takes whatever the headings leave. */
   @media (min-width: 1181px) {
     .explore { height: 100%; display: flex; flex-direction: column; }
     .board { flex: 1 1 auto; min-height: 0; margin-top: 18px; grid-template-rows: minmax(0, 1fr); }

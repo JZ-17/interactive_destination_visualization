@@ -107,9 +107,7 @@ COUNTRY_OF: dict[str, str] = {
     "queenstown": "New Zealand", "christchurch": "New Zealand",
 }
 
-# Country top-level domains, used when scoring whether a domain looks like the
-# city's own tourism board. USA is omitted deliberately: US cities use .com and
-# .org, so a TLD signal there would be noise.
+# USA is omitted: US cities use .com and .org, so the TLD is no signal there.
 TLD_OF: dict[str, str] = {
     "austria": ".at", "belgium": ".be", "bosnia and herzegovina": ".ba",
     "bulgaria": ".bg", "canada": ".ca", "croatia": ".hr", "czechia": ".cz",
@@ -131,9 +129,8 @@ TLD_OF: dict[str, str] = {
 }
 
 
-# Official tourism sites pinned by hand, for cities where search does not find
-# the right one. Keys are lowercase city names. Anything here skips the search
-# entirely, so only add URLs that have been checked.
+# Hand-pinned official sites for cities search gets wrong. These skip the
+# search entirely, so only add URLs that have been checked.
 SITE_OVERRIDES: dict[str, str] = {
     # Verified by fetching each URL and confirming the page names the city.
     "paris": "https://parisjetaime.com/eng/",
@@ -195,9 +192,8 @@ SITE_OVERRIDES: dict[str, str] = {
     "antwerp": "https://visit.antwerpen.be/en",
     "barcelona": "https://meet.barcelona.cat/en/",
     "almaty": "https://visitalmaty.kz/",
-    # Naples has no working city-run tourism site (comune.napoli.it/turismo is
-    # dead); this is the best available, and it keeps the row off Naples,
-    # Florida, which the scorer picked.
+    # Naples has no working city-run site; this is the best available and keeps
+    # the scorer off Naples, Florida.
     "naples": "https://www.visitnaples.eu/en",
     "hobart": "https://hobartandbeyond.com.au/",
 }

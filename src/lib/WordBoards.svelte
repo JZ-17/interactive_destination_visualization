@@ -1,14 +1,9 @@
 <script>
   /**
-   * Two ranked lists: this city's most-written words, and all fifty's, on the
-   * same white cards and in the same row style as every other ranking on the
-   * page. The city's bars wear its ticket colour; all fifty's are neutral, and
-   * faded where the city never uses the word. Pointing at a word tints its row.
-   *
-   * Each board holds every word and scrolls on its own, twelve rows tall.
-   * Pointing at a word lights it on both boards; if it is scrolled out of view
-   * on the other one, it gets a row of its own at that board's foot with its
-   * true rank, and clicking that row scrolls the board to it.
+   * Two ranked lists: this city's most-written words and all fifty's. The city's
+   * bars wear its ticket colour; all fifty's are neutral, faded where the city
+   * never uses the word. Pointing at a word lights it on both boards; if it is
+   * out of view on the other, a row at that board's foot shows it and scrolls to it.
    */
   let { city, cities = [], ranked = [], corpus = [] } = $props();
 
@@ -170,7 +165,6 @@
     scrollbar-color: #c9d0e3 transparent;
   }
 
-  /* The same row as Rank the 50's list: rank, word, bar on a track, count. */
   .row {
     display: grid;
     grid-template-columns: 2em var(--wcol) minmax(0, 1fr) 2.6em;

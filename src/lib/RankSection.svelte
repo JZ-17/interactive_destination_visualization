@@ -1,20 +1,16 @@
 <script>
   /**
-   * Rank the 50, where the journey lands: all fifty on one theme, or on one
-   * selling move.
-   *
-   * The mode, theme and move are the route's; this section reports changes
-   * through `onby`, `ontheme` and `onvoice`. A selling move is scored as a
-   * multiple of the fifty-city average (2× = twice as often), from zero.
+   * Rank the 50: all fifty on one theme or one selling move. Mode, theme and
+   * move belong to the route; changes go out through `onby`, `ontheme` and
+   * `onvoice`. A move is scored as × the fifty-city average, from zero.
    *
    *   mode toggle   --SWAP---->  which chips show, and the measure
    *   chips         --SORT---->  strip, standing line, summary
    *   legend        --FILTER-->  strip + summary (removes a category)
    *   hover         --LINK---->  strip (highlight, nothing removed)
    *
-   * Category is a shape here, circle or diamond, in one ink; the only colour
-   * is the reader's own cities in their ticket colour. The strip says
-   * everything the old bar list repeated, so the list is gone.
+   * Category is shape (circle or diamond) in one ink; only the reader's cities
+   * wear their ticket colour.
    */
   import { THEMES, PERSONALITIES, axisById, rankCities, rankSummary, VOICE_TICKET } from './data.js';
   import RankRunway from './RankRunway.svelte';
@@ -74,8 +70,6 @@
 </script>
 
 <section class="rank">
-  <!-- Above the card, the heading and the result; inside it, the title, how to
-       read it, the controls and the chart; under it, the caveat. -->
   <header>
     <div class="title-row">
       <h2>Rank the 50</h2>
@@ -124,10 +118,7 @@
     />
 
     <div class="legend" role="group" aria-label="Show category">
-      <!-- Category is a shape here, circle or diamond, in one ink: two colours
-           across fifty dots were noise beside the reader's own city. These
-           pills are the key and the filter at once, and follow the theme
-           chips above: navy means on, white means off. -->
+      <!-- These pills are the category key and the filter at once. -->
       <span class="show-label">Show</span>
       <button class="big" aria-pressed={show.popular} onclick={() => toggle('popular')}><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" /></svg>Big destinations</button>
       <button class="gem" aria-pressed={show.hidden} onclick={() => toggle('hidden')}><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0.6 11.4 6 6 11.4 0.6 6Z" /></svg>Hidden gems</button>
@@ -153,12 +144,9 @@
     box-shadow: var(--card-shadow);
   }
   .title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
-  /* Two linked pills: the one choice of what to rank by. */
-  /* A segmented toggle: a soft grey track, and the chosen side lifted out of
-     it as a white button with the page's button shading. Shared with Rank
-     the 50's By theme / By sales pitch, so the two read as one control. */
+  /* A segmented toggle, the same as the globe's Most / Least: the chosen side
+     lifts out of a grey track as a white button. */
   .mode { display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; background: #e9edf5; }
-  /* The same segmented toggle as the globe's Most / Least. */
   .mode button { padding: calc(6px + 0.14em) 15px calc(6px - 0.14em); border: none; border-radius: 999px; background: transparent; color: var(--text-secondary); font-size: 0.86rem; box-shadow: none; transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
   .mode button:hover:not([aria-pressed='true']) { color: var(--text-primary); }
   .mode button[aria-pressed='true'] { background: #fff; color: var(--text-primary); box-shadow: var(--btn-shade); }
@@ -170,10 +158,8 @@
   .themes button[aria-pressed='true'] { background: var(--text-primary); }
 
   .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 8px; }
-  /* The category filter follows the theme chips' on/off system: a category
-     that is shown is a navy pill with a white mark; one switched off is a
-     white pill with the page's button shading, its mark hollow and its
-     label muted, so it reads as something to click back on. */
+  /* Same on/off system as the theme chips: shown is a navy pill; off is a white
+     pill with a hollow mark and muted label, so it reads as clickable. */
   .show-label { font-size: 0.8rem; color: var(--text-muted); }
   .legend button {
     display: inline-flex; align-items: center; gap: 8px;

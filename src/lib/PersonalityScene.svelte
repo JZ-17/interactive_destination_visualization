@@ -1,27 +1,9 @@
 <script>
   /**
-   * How one city sells itself: its personality, proved from its own text,
-   * beside its profile on all nine selling moves.
-   *
-   * Laid out like the themes scene above it: a heading and one line, then the
-   * quotes as white cards with the numbers beside them, then the profile on a
-   * full-width card below.
-   *
-   * The evidence: the personality is a way of talking,
-   * so the proof is quotation: the sentences the site wrote, the phrase that
-   * counts in bold, then the three numbers behind the label (how many such
-   * words, the rate, and that rate against the fifty-city average). A short
-   * description can earn a strong label from a single word, so when the count
-   * is one or two on a site under 400 words, the scene says so.
-   *
-   * The profile: every move as a bar from zero, its length how many times as
-   * often the city uses that move's vocabulary as the average site does. One
-   * dashed line marks the average (1×), another the 1.5× a move needs to be a
-   * personality (data/METHODOLOGY.md), so the longest bar past it is the
-   * label, the same reading as the archetype chart. Only the leading move
-   * wears the ticket colour; for The Understated that is the move it comes
-   * closest on, which stops short of the line. An Understated city gets no
-   * quotes or numbers: proving a move it barely makes would overstate it.
+   * A city's personality, proved with quotes from its own site, beside a bar
+   * profile of all nine moves as times the average, with lines at 1x and the
+   * 1.5x floor. An Understated city gets no quotes: proving a move it barely
+   * makes would overstate it. A label carried by one or two words is flagged.
    */
   import { scaleLinear } from 'd3-scale';
   import { PERSONALITIES, VOICE_BLURB, VOICE_SHORT, VOICE_FLOOR, VOICE_RATE_FLOOR, voiceRate, voiceQuotes } from './data.js';
@@ -32,9 +14,8 @@
   const THRESHOLD = VOICE_FLOOR;
 
   let under = $derived(city.personality === 'The Understated');
-  // Moves used under VOICE_RATE_FLOOR per 1,000 words cannot define the city, so
-  // they sit in their own group under a dashed rule, as the archetype chart
-  // sets rare themes apart: the longest bar above the rule is the label.
+  // Moves under VOICE_RATE_FLOOR cannot define the city, so they sit below a
+  // rule; the longest bar above it is the label.
   let moves = $derived(
     PERSONALITIES.map((p) => ({ p, v: city.voiceRatio[p], ok: voiceRate(city, p) >= VOICE_RATE_FLOOR }))
       .sort((a, b) => b.ok - a.ok || b.v - a.v)
@@ -42,7 +23,6 @@
   let counted = $derived(moves.filter((m) => m.ok));
   let lead = $derived(under ? (counted[0] ?? moves[0]).p : city.personality);
   let leadScore = $derived(city.voiceRatio[lead]);
-  // At most two quotes; the rest are counted, not shown.
   let quotes = $derived(under ? [] : voiceQuotes(city, lead, 2));
 
   /** The source column that most sets the city apart on its leading move. */
@@ -53,11 +33,7 @@
   );
   let thin = $derived(!!best && best.count <= 2 && city.wordCount < 400);
 
-  /**
-   * The whole move, the same figures its bar in the chart below shows: every
-   * matched word across the move's columns, its rate, and that rate against
-   * the fifty-city average. Named by the columns that actually matched.
-   */
+  // The same figures the move's bar shows in the chart below.
   let distinct = $derived(under ? [] : (city.voiceTerms?.[lead] ?? []));
   let used = $derived(distinct.filter((t) => t.count > 0));
   let total = $derived(used.reduce((s, t) => s + t.count, 0));
@@ -67,18 +43,14 @@
   let more = $derived(Math.max(0, total - shownHits));
   const words = (n) => n.toLocaleString('en-US');
 
-  // --- the profile chart (D3 margin convention, marks drawn by Svelte) -----
-  // Drawn at the card's real width, so labels keep their size at any width.
-  // Each row is labelled the way the round trip's selling chart labels it:
-  // the move's emblem, its name, and what it means underneath, so nothing
-  // waits behind a hover. On a narrow screen the label sits above its bar.
+  // Drawn at the card's real width, so labels keep their size. On a narrow
+  // screen each label sits above its bar.
   let W = $state(900);
   let narrow = $derived(W < 620);
   let labelW = $derived(narrow ? 0 : 240);
   let ROW = $derived(narrow ? 58 : 44);
   const M = { top: 4, right: 44, bottom: 44 };
   const GAP = 62; // the divider band between the two groups
-  /** Every row's top; with both groups present the rare ones drop below a rule. */
   let layout = $derived.by(() => {
     const split = counted.length > 0 && counted.length < moves.length;
     const divider = split ? M.top + counted.length * ROW + 10 : null;
@@ -93,7 +65,6 @@
       .domain([0, Math.max(2.5, ...moves.map((m) => m.v)) * 1.04])
       .range([labelW + 18, W - M.right])
   );
-  /** Where a row's bar sits: centred beside its label, or under it when narrow. */
   const barY = (i) => layout.tops[i] + (narrow ? ROW - 24 : ROW / 2 - 8);
   const name = (p) => p.replace(/^The /, '');
 </script>
@@ -112,11 +83,7 @@
   </header>
 
   {#if quotes.length && total}
-    <!-- The evidence as a boarding pass, built the way the gate's is: a
-         rounded coloured panel laid over a rounded white stub, the panel's
-         heading, its big figure, a rule edge to edge, and a row of small
-         labelled fields under it. The multiple is in the line above, so the
-         pass carries the count and the two rates behind it. -->
+    <!-- The multiple is in the lede, so the pass carries the count and two rates. -->
     <div class="pass" style="--pass:var(--ticket)">
       <div class="pass-stub">
         <div class="stub-top">
@@ -192,13 +159,10 @@
 
   h2 { font-family: var(--display); font-size: var(--scene-h2); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; text-wrap: balance; }
   .persona { color: var(--ticket); transition: color 0.4s ease; }
-  /* One line wherever the measure allows; it wraps only on narrow screens. */
   .lede { margin-top: 8px; color: var(--text-secondary); line-height: 1.5; }
   .lede strong { color: var(--text-primary); font-weight: 650; }
 
-  /* The evidence pass, built as the gate's boarding pass is: two separate
-     pieces side by side, each with large outer corners and smaller inner
-     ones, under one soft shadow. */
+  /* Two pieces with large outer and small inner corners, under one shadow. */
   .pass {
     margin-top: 28px;
     display: grid;
@@ -214,11 +178,9 @@
     text-transform: uppercase;
   }
   .stub-top { display: flex; flex-direction: column; gap: 6px; padding: 28px 30px 22px; }
-  /* The gate pass's small capitals: letter-spaced, in the display face. */
   .pass .k { font-family: var(--display); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
   .count { font-family: var(--display); font-size: 4.4rem; line-height: 0.9; }
   .what { font-family: var(--display); font-size: 0.95rem; letter-spacing: 0.06em; line-height: 1.35; }
-  /* The rule runs edge to edge across the panel, as the gate pass's does. */
   .fields { display: flex; flex-wrap: wrap; gap: 10px 34px; margin-top: auto; padding: 18px 30px 24px; border-top: 1.5px solid rgba(255, 255, 255, 0.7); }
   .fields div { display: flex; flex-direction: column; gap: 4px; }
   .fields .v { font-family: var(--display); font-size: 1.15rem; letter-spacing: 0.04em; }
@@ -244,7 +206,6 @@
   }
   figcaption { margin-bottom: 4px; }
   .plot { position: relative; width: 100%; }
-  /* The round trip's row label: emblem, name, and what the move means. */
   .label { position: absolute; left: 0; display: flex; align-items: center; gap: 8px; height: 34px; }
   .label.narrow { height: 24px; padding-right: 6px; background: #fff; }
   .mini { flex: none; width: 24px; height: 24px; color: var(--text-secondary); }
@@ -255,13 +216,10 @@
   .text small { font-size: 0.72rem; color: var(--text-secondary); }
   svg { display: block; overflow: visible; }
   .zero { stroke: #8b90a3; stroke-width: 1; }
-  /* Two dashed lines, told apart by dash and weight: the average is the
-     quieter one, the personality threshold the stronger. */
   .divider { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--text-secondary); }
   .divider-note { font-size: 11px; fill: var(--text-muted); }
   .rare .bar { fill: #e4e8f0; }
   .label.rare strong { color: var(--text-muted); }
-  /* As in the archetype chart: the leading move's multiple in bold, its rate quiet. */
   .lead .value { fill: var(--text-primary); font-weight: 650; }
   .rate { fill: var(--text-muted); font-weight: 400; }
   .avg-line { stroke: #a9aebd; stroke-width: 1; stroke-dasharray: 2 4; }

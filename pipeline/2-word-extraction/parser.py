@@ -1,35 +1,21 @@
 #!/usr/bin/env python3
 """Extract adjectives and adjective phrases from each city's Description.
 
-Reads the refined city CSV, parses the Description column with spaCy, and adds
-two columns:
+Reads the refined city CSV, parses the Description column with spaCy, and adds:
 
-    Adjectives           every adjective found, in order of appearance
-    Adjective phrases    each adjective plus the word(s) it modifies
-    Superlatives         superlative forms only ("largest", "most beautiful")
-    Superlative phrases  each superlative plus what it modifies
-    Noun modifiers       nouns used adjectivally ("luxury" in "luxury level")
-    Noun modifier phrases  each one plus the noun it modifies
+    Adjectives / Adjective phrases          every adjective, plus what it modifies
+    Superlatives / Superlative phrases      superlative forms only ("most beautiful")
+    Noun modifiers / Noun modifier phrases  nouns used adjectivally ("luxury level")
+    <category>, <category> count            matches for each vocab.py category
+    High sentiment nouns                    emotionally charged nouns ("gem")
+    Most common word, adjective, ...        what a city repeats most
+    Word count                              alphabetic tokens in the description
+    ... per 1k words                        each count as a rate per 1,000 words
 
-plus, for each tagged vocabulary category in vocab.py (rank words, authority
-borrowing, defensive qualifiers), three columns giving the matched terms, how
-many times they occur, and whether the category is present at all, and finally:
+The three word kinds never overlap. Every occurrence is kept, not de-duplicated,
+so frequency stays visible.
 
-    High sentiment nouns   emotionally charged nouns ("gem", "paradise")
-    Most common word       the most frequent content word, lemmatised
-    Most common adjective  the adjective a city repeats most
-    Most common sentiment noun  the charged noun a city repeats most
-    Word count             alphabetic tokens in the description
-    ... per 1k words       every count also given as a rate per 1,000 words, so
-                           cities with long and short pages can be compared
-
-Superlatives and noun modifiers each get their own columns, so the three kinds
-never overlap and no word is counted twice.
-
-Every occurrence is kept rather than de-duplicated, so a word used five times
-appears five times and the frequency is still visible in the output.
-
-Single city, to eyeball before running the whole file:
+Single city:
     python parser.py --only Bangkok
 
 Whole file:
@@ -67,15 +53,8 @@ QUANTIFIER_SUPERLATIVES = {"most", "least"}
 
 
 def is_adjectival(token) -> bool:
-    """True when a token is doing an adjective's job.
-
-    Three shapes count, because spaCy's ADJ tag alone misses two of them:
-      ADJ                      "beautiful architecture", "popular city"
-      VERB/VBG with dep amod   "chilling places", "leading department stores"
-      NOUN with dep compound   "luxury level"
-    The noun-compound case is the noisy one -- it also catches "tourist
-    attractions" and "department stores" -- so it is switchable at the CLI.
-    """
+    """True for ADJ, and for VERB/AUX with dep amod ("chilling places"), which
+    spaCy's ADJ tag misses."""
     if token.pos_ == "ADJ":
         return True
     if token.pos_ in ("VERB", "AUX") and token.dep_ == "amod":
@@ -85,10 +64,7 @@ def is_adjectival(token) -> bool:
 
 def is_noun_modifier(token) -> bool:
     """A noun modifying another noun, like "luxury" in "luxury level".
-
-    Capitalised modifiers are skipped: those are nearly always parts of proper
-    names ("Weekend Market", "Night Market"), not descriptions.
-    """
+    Capitalised ones are skipped as parts of names ("Night Market")."""
     return (token.pos_ == "NOUN" and token.dep_ == "compound"
             and token.text[:1].islower()
             and token.head.pos_ in ("NOUN", "PROPN"))
@@ -107,14 +83,8 @@ def is_superlative(doc, token) -> bool:
 
 
 def phrase_from(doc, token) -> str:
-    """The token plus what it modifies.
-
-    Attributive modifiers ("beautiful architecture") attach to a noun that
-    follows them, so the phrase runs from the token through that noun and picks
-    up anything in between ("major tourist attractions"). Predicative uses
-    ("Bangkok is always popular") have no such noun, so a couple of following
-    words are taken instead.
-    """
+    """The token plus what it modifies: through the following head noun when
+    attributive, else up to MAX_TRAILING following words."""
     head = token.head
     # "most beautiful temple": the adverb's head is the adjective, whose own
     # head is the noun. Follow the chain so the noun is included.
@@ -134,13 +104,8 @@ def phrase_from(doc, token) -> str:
 
 
 def clean_cell(value: str) -> str:
-    """Make a value safe to join with SEPARATOR.
-
-    At least one description contains a literal "|" (a site title read as
-    "Visit Rio | Convention Bureau"), which would otherwise split that row's
-    columns into more fields than there are words and misalign every phrase
-    after it.
-    """
+    """Make a value safe to join with SEPARATOR: a literal "|" in a description
+    ("Visit Rio | Convention Bureau") would misalign the row's phrases."""
     return re.sub(r"\s*\|\s*", " / ", value).strip()
 
 
@@ -173,16 +138,12 @@ def analyse(text: str, nlp, noun_modifiers: bool = True,
 
         lemma = (token.lemma_ or word).lower()
 
-        # Emotionally charged nouns: "a hidden gem", "a food paradise".
-        # NOUN only, never PROPN: "Champs" (Champs-Elysees), "United" (United
-        # States) and "Grand" (Grand Palais) are parts of names, not sentiment.
+        # NOUN only, never PROPN: "United" (States) and "Grand" (Palais) are
+        # parts of names, not sentiment.
         if token.pos_ == "NOUN" and (
                 word.lower() in sentiment_words or lemma in sentiment_words):
             out["sentiment_nouns"].append(word)
 
-        # Content words for the most-common-word column. spaCy's stop list
-        # removes the function words; GENERIC_WORDS removes content words like
-        # "city" and "visitor" that would otherwise win in almost every row.
         if (token.pos_ in ("NOUN", "PROPN", "VERB", "ADJ")
                 and not token.is_stop and token.is_alpha and len(lemma) > 2
                 and lemma not in vocab.GENERIC_WORDS
@@ -240,7 +201,6 @@ def main() -> int:
     except OSError:
         print("Missing model. Run: python -m spacy download en_core_web_sm", file=sys.stderr)
         return 1
-    # Long descriptions are well under spaCy's default limit, but be explicit.
     nlp.max_length = 2_000_000
 
     with open(args.csv, encoding="utf-8-sig", newline="") as fh:
@@ -274,9 +234,6 @@ def main() -> int:
                "Most common noun modifier", "Most common noun modifier count",
                "Word count", "Adjective count", "Superlative count",
                "Noun modifier count"]
-    # Every count also gets a per-1,000-word rate. Character-based rates already
-    # exist for some measures; word-based ones are steadier when pages differ in
-    # how much markup and punctuation survived scraping.
     rate_columns = ["Adjectives", "Superlatives", "Noun modifiers",
                     "High sentiment noun"] + list(compiled)
     columns += [f"{c} per 1k words" for c in rate_columns]
@@ -287,8 +244,7 @@ def main() -> int:
             fieldnames.append(column)
 
     for row in rows:
-        # The city's own name and country would win "most common word" in
-        # nearly every row, which says nothing, so they are excluded.
+        # The city's own name and country would win "most common word".
         skip = {w.lower() for field in ("City", "Country")
                 for w in re.split(r"[\s,]+", row.get(field, "")) if len(w) > 2}
         found = analyse(row.get(args.column, ""), nlp,

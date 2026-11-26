@@ -1,17 +1,8 @@
 <script>
   /**
-   * SITE STRUCTURE — the rough layout of the final project, in story order.
-   *
-   * This is the scaffold, not the finished site. Every section is in its
-   * narrative position with its real text and its real numbers; the views
-   * themselves are in one of two states:
-   *
-   *   BUILT   — the live component, loading the same CSV as the prototypes
-   *   DRAFT   — a wireframe and an encoding spec for a view we have designed
-   *             but not implemented
-   *
-   * Reading order follows STORYBOARD: hook → three beats → the globe payoff →
-   * hand the tool over.
+   * Site-structure scaffold in story order: hook, three beats, the globe payoff,
+   * then the tool. Each view is BUILT (the live component on the same CSV) or
+   * DRAFT (a wireframe and encoding spec for a designed but unbuilt view).
    */
   import { onMount } from 'svelte';
   import { loadCities, loadCountries, THEMES, axisById, greatCircleKm } from '$lib/data.js';
@@ -35,7 +26,7 @@
   let pair = $derived(picks.map((n) => byName.get(n)).filter(Boolean));
   let km = $derived(pair.length === 2 ? greatCircleKm(pair[0], pair[1]) : null);
 
-  // Silent cities per theme — the number the Silence Grid is designed around.
+  // Silent cities per theme, the number the Silence Grid is designed around.
   let silence = $derived(
     THEMES.map((t) => ({
       theme: t,
@@ -107,7 +98,7 @@
     <p class="panel note">Loading 50 cities…</p>
   {:else}
 
-    <!-- ===================== ACT 1 — THE HOOK ======================= -->
+    <!-- ===================== ACT 1: THE HOOK ======================= -->
     <section id="hook" class="act">
       <p class="eyebrow">Act 1 · the hook</p>
       <h2>You have read this page before</h2>
@@ -164,7 +155,7 @@
       </article>
     </section>
 
-    <!-- ================= ACT 2 — BEAT 1: THEMES ===================== -->
+    <!-- ================= ACT 2: BEAT 1: THEMES ===================== -->
     <section id="beat-1" class="act">
       <p class="eyebrow">Act 2 · beat 1</p>
       <h2>What cities talk about</h2>
@@ -209,7 +200,7 @@
       </article>
     </section>
 
-    <!-- ============== ACT 2 — BEAT 2: PERSONALITY =================== -->
+    <!-- ============== ACT 2: BEAT 2: PERSONALITY =================== -->
     <section id="beat-2" class="act">
       <p class="eyebrow">Act 2 · beat 2</p>
       <h2>How cities talk</h2>
@@ -239,7 +230,7 @@
       </article>
     </section>
 
-    <!-- ================ ACT 2 — BEAT 3: SILENCE ===================== -->
+    <!-- ================ ACT 2: BEAT 3: SILENCE ===================== -->
     <section id="beat-3" class="act">
       <p class="eyebrow">Act 2 · beat 3 · <strong>our novel view</strong></p>
       <h2>What cities leave out</h2>
@@ -264,7 +255,7 @@
       </div>
       <p class="note cap">Cities whose homepage never mentions the theme at all, out of 50.</p>
 
-      <!-- DRAFT 2 — the novel view -->
+      <!-- DRAFT 2, the novel view -->
       <article class="slot draft novel">
         <header>
           <span class="chip novel">Draft · novel view</span>
@@ -306,7 +297,7 @@
       </article>
     </section>
 
-    <!-- =============== ACT 3 — THE MAIN MESSAGE ===================== -->
+    <!-- =============== ACT 3: THE MAIN MESSAGE ===================== -->
     <section id="message" class="act">
       <p class="eyebrow">Act 3 · the payoff</p>
       <h2>Where a city sits tells you nothing about how it sells itself</h2>
@@ -385,7 +376,7 @@
       </article>
     </section>
 
-    <!-- ============== ACT 4 — HAND THE TOOL OVER ==================== -->
+    <!-- ============== ACT 4: HAND THE TOOL OVER ==================== -->
     <section id="browse" class="act">
       <p class="eyebrow">Act 4 · hand it over</p>
       <h2>Stop browsing by map. Browse by character.</h2>
@@ -521,7 +512,7 @@
 
   .cap { margin-top: 10px; }
 
-  /* Wireframes. Ink only — these are sketches, not data. */
+  /* Wireframes. Ink only, these are sketches, not data. */
   .wire { margin: 14px 0 6px; }
   .wire svg { width: 100%; height: auto; display: block; }
   .frame { fill: none; stroke: var(--axis); stroke-dasharray: 4 4; }

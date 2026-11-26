@@ -1,12 +1,7 @@
 <script>
   /**
-   * Nate's sketch 10: pick any two measures, see where the 50 cities fall.
-   *
-   * x/y = the two chosen measures (linear). Colour = category. Everything is a
-   * rate per 1,000 words, so long and short scrapes are comparable.
-   *
-   * Svelte draws the circles with {#each}; D3 supplies the scales and draws the
-   * axes inside their own <g> elements.
+   * Pick any two measures and see where the 50 cities fall. Colour is category;
+   * every measure is a rate per 1,000 words, so long and short scrapes compare.
    */
   import { scaleLinear } from 'd3-scale';
   import { extent } from 'd3-array';
@@ -15,7 +10,7 @@
   import { AXIS_OPTIONS, axisById } from './data.js';
 
   let {
-    /** The cities that survive the current filter — these get drawn solid. */
+    /** The cities that survive the current filter; these are drawn solid. */
     cities = [],
     /** All 50, so the axes never jump when the filter changes. */
     allCities = [],
@@ -25,10 +20,7 @@
     picks = [],
     /** When true the filtered-out cities stay visible but dimmed (linking). */
     showExcluded = true,
-    /**
-     * Names to keep emphasised. Unlike the filter, this removes nothing — the
-     * rest of the cities stay plotted and stay interactive, just dimmed.
-     */
+    /** Names to keep emphasised; unlike the filter, the rest stay plotted and clickable. */
     highlightNames = null,
     /** Fill each dot with its city's own hue instead of its category. */
     cityColor = false,
@@ -111,7 +103,6 @@
   <svg viewBox="0 0 {width} {height}" role="img"
        aria-label="{cities.length} cities plotted on {xAxis.label} against {yAxis.label}">
     <g transform="translate({margin.left},{margin.top})">
-      <!-- Recessive grid behind the marks. -->
       {#each y.ticks(6) as t}
         <line class="grid" x1="0" x2={innerW} y1={y(t)} y2={y(t)} />
       {/each}

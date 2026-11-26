@@ -1,10 +1,8 @@
 <script>
   /**
-   * How two cities sell: nine moves, one row each, a dot per city at
-   * how often it uses that move per 1,000 words, from zero. A comparison, not
-   * a label, so no average or 1.5× line. A filled dot and an open ring of the
-   * same size, so the two differ by shape as well as colour; the ring widens
-   * only when both land on one value, so the dot shows inside it.
+   * How two cities sell: one row per move, a dot per city at uses per 1,000
+   * words, from zero. A comparison, not a label, so no 1.5× line. Filled dot vs
+   * open ring, so the two differ by shape as well as colour.
    */
   import { scaleLinear } from 'd3-scale';
   import Emblem from './Emblem.svelte';
@@ -30,18 +28,13 @@
 
   let extent = $derived.by(() => {
     const vals = PERSONALITIES.flatMap((p) => [rate(a, p), rate(b, p), moveMean(p)]);
-    /* Uses per 1,000 words from zero, as the city's own figures read them:
-       a comparison, so no 1.5× bar; each row carries its own fifty-city
-       average as a short dashed mark. */
     return [0, Math.max(5, ...vals)];
   });
   let x = $derived(
     scaleLinear().domain(extent).range([labelW + M.left, width - M.right]).nice()
   );
-  /* The two marks: a filled dot for the first city and an open ring of the
-     same size for the second. Only when the two land on top of each other
-     does the ring widen, so the dot shows inside it. The link runs between
-     their edges and never into either mark. */
+  /* The ring widens only when the two marks overlap, so the dot shows inside
+     it. The link runs between their edges, never into either mark. */
   const R = 5.5;
   const RING = 4.5;
   const RING_W = 2;
@@ -80,8 +73,6 @@
 </script>
 
 <div class="voices">
-  <!-- Above the card, the heading and the result; inside, title, how to read
-       it with the key, then the chart. -->
   <h2 class="headline">How {a.city} and {b.city} sell</h2>
   <p class="intro">
     The widest gap is <strong>{gap.replace(/^The /, '')}</strong>: {ahead.city} at {rate(ahead, gap).toFixed(1)},
@@ -127,7 +118,6 @@
       </div>
     {/each}
   </div>
-  <!-- The key, under the chart it explains. -->
   <p class="who">
     <span><i class="dot" style="background:{colorA}"></i>{a.city}</span>
     <span><i class="dot ring" style="border-color:{colorB}"></i>{b.city}</span>
@@ -146,8 +136,7 @@
     line-height: 1.1;
     text-wrap: balance;
   }
-  /* inherit: the row labels below set `strong` small, and that must not reach the heading. */
-  /* inherit: the row labels set `strong` small, and that must not reach the result line. */
+  /* inherit: the row labels set `strong` small, and that must not reach the intro. */
   .intro strong { font-size: inherit; font-weight: 700; color: var(--text-primary); }
   .intro { margin-top: 8px; font-size: 1rem; line-height: 1.5; color: var(--text-secondary); }
   .board {

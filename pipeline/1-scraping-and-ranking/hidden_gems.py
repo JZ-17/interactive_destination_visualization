@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
 """Rank the cities a Reddit thread agrees on.
 
-Scrapes one or more Reddit threads through the Reddit API, pulls city
-names out of the comments with spaCy NER, and ranks them by a weighted blend of
-how many distinct people named a city (breadth) and how hard those comments were
-upvoted (endorsement).
+Pulls city names out of thread comments with spaCy NER and ranks them by
+breadth (distinct authors), endorsement (upvotes) and obscurity (inverse
+Wikipedia pageviews).
 
-    Consensus(c) = 100 * ( alpha * B_hat(c) + (1 - alpha) * E_hat(c) )
+    Score(c) = 100 * ( alpha * B_hat(c) + beta * E_hat(c) + gamma * obscurity(c) )
 
     B(c)     = number of distinct authors whose comments mention c
     E(c)     = sum over mentioning comments of log(1 + max(score, 0))
     B_hat/E_hat = each divided by the largest value in the thread
 
-Upvotes are log-damped because Reddit scores are heavy-tailed: without it a
-single +4000 comment would outweigh thirty people quietly agreeing.
+Upvotes are log-damped because Reddit scores are heavy-tailed: otherwise one
++4000 comment would outweigh thirty people agreeing.
 
 Usage:
     python hidden_gems.py <thread-url> [more urls...] [--alpha 0.5] [--outdir out]
@@ -34,12 +33,10 @@ import reddit_api
 import wikipedia
 from places import ALIASES, HARD_CITIES, NON_CITY
 
-# Entity labels that can plausibly name a city. LOC is included because spaCy
-# puts some smaller towns there rather than in GPE.
+# LOC is included because spaCy puts some smaller towns there rather than GPE.
 CITY_LABELS = {"GPE", "LOC"}
-# For names that are also ordinary English words, spaCy often picks the wrong
-# label but still recognises *something*. Accepting these labels for known-hard
-# cities recovers Split, Nice and Bath without matching lowercase prose.
+# spaCy often gives cities that are also English words the wrong label; accepting
+# these for HARD_CITIES recovers Split, Nice and Bath.
 HARD_CITY_LABELS = CITY_LABELS | {"PERSON", "ORG", "NORP", "FAC", "EVENT", "WORK_OF_ART"}
 
 QUOTE_LINE = re.compile(r"^\s*&gt;.*$|^\s*>.*$", re.MULTILINE)
@@ -64,12 +61,8 @@ class Comment:
 
     @property
     def author_key(self) -> str:
-        """Identity for breadth counting.
-
-        Deleted accounts all render as "[deleted]" but are not one person, so
-        each deleted comment is treated as its own author rather than collapsing
-        an entire thread's deletions into a single voice.
-        """
+        """Identity for breadth counting. Each deleted comment counts as its own
+        author, since "[deleted]" is many people."""
         if self.author in ("[deleted]", "[removed]", ""):
             return f"[deleted]:{self.id}"
         return self.author.lower()
@@ -116,10 +109,8 @@ def walk(node: object, thread: str, out: list[Comment], more: list[str], depth: 
         return
 
     if kind == "t3":
-        # The submission itself. Its score is on a completely different scale
-        # from comment scores (a thread at +4000 with comments in the tens), so
-        # including it hands whatever city the OP named a runaway endorsement.
-        # Off by default; --include-post brings it back with its score clamped.
+        # The submission. Its score dwarfs comment scores and would hand the OP's
+        # city a runaway endorsement, so it is off unless --include-post.
         selftext = data.get("selftext") or ""
         if include_post and selftext.strip():
             out.append(
@@ -136,13 +127,8 @@ def walk(node: object, thread: str, out: list[Comment], more: list[str], depth: 
 
 
 def load_thread_file(path: str, include_post: bool = False) -> tuple[str, list[Comment]]:
-    """Parse a thread listing saved straight from the browser.
-
-    Escape hatch for when API credentials are unavailable: open the thread's
-    .json URL while logged in, save the page, and point --from-file at it. The
-    'load more comments' stubs cannot be expanded this way, so deep replies are
-    missing, but the top-level discussion is all there.
-    """
+    """Parse a thread's .json listing saved from a logged-in browser, for use
+    without API credentials. 'Load more comments' stubs stay unexpanded."""
     with open(path, encoding="utf-8") as fh:
         payload = json.load(fh)
 
@@ -231,25 +217,18 @@ def canonical(text: str) -> str | None:
         return None
     if key in ALIASES:
         return ALIASES[key]
-    # Unknown to the alias map: keep it, but only if it looks like a proper noun
-    # rather than an all-caps acronym.
+    # Not an alias: drop short all-caps acronyms.
     if name.isupper() and len(name) <= 4:
         return None
     return " ".join(w if w[:1].isupper() else w.capitalize() for w in name.split())
 
 
 def add_entity_ruler(nlp) -> None:
-    """Seed the pipeline with known city names before the statistical NER runs.
+    """Put an EntityRuler of known city names ahead of the NER.
 
-    The small English model has poor recall on short, informal comment text: it
-    finds "Tbilisi, Georgia is the real hidden gem" but misses "Seconding
-    Tbilisi!" and "Porto. Just Porto." A rule-based EntityRuler in front of the
-    NER makes known names deterministic, and the statistical model still catches
-    cities the rules have never heard of.
-
-    Names that double as ordinary English words (Nice, Split, Bath, Reading) are
-    matched case-sensitively, so "that was a nice trip" stays prose while "nicer
-    than Nice" is a city.
+    The small model misses names in short comments ("Porto. Just Porto."); the
+    NER still catches cities the rules lack. HARD_CITIES match case-sensitively,
+    so "a nice trip" stays prose.
     """
     if "entity_ruler" in nlp.pipe_names:
         return
@@ -279,11 +258,7 @@ DISMISSAL = {"overrated", "overhyped", "touristy", "disappointing", "disappointe
 
 def is_contrastive(doc, ent) -> bool:
     """True when a mention is a foil or a dismissal rather than a recommendation.
-
-    Threads like "underrated cities" are full of famous cities used as the thing
-    being compared against, which otherwise score as if people were recommending
-    them. This catches the common surface forms; it is a heuristic, not parsing.
-    """
+    A surface-form heuristic, not parsing."""
     start, end = ent.start, ent.end
     if start > 0 and doc[start - 1].lower_ in CONTRAST_BEFORE:
         return True
@@ -347,11 +322,8 @@ class Ranked:
 
 
 def score(mentions: dict[str, list[Comment]], alpha: float, beta: float) -> list[Ranked]:
-    """Compute the consensus half of the score: breadth and endorsement only.
-
-    Obscurity is applied afterwards by finalize(), because the pageview lookups
-    can only be made once the candidate cities are known.
-    """
+    """Breadth and endorsement only. finalize() adds obscurity once the
+    candidate cities are known and their pageviews fetched."""
     rows: list[Ranked] = []
     for city, cs in mentions.items():
         best = max(cs, key=lambda c: c.score)
@@ -384,14 +356,8 @@ def score(mentions: dict[str, list[Comment]], alpha: float, beta: float) -> list
 
 
 def finalize(rows: list[Ranked], alpha: float, beta: float, gamma: float) -> list[Ranked]:
-    """Fold obscurity into the score and re-sort.
-
-    Score = 100 * ( (alpha+beta) * base + gamma * obscurity ), where base is the
-    consensus half already normalised to 0-1. A city whose pageview lookup
-    failed keeps its consensus-only score rather than being penalised for
-    missing data: dropping gamma and renormalising is the same as scoring it on
-    breadth and endorsement alone.
-    """
+    """Fold obscurity into the score and re-sort. A city whose pageview lookup
+    failed keeps its consensus-only score rather than being penalised."""
     consensus_weight = alpha + beta
     for r in rows:
         if r.obscurity is None:
@@ -413,7 +379,6 @@ def write_csv(path: str, rows: list[Ranked], min_authors: int) -> None:
             "rank", "city", "consensus_score", "distinct_authors", "endorsement",
             "breadth_norm", "endorsement_norm", "mentions", "total_upvotes",
             "top_comment_upvotes", "single_source",
-            # Popularity columns are informational: they do not affect the rank.
             "wikipedia_title", "annual_pageviews", "obscurity",
             "top_comment_url",
         ])
@@ -521,9 +486,8 @@ def main() -> int:
     import os
     os.makedirs(args.outdir, exist_ok=True)
 
-    # Per-thread normalisation would be required to pool threads fairly; with a
-    # single thread the two are identical, so scores are only pooled when one URL
-    # is given. Multiple URLs are scored per thread and averaged.
+    # Upvotes are not comparable across threads, so each is scored on its own and
+    # the normalised scores averaged.
     per_thread: list[tuple[str, list[Ranked]]] = []
     all_comments = 0
 
@@ -566,8 +530,6 @@ def main() -> int:
             r.base /= counts[city]  # mean of per-thread normalised consensus
         rows = sorted(merged.values(), key=lambda r: (-r.base, -r.breadth, r.city))
 
-    # Popularity is informational only: it is attached after ranking and never
-    # feeds back into the consensus score.
     if not args.no_pageviews:
         ranked_names = [r.city for r in rows if r.breadth >= args.min_authors]
         popularity = wikipedia.fetch_popularity(ranked_names)

@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Find each city's official tourism site and scrape its homepage text.
 
-Given a city name, this searches the web, scores the results to pick the
-official destination-marketing site (visit.gent.be, not tripadvisor.com and not
-the city council), fetches that homepage and extracts the readable text with
-navigation, buttons and boilerplate stripped out.
+Searches the web, scores results to pick the official destination-marketing
+site (visit.gent.be, not tripadvisor.com or the city council), and extracts the
+homepage's readable text without navigation and boilerplate.
 
 Single city:
     python site_scraper.py --city Ghent
@@ -13,9 +12,8 @@ Batch, producing the CSV:
     python site_scraper.py --popular popular.txt --hidden hidden.txt \\
         --out city_sites.csv
 
-Each input file is one city per line; "City, Country" is accepted and overrides
-the built-in country mapping. Results are cached per city under .cache/sites/,
-so re-runs are nearly free and an interrupted run resumes.
+Input files hold one city per line; "City, Country" overrides the built-in
+country. Results are cached per city under .cache/sites/, so a run resumes.
 """
 
 from __future__ import annotations
@@ -49,8 +47,7 @@ MIN_SCORE = 5        # below this, refuse to scrape rather than trust a blog
 
 _SSL: ssl.SSLContext | None = None
 
-# Sites that are never a city's own official tourism board. Aggregators, OTAs
-# and content farms otherwise dominate these search results.
+# Never a city's own tourism board; aggregators and OTAs otherwise dominate.
 BLOCKED = (
     "tripadvisor", "expedia", "booking.com", "hotels.com", "agoda", "trivago",
     "kayak", "airbnb", "vrbo", "viator", "getyourguide", "klook", "civitatis",
@@ -111,12 +108,7 @@ def fetch(url: str, retries: int = 3, timeout: int = 30) -> str | None:
 # --------------------------------------------------------------------------
 
 def unwrap_bing(href: str) -> str:
-    """Decode Bing's redirect wrapper.
-
-    Every Bing result links through bing.com/ck/a?...&u=a1<base64url>, so the
-    real destination has to be decoded or the whole result set looks like it
-    points at bing.com.
-    """
+    """Decode Bing's bing.com/ck/a?...&u=a1<base64url> redirect wrapper."""
     match = re.search(r"[?&]u=a1([A-Za-z0-9_-]+)", href)
     if not match:
         return href
@@ -131,9 +123,8 @@ def unwrap_bing(href: str) -> str:
 def search(query: str) -> list[tuple[str, str]]:
     """Return (title, url) results, trying DuckDuckGo then Bing.
 
-    Both engines throttle repeated scripted queries, so three endpoints are
-    tried in turn. DuckDuckGo wraps links in a uddg= redirect and mixes in
-    sponsored y.js entries; Bing base64-encodes its destinations.
+    Both throttle scripted queries, so three endpoints are tried in turn.
+    DuckDuckGo wraps links in uddg= and mixes in sponsored y.js entries.
     """
     from bs4 import BeautifulSoup
 
@@ -170,7 +161,6 @@ def search(query: str) -> list[tuple[str, str]]:
                 if url.startswith("http"):
                     results.append((heading.get_text(strip=True), url))
 
-    # De-duplicate by URL, preserving order.
     seen, unique = set(), []
     for title, url in results:
         if url not in seen:
@@ -214,9 +204,8 @@ def score_candidate(title: str, url: str, city: str, country: str | None) -> int
     names = slugs(city)
     in_host = any(n in host for n in names)
     in_title = any(n in re.sub(r"[^a-z]", "", lower_title) for n in names)
-    # The city has to appear somewhere. Without this, a domain that merely
-    # contains "visit" wins on the DMO bonus alone -- "Bangkok" resolved to
-    # ctvisit.com, Connecticut's tourism board.
+    # The city must appear somewhere, or any "visit" domain wins on the DMO
+    # bonus alone (ctvisit.com for Bangkok).
     if not in_host and not in_title:
         return -50
     if in_host:
@@ -276,7 +265,6 @@ def find_site(city: str, country: str | None) -> dict:
             if value <= 0:
                 continue
             page = homepage_of(url)
-            # Keep the best score seen for each candidate homepage.
             if page not in scored or value > scored[page][0]:
                 scored[page] = (value, title)
         if scored and max(v for v, _ in scored.values()) >= 8:
@@ -309,9 +297,8 @@ def find_site(city: str, country: str | None) -> dict:
 STRIP_TAGS = ("script", "style", "noscript", "svg", "iframe", "nav", "header",
               "footer", "button", "form", "aside", "select", "option", "label",
               "input", "textarea", "video", "audio", "picture", "figure")
-# Class/id tokens that mark chrome on a typical tourism site. Matched as whole
-# tokens after splitting on "-" and "_", so "no-sidebar" does not match "sidebar"
-# by accident -- an earlier substring version deleted entire page bodies.
+# Class/id tokens that mark chrome. Matched as whole tokens split on "-" and
+# "_", so a body class "no-sidebar" does not match "sidebar".
 STRIP_HINTS = frozenset({
     "nav", "navbar", "navigation", "menu", "submenu", "cookie", "cookies",
     "consent", "gdpr", "breadcrumb", "breadcrumbs", "footer", "social",
@@ -338,18 +325,14 @@ def extract_text(html: str) -> str:
         tag.decompose()
     for tag in soup.find_all(attrs={"aria-hidden": "true"}):
         tag.decompose()
-    # Class and id heuristics. Collect first, then remove: decomposing a tag
-    # while iterating detaches its descendants, and touching one afterwards
-    # raises because its attrs are gone.
-    # Total text before the class heuristics, used as a safety check below.
+    # Class and id heuristics. Collect first, then remove: decomposing while
+    # iterating leaves detached descendants whose attrs are gone.
     total = len(soup.get_text(" ", strip=True))
 
     doomed = []
     for tag in soup.find_all(True):
         if tag.attrs is None or tag.name in KEEP_TAGS:
             continue
-        # Match whole class/id tokens, not substrings: a body class of
-        # "no-sidebar" must not match the hint "sidebar".
         tokens = set()
         for value in (tag.get("class") or []) + [str(tag.get("id") or "")]:
             tokens.update(re.split(r"[-_\s]+", value.lower()))
@@ -381,7 +364,7 @@ def extract_text(html: str) -> str:
             continue
         lines.append(text)
 
-    # Drop consecutive duplicates (repeated card titles, etc.) while keeping order.
+    # Drop repeated lines such as card titles.
     deduped: list[str] = []
     seen: set[str] = set()
     for line in lines:
@@ -395,12 +378,7 @@ def extract_text(html: str) -> str:
 
 
 def scrape_city(city: str, country: str | None = None, refresh: bool = False) -> dict:
-    """Find the official site for one city and scrape its homepage text.
-
-    A per-city alarm caps the work. urllib's socket timeout does not cover
-    every way a connection can stall, and without this cap a single
-    unresponsive site halts the whole run.
-    """
+    """Find the official site for one city and scrape its homepage text."""
     country = country or COUNTRY_OF.get(city.lower(), "")
     os.makedirs(CACHE_DIR, exist_ok=True)
     cache_path = os.path.join(CACHE_DIR, re.sub(r"[^a-z0-9]+", "_", city.lower()) + ".json")
@@ -415,9 +393,7 @@ def scrape_city(city: str, country: str | None = None, refresh: bool = False) ->
         except (json.JSONDecodeError, OSError):
             pass
 
-    # The batch loop runs each city on a worker thread with a join timeout,
-    # which is what actually bounds the work: signal.alarm cannot be armed off
-    # the main thread, and a socket timeout does not cover a DNS stall.
+    # The batch loop's thread join timeout bounds this work.
     return _scrape_city(city, country, cache_path)
 
 
@@ -441,9 +417,8 @@ def _scrape_city(city: str, country: str, cache_path: str) -> dict:
         print(f"  {city}: NO SITE FOUND", file=sys.stderr)
         return record
 
-    # Browser-captured text exists only for sites that already refused a
-    # scripted fetch, so when it is present, skip straight to it rather than
-    # burning a full retry cycle re-confirming the block.
+    # Browser-captured text exists only for sites that refuse scripted fetches,
+    # so use it without a retry cycle.
     browser_path = os.path.join(BROWSER_DIR,
                                 re.sub(r"[^a-z0-9]+", "_", city.lower()) + ".txt")
     if os.path.exists(browser_path):
@@ -479,10 +454,8 @@ def _scrape_city(city: str, country: str, cache_path: str) -> dict:
 
     text = extract_text(html)
 
-    # Some official sites block scripted requests outright or render their text
-    # with JavaScript. Those pages were captured through a real browser and
-    # saved under .cache/browser/; prefer that text when the static fetch came
-    # back thin.
+    # Sites that block scripts or render with JavaScript have browser-captured
+    # text under .cache/browser/; prefer it when the static fetch is thin.
     browser_path = os.path.join(BROWSER_DIR,
                                 re.sub(r"[^a-z0-9]+", "_", city.lower()) + ".txt")
     if len(text) < THIN_TEXT and os.path.exists(browser_path):
@@ -561,16 +534,12 @@ def main() -> int:
     rows = []
     for i, (city, country, category) in enumerate(jobs, 1):
         print(f"[{i}/{len(jobs)}]", end=" ", file=sys.stderr)
-        # Run each city on a daemon thread with a hard join timeout. A DNS or
-        # socket stall cannot be interrupted by signal.alarm or a socket
-        # timeout, and one unresponsive host would otherwise halt the run;
-        # abandoning the thread lets the batch continue.
+        # A daemon thread with a join timeout: signal.alarm and socket timeouts
+        # cannot interrupt a DNS stall, so a hung host is abandoned instead.
         box: dict = {}
 
-        # box is bound as a default argument along with the city: it is
-        # reassigned every iteration, and a closure reference would let an
-        # abandoned thread write its result into a later city's box, producing
-        # a duplicate row for itself and dropping that city entirely.
+        # Bind box as a default argument: through a closure, an abandoned thread
+        # could write into a later city's box.
         def work(city=city, country=country, box=box):
             try:
                 box["record"] = scrape_city(city, country or None, refresh=args.refresh)

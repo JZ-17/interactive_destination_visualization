@@ -1,20 +1,9 @@
 <script>
   /**
-   * The main page: one flight, from dawn at the gate to sunset at the end.
-   *
-   * Every ticket leaves Boston, so the gate asks for one thing, a destination.
-   * The journey then unfolds in two legs:
-   *
-   *   destination  how it compares to the rest: its words in the sky, counted
-   *                on two boards, what is left of it alone, who it sounds like,
-   *                and where it sits among the fifty
-   *   arrival      "you've arrived": only now is the reader offered a second
-   *                city, on two stacked passes leaving from here: a round trip
-   *                compares the two, a one-way flight starts a new journey
-   *                with the next city, leaving from this one
-   *   compare      how the two compare to each other: personality cards, what
-   *                each talks about, how each sells, the words they share
-   *
+   * The main page: one flight from the gate to the sunset footer. Every ticket
+   * leaves Boston, so the gate asks only for a destination. The journey compares
+   * it with the fifty, then the arrival offers a second city: a round trip
+   * compares the two, a one-way flight starts a new journey from here.
    * The page owns both cities; every control reports to it.
    */
   import { onMount, tick, untrack } from 'svelte';
@@ -142,9 +131,8 @@
   );
 
   // --- the theme Rank the 50 opens on ------------------------------------
-  // It opens on the destination's strongest theme. A pick is
-  // remembered with the destination it was made for, so a new journey opens
-  // on its own city's strongest theme without an effect to reset it.
+  // The destination's strongest theme. A pick is kept with the destination it
+  // was made for, so a new journey resets without an effect.
   let rankPick = $state({ dest: '', theme: '', by: 'theme', voice: '' });
   let topTheme = $derived.by(() => {
     if (!solo) return THEMES[0];
@@ -326,12 +314,8 @@
 
 <main class="trip" style="--ticket:{ticketColor}">
   <section class="gate" class:alone={!solo}>
-    <!-- One thing is asked of the reader here and nothing is told to them
-         yet. The corpus, the question and the map that grounds both wait in
-         the atlas below, where the chosen city's pin can be lit among the
-         other 49; and the pass keeps BOARDING TIME rather than the city's
-         vibe, because the vibe is a finding and findings come after the
-         flight, not before the reader has chosen anything. -->
+    <!-- One choice here and no findings yet: the corpus and map wait in the
+         atlas, and the pass shows BOARDING TIME rather than the city's vibe. -->
     <h1>Where do you want to go today?</h1>
 
     <div class="ticket" bind:this={ticketEl}>
@@ -348,7 +332,7 @@
       <p class="error">Could not load the cities: {error}</p>
     {:else}
       <div class="gate-actions">
-        <!-- The dice from the board draft: for a reader with no city in mind. -->
+        <!-- For a reader with no city in mind. -->
         <button class="board with-icon" onclick={chooseForMe} disabled={!cities.length}>
           <svg class="dice" viewBox="0 0 20 20" aria-hidden="true">
             <rect x="1.4" y="1.4" width="17.2" height="17.2" rx="4.6" />
@@ -371,10 +355,8 @@
   </section>
 
   {#if solo}
-    <!-- The bridge, in both senses. It introduces the corpus — this is the
-         set every later claim is made over — and it carries the page off the
-         ground before the sky, with the chosen city's pin filled among the
-         other 49 so the reader can see what they picked out of. -->
+    <!-- Introduces the corpus every later claim is made over, with the chosen
+         city's pin filled among the other 49. -->
     <section id="stop-atlas" class="atlas">
       <header class="premise">
         <h2 class="setup">
@@ -386,9 +368,8 @@
         </p>
       </header>
 
-      <!-- The way on, above the map rather than after it: the map is the
-           thing to linger over, and a button underneath it reads as the end
-           of the section instead of an offer. -->
+      <!-- The way on sits above the map: a button under it would read as the
+           end of the section. -->
       <button class="board onward" onclick={() => goTo('flight')}>
         <svg class="jet" viewBox="188 107 38 37" aria-hidden="true"><path d={PLANE} /></svg>
         TAKE OFF
@@ -397,9 +378,7 @@
       <!-- The map takes whatever height the words and the button leave. -->
       <div class="map-box"><PinMap {cities} {land} selected={solo.city} /></div>
 
-      <!-- When, which every claim downstream rests on: a tourism board can
-           rewrite its front page any week, so the corpus is a reading taken
-           on a date rather than a standing fact. -->
+      <!-- A tourism board can rewrite its page any week, so the corpus is dated. -->
       <p class="source"><span class="mark">*</span> Scanned in {SCRAPED}.</p>
     </section>
 
@@ -419,14 +398,10 @@
       <WordCloud city={solo} {cloudIndex} ticket={ticketColor} />
     </div>
 
-    <!-- The turn from the fingerprint to the themes: the stamp just counted the
-         words no other city writes, and the next scene looks for the patterns in
-         all of them, sorted into ten subjects. -->
     <Interlude line="Are there patterns in the words {solo.city} uses?" route="swoop" />
 
-    <!-- Its words sorted into the ten themes, and where each puts it among
-         the fifty. Before the personality, because what a city talks about is
-         the ground its way of selling stands on. -->
+    <!-- Themes come before the personality: what a city talks about is the
+         ground its selling stands on. -->
     <div id="stop-talk" class="scene">
       <ThemeProfile {cities} city={solo} />
     </div>
@@ -438,8 +413,7 @@
 
     <Interlude line="How does {solo.city} sell itself?" route="loop" />
 
-    <!-- What it talks about, then how it sells it: the personality, proved
-         from the site's own sentences, beside all nine selling moves. -->
+    <!-- The personality, shown in the site's own sentences, beside all nine moves. -->
     <div id="stop-sells" class="scene">
       <PersonalityScene city={solo} />
     </div>
@@ -456,7 +430,7 @@
       />
     </div>
 
-    <!-- The end of the first leg, and the only place a second city is asked for. -->
+    <!-- The end of the first leg. -->
     <section id="stop-arrive" class="arrive arrive-land">
       <div class="arrive-stamp">
         <Stamp value={IATA[solo.city]} rim="ARRIVED • {solo.city.toUpperCase()} • ARRIVED • {solo.city.toUpperCase()} •" code="FROM {origin ? IATA[origin] : 'BOS'}" />
@@ -468,23 +442,18 @@
       <div class="own-card">{#key solo.city}<PersonalityCard city={solo} />{/key}</div>
       <div class="twin-side">
         <h2>Who {solo.city} sounds like</h2>
-        <!-- The four measures as luggage tags on one rail, between landing and
-             booking: the cities a reader might fly on to or compare with next.
-             Read-only; the booking passes right after it do the picking. -->
+        <!-- Read-only; the booking passes below do the picking. -->
         <TwinTags city={solo} {cities} />
       </div>
     </div>
 
-    <!-- The booking: only now, after the city's sound-alikes, is a second
-         city asked for. With a comparison picked it fades into the sky the
-         second leg flies in. -->
+    <!-- The only place a second city is asked for. With a comparison picked
+         it fades into the sky the second leg flies in. -->
     <section id="stop-book" class="arrive arrive-book" class:boarding={other}>
       <h2>Where to next?</h2>
       <p class="arrive-lede">Take a round trip to compare it with another city, or fly one way to a new one.</p>
 
-      <!-- Two passes leaving from here, stacked as at a gate. The one behind
-           shows its fare along its top edge; clicking it brings it to the
-           front. Only the front pass can be used. -->
+      <!-- Clicking the pass behind brings it to the front; only the front one works. -->
       <div class="tickets">
         {#each ARRIVE_FARES as fare (fare.id)}
           {@const front = arriveFare === fare.id}
@@ -648,10 +617,8 @@
   :global(html:has(main.trip)),
   :global(body:has(main.trip)) { background: #f3f6fb; }
 
-  /* One scroll, one section. Every section's top is a snap point, so a flick
-     lands on the next one instead of stopping between two. A section taller
-     than the screen (the flight, the fingerprint, the globe) still scrolls
-     freely inside, and snaps again once its end is reached. */
+  /* Every section's top is a snap point, so a flick lands on the next one.
+     A taller section still scrolls freely inside. */
   :global(html:has(main.trip)) { scroll-snap-type: y mandatory; }
   main.trip > :global(*) { scroll-snap-align: start; }
 
@@ -661,13 +628,10 @@
     --btn-shade: 0 2px 10px rgba(0, 0, 0, 0.08), inset 0 -2px 0 rgba(0, 0, 0, 0.14);
     --btn-shade-hover: 0 6px 18px rgba(0, 0, 0, 0.12), inset 0 -2px 0 rgba(0, 0, 0, 0.18);
     --display: 'Manjari', system-ui, sans-serif;
-    /* One typeface for the whole page: headings and body alike. */
     --font: 'Manjari', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --text-muted: #5d6378;
-    /* One set of measures for every scene, read by the components through the
-       cascade: the same width, the same heading size, and the same white card
-       wherever a chart or list sits. --surface is whatever a mark's halo must
-       match; a card resets it to white. */
+    /* Shared measures, read by components through the cascade. --surface is
+       whatever a mark's halo must match; a card resets it to white. */
     --scene-w: 1040px;
     --scene-h2: clamp(1.6rem, 3.2vw, 2.4rem);
     --card-radius: 20px;
@@ -678,10 +642,9 @@
     /* clip, not hidden: hidden would make this a scroller and break every sticky stage. */
     overflow-x: clip;
   }
-  /* One pattern for every chart: above its white card, the section heading and
-     one line with the result; inside the card, a title, then one grey line on
-     how to read it (legends sit with it), then the chart; under the card,
-     caveats only. These two classes are the inside-the-card pair. */
+  /* Every chart: heading and result above a white card; inside, a title, a
+     grey how-to-read line, then the chart; caveats below. These two classes
+     are the inside-the-card pair. */
   main.trip :global(.card-title) {
     margin: 0;
     font-family: var(--display);
@@ -724,11 +687,7 @@
     letter-spacing: -0.015em;
     line-height: 1.1;
   }
-  /* The project's framing, set above the headline: a quiet lead-in line, then
-     the question in full ink, held to a readable measure. */
-  /* Three steps down in size and weight: a small-caps lead-in, the question,
-     then a short rule in the ticket's colour that hands over to the headline.
-     `balance` keeps the question from leaving one word on its last line. */
+  /* `balance` keeps the question from leaving one word on its last line. */
   .premise {
     display: flex;
     flex-direction: column;
@@ -750,8 +709,7 @@
     color: var(--text-secondary);
     text-wrap: balance;
   }
-  /* The scrape date qualifies the corpus rather than saying anything about a
-     city, so it sits small and set back under the button. */
+  /* The scrape date qualifies the corpus, so it sits small and set back. */
   .source { font-size: 0.76rem; line-height: 1.45; color: var(--text-muted); }
   .ticket { width: min(740px, 100%); }
 
@@ -781,22 +739,12 @@
   .error { color: #8a2f2f; }
 
   /* --- the atlas ----------------------------------------------------------- */
-  /*
-   * The frame between the gate and the sky, and the only place on this page
-   * that says what the corpus is.
-   *
-   * Flat #e8ebf7, not a gradient: the gate's wash ends on that exact colour
-   * and SkyBackdrop's begins on it, so this section can sit between the two
-   * without a seam at either join. (The /board draft had to ramp paper to sky
-   * across this frame, and needed a dither film to keep the ramp from banding;
-   * here there is nothing to ramp.) Change either neighbour and this moves
-   * with it.
-   */
   /* One screen, exactly: the question, the fifty and the way on are taken in
      at once. The bottom padding keeps the button and the footnote clear of
      the trip strip, which floats over the foot of the screen. */
   .atlas {
-    /* The gate's last colour and the sky's first, so the three run as one. */
+    /* Flat: the gate's last colour and SkyBackdrop's first, so no seam shows.
+       Change either neighbour and this moves with it. */
     background: #e8ebf7;
     height: 100svh;
     min-height: 540px;
@@ -810,16 +758,12 @@
     width: min(1280px, 100%);
     margin-inline: auto;
   }
-  /* Still an h2 — this is the section's heading and the document outline and
-     screen readers both rely on that — but set as the same quiet lead-in the
-     gate used to carry, because the three lines are one spoken sentence. */
+  /* Still an h2 for the outline and screen readers, set quietly because the
+     three lines are one spoken sentence. */
   .atlas .premise { align-items: center; }
   .atlas h2 { font-weight: 400; }
-  /* The frame is meant to be taken in at once — the fifty, the question and
-     the way on — so the map is sized to whatever height the rest of the
-     section leaves rather than to the page width. The plate is 2:1, so the
-     width it can afford is twice that leftover height; on a tall window the
-     1180px box still wins and nothing shrinks. */
+  /* The map takes the height the rest of the section leaves, so the frame is
+     taken in at once. */
   .map-box {
     flex: 1 1 0;
     min-height: 0;
@@ -843,10 +787,8 @@
   /* Raised a little and off the text's weight, so it reads as a marker
      rather than as punctuation inside the sentence. */
   .mark { font-size: 0.85em; vertical-align: 0.28em; opacity: 0.75; }
-  /* The same pill as the gate's, one step quieter: that button is the
-     decision, this one only carries you on. `width: auto` because the rule
-     above hands every direct child a 1180px box, which would otherwise
-     stretch a pill across the whole section. */
+  /* The gate's pill, one step quieter. `width: auto` because the rule above
+     gives every direct child the full box width. */
   .onward {
     width: auto;
     display: inline-flex;
@@ -857,8 +799,7 @@
     font-size: 0.95rem;
     letter-spacing: 0.06em;
   }
-  /* Nose up, the way a departures board draws it — and the same jet as the
-     ticket and the trip strip, so the three read as one aircraft. */
+  /* Nose up like a departures board; the same jet as the ticket and trip strip. */
   .onward .jet {
     width: 18px;
     flex: none;
@@ -923,8 +864,6 @@
   .pair-charts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-inline: 16px; }
 
   /* --- the arrival ---------------------------------------------------------- */
-  /* A second gate. With a comparison picked it fades into the sky's first stop,
-     as the first gate does, so the next flight takes off without a seam. */
   .arrive {
     display: flex;
     flex-direction: column;
@@ -938,18 +877,15 @@
   /* Landing and booking each get a screen: the stamp and "You've arrived",
      then (after the twins) the passes. */
   .arrive-land, .arrive-book { min-height: 100svh; justify-content: center; margin-top: 0; }
-  /* With a comparison picked, the booking (the last scene before the second
-     leg) fades into the sky's first stop, so the next flight takes off
-     without a seam. */
+  /* With a comparison picked, the booking fades into the sky's first stop so
+     the second leg takes off without a seam. */
   .arrive-book.boarding { background: linear-gradient(180deg in oklab, #f3f6fb 0%, #fbeef0 50%, #e8ebf7 100%); }
   .arrive-stamp { width: clamp(130px, 18vw, 180px); margin-bottom: 6px; }
   .arrive h2 { font-size: clamp(2.1rem, 5.6vw, 3.6rem); letter-spacing: -0.015em; line-height: 1.1; }
   .arrive-lede { max-width: 46ch; font-size: 1.04rem; line-height: 1.5; color: var(--text-secondary); }
-  /* The arrival's stack. The pass behind is the same size, nudged up and
-     right and turned a touch, so its fare along the top edge shows above the
-     front one. Its offset is a share of its own height (the pass is 297/671 as
-     tall as wide), and the padding on top is that same share of the width, so
-     the peek always has room. */
+  /* The pass behind is nudged up, right and turned so its fare shows above the
+     front one. Top padding is the same share of the width (the pass is 297/671
+     as tall as wide), so the peek always has room. */
   .tickets {
     position: relative;
     width: min(640px, 100%);
@@ -1007,8 +943,6 @@
   }
   .sunset ul { margin: 12px 0 0; padding-left: 18px; }
   .sunset li { margin-bottom: 7px; font-size: 0.86rem; line-height: 1.5; color: var(--text-secondary); }
-  /* The method, folded: a plain disclosure line that opens into short
-     definitions. */
   .method { margin-top: 22px; }
   .method summary {
     display: inline-flex; align-items: center; gap: 8px;

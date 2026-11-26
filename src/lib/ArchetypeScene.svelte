@@ -1,18 +1,9 @@
 <script>
   /**
-   * Why a city is the archetype it is, without the card.
-   *
-   * An archetype is not the most-mentioned theme. Each theme's rate is divided
-   * by the fifty-city average for that theme, and the highest ratio wins, among
-   * themes mentioned at least 9 times per 1,000 words (data/METHODOLOGY.md).
-   * The chart draws exactly that: one bar per theme at its ratio, a line at
-   * the average, and the themes under the floor paler, since they could not
-   * win however high they reach. The winner wears the ticket colour.
-   *
-   * A theme under the floor can still draw the longest bar, so those themes
-   * sit in their own labelled group below the ones that count: the longest
-   * bar in the top group is always the archetype. A city with nothing over the
-   * floor (only São Paulo) has one group, and its longest bar wins.
+   * Why a city is its archetype: one bar per theme at its rate ÷ the fifty-city
+   * average. Only themes at 9+ per 1,000 words can win (data/METHODOLOGY.md), so
+   * those under the floor sit paler in a group below, and the longest bar in the
+   * top group is the archetype. With nothing over the floor (São Paulo) there is one group.
    */
   import { scaleLinear } from 'd3-scale';
   import { THEMES, ARCHETYPE_FLOOR, ALL_ROUNDER, ARCHETYPE_OF_THEME } from './data.js';
@@ -42,7 +33,6 @@
   const times = (v) => `${v.toFixed(1)}×`;
   const lower = (t) => t.replace('&', 'and').toLowerCase();
 
-  // --- the chart (D3 margin convention, marks drawn by Svelte) ---------------
   // Labelled like the personality chart: each theme's archetype emblem, the
   // theme, and its archetype underneath; above the bar on a narrow screen.
   let W = $state(900);
@@ -128,7 +118,6 @@
   .arch-scene { width: min(var(--scene-w), 100%); margin-inline: auto; padding-inline: 16px; }
   h2 { font-family: var(--display); font-size: var(--scene-h2); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; text-wrap: balance; }
   .persona { color: var(--ticket); transition: color 0.4s ease; }
-  /* One line wherever the measure allows; it wraps only on narrow screens. */
   .lede { margin-top: 8px; color: var(--text-secondary); line-height: 1.5; }
 
   /* The same white card and chart as the personality scene after it. */

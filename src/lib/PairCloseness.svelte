@@ -1,16 +1,10 @@
 <script>
   /**
-   * Where the compared city falls among the first city's 49 others, on each of
-   * the four twin measures. Each row lines up all 49 other cities as dots,
-   * from closest at the left to furthest at the right, in one neutral ink with
-   * category as shape (circle = big destination, diamond = hidden gem, as in
-   * Rank the 50). The compared city is the one mark in colour, its ticket's,
-   * and named; the first city's closest match is named in grey.
-   *
-   * Ranks, not scores, because similarity is only ever a ranking (CLAUDE.md).
-   * Cities tied on a rank (on distinctive words most of the 49 share none with
-   * the first city) take consecutive places in name order, and a bracket under
-   * them says how many are tied, so the order inside it is not read as a rank.
+   * Where the compared city falls among the first city's 49 others on each twin
+   * measure, closest at left. Category is shape (circle = big destination,
+   * diamond = hidden gem) in one ink; only the compared city wears its ticket colour.
+   * Ranks, not scores: similarity is only a ranking (CLAUDE.md). Ties sit in name
+   * order under a bracket, so that order is not read as rank.
    */
   import { scaleLinear } from 'd3-scale';
   import { TWIN_METHODS, VOICE_TICKET } from './data.js';
@@ -146,7 +140,6 @@
       {/each}
     </div>
 
-    <!-- The key, under the chart it explains. -->
     <p class="who">
       <span><svg viewBox="0 0 14 14" aria-hidden="true"><path d={shape(7, 7, 5, isGem(b.city))} style="fill:{colorB}" /></svg>{b.city}</span>
       <span><svg viewBox="0 0 14 14" aria-hidden="true"><path class="key-other" d={shape(7, 7, 4.6, false)} /></svg>big destination</span>

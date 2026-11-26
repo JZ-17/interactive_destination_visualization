@@ -1,11 +1,9 @@
 <script>
   /**
-   * Every city as one dot along the measure, so the shape of the ranking and
-   * where your cities stand in it are visible before reading a single card.
-   * Dots stack where values coincide. Position is the value and colour is
-   * category, nothing else: a plain dot in blue or amber. The reader's cities
-   * are the one exception, their ticket colour inside a ring in their
-   * category colour, flagged and named.
+   * Every city as one dot along the measure, so the ranking's shape and where
+   * your cities stand are visible at a glance. Category is shape (circle or
+   * diamond) in one ink; the reader's cities alone carry their ticket colour
+   * inside a ring, flagged and named.
    */
   import { scaleLinear } from 'd3-scale';
 
@@ -126,9 +124,7 @@
   .tickmark { stroke: var(--axis); }
   .tick, .unit { font-size: 11px; fill: var(--text-secondary); }
   .avg { stroke: var(--axis); stroke-dasharray: 3 3; }
-  /* Category is the mark's shape, circle or diamond, in one quiet ink; the
-     reader's own cities are the only colour, their ticket core inside a ring.
-     The surface-coloured edge separates marks that stack. */
+  /* The surface-coloured edge separates marks that stack. */
   /* Read-only: hovering names a city; nothing here starts a comparison. */
   .dot, .held { cursor: default; }
   .ring { fill: #8d95aa; stroke: var(--surface, #f3f6fb); stroke-width: 1.2; }

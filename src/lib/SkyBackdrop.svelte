@@ -28,17 +28,10 @@
 </svg>
 {#if plane}
   <svg class="sky-art" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <!-- An airliner flying straight at you, drawn the way one actually looks
-         head-on: tail behind, then a low wing with a little dihedral, engines
-         slung under it on pylons, and the fuselage in front of it all. Each
-         part takes one shadow tone along its underside, so the fuselage reads
-         as a tube rather than a disc and the wing has an edge where it meets
-         it. Cockpit panes, not a single visor, and no nose ellipse: together
-         those two read as a face. Unfiltered, so its edges stay crisp; only
-         the clouds are soft.
-
-         Drawn at full size, then scaled to 85% about the fuselage, so the
-         words that fan out of it have open sky to land in. -->
+    <!-- An airliner head-on. One shadow tone per part so the fuselage reads as
+         a tube, not a disc. Cockpit panes rather than a visor, and no nose
+         ellipse: those two together read as a face. Unfiltered to stay crisp;
+         scaled to 85% about the fuselage to leave sky for the words. -->
     <g class="plane" transform="rotate({bank} 600 400) translate(0 {bob})">
       <g transform="translate(600 410) scale(0.85) translate(-600 -410)">
         <!-- Tail: fin and stabilisers, a shade back from the white in front. -->

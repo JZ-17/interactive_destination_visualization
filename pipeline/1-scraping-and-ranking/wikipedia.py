@@ -1,10 +1,6 @@
-"""Wikipedia pageview lookups, used as a proxy for how well-known a city is.
-
-This does not affect the consensus ranking. It adds an independent popularity
-signal to the output so a genuinely obscure city can be told apart from a famous
-one that merely came up a lot in conversation.
-
-Results are cached to disk, so only the first run pays the API cost.
+"""Wikipedia pageview lookups, a proxy for how well-known a city is, so an
+obscure city can be told apart from a famous one that came up a lot.
+Results are cached to disk.
 """
 
 from __future__ import annotations
@@ -49,9 +45,7 @@ def _get(url: str, retries: int = 5) -> dict | None:
             if err.code == 404:
                 return None  # no such article; not an error worth retrying
             if err.code in (429, 500, 502, 503) and attempt < retries - 1:
-                # Jittered exponential backoff: without the jitter, concurrent
-                # workers that get throttled together retry in lockstep and
-                # trip the limit again.
+                # Jitter stops throttled workers retrying in lockstep.
                 import random
                 time.sleep(PAUSE * (3 ** attempt) + random.uniform(0, 1.5))
                 continue
@@ -65,15 +59,11 @@ def _get(url: str, retries: int = 5) -> dict | None:
 
 
 def resolve_titles(cities: list[str]) -> dict[str, str | None]:
-    """Follow redirects to canonical article titles, up to 50 titles per request.
+    """Follow redirects to canonical article titles, 50 per request.
 
-    Necessary because pageviews are counted per title: "Gdansk" is a redirect
-    stub with a few thousand views while "Gdansk" with its proper diacritics has
-    the real traffic. Skipping this makes every city with a non-ASCII name look
-    far more obscure than it is.
-
-    Batched because each round trip to Wikipedia costs ~15s from some networks;
-    one call per city turns a 2-minute job into an hour.
+    Pageviews count per title, so a redirect stub (an ASCII spelling of a
+    diacritic name) would make the city look obscure. Batched because a round
+    trip can take ~15s.
     """
     from places import WIKI_TITLES
 
@@ -90,14 +80,9 @@ def resolve_titles(cities: list[str]) -> dict[str, str | None]:
         batch = pending[start:start + 50]
         url = "https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(
             {"action": "query", "titles": "|".join(batch), "redirects": 1,
-             # pageprops lets us spot disambiguation pages, which are the main
-             # source of wrong pageview counts: a bare "Columbus" or "Portland"
-             # resolves to a disambiguation stub with a few thousand views, and
-             # the city then looks far more obscure than it is.
-             # Only the disambiguation flag is reliable here. Requiring
-             # coordinates as proof of placehood was tried and rejected: some
-             # real city articles (Krakow among them) return none, so it
-             # stripped obscurity from legitimate cities.
+             # Disambiguation pages are the main source of wrong pageview
+             # counts. Coordinates are no test of placehood: some real city
+             # articles (Krakow) have none.
              "prop": "pageprops", "ppprop": "disambiguation", "format": "json"}
         )
         payload = _get(url)
@@ -129,8 +114,7 @@ def resolve_titles(cities: list[str]) -> dict[str, str | None]:
         for city in batch:
             target = final(city)
             if target in ambiguous:
-                # Ambiguous: refuse to guess. The city keeps its consensus-only
-                # score rather than being credited with a stub's low traffic.
+                # Refuse to guess rather than credit a stub's low traffic.
                 resolved[city] = None
                 print(f"  no obscurity for {city}: title is a disambiguation page",
                       file=sys.stderr)
@@ -183,12 +167,8 @@ def save_cache(cache: dict, path: str | None = None) -> None:
 
 
 def fetch_popularity(cities: list[str], months: int = 12, workers: int = 2) -> dict[str, dict]:
-    """Look up annual pageviews per city, using and updating the disk cache.
-
-    Title resolution is batched; the per-article pageview calls cannot be, so
-    they run on a small thread pool. Six concurrent requests is negligible load
-    for Wikimedia and turns a ~30 minute wait into a few minutes.
-    """
+    """Look up annual pageviews per city through the disk cache. Per-article
+    calls cannot be batched, so they run on a small thread pool."""
     from concurrent.futures import ThreadPoolExecutor
 
     start, end = monthly_range(months)
@@ -214,8 +194,7 @@ def fetch_popularity(cities: list[str], months: int = 12, workers: int = 2) -> d
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for city, record in pool.map(one, pending):
             results[city] = record
-            # Only cache successes. Caching a failed lookup makes it permanent:
-            # the city would never be retried on a later run.
+            # Cache only successes, so failures are retried on a later run.
             if record.get("views"):
                 cache[key_prefix + city] = record
             done += 1
@@ -223,9 +202,7 @@ def fetch_popularity(cities: list[str], months: int = 12, workers: int = 2) -> d
                 print(f"  pageviews {done}/{len(pending)}", file=sys.stderr)
                 save_cache(cache)  # checkpoint: an interrupted run resumes
 
-    # Anything that failed under concurrency gets one serial retry: the common
-    # cause is rate limiting, and these same titles succeed when asked one at a
-    # time. Cheap, because by this point the list is short.
+    # Failures under concurrency are usually rate limiting; retry them serially.
     retry = [c for c in pending if not results[c].get("views") and titles.get(c)]
     if retry:
         print(f"  retrying {len(retry)} failed lookups serially", file=sys.stderr)
@@ -245,20 +222,15 @@ def fetch_popularity(cities: list[str], months: int = 12, workers: int = 2) -> d
     return results
 
 
-# Fixed anchors, in annual English Wikipedia pageviews. Using the thread's own
-# min and max instead would make obscurity relative to whatever cities happened
-# to come up, so the same city would score differently in different threads and
-# two rankings could not be compared.
+# Fixed anchors in annual English Wikipedia pageviews, so a city's obscurity is
+# the same in every thread and rankings can be compared.
 VIEWS_FAMOUS = 10_000_000   # obscurity 0.0 at or above this
 VIEWS_OBSCURE = 10_000      # obscurity 1.0 at or below this
 
 
 def obscurity(results: dict[str, dict]) -> dict[str, float | None]:
-    """Map each city to 0-1 on an absolute scale, where 1.0 is deeply obscure.
-
-    Log-scaled because pageviews span orders of magnitude. Cities whose lookup
-    failed get None rather than a guessed value, so a failed request never
-    masquerades as obscurity.
+    """Map each city to 0-1, where 1.0 is deeply obscure. Log-scaled because
+    pageviews span orders of magnitude; a failed lookup gets None, not a guess.
     """
     hi, lo = math.log(VIEWS_FAMOUS), math.log(VIEWS_OBSCURE)
     span = hi - lo

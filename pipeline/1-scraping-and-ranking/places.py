@@ -1,12 +1,11 @@
 """Place-name vocabulary: what counts as a city, and what to call it.
 
-spaCy's GPE/LOC labels cover countries, states, regions and oceans too, so the
-NER output has to be filtered down to city-scale names. Everything here is the
-hand-maintained half of that: it is meant to be edited as you see what a given
-thread throws up.
+spaCy's GPE/LOC labels also cover countries, states, regions and oceans, so
+NER output is filtered to city-scale names. Hand-maintained: edit as threads
+turn up new cases.
 """
 
-# Non-city GPE/LOC entities. spaCy will happily tag these; none is a city.
+# GPE/LOC entities spaCy tags that are not cities.
 COUNTRIES = {
     "afghanistan", "albania", "algeria", "andorra", "angola", "argentina", "armenia",
     "australia", "austria", "azerbaijan", "bahamas", "bahrain", "bangladesh", "barbados",
@@ -205,23 +204,18 @@ ALIASES = {
     "catania": "Catania", "lecce": "Lecce", "matera": "Matera", "bologna ": "Bologna",
 }
 
-# Cities spaCy reliably mislabels, usually because the name is also an English
-# word or a plausible surname ("Split", "Nice", "Bath", "Mobile"). These are
-# matched by exact string even when the entity label is wrong.
+# Cities spaCy mislabels because the name is also an English word or surname.
+# Matched by exact string whatever the entity label.
 HARD_CITIES = {
     "split", "nice", "bath", "mobile", "reading", "hull", "derby", "bury",
     "wells", "hue", "york", "salvador", "santiago", "victoria", "florence",
 }
 
 
-# Explicit Wikipedia titles for cities whose bare name resolves to the wrong
-# article. Disambiguation pages are detected automatically, but these are real
-# articles about something else -- "Cork" is the material, "Washington" a short
-# catch-all -- so the pageview count is wrong without being obviously broken.
-#
-# None means "refuse to guess": the city is scored on consensus alone rather
-# than being credited with some unrelated article's traffic. Use it when the
-# right target genuinely depends on the thread.
+# Wikipedia titles for cities whose bare name resolves to a real article about
+# something else ("Cork" is the material), which gives wrong pageviews silently.
+# None means refuse to guess: score on consensus alone, not another article's
+# traffic.
 WIKI_TITLES: dict[str, str | None] = {
     "Cork": "Cork (city)",
     "Mendoza": "Mendoza, Argentina",
@@ -250,7 +244,7 @@ WIKI_TITLES: dict[str, str | None] = {
     "Naples": "Naples",
     "Santa Fe": "Santa Fe, New Mexico",
     "Portland": "Portland, Oregon",
-    "Columbus": None,      # threads mean Ohio or Indiana; one comment says "Columbus IN"
+    "Columbus": None,      # Ohio or Indiana
     "Washington": None,    # D.C. or the state, not decidable from a bare mention
     "Victoria": None,      # BC, Australia, or the Seychelles
     "Salvador": None,      # Brazil or El Salvador's capital

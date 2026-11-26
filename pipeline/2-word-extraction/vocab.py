@@ -1,20 +1,8 @@
 """Tagged vocabulary for rhetorical moves in destination-marketing copy.
 
-Three categories, each a list of patterns matched case-insensitively against a
-city's description:
-
-  RANK_WORDS          claims of position in an ordering -- "second largest",
-                      "oldest", "first". A city asserting rank is competing on a
-                      measurable axis.
-  AUTHORITY_BORROWING an outside institution vouching for the city -- UNESCO,
-                      Michelin, "voted", "award-winning". The credibility is
-                      someone else's.
-  DEFENSIVE_QUALIFIER pre-empting a low opinion -- "authentic", "underrated",
-                      "more than just", "contrary to". These concede that the
-                      reader may not already be persuaded.
-
-Patterns are regular expressions, so multi-word phrases and variants work. Each
-is wrapped in word boundaries at compile time; write them lowercase.
+Each category is a list of lowercase regex patterns, matched case-insensitively
+against a city's description and wrapped in word boundaries at compile time
+(except RAW_CATEGORIES).
 """
 
 from __future__ import annotations
@@ -24,15 +12,14 @@ import re
 # Position in an ordering. Ordinals plus the superlatives that assert rank
 # rather than simply describe ("largest" ranks, "beautiful" does not).
 RANK_WORDS = [
-    # Compound claims first, so "second largest" counts once rather than as
-    # "second" plus "largest" (patterns are tried longest-first at each position).
+    # Compound claims, so "second largest" counts once, not as "second" plus
+    # "largest" (patterns are tried longest-first).
     r"(?:first|second|third|fourth|fifth|1st|2nd|3rd) (?:largest|biggest|oldest|"
     r"longest|tallest|highest|busiest|most (?:visited|popular))",
     # "first-time visitors" is not a rank claim.
     r"first(?![- ]time)", r"second", r"third", r"fourth", r"fifth", r"sixth", r"seventh",
     r"eighth", r"ninth", r"tenth",
-    # Numeric ordinals, but not centuries: "19th century" is a date, not a
-    # rank claim, and centuries are everywhere in heritage copy.
+    # Numeric ordinals, but not centuries: "19th century" is a date.
     r"[0-9]+(?:st|nd|rd|th)(?!(?:\s+(?:and|to|-|\u2013)\s*[0-9]+(?:st|nd|rd|th))?"
     r"\s*[-\u2013 ]?centur(?:y|ies))",
     r"largest", r"biggest", r"smallest", r"longest", r"shortest", r"tallest",
@@ -89,12 +76,8 @@ CATEGORIES: dict[str, list[str]] = {
 
 
 def compile_categories() -> dict[str, re.Pattern]:
-    """One alternation regex per category.
-
-    Most categories are wrapped in word boundaries. A few (imperatives) carry
-    their own sentence anchors and must not be, since a \b before ^ does not
-    behave sensibly.
-    """
+    """One alternation regex per category. RAW_CATEGORIES carry their own
+    sentence anchors, so they skip the word-boundary wrap."""
     compiled = {}
     for name, patterns in ALL_CATEGORIES.items():
         # Longest first, so "second largest" wins over "largest" at the same spot.
@@ -117,9 +100,8 @@ def tag(text: str, compiled: dict[str, re.Pattern]) -> dict[str, list[str]]:
 # High-sentiment nouns
 # --------------------------------------------------------------------------
 
-# VADER scores 7,500 terms but was built for social media, so it misses the
-# nouns destination marketing leans on hardest: "gem", "haven", "oasis",
-# "magic", "wonder" are all absent from it. This supplement fills that gap.
+# VADER was built for social media and lacks the nouns travel copy leans on
+# ("gem", "haven", "oasis"); this list supplements it.
 TRAVEL_SENTIMENT_NOUNS = {
     "gem", "gems", "haven", "oasis", "magic", "wonder", "wonders", "paradise",
     "jewel", "treasure", "treasures", "delight", "delights", "charm", "charms",
@@ -146,10 +128,7 @@ SENTIMENT_BLOCKLIST = {
 
 def high_sentiment_vocabulary(threshold: float = SENTIMENT_THRESHOLD) -> set[str]:
     """Positive-sentiment words from VADER, plus the travel supplement.
-
-    Only positives are collected: these are marketing texts, and a negative
-    noun in one is rare enough to be noise rather than signal.
-    """
+    Negatives are rare enough in marketing copy to be noise."""
     words = set(TRAVEL_SENTIMENT_NOUNS)
     try:
         from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
@@ -160,9 +139,8 @@ def high_sentiment_vocabulary(threshold: float = SENTIMENT_THRESHOLD) -> set[str
     return words - SENTIMENT_BLOCKLIST
 
 
-# Words that are grammatical or so generic they say nothing about a city.
-# spaCy's own stop list covers the function words; these are the content words
-# that would otherwise win "most common word" in every single row.
+# Content words so generic they would win "most common word" in every row.
+# spaCy's stop list covers the function words.
 GENERIC_WORDS = {
     "city", "cities", "town", "place", "places", "area", "areas", "world",
     "year", "years", "time", "times", "day", "days", "people", "visitor",
@@ -179,9 +157,8 @@ GENERIC_WORDS = {
 }
 
 
-# Website furniture that survived scraping: menu labels, UI controls and image
-# credits. These are not words anyone wrote about a city, but they are frequent
-# enough to win signature-word and theme scores if left in.
+# Website furniture that survived scraping (menus, UI controls, image credits),
+# frequent enough to win signature-word and theme scores if left in.
 NAV_WORDS = {
     "tab", "panel", "min", "image", "images", "photo", "photos", "caption",
     "credit", "copyright", "alt", "icon", "button", "toggle", "dropdown",
@@ -196,19 +173,18 @@ NAV_WORDS = {
 
 
 # --------------------------------------------------------------------------
-# Rhetorical-move categories added after reviewing what the corpus contains
+# More rhetorical-move categories
 # --------------------------------------------------------------------------
 
-# Direct address. The strongest signal in the corpus (42 of 50 cities): it
-# separates brochure voice ("your perfect weekend") from institutional voice
-# ("the city contains 40 museums").
+# Direct address (42 of 50 cities): separates brochure voice ("your perfect
+# weekend") from institutional voice ("the city contains 40 museums").
 SECOND_PERSON = [
     r"you", r"your", r"yours", r"yourself", r"yourselves",
     r"you'?ll", r"you'?re", r"you'?ve", r"you'?d",
 ]
 
-# Numbers used as boasting -- a different move from ranking. "Over 300 museums"
-# claims scale; "the largest museum" claims rank.
+# Numbers as boasting: "over 300 museums" claims scale, "the largest museum"
+# claims rank.
 NUMERIC_SCALE = [
     r"(?:over|more than|nearly|almost|around|some|upwards of|no fewer than)\s+"
     r"[\d,\.]+(?:\s*(?:million|billion|thousand|k\b))?",
@@ -219,8 +195,7 @@ NUMERIC_SCALE = [
     r"\d+(?:st|nd|rd|th)[- ]century",  # counted here rather than as a rank claim
 ]
 
-# Cost framing. In the earlier 78-city corpus "free" was a top-five word for
-# hidden cities, so this may be a real differentiator.
+# Cost framing.
 PRICE_VALUE = [
     r"free(?:\s+(?:entry|admission|access|of charge|to visit))?", r"affordable",
     r"budget(?:[- ]friendly)?", r"cheap(?:er|est)?", r"inexpensive",
@@ -246,8 +221,8 @@ URGENCY = [
     r"don'?t wait", r"act fast", r"selling out", r"once[- ]in[- ]a[- ]lifetime",
 ]
 
-# Green credentials. Deliberately narrow: an earlier, looser pattern matched
-# "economic" and "Economy", which have nothing to do with sustainability.
+# Green credentials. Deliberately narrow, so "economic" and "Economy" do not
+# match.
 SUSTAINABILITY = [
     r"sustainab\w+", r"eco[- ]friendly", r"eco[- ]?tourism", r"ecolog\w+",
     r"green space", r"green travel", r"green city", r"responsible (?:tourism|travel)",
@@ -303,10 +278,8 @@ RAW_CATEGORIES: dict[str, list[str]] = {
 ALL_CATEGORIES: dict[str, list[str]] = {**CATEGORIES, **RAW_CATEGORIES}
 
 
-# UNESCO gets its own category as well as sitting inside Authority borrowing:
-# it is the single most-invoked outside authority in destination marketing, and
-# a World Heritage listing is a specific, checkable status rather than a vague
-# claim. Counting it separately means a city can be filtered on it directly.
+# UNESCO is also inside Authority borrowing. It gets its own column because it
+# is the most-invoked outside authority and a checkable status.
 UNESCO = [
     r"unesco", r"world heritage(?: site| list(?:ing|ed)?| status)?",
     r"intangible cultural heritage", r"heritage site",
@@ -318,11 +291,10 @@ CATEGORIES["UNESCO"] = UNESCO
 ALL_CATEGORIES["UNESCO"] = UNESCO
 
 
-# "Surprise" gets its own category as well as sitting inside Defensive
-# qualifiers. It is the tell of a city that expects you to arrive with low
-# expectations -- "a surprising city" concedes that you were not expecting much.
+# Surprise is also inside Defensive qualifiers: "a surprising city" concedes
+# the reader expected little.
 SURPRISE = [
-    r"surpris\w+",                      # surprise, surprising, surprisingly, surprised
+    r"surpris\w+",
     r"unexpected(?:ly)?", r"you'?d never (?:guess|expect|know)",
     r"who knew", r"didn'?t expect", r"more than (?:you|we)'?d expect",
     r"catch(?:es)? you off guard", r"defies expectation\w*",
@@ -333,12 +305,9 @@ CATEGORIES["Surprise"] = SURPRISE
 ALL_CATEGORIES["Surprise"] = SURPRISE
 
 
-# Each of those two sits inside its parent, so the parent must match everything
-# the child does. Folding the child's patterns into the parent's one regex makes
-# that exactly true, and a span of text that both would match is counted once.
-# A sales pitch then reads the parent alone (UNESCO is never added to Authority
-# borrowing, nor Surprise to Defensive qualifiers): adding them counted the same
-# words twice -- Luxembourg's single "Unesco World Heritage" came out as four.
+# Fold each child into its parent's single regex, so the parent matches all the
+# child does and a span is counted once. Never add the child's count to the
+# parent's: the same words would count twice.
 def _fold(parent: list[str], child: list[str]) -> list[str]:
     return parent + [p for p in child if p not in parent]
 

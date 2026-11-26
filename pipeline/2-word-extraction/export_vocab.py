@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Dump every word list and pattern used by the analysis to one CSV.
 
-The lexicons decide what gets counted, so they are the part of the method most
-worth auditing. This writes them out in full -- including the ~1,800
-VADER-derived sentiment terms and their scores -- so any number in the output
-can be traced back to the term that produced it.
+Written in full, VADER terms and scores included, so any number in the output
+can be traced to the term that produced it.
 
     python export_vocab.py --out vocabulary.csv
 """

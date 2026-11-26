@@ -1,13 +1,9 @@
-"""Authenticated read access to Reddit's public JSON API.
+"""Read-only access to Reddit's public JSON API.
 
-Reddit closed the anonymous .json endpoint: www.reddit.com returns 403 to
-scripted requests regardless of User-Agent, and old.reddit.com redirects to a
-login wall. Reading a thread now requires an OAuth token.
-
-This uses *application-only* auth, which needs a client ID and secret but no
-account password and no access to anyone's account — it can only read what is
-already public. Credentials are read from the environment or a local .env file
-and are never logged.
+Anonymous .json requests get a 403 or a login wall, so reads need an OAuth
+token. This uses application-only auth (client ID and secret, no account
+password), which can read only public data. Credentials come from the
+environment or .env and are never logged.
 """
 
 from __future__ import annotations
@@ -69,7 +65,7 @@ def post_id(url: str) -> str:
 
 
 class Reddit:
-    """Minimal read-only OAuth client. No third-party dependency needed."""
+    """Minimal read-only OAuth client, standard library only."""
 
     def __init__(self, client_id: str, client_secret: str):
         self._auth = (client_id, client_secret)

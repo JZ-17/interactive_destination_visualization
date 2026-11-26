@@ -1,28 +1,10 @@
 <script>
   /**
-   * What one city talks about, theme by theme, read straight off its text.
-   *
-   * One row per theme. The strip is the city's own description laid out from
-   * its first word to its last, with a tick wherever a theme word falls, so a
-   * row shows both how often the site comes back to a theme and where: all in
-   * the opening, or threaded through. Hovering a tick (or tapping it) opens a
-   * small card with the sentence around it, the matched word in bold. It is
-   * drawn by the page rather than left to the SVG <title> tooltip, which
-   * appears late or not at all depending on the browser, and never on touch.
-   * Under the strip are the distinct words that matched, whole rather than
-   * as the lexicon's stems ("history", not "histor"). The theme's rate sits
-   * under its name; the rank that rate earns among all fifty stands alone and
-   * large at the right, because it is the one number comparable across rows.
-   * Themes the city mentions come first, then the ones it never does; within
-   * each group rows run by that rank, so the themes the city out-talks the
-   * others on lead. A never-mentioned theme can still rank well when most
-   * sites skip it too, which is why it would otherwise sit near the top.
-   * Nothing is emphasised beyond that order.
-   *
-   * The ticks wear the ticket colour because they are this city's own words,
-   * the same as its other marks. Positions are a share of its own text, so a
-   * long site and a short one both run edge to edge. The rows are for reading;
-   * Rank the 50 below has its own theme chips.
+   * What one city talks about: each strip is its description, first word to
+   * last, with a tick per theme word, so a row shows how often and where. The
+   * tick card is drawn by the page because SVG <title> is slow and absent on touch.
+   * Mentioned themes come first, then rows run by rank among all fifty (a
+   * never-mentioned theme can still rank well when most sites skip it too).
    */
   import { THEMES, axisById, rankCities, themeMentions, mentionWords } from './data.js';
 
@@ -56,7 +38,6 @@
 
 <section class="profile">
   <h2>What {city.city} talks about</h2>
-  <!-- Above the card, the result; inside it, the title and how to read it. -->
   <p class="lede">
     {#if top && top.ticks.length}
       Its highest-ranked theme is {top.theme.replace('&', 'and').toLowerCase()}: {top.value.toFixed(1)} mentions per 1,000 words, #{top.rank} of 50.
@@ -129,7 +110,6 @@
 <style>
   .profile { width: min(var(--scene-w), 100%); margin-inline: auto; padding-inline: 16px; }
   h2 { font-family: var(--display); font-size: var(--scene-h2); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; text-wrap: balance; }
-  /* One line wherever the measure allows; it wraps only on narrow screens. */
   .lede { margin-top: 8px; color: var(--text-secondary); line-height: 1.5; }
 
   /* One grid template shared by the header and every row, so the columns line
