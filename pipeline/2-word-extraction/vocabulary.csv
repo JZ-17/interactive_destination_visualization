@@ -1,0 +1,2538 @@
+category,group,term,match type,source,score,note
+tagged vocabulary,Rank words,(?:first|second|third|fourth|fifth|1st|2nd|3rd) (?:largest|biggest|oldest|longest|tallest|highest|busiest|most (?:visited|popular)),regex,curated,,
+tagged vocabulary,Rank words,first(?![- ]time),regex,curated,,
+tagged vocabulary,Rank words,second,regex,curated,,
+tagged vocabulary,Rank words,third,regex,curated,,
+tagged vocabulary,Rank words,fourth,regex,curated,,
+tagged vocabulary,Rank words,fifth,regex,curated,,
+tagged vocabulary,Rank words,sixth,regex,curated,,
+tagged vocabulary,Rank words,seventh,regex,curated,,
+tagged vocabulary,Rank words,eighth,regex,curated,,
+tagged vocabulary,Rank words,ninth,regex,curated,,
+tagged vocabulary,Rank words,tenth,regex,curated,,
+tagged vocabulary,Rank words,[0-9]+(?:st|nd|rd|th)(?!(?:\s+(?:and|to|-|\u2013)\s*[0-9]+(?:st|nd|rd|th))?\s*[-\u2013 ]?centur(?:y|ies)),regex,curated,,
+tagged vocabulary,Rank words,largest,regex,curated,,
+tagged vocabulary,Rank words,biggest,regex,curated,,
+tagged vocabulary,Rank words,smallest,regex,curated,,
+tagged vocabulary,Rank words,longest,regex,curated,,
+tagged vocabulary,Rank words,shortest,regex,curated,,
+tagged vocabulary,Rank words,tallest,regex,curated,,
+tagged vocabulary,Rank words,highest,regex,curated,,
+tagged vocabulary,Rank words,deepest,regex,curated,,
+tagged vocabulary,Rank words,widest,regex,curated,,
+tagged vocabulary,Rank words,oldest,regex,curated,,
+tagged vocabulary,Rank words,youngest,regex,curated,,
+tagged vocabulary,Rank words,newest,regex,curated,,
+tagged vocabulary,Rank words,greatest,regex,curated,,
+tagged vocabulary,Rank words,finest,regex,curated,,
+tagged vocabulary,Rank words,richest,regex,curated,,
+tagged vocabulary,Rank words,busiest,regex,curated,,
+tagged vocabulary,Rank words,fastest,regex,curated,,
+tagged vocabulary,Rank words,leading,regex,curated,,
+tagged vocabulary,Rank words,foremost,regex,curated,,
+tagged vocabulary,Rank words,number one,regex,curated,,
+tagged vocabulary,Rank words,no\.? 1,regex,curated,,
+tagged vocabulary,Rank words,top (?:ten|10|five|5|three|3|20|100),regex,curated,,
+tagged vocabulary,Rank words,world'?s (?:best|largest|oldest|finest|most),regex,curated,,
+tagged vocabulary,Rank words,"only .{0,20}in the world",regex,curated,,
+tagged vocabulary,Rank words,one of the (?:best|largest|oldest|most|finest|greatest),regex,curated,,
+tagged vocabulary,Authority borrowing,unesco,regex,curated,,
+tagged vocabulary,Authority borrowing,world heritage,regex,curated,,
+tagged vocabulary,Authority borrowing,intangible cultural heritage,regex,curated,,
+tagged vocabulary,Authority borrowing,european capital of culture,regex,curated,,
+tagged vocabulary,Authority borrowing,capital of culture,regex,curated,,
+tagged vocabulary,Authority borrowing,blue flag,regex,curated,,
+tagged vocabulary,Authority borrowing,national monument,regex,curated,,
+tagged vocabulary,Authority borrowing,national park service,regex,curated,,
+tagged vocabulary,Authority borrowing,guinness world record,regex,curated,,
+tagged vocabulary,Authority borrowing,world monuments fund,regex,curated,,
+tagged vocabulary,Authority borrowing,ramsar,regex,curated,,
+tagged vocabulary,Authority borrowing,michelin(?:[- ]starred)?,regex,curated,,
+tagged vocabulary,Authority borrowing,michelin guide,regex,curated,,
+tagged vocabulary,Authority borrowing,green star,regex,curated,,
+tagged vocabulary,Authority borrowing,tripadvisor,regex,curated,,
+tagged vocabulary,Authority borrowing,travell?ers'? choice,regex,curated,,
+tagged vocabulary,Authority borrowing,lonely planet,regex,curated,,
+tagged vocabulary,Authority borrowing,national geographic,regex,curated,,
+tagged vocabulary,Authority borrowing,cond[eé] nast,regex,curated,,
+tagged vocabulary,Authority borrowing,traveler'?s? choice,regex,curated,,
+tagged vocabulary,Authority borrowing,time out,regex,curated,,
+tagged vocabulary,Authority borrowing,forbes,regex,curated,,
+tagged vocabulary,Authority borrowing,new york times,regex,curated,,
+tagged vocabulary,Authority borrowing,the guardian,regex,curated,,
+tagged vocabulary,Authority borrowing,cnn,regex,curated,,
+tagged vocabulary,Authority borrowing,bbc,regex,curated,,
+tagged vocabulary,Authority borrowing,bloomberg,regex,curated,,
+tagged vocabulary,Authority borrowing,monocle,regex,curated,,
+tagged vocabulary,Authority borrowing,world'?s 50 best,regex,curated,,
+tagged vocabulary,Authority borrowing,50 best,regex,curated,,
+tagged vocabulary,Authority borrowing,james beard,regex,curated,,
+tagged vocabulary,Authority borrowing,pritzker,regex,curated,,
+tagged vocabulary,Authority borrowing,nobel,regex,curated,,
+tagged vocabulary,Authority borrowing,olympic,regex,curated,,
+tagged vocabulary,Authority borrowing,expo 20[0-9]{2},regex,curated,,
+tagged vocabulary,Authority borrowing,mercer,regex,curated,,
+tagged vocabulary,Authority borrowing,economist intelligence unit,regex,curated,,
+tagged vocabulary,Authority borrowing,eurovision,regex,curated,,
+tagged vocabulary,Authority borrowing,award[- ]winning,regex,curated,,
+tagged vocabulary,Authority borrowing,voted,regex,curated,,
+tagged vocabulary,Authority borrowing,ranked,regex,curated,,
+tagged vocabulary,Authority borrowing,rated,regex,curated,,
+tagged vocabulary,Authority borrowing,named one of,regex,curated,,
+tagged vocabulary,Authority borrowing,recognised by,regex,curated,,
+tagged vocabulary,Authority borrowing,recognized by,regex,curated,,
+tagged vocabulary,Authority borrowing,listed by,regex,curated,,
+tagged vocabulary,Authority borrowing,certified,regex,curated,,
+tagged vocabulary,Authority borrowing,world[- ]renowned,regex,curated,,
+tagged vocabulary,Authority borrowing,internationally acclaimed,regex,curated,,
+tagged vocabulary,Authority borrowing,acclaimed by,regex,curated,,
+tagged vocabulary,Authority borrowing,crowned,regex,curated,,
+tagged vocabulary,Authority borrowing,accolade,regex,curated,,
+tagged vocabulary,Defensive qualifiers,authentic(?:ally)?,regex,curated,,
+tagged vocabulary,Defensive qualifiers,genuine(?:ly)?,regex,curated,,
+tagged vocabulary,Defensive qualifiers,real(?:ly)? local,regex,curated,,
+tagged vocabulary,Defensive qualifiers,unspoil(?:ed|t),regex,curated,,
+tagged vocabulary,Defensive qualifiers,untouched,regex,curated,,
+tagged vocabulary,Defensive qualifiers,unpretentious,regex,curated,,
+tagged vocabulary,Defensive qualifiers,uncrowded,regex,curated,,
+tagged vocabulary,Defensive qualifiers,underrated,regex,curated,,
+tagged vocabulary,Defensive qualifiers,undiscovered,regex,curated,,
+tagged vocabulary,Defensive qualifiers,overlooked,regex,curated,,
+tagged vocabulary,Defensive qualifiers,often missed,regex,curated,,
+tagged vocabulary,Defensive qualifiers,lesser[- ]known,regex,curated,,
+tagged vocabulary,Defensive qualifiers,little[- ]known,regex,curated,,
+tagged vocabulary,Defensive qualifiers,under the radar,regex,curated,,
+tagged vocabulary,Defensive qualifiers,hidden gem,regex,curated,,
+tagged vocabulary,Defensive qualifiers,best[- ]kept secret,regex,curated,,
+tagged vocabulary,Defensive qualifiers,well[- ]kept secret,regex,curated,,
+tagged vocabulary,Defensive qualifiers,off the beaten (?:path|track),regex,curated,,
+tagged vocabulary,Defensive qualifiers,yet to be discovered,regex,curated,,
+tagged vocabulary,Defensive qualifiers,surprising(?:ly)?,regex,curated,,
+tagged vocabulary,Defensive qualifiers,unexpected(?:ly)?,regex,curated,,
+tagged vocabulary,Defensive qualifiers,you might not expect,regex,curated,,
+tagged vocabulary,Defensive qualifiers,you wouldn'?t expect,regex,curated,,
+tagged vocabulary,Defensive qualifiers,contrary to,regex,curated,,
+tagged vocabulary,Defensive qualifiers,unlike what you'?d think,regex,curated,,
+tagged vocabulary,Defensive qualifiers,don'?t be fooled,regex,curated,,
+tagged vocabulary,Defensive qualifiers,do not be fooled,regex,curated,,
+tagged vocabulary,Defensive qualifiers,"don'?t let .{0,25} fool you",regex,curated,,
+tagged vocabulary,Defensive qualifiers,more than just,regex,curated,,
+tagged vocabulary,Defensive qualifiers,not just (?:a|an|the),regex,curated,,
+tagged vocabulary,Defensive qualifiers,often described as,regex,curated,,
+tagged vocabulary,Defensive qualifiers,despite its,regex,curated,,
+tagged vocabulary,Defensive qualifiers,beyond the,regex,curated,,
+tagged vocabulary,Defensive qualifiers,than you'?d (?:think|expect),regex,curated,,
+tagged vocabulary,Defensive qualifiers,deserves more,regex,curated,,
+tagged vocabulary,Defensive qualifiers,worth a second look,regex,curated,,
+tagged vocabulary,Defensive qualifiers,emerging,regex,curated,,
+tagged vocabulary,Defensive qualifiers,up[- ]and[- ]coming,regex,curated,,
+tagged vocabulary,Second person,you,regex,curated,,
+tagged vocabulary,Second person,your,regex,curated,,
+tagged vocabulary,Second person,yours,regex,curated,,
+tagged vocabulary,Second person,yourself,regex,curated,,
+tagged vocabulary,Second person,yourselves,regex,curated,,
+tagged vocabulary,Second person,you'?ll,regex,curated,,
+tagged vocabulary,Second person,you'?re,regex,curated,,
+tagged vocabulary,Second person,you'?ve,regex,curated,,
+tagged vocabulary,Second person,you'?d,regex,curated,,
+tagged vocabulary,Numeric scale,"(?:over|more than|nearly|almost|around|some|upwards of|no fewer than)\s+[\d,\.]+(?:\s*(?:million|billion|thousand|k\b))?",regex,curated,,
+tagged vocabulary,Numeric scale,"\d{2,}(?:,\d{3})*\s*(?:\+|plus)?\s*(?:museums?|restaurants?|bars?|cafes?|parks?|galleries|churches|temples?|shops?|stores?|hotels?|beaches|islands?|bridges?|kilometres?|kilometers?|km|miles|hectares?|species|events?|festivals?|years? of|centuries)",regex,curated,,
+tagged vocabulary,Numeric scale,\d+(?:st|nd|rd|th)[- ]century,regex,curated,,
+tagged vocabulary,Price and value,free(?:\s+(?:entry|admission|access|of charge|to visit))?,regex,curated,,
+tagged vocabulary,Price and value,affordable,regex,curated,,
+tagged vocabulary,Price and value,budget(?:[- ]friendly)?,regex,curated,,
+tagged vocabulary,Price and value,cheap(?:er|est)?,regex,curated,,
+tagged vocabulary,Price and value,inexpensive,regex,curated,,
+tagged vocabulary,Price and value,value for money,regex,curated,,
+tagged vocabulary,Price and value,low[- ]cost,regex,curated,,
+tagged vocabulary,Price and value,no charge,regex,curated,,
+tagged vocabulary,Price and value,bargain,regex,curated,,
+tagged vocabulary,Price and value,reasonably priced,regex,curated,,
+tagged vocabulary,Price and value,without spending,regex,curated,,
+tagged vocabulary,Price and value,on a shoestring,regex,curated,,
+tagged vocabulary,Price and value,discount(?:s|ed)?,regex,curated,,
+tagged vocabulary,Price and value,save money,regex,curated,,
+tagged vocabulary,Inclusivity,lgbtq?[a-z+]*,regex,curated,,
+tagged vocabulary,Inclusivity,queer,regex,curated,,
+tagged vocabulary,Inclusivity,gay[- ]friendly,regex,curated,,
+tagged vocabulary,Inclusivity,pride\b,regex,curated,,
+tagged vocabulary,Inclusivity,accessib\w+,regex,curated,,
+tagged vocabulary,Inclusivity,wheelchair,regex,curated,,
+tagged vocabulary,Inclusivity,step[- ]free,regex,curated,,
+tagged vocabulary,Inclusivity,barrier[- ]free,regex,curated,,
+tagged vocabulary,Inclusivity,inclusive(?:ness)?,regex,curated,,
+tagged vocabulary,Inclusivity,inclusion,regex,curated,,
+tagged vocabulary,Inclusivity,diversity,regex,curated,,
+tagged vocabulary,Inclusivity,welcoming to all,regex,curated,,
+tagged vocabulary,Inclusivity,halal,regex,curated,,
+tagged vocabulary,Inclusivity,kosher,regex,curated,,
+tagged vocabulary,Inclusivity,vegan,regex,curated,,
+tagged vocabulary,Inclusivity,vegetarian,regex,curated,,
+tagged vocabulary,Inclusivity,plant[- ]based,regex,curated,,
+tagged vocabulary,Inclusivity,family[- ]friendly,regex,curated,,
+tagged vocabulary,Inclusivity,child[- ]friendly,regex,curated,,
+tagged vocabulary,Inclusivity,pet[- ]friendly,regex,curated,,
+tagged vocabulary,Inclusivity,dog[- ]friendly,regex,curated,,
+tagged vocabulary,Inclusivity,solo travell?er,regex,curated,,
+tagged vocabulary,Inclusivity,female travell?er,regex,curated,,
+tagged vocabulary,Urgency,don'?t miss,regex,curated,,
+tagged vocabulary,Urgency,do not miss,regex,curated,,
+tagged vocabulary,Urgency,not to be missed,regex,curated,,
+tagged vocabulary,Urgency,must[- ](?:see|visit|do|try),regex,curated,,
+tagged vocabulary,Urgency,book now,regex,curated,,
+tagged vocabulary,Urgency,right now,regex,curated,,
+tagged vocabulary,Urgency,while you can,regex,curated,,
+tagged vocabulary,Urgency,before it'?s too late,regex,curated,,
+tagged vocabulary,Urgency,limited (?:time|edition|availability),regex,curated,,
+tagged vocabulary,Urgency,last chance,regex,curated,,
+tagged vocabulary,Urgency,hurry,regex,curated,,
+tagged vocabulary,Urgency,don'?t wait,regex,curated,,
+tagged vocabulary,Urgency,act fast,regex,curated,,
+tagged vocabulary,Urgency,selling out,regex,curated,,
+tagged vocabulary,Urgency,once[- ]in[- ]a[- ]lifetime,regex,curated,,
+tagged vocabulary,Sustainability,sustainab\w+,regex,curated,,
+tagged vocabulary,Sustainability,eco[- ]friendly,regex,curated,,
+tagged vocabulary,Sustainability,eco[- ]?tourism,regex,curated,,
+tagged vocabulary,Sustainability,ecolog\w+,regex,curated,,
+tagged vocabulary,Sustainability,green space,regex,curated,,
+tagged vocabulary,Sustainability,green travel,regex,curated,,
+tagged vocabulary,Sustainability,green city,regex,curated,,
+tagged vocabulary,Sustainability,responsible (?:tourism|travel),regex,curated,,
+tagged vocabulary,Sustainability,carbon[- ](?:neutral|free|footprint),regex,curated,,
+tagged vocabulary,Sustainability,zero[- ]waste,regex,curated,,
+tagged vocabulary,Sustainability,renewable,regex,curated,,
+tagged vocabulary,Sustainability,bike[- ]friendly,regex,curated,,
+tagged vocabulary,Sustainability,cycling city,regex,curated,,
+tagged vocabulary,Sustainability,car[- ]free,regex,curated,,
+tagged vocabulary,Sustainability,climate[- ]neutral,regex,curated,,
+tagged vocabulary,Sustainability,locally sourced,regex,curated,,
+tagged vocabulary,Sustainability,farm[- ]to[- ]table,regex,curated,,
+tagged vocabulary,Sustainability,conservation,regex,curated,,
+tagged vocabulary,Sensory,taste,regex,curated,,
+tagged vocabulary,Sensory,tasting,regex,curated,,
+tagged vocabulary,Sensory,flavou?r\w*,regex,curated,,
+tagged vocabulary,Sensory,savou?r\w*,regex,curated,,
+tagged vocabulary,Sensory,delicious,regex,curated,,
+tagged vocabulary,Sensory,sweet,regex,curated,,
+tagged vocabulary,Sensory,spicy,regex,curated,,
+tagged vocabulary,Sensory,savoury,regex,curated,,
+tagged vocabulary,Sensory,mouthwatering,regex,curated,,
+tagged vocabulary,Sensory,palate,regex,curated,,
+tagged vocabulary,Sensory,aroma\w*,regex,curated,,
+tagged vocabulary,Sensory,scent\w*,regex,curated,,
+tagged vocabulary,Sensory,fragran\w+,regex,curated,,
+tagged vocabulary,Sensory,smell\w*,regex,curated,,
+tagged vocabulary,Sensory,perfum\w+,regex,curated,,
+tagged vocabulary,Sensory,sound\w*,regex,curated,,
+tagged vocabulary,Sensory,music\w*,regex,curated,,
+tagged vocabulary,Sensory,melod\w+,regex,curated,,
+tagged vocabulary,Sensory,rhythm\w*,regex,curated,,
+tagged vocabulary,Sensory,hum of,regex,curated,,
+tagged vocabulary,Sensory,buzz\w*,regex,curated,,
+tagged vocabulary,Sensory,silen\w+,regex,curated,,
+tagged vocabulary,Sensory,quiet,regex,curated,,
+tagged vocabulary,Sensory,noisy,regex,curated,,
+tagged vocabulary,Sensory,echo\w*,regex,curated,,
+tagged vocabulary,Sensory,chime\w*,regex,curated,,
+tagged vocabulary,Sensory,texture\w*,regex,curated,,
+tagged vocabulary,Sensory,velvet\w*,regex,curated,,
+tagged vocabulary,Sensory,smooth,regex,curated,,
+tagged vocabulary,Sensory,rough,regex,curated,,
+tagged vocabulary,Sensory,warmth,regex,curated,,
+tagged vocabulary,Sensory,breeze,regex,curated,,
+tagged vocabulary,Sensory,crisp air,regex,curated,,
+tagged vocabulary,Sensory,sun[- ]?drenched,regex,curated,,
+tagged vocabulary,Sensory,cool\w* water,regex,curated,,
+tagged vocabulary,Sensory,glow\w*,regex,curated,,
+tagged vocabulary,Sensory,shimmer\w*,regex,curated,,
+tagged vocabulary,Sensory,gleam\w*,regex,curated,,
+tagged vocabulary,Sensory,sparkl\w*,regex,curated,,
+tagged vocabulary,Sensory,neon,regex,curated,,
+tagged vocabulary,Sensory,panoram\w+,regex,curated,,
+tagged vocabulary,Sensory,vista\w*,regex,curated,,
+tagged vocabulary,Sensory,skyline,regex,curated,,
+tagged vocabulary,Imperatives,(?:^|[.!?\n]\s*)(?:discover|explore|experience|visit|come|enjoy|imagine|find|taste|wander|dive|step|escape|uncover|see|walk|stroll|join|immerse|indulge|savou?r|let|take|meet|get|start|plan|book|follow|breathe|relax|unwind|feel)\b,regex,curated,,
+high sentiment nouns,travel supplement,adventure,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,adventures,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,beauty,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,bliss,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,charm,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,charms,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,delight,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,delights,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,discoveries,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,discovery,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,dream,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,dreams,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,escape,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,feast,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,gateway,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,gem,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,gems,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,haven,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,heart,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,highlight,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,highlights,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,hotspot,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,hub,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,icon,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,icons,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,jewel,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,labyrinth,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,legend,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,legends,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,magic,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,marvel,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,marvels,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,masterpiece,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,masterpieces,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,mecca,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,oasis,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,panorama,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,paradise,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,retreat,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,sanctuary,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,soul,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,spectacle,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,splendor,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,splendour,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,sunset,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,sunsets,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,treasure,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,treasures,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,vista,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,vistas,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,wonder,literal,curated,,added because VADER lacks it
+high sentiment nouns,travel supplement,wonders,literal,curated,,added because VADER lacks it
+high sentiment nouns,VADER,aas,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,aayf,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,absolved,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,absolving,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,accept,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,acceptabilities,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,acceptably,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,acceptance,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,acceptances,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,acceptant,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,accepting,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,accomplish,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,accomplished,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,accomplishes,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,active,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,admirability,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,admirable,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,admirableness,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,admirably,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,admirals,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,admiralties,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,admiration,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,admirations,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,admire,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,admired,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,admirer,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,admirers,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,admires,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,admiring,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,admiringly,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,adorability,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,adorable,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,adorableness,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,adorably,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,adoration,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,adorations,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,adore,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,adored,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,adorer,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,adorers,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,adores,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,adoring,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,adoringly,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,advantageous,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,advantageously,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,advantageousness,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,advantages,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,advantaging,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,adventuresome,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,adventuring,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,adventurism,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,adventuristic,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,adventurousness,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,affection,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,affectional,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,affectionally,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,affectionate,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,affectionately,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,affectioned,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,affections,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,agog,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,agree,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,agreeability,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,agreeable,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,agreeableness,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,agreeably,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,agreement,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,alive,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,alol,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,amaze,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,amazed,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,amazedly,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,amazement,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,amazements,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,amazes,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,amazing,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,ambitious,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,ambw,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,aml,literal,VADER,3.4,score >= 1.5
+high sentiment nouns,VADER,amor,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,amorist,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,amoroso,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,amorous,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,amorously,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,amorousness,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,amuse,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,amused,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,amusedly,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,amusement,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,amusements,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,amuses,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,amusing,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,amusingness,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,amusive,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,aok,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,apologise,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,apologizes,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,applaud,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,applauded,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,applauding,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,applause,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,appreciate,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,appreciated,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,appreciates,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,appreciating,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,appreciation,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,appreciations,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,appreciative,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,appreciatively,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,appreciativeness,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,appreciator,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,appreciators,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,appreciatory,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,approval,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,approved,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,approves,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,ardent,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,asset,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,assured,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,assuredly,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,assuring,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,astonished,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,astound,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,astounded,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,astounding,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,astoundingly,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,astounds,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,attract,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,attracted,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,attracting,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,attraction,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,attractions,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,attractive,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,attractively,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,attractiveness,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,attractivenesses,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,attracts,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,award,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,awardable,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,awarded,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,awardee,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,awarding,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,awards,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,awesome,literal,VADER,3.1,score >= 1.5
+high sentiment nouns,VADER,beatific,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,beaut,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,beauteous,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,beauteously,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,beauteousness,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,beauties,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,beautification,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,beautifications,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,beautified,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,beautifier,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,beautifiers,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,beautifies,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,beautiful,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,beautifuler,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,beautifulest,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,beautifully,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,beautifulness,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,beautify,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,beautifying,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,beauts,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,beloved,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,beneficence,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,beneficences,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,beneficent,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,beneficently,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,beneficial,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,beneficially,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,beneficialness,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,beneficiaries,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,beneficiary,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,benefit,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,benefits,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,benefitted,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,benefitting,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,benevolence,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,benevolences,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,benevolent,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,benignant,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,best,literal,VADER,3.2,score >= 1.5
+high sentiment nouns,VADER,better,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,bff,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,bl,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,bless,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,blessed,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,blesseder,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,blessedest,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,blessedly,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,blessedness,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,blesser,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,blessers,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,blesses,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,blessing,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,blessings,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,blissful,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,blockbuster,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,bold,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,boldest,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,boldly,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,boldness,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,bonus,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,bonuses,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,boost,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,boosted,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,brave,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,braved,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,bravely,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,braver,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,braveries,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,bravery,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,braves,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,bravest,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,breathtaking,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,bright,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,brighten,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,brightened,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,brightening,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,brightens,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,brighter,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,brightest,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,brightly,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,brightness,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,brilliance,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,brilliances,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,brilliancies,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,brilliancy,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,brilliant,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,brilliantines,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,brilliantly,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,brilliants,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,bwahahah,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,calmed,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,calmer,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,calmest,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,calming,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,calmness,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,calmnesses,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,capable,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,captivated,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,cared,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,carefree,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,carefulness,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,cares,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,caring,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,celebrate,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,celebrated,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,celebrates,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,celebrating,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,champ,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,champion,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,championing,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,champions,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,championship,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,championships,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,champs,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,charitable,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,charitableness,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,charitablenesses,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,charities,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,charity,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,charmed,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,charmer,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,charmers,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,charming,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,charminger,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,charmingest,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,charmingly,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,cheer,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,cheered,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,cheerer,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,cheerers,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,cheerful,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,cheerfuller,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,cheerfullest,literal,VADER,3.2,score >= 1.5
+high sentiment nouns,VADER,cheerfully,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,cheerfulness,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,cheerier,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,cheeriest,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,cheerily,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,cheeriness,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,cheering,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,cheerlead,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,cheerled,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,cheerly,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,cheers,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,cheery,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,cherish,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,cherishable,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,cherished,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,cherisher,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,cherishers,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,cherishes,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,cherishing,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,chuckle,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,clarity,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,classy,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,clean,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,clear,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,clearly,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,clever,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,cleverer,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,cleverest,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,cleverly,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,cleverness,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,comedian,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,comedic,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,comedically,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,comediennes,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,comedies,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,comedy,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,comfort,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,comfortable,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,comfortably,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,comforted,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,comforter,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,comforting,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,comfortingly,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,comforts,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,commend,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,commended,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,commitment,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,compassion,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,compassionate,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,compassionated,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,compassionately,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,compassionates,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,compassionating,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,compliment,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,complimentarily,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,complimentary,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,complimented,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,complimenting,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,compliments,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,confidence,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,confident,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,confidently,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,congrats,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,congratulate,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,congratulation,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,congratulations,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,considerate,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,contentedly,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,contentment,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,convinced,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,convincing,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,convincingly,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,courage,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,courageous,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,courageously,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,courageousness,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,courteous,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,courtesy,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,coziness,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,creations,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,creative,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,creatively,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,creativeness,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,creativities,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,creativity,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,credit,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,creditability,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,creditable,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,creditably,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,credited,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,credits,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,creditworthiness,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,creditworthy,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,cute,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,cuteness,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,cutenesses,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,cuter,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,cutes,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,cutesier,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,cutesiest,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,cutest,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,cutesy,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,cutey,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,cuteys,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,cutie,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,cutiepie,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,cuties,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,daring,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,daringly,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,darling,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,darlingly,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,darlingness,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,darlings,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,dauntless,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,dear,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,dearer,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,dearest,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,dearie,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,dearly,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,dearness,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,dears,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,deary,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,dedicated,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,definitely,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,delectable,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,delectably,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,delicious,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,deliciously,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,deliciousness,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,delighted,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,delightedly,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,delightedness,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,delighter,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,delighters,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,delightful,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,delightfully,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,delightfulness,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,delighting,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,delightsome,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,desire,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,determination,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,devoted,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,devotedly,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,devotedness,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,devotee,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,devotement,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,devotes,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,devoting,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,devotion,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,devotionally,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,devotions,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,dignified,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,dignifies,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,dignify,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,dignifying,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,dignitary,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,dignity,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,divination,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,divinatory,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,divine,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,divinely,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,divinest,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,divinities,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,divinity,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,divinize,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,dynamic,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,dynamically,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,dynamism,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,dynamistic,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,eager,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,eagerly,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,eagerness,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,eagers,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,earnest,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,ease,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,easeful,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,easement,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,easier,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,easiest,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,easiness,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,easy,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,easygoingness,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,ecstacy,literal,VADER,3.3,score >= 1.5
+high sentiment nouns,VADER,ecstasies,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,ecstasy,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,ecstatic,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,ecstatically,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,ecstatics,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,effective,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,effectively,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,efficiencies,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,efficiency,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,efficient,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,efficiently,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,elated,literal,VADER,3.2,score >= 1.5
+high sentiment nouns,VADER,elation,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,elegance,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,elegances,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,elegancies,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,elegancy,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,elegant,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,elegantly,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,empathetic,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,enchanted,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,encourage,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,encouraged,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,encouragement,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,encouragements,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,encourager,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,encouragers,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,encourages,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,encouraging,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,encouragingly,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,energetic,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,energetically,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,energise,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,energised,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,energises,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,energising,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,energization,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,energizations,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,energize,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,energized,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,energizer,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,energizers,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,energizes,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,energizing,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,engaged,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,engagement,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,engagingly,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,enjoy,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,enjoyable,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,enjoyableness,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,enjoyably,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,enjoyed,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,enjoyer,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,enjoyers,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,enjoying,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,enjoyment,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,enjoyments,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,enjoys,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,enlighten,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,enlightened,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,enlightening,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,enlightens,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,enrapture,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,ensure,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,enterprising,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,entertained,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,entertainer,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,entertaining,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,entertainingly,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,entertainment,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,entertainments,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,entertains,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,enthuse,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,enthused,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,enthuses,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,enthusiasm,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,enthusiasms,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,enthusiast,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,enthusiastic,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,enthusiastically,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,enthusing,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,esteemed,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,ethical,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,euphoria,literal,VADER,3.3,score >= 1.5
+high sentiment nouns,VADER,euphoric,literal,VADER,3.2,score >= 1.5
+high sentiment nouns,VADER,excel,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,excelled,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,excellence,literal,VADER,3.1,score >= 1.5
+high sentiment nouns,VADER,excellences,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,excellencies,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,excellency,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,excellent,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,excellently,literal,VADER,3.1,score >= 1.5
+high sentiment nouns,VADER,excelling,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,excels,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,excitabilities,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,excitable,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,excitant,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,excitation,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,excitations,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,excite,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,excitedly,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,excitement,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,excitements,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,exciter,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,excites,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,exciting,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,excitingly,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,exhilarated,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,exhilarates,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,exhilarating,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,exonerate,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,exonerated,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,exonerates,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,exuberant,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,exultant,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,ez,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,fab,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,fabulous,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,fabulousness,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,faith,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,faithful,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,faithfully,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,faithfulness,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,faiths,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,fame,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,fantastic,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,fantastical,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,fantasticalities,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,fantasticality,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,fantasticate,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,fascinate,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,fascinated,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,fascinates,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,fascinating,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,fascination,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,faultless,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,faultlessly,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,fav,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,fave,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,favor,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,favorable,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,favorableness,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,favorably,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,favored,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,favoring,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,favorite,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,favorited,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,favorites,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,favour,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,favoured,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,favourer,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,favourers,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,favours,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,fearless,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,festival,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,festivals,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,festive,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,festively,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,festiveness,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,festivities,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,festivity,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,ff,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,fiesta,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,fiestas,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,fit,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,flattered,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,flawless,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,flirtation,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,foaf,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,focused,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,fond,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,fondly,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,fondness,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,foolproof,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,forgivable,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,forgivably,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,forgiven,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,forgiver,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,forgives,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,forgiving,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,forgivingness,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,fortunate,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,free,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,freebie,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,freebies,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,freed,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,freedom,literal,VADER,3.2,score >= 1.5
+high sentiment nouns,VADER,freedwoman,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,freehearted,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,freeing,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,freely,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,freeman,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,freemen,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,freeness,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,freenesses,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,freest,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,friend,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,friended,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,friending,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,friendlier,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,friendlies,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,friendliest,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,friendlily,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,friendliness,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,friendly,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,friends,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,friendship,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,friendships,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,ftw,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,fulfill,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,fulfilled,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,fun,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,funned,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,funner,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,funnest,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,funnier,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,funniest,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,funnily,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,funniness,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,funninesses,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,funning,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,funny,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,fwb,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,gain,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,gained,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,gaining,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,gallant,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,gallantly,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,gallantry,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,generosities,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,generosity,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,generous,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,generously,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,generousness,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,genial,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,gentle,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,gentlest,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,gently,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,gga,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,gift,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,giggle,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,giggled,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,giggliest,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,giggling,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,givers,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,gj,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,gla,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,glad,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,glamor,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,glamorised,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,glamorises,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,glamorization,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,glamorize,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,glamorized,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,glamorizer,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,glamorizers,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,glamorizes,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,glamorizing,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,glamorous,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,glamorously,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,glamour,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,glamourous,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,glamours,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,glee,literal,VADER,3.2,score >= 1.5
+high sentiment nouns,VADER,gleeful,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,gloried,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,glories,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,glorification,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,glorified,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,glorifier,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,glorifiers,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,glorifies,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,glorify,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,glorifying,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,gloriole,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,glorious,literal,VADER,3.2,score >= 1.5
+high sentiment nouns,VADER,gloriously,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,gloriousness,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,glory,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,godsend,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,good,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,goodness,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,gorgeous,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,gorgeously,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,gorgeousness,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,gorgeousnesses,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,grace,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,graceful,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,gracefuller,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,gracefullest,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,gracefully,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,gracefulness,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,graces,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,gracile,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,gracious,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,graciously,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,graciousness,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,grander,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,grandest,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,grandeur,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,grandeurs,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,grant,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,grateful,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,gratefuller,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,gratefully,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,gratefulness,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,gratification,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,gratifications,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,gratified,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,gratifies,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,gratifying,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,gratifyingly,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,gratitude,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,gratz,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,great,literal,VADER,3.1,score >= 1.5
+high sentiment nouns,VADER,greater,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,greatest,literal,VADER,3.2,score >= 1.5
+high sentiment nouns,VADER,greeting,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,greetings,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,grin,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,grinners,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,grinning,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,growth,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,hagd,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,hagn,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,haha,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,hahaha,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,hahas,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,hak,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,hallelujah,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,handsome,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,handsomely,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,handsomeness,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,handsomer,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,handsomest,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,happier,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,happiest,literal,VADER,3.2,score >= 1.5
+high sentiment nouns,VADER,happily,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,happiness,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,happy,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,hardy,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,harmonic,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,harmonically,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,harmonics,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,harmonious,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,harmoniously,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,harmoniousness,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,harmonise,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,harmonization,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,harmonize,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,harmonized,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,harmonizer,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,harmonizers,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,harmonizes,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,harmony,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,healthy,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,heartfelt,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,hearts,literal,VADER,3.3,score >= 1.5
+high sentiment nouns,VADER,heartwarming,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,heaven,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,heavenlier,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,heavenliest,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,heavenliness,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,heavenlinesses,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,heavenly,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,heavens,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,helpful,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,helpfully,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,helpfulness,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,helps,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,hero,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,heroes,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,heroic,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,heroical,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,heroically,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,heroics,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,heroine,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,heroines,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,heroism,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,heroisms,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,heroize,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,heroized,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,heroizes,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,heroizing,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,hhoj,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,hilarious,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,holiday,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,holidays,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,honest,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,honester,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,honestest,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,honesties,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,honestly,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,honesty,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,honor,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,honorability,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,honorable,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,honorableness,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,honorably,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,honoraries,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,honorarily,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,honored,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,honoree,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,honorees,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,honorer,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,honorifically,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,honorifics,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,honoring,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,honors,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,honour,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,honourable,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,honoured,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,honourer,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,honourers,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,honouring,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,honours,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,hooray,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,hope,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,hoped,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,hopeful,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,hopefully,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,hopefulness,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,hopes,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,hoping,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,hug,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,huggable,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,hugged,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,hugger,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,huggers,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,hugging,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,hugs,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,hugz,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,humoring,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,humoristic,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,humorous,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,humorously,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,humorousness,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,humors,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,humour,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,humouring,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,humourous,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,hurrah,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,hurrahed,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,hurrahing,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,hurrahs,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,hurray,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,hurrayed,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,hurrays,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,ideal,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,idealised,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,idealises,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,idealism,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,idealist,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,idealistic,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,idealistically,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,idealities,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,ideality,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,idealization,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,idealized,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,idealizers,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,idealizes,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,ideally,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,ilu,literal,VADER,3.4,score >= 1.5
+high sentiment nouns,VADER,iluaaf,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,ily,literal,VADER,3.4,score >= 1.5
+high sentiment nouns,VADER,importance,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,impress,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,impressed,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,impresses,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,impressing,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,impressionistic,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,impressionistically,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,impressive,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,impressively,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,impressiveness,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,improve,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,improved,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,improvement,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,improver,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,improves,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,improving,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,incentive,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,influential,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,innocence,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,innocency,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,innovate,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,innovates,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,innovation,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,innovative,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,inspiration,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,inspirational,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,inspirationally,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,inspirations,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,inspirator,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,inspiratory,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,inspire,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,inspired,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,inspirer,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,inspirers,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,inspires,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,inspiring,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,inspiringly,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,inspirit,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,inspiriting,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,inspiritingly,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,integrity,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,intellect,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,intellective,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,intellects,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,intellectual,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,intellectualism,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,intellectualist,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,intellectualities,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,intellectuality,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,intellectualization,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,intellectualize,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,intellectualizes,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,intellectualness,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,intellectuals,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,intelligence,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,intelligencer,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,intelligencers,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,intelligences,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,intelligent,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,intelligential,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,intelligently,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,intelligentsia,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,intelligibility,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,intelligibleness,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,interested,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,interestedly,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,interesting,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,interestingly,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,interestingness,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,invigorate,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,invigorates,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,invigorating,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,invigoratingly,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,invigoration,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,invincible,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,iyq,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,jewels,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,jokester,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,jollied,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,jollier,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,jollies,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,jolliest,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,jollification,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,jollifications,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,jollify,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,jollily,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,jolliness,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,jollities,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,jollity,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,jolly,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,jollying,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,jovial,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,joy,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,joyance,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,joyed,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,joyful,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,joyfuller,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,joyfully,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,joyfulness,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,joying,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,joyous,literal,VADER,3.1,score >= 1.5
+high sentiment nouns,VADER,joyously,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,joyousness,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,joys,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,jubilant,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,justice,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,justified,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,jw,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,keen,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,keenest,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,kfy,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,kinder,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,kindly,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,kindness,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,kindnesses,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,kiss,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,kissable,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,kissably,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,kissed,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,kisser,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,kissers,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,kisses,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,kissing,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,kissy,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,kk,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,kmuf,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,kudos,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,l,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,laugh,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,laughed,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,laugher,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,laughers,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,laughing,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,laughingly,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,laughings,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,laughs,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,laughter,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,laughters,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,liberties,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,liberty,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,lifesaver,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,lighthearted,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,like,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,likeable,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,liked,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,likes,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,liking,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,livelier,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,liveliest,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,livelily,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,liveliness,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,livelong,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,lively,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,lmao,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,lmbao,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,lmfao,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,lmso,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,lol,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,lolz,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,lovable,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,love,literal,VADER,3.2,score >= 1.5
+high sentiment nouns,VADER,loved,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,lovelies,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,lovely,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,lover,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,loverly,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,lovers,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,loves,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,loving,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,lovingly,literal,VADER,3.2,score >= 1.5
+high sentiment nouns,VADER,lovingness,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,loyal,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,loyalist,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,loyally,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,loyalties,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,loyalty,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,lts,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,luck,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,lucked,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,luckie,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,luckier,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,luckiest,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,luckily,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,lucks,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,lucky,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,lulz,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,ly,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,lya,literal,VADER,3.3,score >= 1.5
+high sentiment nouns,VADER,lyb,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,lyl,literal,VADER,3.1,score >= 1.5
+high sentiment nouns,VADER,lylab,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,lylas,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,lylb,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,magnific,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,magnifical,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,magnifically,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,magnificence,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,magnificences,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,magnificent,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,magnificently,literal,VADER,3.4,score >= 1.5
+high sentiment nouns,VADER,magnifico,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,marvelous,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,mature,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,medal,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,mercy,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,merit,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,meritorious,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,meritoriousness,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,merits,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,merrier,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,merriest,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,merrily,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,merriment,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,merriments,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,merriness,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,merry,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,merrymaker,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,merrymakers,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,merrymaking,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,merrymakings,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,merrythoughts,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,miracle,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,mirth,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,mirthful,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,mirthfully,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,mml,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,motivate,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,motivated,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,motivating,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,muah,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,mwah,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,natural,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,neat,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,neatened,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,neatest,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,nh,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,nice,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,nicely,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,niceness,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,nicenesses,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,nicer,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,nicest,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,niceties,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,nifty,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,noble,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,nurtural,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,nurturance,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,nurturant,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,nurtured,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,nurturer,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,nurtures,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,nurturing,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,okays,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,opportune,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,opportunely,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,opportunities,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,opportunity,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,optimal,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,optimality,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,optimisation,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,optimisations,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,optimise,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,optimised,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,optimises,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,optimising,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,optimism,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,optimisms,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,optimist,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,optimistically,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,optimists,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,optimization,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,optimize,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,optimized,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,optimizer,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,optimizers,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,optimizes,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,optimizing,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,outstanding,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,overjoyed,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,palatable,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,pardoning,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,partying,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,passion,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,passional,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,passionate,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,passionately,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,passionateness,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,passions,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,peace,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,peaceable,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,peaceableness,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,peaceably,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,peaceful,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,peacefuller,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,peacefullest,literal,VADER,3.1,score >= 1.5
+high sentiment nouns,VADER,peacefully,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,peacefulness,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,peacekeeper,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,peacekeepers,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,peacekeeping,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,peacekeepings,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,peacemaker,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,peacemakers,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,peacemaking,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,peaces,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,peacetime,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,peacetimes,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,perfect,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,perfected,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,perfecter,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,perfectest,literal,VADER,3.1,score >= 1.5
+high sentiment nouns,VADER,perfectibilities,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,perfectibility,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,perfectible,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,perfecting,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,perfection,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,perfectionist,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,perfections,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,perfectively,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,perfectivity,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,perfectly,literal,VADER,3.2,score >= 1.5
+high sentiment nouns,VADER,perfectness,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,perfects,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,picturesque,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,playful,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,playfully,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,pleasant,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,pleasanter,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,pleasantest,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,pleasantly,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,pleasantness,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,pleasantnesses,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,pleasantry,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,pleased,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,pleaser,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,pleases,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,pleasing,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,pleasurability,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,pleasurable,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,pleasurableness,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,pleasurably,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,pleasure,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,pleasured,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,pleasures,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,pleasuring,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,popular,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,popularise,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,popularities,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,popularity,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,popularized,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,popularizer,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,popularizing,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,popularly,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,positive,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,positively,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,positiveness,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,positivenesses,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,positiver,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,positives,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,positivest,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,positivism,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,positivisms,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,positivist,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,positivistic,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,positivists,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,positivities,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,positivity,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,powerful,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,praise,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,praised,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,praiser,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,praisers,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,praises,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,praiseworthily,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,praiseworthiness,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,praiseworthy,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,praising,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,praying,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,precious,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,preciously,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,preciousness,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,prettied,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,prettier,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,pretties,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,prettiest,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,pretty,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,privilege,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,privileged,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,privileges,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,prize,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,prized,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,prizes,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,prizewinner,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,prizewinners,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,prizewinning,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,proactive,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,profit,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,profitable,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,profitableness,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,profitably,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,profiting,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,profits,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,progress,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,promised,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,promisers,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,promises,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,promising,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,promote,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,promoted,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,promoting,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,prosperous,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,protect,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,protected,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,proud,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,prouder,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,proudest,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,proudful,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,proudly,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,ptl,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,pukka,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,qt,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,radiant,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,rapturous,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,ready,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,reassurance,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,reassured,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,reassures,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,reassuring,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,reassuringly,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,recommend,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,reinvigorate,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,reinvigorated,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,reinvigorates,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,reinvigorating,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,reinvigoration,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,rejoice,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,rejoiced,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,rejoices,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,rejoicing,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,relax,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,relaxation,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,relaxed,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,relaxedly,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,relaxedness,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,relaxer,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,relaxes,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,relaxin,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,relaxing,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,relief,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,relieve,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,relieved,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,reliever,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,relieves,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,relieving,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,relishing,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,remarkable,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,rescue,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,rescued,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,resolve,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,resolving,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,respect,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,respectabilities,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,respectability,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,respectable,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,respectably,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,respected,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,respecter,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,respecters,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,respectful,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,respectfully,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,respectfulness,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,respecting,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,respective,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,responsive,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,restful,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,revered,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,revives,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,reward,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,rewardable,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,rewarded,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,rewarder,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,rewarders,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,rewarding,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,rewardingly,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,rewards,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,rich,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,richened,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,richer,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,riches,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,richest,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,richly,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,richness,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,richnesses,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,rofl,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,roflcopter,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,roflmao,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,romance,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,romanced,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,romancers,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,romancing,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,romantic,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,romantically,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,romanticise,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,romanticised,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,romanticising,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,romanticism,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,romanticisms,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,romanticist,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,romanticization,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,romanticizations,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,romanticize,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,romanticizes,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,romantics,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,rotfl,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,rotflmao,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,rotflmfao,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,rotflol,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,rotgl,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,rotglmao,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,safe,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,safeguard,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,safeguarded,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,safely,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,safeness,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,safer,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,safest,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,safeties,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,safety,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,satisfaction,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,satisfactions,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,satisfactorily,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,satisfactoriness,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,satisfactory,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,satisfiable,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,satisfied,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,satisfies,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,satisfy,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,satisfying,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,satisfyingly,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,saved,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,scrumptious,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,scrumptiously,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,secured,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,securer,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,securest,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,securitizes,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,sentimentally,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,serene,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,sete,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,sexy,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,sfete,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,sgtm,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,sharing,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,sincere,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,sincerely,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,sincereness,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,sincerer,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,sincerest,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,sincerities,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,slaw,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,smart,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,smarten,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,smartened,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,smartening,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,smartens,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,smarter,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,smartest,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,smarties,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,smartly,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,smartness,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,smartnesses,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,smarts,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,smile,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,smiled,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,smiler,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,smiles,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,smiley,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,smileys,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,smiling,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,smilingly,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,sociable,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,sociableness,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,sociably,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,soothe,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,sophisticated,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,soulmate,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,sparkle,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,special,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,splendent,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,splendid,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,splendidly,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,splendidness,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,splendiferous,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,splendiferously,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,splendiferousness,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,splendorous,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,splendors,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,splendours,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,splendrous,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,sprightly,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,stimulating,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,strength,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,strengthened,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,strengthener,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,strengthening,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,strengthens,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,strengths,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,stressless,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,stresslessness,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,strong,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,stronger,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,strongest,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,strongish,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,stunning,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,suave,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,succeed,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,succeeded,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,succeeding,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,succeeds,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,success,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,successes,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,successful,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,successfully,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,successfulness,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,sunnier,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,sunniest,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,sunny,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,sunshine,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,sunshiny,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,super,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,superb,literal,VADER,3.1,score >= 1.5
+high sentiment nouns,VADER,superior,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,superiorly,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,support,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,supporters,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,supporting,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,supportiveness,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,supports,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,supreme,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,supremely,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,supremeness,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,supremer,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,supremest,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,supremo,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,surefooted,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,surefootedly,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,surefootedness,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,surely,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,sureness,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,surprisal,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,survived,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,survivor,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,swak,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,sweet,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,sweetheart,literal,VADER,3.3,score >= 1.5
+high sentiment nouns,VADER,sweethearts,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,sweetie,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,sweeties,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,sweetly,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,sweetness,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,sweets,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,sympathetic,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,sympathy,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,talent,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,talented,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,talents,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,tenderhearted,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,tenderheartedly,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,tenderheartednesses,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,tenderly,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,tenderness,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,terrific,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,terrifically,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,tgif,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,thanked,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,thankful,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,thankfuller,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,thankfullest,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,thankfully,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,thankfulness,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,thoughtful,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,thoughtfully,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,thoughtfulness,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,thrill,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,thrilled,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,thrilling,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,thrillingly,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,thrills,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,thx,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,tia,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,tops,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,tranquiler,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,tranquilest,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,tranquilities,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,tranquility,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,tranquillity,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,tranquilness,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,treasurable,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,treasured,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,treasuring,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,treat,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,triumph,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,triumphal,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,triumphalisms,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,triumphant,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,triumphantly,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,triumphed,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,triumphing,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,triumphs,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,true,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,trueness,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,truer,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,truest,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,truly,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,trust,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,trustability,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,trustable,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,trusted,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,truster,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,trustful,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,trustfully,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,trustfulness,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,trustiest,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,trustily,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,trustiness,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,trusting,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,trustingly,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,trustingness,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,trusts,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,trustworthily,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,trustworthiness,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,trustworthy,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,trusty,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,truthful,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,truthfully,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,truthfulness,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,truths,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,tx,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,ty,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,tyvm,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,unified,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,untarnished,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,urw,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,useful,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,usefully,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,validate,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,valuable,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,valuableness,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,valuables,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,valuably,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,valued,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,values,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,vbg,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,vbs,literal,VADER,3.1,score >= 1.5
+high sentiment nouns,VADER,vibrant,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,vigoroso,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,vindicated,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,vindicates,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,vip,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,virtue,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,virtues,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,virtuosa,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,virtuosas,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,virtuosic,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,virtuosity,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,virtuoso,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,virtuosos,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,virtuous,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,virtuously,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,virtuousness,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,visionary,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,vitalising,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,vitalization,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,vitalize,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,vitalized,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,vivacious,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,vwd,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,vwp,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,warmest,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,warmhearted,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,warmheartedness,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,warmly,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,warmness,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,warmth,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,wd,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,wealth,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,wealthier,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,wealthiest,literal,VADER,2.2,score >= 1.5
+high sentiment nouns,VADER,wealthily,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,wealthiness,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,wealthy,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,welcome,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,welcomely,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,welcomeness,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,welcomers,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,welcomes,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,welcoming,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,wellborn,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,welldoer,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,welldoers,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,welling,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,wellness,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,wellspring,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,win,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,winnable,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,winned,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,winner,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,winners,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,winning,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,winningly,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,winnings,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,wins,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,wisdom,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,wise,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,wised,literal,VADER,1.5,score >= 1.5
+high sentiment nouns,VADER,wiseliest,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,wisely,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,wiseness,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,wisest,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,wish,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,won,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,wonderful,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,wonderfully,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,wonderfulness,literal,VADER,2.9,score >= 1.5
+high sentiment nouns,VADER,woo,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,woohoo,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,woot,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,worshiped,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,worshipfulness,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,worshipped,literal,VADER,2.7,score >= 1.5
+high sentiment nouns,VADER,worshipping,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,worthy,literal,VADER,1.9,score >= 1.5
+high sentiment nouns,VADER,wow,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,wowed,literal,VADER,2.6,score >= 1.5
+high sentiment nouns,VADER,wowing,literal,VADER,2.5,score >= 1.5
+high sentiment nouns,VADER,wows,literal,VADER,2.0,score >= 1.5
+high sentiment nouns,VADER,wtg,literal,VADER,2.1,score >= 1.5
+high sentiment nouns,VADER,xd,literal,VADER,2.8,score >= 1.5
+high sentiment nouns,VADER,xlnt,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,xoxo,literal,VADER,3.0,score >= 1.5
+high sentiment nouns,VADER,xoxozzz,literal,VADER,2.3,score >= 1.5
+high sentiment nouns,VADER,xp,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,xqzt,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,yay,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,yeees,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,yes,literal,VADER,1.7,score >= 1.5
+high sentiment nouns,VADER,yummy,literal,VADER,2.4,score >= 1.5
+high sentiment nouns,VADER,yvw,literal,VADER,1.6,score >= 1.5
+high sentiment nouns,VADER,yw,literal,VADER,1.8,score >= 1.5
+high sentiment nouns,VADER,ywia,literal,VADER,2.5,score >= 1.5
+exclusions,sentiment blocklist,care,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,case,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,chance,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,grand,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,hand,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,hands,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,help,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,interest,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,interests,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,kind,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,kinds,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,matter,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,member,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,members,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,need,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,needs,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,parties,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,party,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,please,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,save,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,saving,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,settlement,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,share,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,shares,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,sort,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,thank,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,thanks,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,united,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,want,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,sentiment blocklist,wants,literal,curated,,scores positive in VADER but is idiom or filler here
+exclusions,stop adjectives,able,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,available,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,certain,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,due,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,few,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,first,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,last,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,least,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,less,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,little,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,many,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,more,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,most,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,much,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,next,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,only,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,other,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,own,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,per,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,same,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,second,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,several,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,such,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,sure,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,third,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,top,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,various,literal,curated,,tagged ADJ but describes nothing
+exclusions,stop adjectives,whole,literal,curated,,tagged ADJ but describes nothing
+exclusions,generic words,amp,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,apr,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,area,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,areas,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,aug,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,cities,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,city,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,click,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,com,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,cookie,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,cookies,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,css,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,day,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,days,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,dec,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,div,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,experience,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,experiences,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,feb,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,find,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,footer,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,guide,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,guides,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,header,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,home,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,href,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,http,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,https,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,img,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,information,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,jan,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,javascript,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,jul,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,jun,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,kind,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,know,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,lot,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,lots,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,mar,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,menu,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,more,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,nav,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,nbsp,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,nov,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,number,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,oct,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,offer,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,offers,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,page,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,part,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,parts,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,people,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,place,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,places,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,read,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,see,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,sep,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,site,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,sites,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,span,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,thing,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,things,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,time,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,times,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,tourist,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,tourists,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,town,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,travel,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,traveler,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,travelers,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,traveller,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,travellers,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,trip,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,visit,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,visitor,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,visitors,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,way,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,ways,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,website,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,world,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,www,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,year,literal,curated,,too generic to be a city's most common word
+exclusions,generic words,years,literal,curated,,too generic to be a city's most common word
+exclusions,nav words,accept,literal,curated,,website furniture that survived scraping
+exclusions,nav words,account,literal,curated,,website furniture that survived scraping
+exclusions,nav words,alt,literal,curated,,website furniture that survived scraping
+exclusions,nav words,back,literal,curated,,website furniture that survived scraping
+exclusions,nav words,button,literal,curated,,website furniture that survived scraping
+exclusions,nav words,caption,literal,curated,,website furniture that survived scraping
+exclusions,nav words,carousel,literal,curated,,website furniture that survived scraping
+exclusions,nav words,close,literal,curated,,website furniture that survived scraping
+exclusions,nav words,comment,literal,curated,,website furniture that survived scraping
+exclusions,nav words,copyright,literal,curated,,website furniture that survived scraping
+exclusions,nav words,credit,literal,curated,,website furniture that survived scraping
+exclusions,nav words,decline,literal,curated,,website furniture that survived scraping
+exclusions,nav words,disclaimer,literal,curated,,website furniture that survived scraping
+exclusions,nav words,dropdown,literal,curated,,website furniture that survived scraping
+exclusions,nav words,email,literal,curated,,website furniture that survived scraping
+exclusions,nav words,filter,literal,curated,,website furniture that survived scraping
+exclusions,nav words,follow,literal,curated,,website furniture that survived scraping
+exclusions,nav words,form,literal,curated,,website furniture that survived scraping
+exclusions,nav words,gallery,literal,curated,,website furniture that survived scraping
+exclusions,nav words,icon,literal,curated,,website furniture that survived scraping
+exclusions,nav words,image,literal,curated,,website furniture that survived scraping
+exclusions,nav words,images,literal,curated,,website furniture that survived scraping
+exclusions,nav words,like,literal,curated,,website furniture that survived scraping
+exclusions,nav words,load,literal,curated,,website furniture that survived scraping
+exclusions,nav words,loading,literal,curated,,website furniture that survived scraping
+exclusions,nav words,login,literal,curated,,website furniture that survived scraping
+exclusions,nav words,min,literal,curated,,website furniture that survived scraping
+exclusions,nav words,newsletter,literal,curated,,website furniture that survived scraping
+exclusions,nav words,next,literal,curated,,website furniture that survived scraping
+exclusions,nav words,open,literal,curated,,website furniture that survived scraping
+exclusions,nav words,optional,literal,curated,,website furniture that survived scraping
+exclusions,nav words,panel,literal,curated,,website furniture that survived scraping
+exclusions,nav words,password,literal,curated,,website furniture that survived scraping
+exclusions,nav words,photo,literal,curated,,website furniture that survived scraping
+exclusions,nav words,photos,literal,curated,,website furniture that survived scraping
+exclusions,nav words,policy,literal,curated,,website furniture that survived scraping
+exclusions,nav words,preferences,literal,curated,,website furniture that survived scraping
+exclusions,nav words,previous,literal,curated,,website furniture that survived scraping
+exclusions,nav words,print,literal,curated,,website furniture that survived scraping
+exclusions,nav words,privacy,literal,curated,,website furniture that survived scraping
+exclusions,nav words,register,literal,curated,,website furniture that survived scraping
+exclusions,nav words,required,literal,curated,,website furniture that survived scraping
+exclusions,nav words,reserved,literal,curated,,website furniture that survived scraping
+exclusions,nav words,rights,literal,curated,,website furniture that survived scraping
+exclusions,nav words,scroll,literal,curated,,website furniture that survived scraping
+exclusions,nav words,search,literal,curated,,website furniture that survived scraping
+exclusions,nav words,select,literal,curated,,website furniture that survived scraping
+exclusions,nav words,settings,literal,curated,,website furniture that survived scraping
+exclusions,nav words,share,literal,curated,,website furniture that survived scraping
+exclusions,nav words,sign,literal,curated,,website furniture that survived scraping
+exclusions,nav words,sitemap,literal,curated,,website furniture that survived scraping
+exclusions,nav words,skip,literal,curated,,website furniture that survived scraping
+exclusions,nav words,slide,literal,curated,,website furniture that survived scraping
+exclusions,nav words,slider,literal,curated,,website furniture that survived scraping
+exclusions,nav words,sort,literal,curated,,website furniture that survived scraping
+exclusions,nav words,submit,literal,curated,,website furniture that survived scraping
+exclusions,nav words,subscribe,literal,curated,,website furniture that survived scraping
+exclusions,nav words,tab,literal,curated,,website furniture that survived scraping
+exclusions,nav words,terms,literal,curated,,website furniture that survived scraping
+exclusions,nav words,toggle,literal,curated,,website furniture that survived scraping
+exclusions,nav words,tweet,literal,curated,,website furniture that survived scraping
+exclusions,nav words,view,literal,curated,,website furniture that survived scraping
+exclusions,quantifier superlatives,least,literal,curated,,"JJS but modifies nothing, as in 'most of them'"
+exclusions,quantifier superlatives,most,literal,curated,,"JJS but modifies nothing, as in 'most of them'"
+themes,Food,\brestaurant,regex,curated,,archetype: The Gourmand
+themes,Food,\bcuisine,regex,curated,,archetype: The Gourmand
+themes,Food,\bfood,regex,curated,,archetype: The Gourmand
+themes,Food,\bdish,regex,curated,,archetype: The Gourmand
+themes,Food,\bchef,regex,curated,,archetype: The Gourmand
+themes,Food,\bmarket,regex,curated,,archetype: The Gourmand
+themes,Food,\bstreet food,regex,curated,,archetype: The Gourmand
+themes,Food,\bculinary,regex,curated,,archetype: The Gourmand
+themes,Food,\bgastronom,regex,curated,,archetype: The Gourmand
+themes,Food,\bdining,regex,curated,,archetype: The Gourmand
+themes,Food,\beat,regex,curated,,archetype: The Gourmand
+themes,Food,\bbar\b,regex,curated,,archetype: The Gourmand
+themes,Food,\bcafe,regex,curated,,archetype: The Gourmand
+themes,Food,\bcaf[eé],regex,curated,,archetype: The Gourmand
+themes,Food,\bbeer,regex,curated,,archetype: The Gourmand
+themes,Food,\bwine,regex,curated,,archetype: The Gourmand
+themes,Food,\bbrewery,regex,curated,,archetype: The Gourmand
+themes,Food,\bmichelin,regex,curated,,archetype: The Gourmand
+themes,Food,\btaste,regex,curated,,archetype: The Gourmand
+themes,Food,\bflavou?r,regex,curated,,archetype: The Gourmand
+themes,Food,\bdelicac,regex,curated,,archetype: The Gourmand
+themes,History,\bhistor,regex,curated,,archetype: The Historian
+themes,History,\bcentur,regex,curated,,archetype: The Historian
+themes,History,\bmedieval,regex,curated,,archetype: The Historian
+themes,History,\bancient,regex,curated,,archetype: The Historian
+themes,History,\bheritage,regex,curated,,archetype: The Historian
+themes,History,\bmonument,regex,curated,,archetype: The Historian
+themes,History,\bcastle,regex,curated,,archetype: The Historian
+themes,History,\bpalace,regex,curated,,archetype: The Historian
+themes,History,\bruins,regex,curated,,archetype: The Historian
+themes,History,\bempire,regex,curated,,archetype: The Historian
+themes,History,\bdynasty,regex,curated,,archetype: The Historian
+themes,History,\bwar\b,regex,curated,,archetype: The Historian
+themes,History,\bold town,regex,curated,,archetype: The Historian
+themes,History,\bunesco,regex,curated,,archetype: The Historian
+themes,History,\btradition,regex,curated,,archetype: The Historian
+themes,History,\bfounded,regex,curated,,archetype: The Historian
+themes,History,\bbaroque,regex,curated,,archetype: The Historian
+themes,History,\bgothic,regex,curated,,archetype: The Historian
+themes,History,\brenaissance,regex,curated,,archetype: The Historian
+themes,Art & Culture,\bmuseum,regex,curated,,archetype: The Aesthete
+themes,Art & Culture,\bgallery,regex,curated,,archetype: The Aesthete
+themes,Art & Culture,\bart\b,regex,curated,,archetype: The Aesthete
+themes,Art & Culture,\bartist,regex,curated,,archetype: The Aesthete
+themes,Art & Culture,\btheatre,regex,curated,,archetype: The Aesthete
+themes,Art & Culture,\btheater,regex,curated,,archetype: The Aesthete
+themes,Art & Culture,\bopera(?!tion),regex,curated,,archetype: The Aesthete
+themes,Art & Culture,\bconcert,regex,curated,,archetype: The Aesthete
+themes,Art & Culture,\bmusic,regex,curated,,archetype: The Aesthete
+themes,Art & Culture,\bfestival,regex,curated,,archetype: The Aesthete
+themes,Art & Culture,\bexhibition,regex,curated,,archetype: The Aesthete
+themes,Art & Culture,\bsculpture,regex,curated,,archetype: The Aesthete
+themes,Art & Culture,\bcultural,regex,curated,,archetype: The Aesthete
+themes,Art & Culture,\bliterature,regex,curated,,archetype: The Aesthete
+themes,Art & Culture,\bcinema,regex,curated,,archetype: The Aesthete
+themes,Art & Culture,\bfilm,regex,curated,,archetype: The Aesthete
+themes,Nature,\bpark,regex,curated,,archetype: The Naturalist
+themes,Nature,\bgarden,regex,curated,,archetype: The Naturalist
+themes,Nature,\bmountain,regex,curated,,archetype: The Naturalist
+themes,Nature,\blake,regex,curated,,archetype: The Naturalist
+themes,Nature,\briver,regex,curated,,archetype: The Naturalist
+themes,Nature,\bforest,regex,curated,,archetype: The Naturalist
+themes,Nature,\bhike,regex,curated,,archetype: The Naturalist
+themes,Nature,\bhiking,regex,curated,,archetype: The Naturalist
+themes,Nature,\bnature,regex,curated,,archetype: The Naturalist
+themes,Nature,\bgreen,regex,curated,,archetype: The Naturalist
+themes,Nature,\bwildlife,regex,curated,,archetype: The Naturalist
+themes,Nature,\btrail(?!er),regex,curated,,archetype: The Naturalist
+themes,Nature,\bisland,regex,curated,,archetype: The Naturalist
+themes,Nature,\bvalley,regex,curated,,archetype: The Naturalist
+themes,Nature,\bscenic,regex,curated,,archetype: The Naturalist
+themes,Nature,\blandscape,regex,curated,,archetype: The Naturalist
+themes,Nature,\boutdoor,regex,curated,,archetype: The Naturalist
+themes,Beach & Water,\bbeach,regex,curated,,archetype: The Sailor
+themes,Beach & Water,\bcoast,regex,curated,,archetype: The Sailor
+themes,Beach & Water,\bsea\b,regex,curated,,archetype: The Sailor
+themes,Beach & Water,\bocean,regex,curated,,archetype: The Sailor
+themes,Beach & Water,\bharbou?r,regex,curated,,archetype: The Sailor
+themes,Beach & Water,\bsail,regex,curated,,archetype: The Sailor
+themes,Beach & Water,\bswim,regex,curated,,archetype: The Sailor
+themes,Beach & Water,\bsurf,regex,curated,,archetype: The Sailor
+themes,Beach & Water,\bwaterfront,regex,curated,,archetype: The Sailor
+themes,Beach & Water,\bbay\b,regex,curated,,archetype: The Sailor
+themes,Beach & Water,\bcanal(?!etto),regex,curated,,archetype: The Sailor
+themes,Beach & Water,\bport\b,regex,curated,,archetype: The Sailor
+themes,Beach & Water,\bcruise,regex,curated,,archetype: The Sailor
+themes,Nightlife,\bnightlife,regex,curated,,archetype: The Night Owl
+themes,Nightlife,\bclub\b,regex,curated,,archetype: The Night Owl
+themes,Nightlife,\bclubbing,regex,curated,,archetype: The Night Owl
+themes,Nightlife,\bparty,regex,curated,,archetype: The Night Owl
+themes,Nightlife,\bpub\b,regex,curated,,archetype: The Night Owl
+themes,Nightlife,\bcocktail,regex,curated,,archetype: The Night Owl
+themes,Nightlife,\bdance,regex,curated,,archetype: The Night Owl
+themes,Nightlife,\blate[- ]night,regex,curated,,archetype: The Night Owl
+themes,Nightlife,\bafter dark,regex,curated,,archetype: The Night Owl
+themes,Nightlife,\bdjs?\b,regex,curated,,archetype: The Night Owl
+themes,Shopping,\bshopping,regex,curated,,archetype: The Shopper
+themes,Shopping,\bshop\b,regex,curated,,archetype: The Shopper
+themes,Shopping,\bboutique,regex,curated,,archetype: The Shopper
+themes,Shopping,\bmall,regex,curated,,archetype: The Shopper
+themes,Shopping,\bstore,regex,curated,,archetype: The Shopper
+themes,Shopping,\bsouvenir,regex,curated,,archetype: The Shopper
+themes,Shopping,\bbazaar,regex,curated,,archetype: The Shopper
+themes,Shopping,\bdesigner,regex,curated,,archetype: The Shopper
+themes,Shopping,\bfashion,regex,curated,,archetype: The Shopper
+themes,Shopping,\bretail,regex,curated,,archetype: The Shopper
+themes,Architecture,\barchitect,regex,curated,,archetype: The Architect
+themes,Architecture,\bskyline,regex,curated,,archetype: The Architect
+themes,Architecture,\btower,regex,curated,,archetype: The Architect
+themes,Architecture,\bbuilding,regex,curated,,archetype: The Architect
+themes,Architecture,\bfacade,regex,curated,,archetype: The Architect
+themes,Architecture,\bcathedral,regex,curated,,archetype: The Architect
+themes,Architecture,\bchurch,regex,curated,,archetype: The Architect
+themes,Architecture,\bmosque,regex,curated,,archetype: The Architect
+themes,Architecture,\btemple,regex,curated,,archetype: The Architect
+themes,Architecture,\bbridge,regex,curated,,archetype: The Architect
+themes,Architecture,\bskyscraper,regex,curated,,archetype: The Architect
+themes,Architecture,\bdesign(?!at),regex,curated,,archetype: The Architect
+themes,Modern & Business,\bbusiness,regex,curated,,archetype: The Executive
+themes,Modern & Business,\binnovation,regex,curated,,archetype: The Executive
+themes,Modern & Business,\btech(?!niqu),regex,curated,,archetype: The Executive
+themes,Modern & Business,\bstartup,regex,curated,,archetype: The Executive
+themes,Modern & Business,\bconference,regex,curated,,archetype: The Executive
+themes,Modern & Business,\bfinancial,regex,curated,,archetype: The Executive
+themes,Modern & Business,\bmodern,regex,curated,,archetype: The Executive
+themes,Modern & Business,\bcontemporary,regex,curated,,archetype: The Executive
+themes,Modern & Business,\beconomy,regex,curated,,archetype: The Executive
+themes,Modern & Business,\bindustry,regex,curated,,archetype: The Executive
+themes,Modern & Business,\bsmart city,regex,curated,,archetype: The Executive
+themes,Family,\bfamily,regex,curated,,archetype: The Family Host
+themes,Family,\bkids,regex,curated,,archetype: The Family Host
+themes,Family,\bchildren,regex,curated,,archetype: The Family Host
+themes,Family,\bzoo,regex,curated,,archetype: The Family Host
+themes,Family,\baquarium,regex,curated,,archetype: The Family Host
+themes,Family,\btheme park,regex,curated,,archetype: The Family Host
+themes,Family,\bplayground,regex,curated,,archetype: The Family Host
+themes,Family,\bamusement,regex,curated,,archetype: The Family Host
+cliches,vibrant,vibrant,regex,curated,,
+cliches,iconic,iconic,regex,curated,,
+cliches,unforgettable,unforgettable,regex,curated,,
+cliches,unforgettable,memories to last,regex,curated,,
+cliches,world-class,world[- ]class,regex,curated,,
+cliches,world-class,world[- ]renowned,regex,curated,,
+cliches,world-class,world[- ]famous,regex,curated,,
+cliches,rich history,rich (?:history|heritage|past|cultural),regex,curated,,
+cliches,rich history,steeped in history,regex,curated,,
+cliches,rich history,centuries of history,regex,curated,,
+cliches,authentic,authentic,regex,curated,,
+cliches,breathtaking,breathtaking,regex,curated,,
+cliches,breathtaking,stunning,regex,curated,,
+cliches,breathtaking,spectacular,regex,curated,,
+cliches,diverse,diverse,regex,curated,,
+cliches,diverse,diversity,regex,curated,,
+cliches,diverse,melting pot,regex,curated,,
+cliches,hidden gem,hidden gem,regex,curated,,
+cliches,hidden gem,best[- ]kept secret,regex,curated,,
+cliches,something for everyone,something for everyone,regex,curated,,
+cliches,something for everyone,whatever you'?re looking for,regex,curated,,
+cliches,charming,charming,regex,curated,,
+cliches,charming,charm,regex,curated,,
+cliches,bustling,bustling,regex,curated,,
+cliches,bustling,lively,regex,curated,,
+regions,Europe,Albania,literal,curated,,used to judge whether a twin is cross-region
+regions,South America,Argentina,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,Armenia,literal,curated,,used to judge whether a twin is cross-region
+regions,Oceania,Australia,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Austria,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,Azerbaijan,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Belgium,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Bosnia,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Bosnia and Herzegovina,literal,curated,,used to judge whether a twin is cross-region
+regions,South America,Brazil,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Bulgaria,literal,curated,,used to judge whether a twin is cross-region
+regions,North America,Canada,literal,curated,,used to judge whether a twin is cross-region
+regions,South America,Chile,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,China,literal,curated,,used to judge whether a twin is cross-region
+regions,South America,Colombia,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Croatia,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Czech Republic,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Czechia,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Denmark,literal,curated,,used to judge whether a twin is cross-region
+regions,Africa,Egypt,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Estonia,literal,curated,,used to judge whether a twin is cross-region
+regions,Africa,Ethiopia,literal,curated,,used to judge whether a twin is cross-region
+regions,Oceania,Fiji,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Finland,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,France,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,Georgia,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Germany,literal,curated,,used to judge whether a twin is cross-region
+regions,Africa,Ghana,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Greece,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,Hong Kong,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Hungary,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Iceland,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,India,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,Indonesia,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Ireland,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,Israel,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Italy,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,Japan,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,Jordan,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,Kazakhstan,literal,curated,,used to judge whether a twin is cross-region
+regions,Africa,Kenya,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Latvia,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,Lebanon,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Lithuania,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,Malaysia,literal,curated,,used to judge whether a twin is cross-region
+regions,North America,Mexico,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Montenegro,literal,curated,,used to judge whether a twin is cross-region
+regions,Africa,Morocco,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,N. Macedonia,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,Nepal,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Netherlands,literal,curated,,used to judge whether a twin is cross-region
+regions,Oceania,New Zealand,literal,curated,,used to judge whether a twin is cross-region
+regions,Africa,Nigeria,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,North Macedonia,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Norway,literal,curated,,used to judge whether a twin is cross-region
+regions,Middle East,Oman,literal,curated,,used to judge whether a twin is cross-region
+regions,South America,Peru,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,Philippines,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Poland,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Portugal,literal,curated,,used to judge whether a twin is cross-region
+regions,Middle East,Qatar,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Romania,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Russia,literal,curated,,used to judge whether a twin is cross-region
+regions,Africa,Rwanda,literal,curated,,used to judge whether a twin is cross-region
+regions,Middle East,Saudi Arabia,literal,curated,,used to judge whether a twin is cross-region
+regions,Africa,Senegal,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Serbia,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,Singapore,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Slovakia,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Slovenia,literal,curated,,used to judge whether a twin is cross-region
+regions,Africa,South Africa,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,South Korea,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Spain,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,Sri Lanka,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Sweden,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Switzerland,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,Taiwan,literal,curated,,used to judge whether a twin is cross-region
+regions,Africa,Tanzania,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,Thailand,literal,curated,,used to judge whether a twin is cross-region
+regions,Africa,Tunisia,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Turkey,literal,curated,,used to judge whether a twin is cross-region
+regions,Middle East,UAE,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,UK,literal,curated,,used to judge whether a twin is cross-region
+regions,North America,USA,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,Ukraine,literal,curated,,used to judge whether a twin is cross-region
+regions,Europe,United Kingdom,literal,curated,,used to judge whether a twin is cross-region
+regions,South America,Uruguay,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,Uzbekistan,literal,curated,,used to judge whether a twin is cross-region
+regions,Asia,Vietnam,literal,curated,,used to judge whether a twin is cross-region

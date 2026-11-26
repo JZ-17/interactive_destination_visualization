@@ -39,6 +39,14 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
   served at their URLs but no longer linked: there is no menu bar. Prototype B's
   dark skin predates the light-only rule and stays with the draft.
 
+## Data pipeline
+
+The Python pipeline that builds the dataset lives in `pipeline/` (scrape and
+rank → word extraction → story analysis; `pipeline/README.md`). Its output,
+`pipeline/3-story-analysis/city_master.csv`, is copied to `data/` and `static/`;
+keep the three identical. Its Python 3.12 environment (`pipeline/.venv`) and
+caches are not committed; rebuild them from `pipeline/requirements.txt`.
+
 ## Stack
 
 - SvelteKit (runs on Vite). Dev server: `npm run dev`, http://localhost:5173.

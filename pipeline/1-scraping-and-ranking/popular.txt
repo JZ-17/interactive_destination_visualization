@@ -1,0 +1,53 @@
+Bangkok, Thailand
+Hong Kong, China
+London, United Kingdom
+Macau, China
+Istanbul, Turkey
+Dubai, UAE
+Mecca, Saudi Arabia
+Antalya, Turkey
+Paris, France
+Kuala Lumpur, Malaysia
+New York City, USA
+Shenzhen, China
+Phuket, Thailand
+Singapore, Singapore
+Tokyo, Japan
+Rome, Italy
+Seoul, South Korea
+Guangzhou, China
+Prague, Czech Republic
+Taipei, Taiwan
+Pattaya, Thailand
+Medina, Saudi Arabia
+Amsterdam, Netherlands
+Barcelona, Spain
+Milan, Italy
+Berlin, Germany
+Vienna, Austria
+Madrid, Spain
+Shanghai, China
+Delhi, India
+Mumbai, India
+Cairo, Egypt
+Riyadh, Saudi Arabia
+Bali, Indonesia
+Osaka, Japan
+Ho Chi Minh City, Vietnam
+Los Angeles, USA
+Miami, USA
+Mexico City, Mexico
+Lisbon, Portugal
+Venice, Italy
+Athens, Greece
+Dublin, Ireland
+Florence, Italy
+Toronto, Canada
+Johannesburg, South Africa
+Marrakech, Morocco
+Budapest, Hungary
+Sydney, Australia
+Munich, Germany
+Las Vegas, USA
+Rio de Janeiro, Brazil
+Cape Town, South Africa
