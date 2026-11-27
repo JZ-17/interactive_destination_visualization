@@ -6,7 +6,7 @@
    * top group is the archetype. With nothing over the floor (São Paulo) there is one group.
    */
   import { scaleLinear } from 'd3-scale';
-  import { THEMES, ARCHETYPE_FLOOR, ALL_ROUNDER, ARCHETYPE_OF_THEME } from './data.js';
+  import { THEMES, ARCHETYPE_FLOOR, ALL_ROUNDER, ARCHETYPE_OF_THEME, THEME_SHORT, THEME_BLURB } from './data.js';
   import ArchetypeEmblem from './ArchetypeEmblem.svelte';
 
   let { cities = [], city } = $props();
@@ -33,8 +33,11 @@
   const times = (v) => `${v.toFixed(1)}×`;
   const lower = (t) => t.replace('&', 'and').toLowerCase();
 
+  /** The theme whose bubble is pinned open by a click; hover handles a mouse. */
+  let openTheme = $state(null);
+
   // Labelled like the personality chart: each theme's archetype emblem, the
-  // theme, and its archetype underneath; above the bar on a narrow screen.
+  // theme, and what it counts underneath; above the bar on a narrow screen.
   let W = $state(900);
   let narrow = $derived(W < 620);
   let labelW = $derived(narrow ? 0 : 240);
@@ -76,7 +79,7 @@
       <h3 class="card-title">Each theme against the fifty-city average</h3>
       <p class="card-hint">
         Each bar is how often {city.city} mentions a theme (per 1,000 words), as a multiple of
-        the fifty-city average for that theme.
+        the fifty-city average for that theme. Hover a theme to read what it counts.
       </p>
     </figcaption>
     <div class="plot" bind:clientWidth={W}>
@@ -101,14 +104,36 @@
         <text class="tick" x={x(ARCHETYPE_FLOOR) + 4} y={H - M.bottom + 16} text-anchor="start">{ARCHETYPE_FLOOR}×: defines its theme</text>
         <text class="axis" x={M.left} y={H - 6}>times the fifty-city average</text>
       </svg>
-      {#each layout.rows as r (r.theme)}
-        <div class="row-label" class:narrow class:under={!r.eligible} style="top:{narrow ? r.y + 2 : r.y + ROW / 2 - 17}px">
+      <!-- A button, not a div: the bubble has to reach the keyboard and touch
+           too. The small line says what the theme counts; the archetype it
+           would earn a city is in the bubble, where there is room to say so. -->
+      {#each layout.rows as r, i (r.theme)}
+        <button
+          class="row-label"
+          class:narrow
+          class:under={!r.eligible}
+          class:open={openTheme === r.theme}
+          style="top:{narrow ? r.y + 2 : r.y + ROW / 2 - 17}px"
+          aria-describedby="theme-tip-{i}"
+          aria-expanded={openTheme === r.theme}
+          onclick={() => (openTheme = openTheme === r.theme ? null : r.theme)}
+        >
           <span class="mini"><ArchetypeEmblem name={ARCHETYPE_OF_THEME[r.theme]} /></span>
           <span class="text">
             <strong class:win={r.theme === city.dominantTheme}>{r.theme}</strong>
-            <small>{ARCHETYPE_OF_THEME[r.theme]}</small>
+            <small>{THEME_SHORT[r.theme]}</small>
           </span>
-        </div>
+          <!-- What the theme counts, then the archetype it would earn a city.
+               The archetype is here rather than in the row label because it
+               names a city, not the bar, and only the longest bar above 1.5x
+               awards it; it is the sentence's point, so it is set in bold.
+               Below the first row, above the rest, so it never leaves the card. -->
+          <span class="site-tip tip" class:down={i === 0} id="theme-tip-{i}" role="tooltip"
+            >{r.theme} counts words like {THEME_BLURB[r.theme]}. A city that leads on it is <strong
+              >{ARCHETYPE_OF_THEME[r.theme]}</strong
+            >.</span
+          >
+        </button>
       {/each}
     </div>
   </figure>
@@ -130,13 +155,58 @@
   }
   figcaption { margin-bottom: 4px; }
   .plot { position: relative; width: 100%; }
-  /* The personality chart's row label: emblem, theme, archetype. */
-  .row-label { position: absolute; left: 0; display: flex; align-items: center; gap: 8px; height: 34px; }
+  /* The personality chart's row label: emblem, theme, what it counts. */
+  .row-label {
+    position: absolute;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    /* Reset the button; .row-label.narrow still wins on its own background. */
+    padding: 0;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+  }
+  .row-label:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; border-radius: 6px; }
+
+  /* The shared tooltip look, re-anchored on the label and let to wrap. */
+  .tip {
+    left: 0;
+    white-space: normal;
+    max-width: min(280px, 60vw);
+    transform: translateY(calc(-100% - 10px));
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.12s ease;
+  }
+  .tip.down { top: 100%; transform: translateY(10px); }
+  .row-label:hover .tip, .row-label:focus-visible .tip, .row-label.open .tip { opacity: 1; visibility: visible; }
+  @media (prefers-reduced-motion: reduce) {
+    .tip { transition: none; }
+  }
   .row-label.narrow { height: 24px; padding-right: 6px; background: #fff; }
   .mini { flex: none; width: 24px; height: 24px; color: var(--text-secondary); }
-  .text { display: flex; flex-direction: column; line-height: 1.15; }
+  /* The gap is the underline's clearance: without it the dots land on the
+     line below. .narrow sets its own gap for the one-line layout. */
+  .text { display: flex; flex-direction: column; gap: 3px; line-height: 1.15; }
   .narrow .text { flex-direction: row; align-items: baseline; gap: 6px; }
-  .text strong { font-size: 0.86rem; font-weight: 500; color: var(--text-primary); }
+  /* A dotted underline is the usual sign that a word carries a definition,
+     so the bubble is findable without hovering to look for it. */
+  .text strong {
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    text-decoration: underline dotted;
+    text-decoration-color: var(--text-muted);
+    text-underline-offset: 2px;
+  }
+  .row-label:hover .text strong, .row-label.open .text strong, .row-label:focus-visible .text strong {
+    text-decoration: underline solid;
+    text-decoration-color: currentColor;
+  }
   .text strong.win { font-weight: 700; }
   .text small { font-size: 0.72rem; color: var(--text-secondary); }
   .row-label.under strong { color: var(--text-muted); }

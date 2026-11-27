@@ -33,6 +33,11 @@
   );
   let thin = $derived(!!best && best.count <= 2 && city.wordCount < 400);
 
+  /** The move whose bubble is pinned open by a click; hover handles a mouse. */
+  let openMove = $state(null);
+  /** One sentence saying what the move is, from the glosses in data.js. */
+  const tipOf = (p) => `${p} ${VOICE_BLURB[p]}.`;
+
   // The same figures the move's bar shows in the chart below.
   let distinct = $derived(under ? [] : (city.voiceTerms?.[lead] ?? []));
   let used = $derived(distinct.filter((t) => t.count > 0));
@@ -118,7 +123,7 @@
       <h3 class="card-title">Each sales pitch against the fifty-city average</h3>
       <p class="card-hint">
         Each bar is how often {city.city} uses a sales pitch (per 1,000 words), as a multiple of
-        the fifty-city average for that pitch.
+        the fifty-city average for that pitch. Hover a pitch name to read what it means.
       </p>
     </figcaption>
     <div class="plot" bind:clientWidth={W}>
@@ -141,14 +146,27 @@
         <text class="tick" x={x(THRESHOLD) + 4} y={H - M.bottom + 16} text-anchor="start">{THRESHOLD}×: defines its sales pitch</text>
         <text class="axis" x={labelW + 18} y={H - 6}>times the fifty-city average</text>
       </svg>
+      <!-- A button, not a div: the bubble has to reach the keyboard and touch
+           too, and hover alone reaches neither. -->
       {#each moves as m, i (m.p)}
-        <div class="label" class:narrow class:rare={!m.ok} style="top:{narrow ? layout.tops[i] + 2 : barY(i) - 9}px">
+        <button
+          class="label"
+          class:narrow
+          class:rare={!m.ok}
+          class:open={openMove === m.p}
+          style="top:{narrow ? layout.tops[i] + 2 : barY(i) - 9}px"
+          aria-describedby="voice-tip-{i}"
+          aria-expanded={openMove === m.p}
+          onclick={() => (openMove = openMove === m.p ? null : m.p)}
+        >
           <span class="mini"><Emblem name={m.p} /></span>
           <span class="text">
             <strong class:lead={m.p === lead}>{name(m.p)}</strong>
             <small>{VOICE_SHORT[m.p]}</small>
           </span>
-        </div>
+          <!-- Below the first row, above the rest, so it never leaves the card. -->
+          <span class="site-tip tip" class:down={i === 0} id="voice-tip-{i}" role="tooltip">{tipOf(m.p)}</span>
+        </button>
       {/each}
     </div>
   </figure>
@@ -206,12 +224,57 @@
   }
   figcaption { margin-bottom: 4px; }
   .plot { position: relative; width: 100%; }
-  .label { position: absolute; left: 0; display: flex; align-items: center; gap: 8px; height: 34px; }
+  .label {
+    position: absolute;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    /* Reset the button; .label.narrow still wins on its own background. */
+    padding: 0;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+  }
+  .label:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; border-radius: 6px; }
+  .label:hover .text strong, .label.open .text strong, .label:focus-visible .text strong {
+    text-decoration: underline solid;
+    text-decoration-color: currentColor;
+  }
+
+  /* The shared tooltip look, re-anchored on the label and let to wrap. */
+  .tip {
+    left: 0;
+    white-space: normal;
+    max-width: min(280px, 60vw);
+    transform: translateY(calc(-100% - 10px));
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.12s ease;
+  }
+  .tip.down { top: 100%; transform: translateY(10px); }
+  .label:hover .tip, .label:focus-visible .tip, .label.open .tip { opacity: 1; visibility: visible; }
+  @media (prefers-reduced-motion: reduce) {
+    .tip { transition: none; }
+  }
   .label.narrow { height: 24px; padding-right: 6px; background: #fff; }
   .mini { flex: none; width: 24px; height: 24px; color: var(--text-secondary); }
-  .text { display: flex; flex-direction: column; line-height: 1.15; }
+  /* The gap is the underline's clearance: without it the dots land on the
+     gloss below. .narrow sets its own gap for the one-line layout. */
+  .text { display: flex; flex-direction: column; gap: 3px; line-height: 1.15; }
   .narrow .text { flex-direction: row; align-items: baseline; gap: 6px; }
-  .text strong { font-size: 0.86rem; font-weight: 500; color: var(--text-primary); }
+  /* A dotted underline is the usual sign that a word carries a definition,
+     so the bubble is findable without hovering to look for it. */
+  .text strong {
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    text-decoration: underline dotted;
+    text-decoration-color: var(--text-muted);
+    text-underline-offset: 2px;
+  }
   .text strong.lead { font-weight: 700; }
   .text small { font-size: 0.72rem; color: var(--text-secondary); }
   svg { display: block; overflow: visible; }

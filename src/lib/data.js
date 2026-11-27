@@ -310,6 +310,38 @@ export const ARCHETYPE_OF_THEME = {
 };
 
 /**
+ * What each theme counts, in the city's own kind of words. The short form
+ * labels a chart row; the long one fills its bubble. Both are drawn from
+ * THEME_PATTERNS above, so a reader sees what the number is made of rather
+ * than a second name for it.
+ */
+export const THEME_SHORT = {
+  'Food': 'restaurants, cuisine, markets',
+  'History': 'centuries, heritage, old town',
+  'Art & Culture': 'museums, galleries, festivals',
+  'Nature': 'parks, mountains, trails',
+  'Beach & Water': 'beaches, coast, harbours',
+  'Nightlife': 'clubs, bars, after dark',
+  'Shopping': 'shops, boutiques, malls',
+  'Architecture': 'towers, churches, facades',
+  'Modern & Business': 'business, tech, innovation',
+  'Family': 'kids, zoos, theme parks'
+};
+
+export const THEME_BLURB = {
+  'Food': 'restaurants, cuisine, markets and chefs',
+  'History': 'centuries, heritage, monuments and the old town',
+  'Art & Culture': 'museums, galleries, theatre and festivals',
+  'Nature': 'parks, mountains, rivers and trails',
+  'Beach & Water': 'beaches, the coast, harbours and sailing',
+  'Nightlife': 'clubs, bars, dancing and after dark',
+  'Shopping': 'shops, boutiques, malls and fashion',
+  'Architecture': 'architects, towers, churches and facades',
+  'Modern & Business': 'business, tech, startups and finance',
+  'Family': 'kids, zoos, playgrounds and theme parks'
+};
+
+/**
  * The four twin definitions, which disagree on purpose (METHODOLOGY.md).
  * Two are similarities and two are distances, hence `lowerIsCloser`.
  */

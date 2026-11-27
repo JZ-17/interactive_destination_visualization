@@ -11,7 +11,9 @@
 
   let { city, cloudIndex, ticket = '#7b6a60' } = $props();
 
-  let maxOthers = $state(2);
+  // Starts at 0 — the words no other city uses. That is the point of the view,
+  // so it should be what the reader lands on, not somewhere to drag to.
+  let maxOthers = $state(0);
   let hover = $state(null);
   const still = prefersStill();
 
@@ -99,10 +101,10 @@
         {score.unique} of {city.city}’s {score.total} notable words show up nowhere else.
       </p>
       <p class="rank">
-        This is the {shareRank === 1 ? 'highest' : `${ord(shareRank)} highest`} percentage of the fifty.
+        That share is the {shareRank === 1 ? 'highest' : `${ord(shareRank)} highest`} of the 50 cities.
       </p>
       <p class="small">
-        Its description runs {city.wordCount.toLocaleString('en-US')} words, {score.lengthRank === 1 ? 'the longest' : score.lengthRank === 50 ? 'the shortest' : `the ${ord(score.lengthRank)} longest`} of the fifty.
+        Its description runs {city.wordCount.toLocaleString('en-US')} words, {score.lengthRank === 1 ? 'the longest' : score.lengthRank === 50 ? 'the shortest' : `the ${ord(score.lengthRank)} longest`} of the 50 cities.
         Longer sites have more room for a word nobody else used.
       </p>
     </div>

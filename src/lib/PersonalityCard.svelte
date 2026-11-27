@@ -20,15 +20,20 @@
   });
 
   let color = $derived(colorOverride ?? VOICE_TICKET[city.personality] ?? TICKET_DEFAULT);
+  /**
+   * The runners-up on each half of the card, by rate against the fifty-city
+   * average. They must clear that average: ranking second says nothing on its
+   * own, and without the floor the card listed moves a city under-uses and, for
+   * Mecca, one its site never makes at all.
+   */
   let also = $derived(
     [...PERSONALITIES]
-      .filter((p) => p !== city.personality)
+      .filter((p) => p !== city.personality && city.voiceRatio[p] > 1)
       .sort((x, y) => city.voiceRatio[y] - city.voiceRatio[x])
       .slice(0, 2)
   );
-  /** The next two themes after the one it stands out for, by times the average. */
   let alsoThemes = $derived(
-    THEMES.filter((t) => t !== city.dominantTheme && city.themeRatio[t] > 0)
+    THEMES.filter((t) => t !== city.dominantTheme && city.themeRatio[t] > 1)
       .sort((x, y) => city.themeRatio[y] - city.themeRatio[x])
       .slice(0, 2)
   );
@@ -109,13 +114,13 @@
               <dt>{city.archetype === 'The All-Rounder' ? 'Leans most on' : 'Stands out for'}</dt>
               <dd class="big">{city.dominantTheme} <small>{city.themeOverIndex.toFixed(1)}× the average</small></dd>
               {#if alsoThemes.length}
-                <dd class="also">{#each alsoThemes as t (t)}<span>{t}</span>{/each}</dd>
+                <dd class="also"><em>also above average</em>{#each alsoThemes as t (t)}<span>{t}</span>{/each}</dd>
               {/if}
               <dt>Sells like</dt>
               <dd class="big">{city.personality}</dd>
-              <dd class="also">
-                {#each also as p (p)}<span>{p.replace('The ', '')}</span>{/each}
-              </dd>
+              {#if also.length}
+                <dd class="also"><em>also above average</em>{#each also as p (p)}<span>{p.replace('The ', '')}</span>{/each}</dd>
+              {/if}
               <dt>Signature word</dt>
               <dd class="big">{city.signatureWord || 'none'}</dd>
             </dl>
@@ -219,7 +224,9 @@
   dd { margin: 1cqw 0 0; line-height: 1.15; }
   .big { font-family: var(--display); font-size: 8cqw; }
   .big small { font-family: var(--font, system-ui); font-size: 4.6cqw; opacity: 0.85; }
-  .also { display: flex; flex-wrap: wrap; gap: 1.6cqw; margin-top: 2.2cqw; }
+  .also { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6cqw; margin-top: 2.2cqw; }
+  /* Names the chips beside them, so a runner-up is not read as a second label. */
+  .also em { font-style: normal; font-size: 3.4cqw; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.72; }
   /* Manjari sits high in its line box, so the pill pads more above than below. */
   .also span {
     display: inline-flex;

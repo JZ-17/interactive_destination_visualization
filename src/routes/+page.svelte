@@ -418,7 +418,7 @@
       <PersonalityScene city={solo} />
     </div>
 
-    <Interlude line="Now find {solo.city} among the fifty." route="swoop" />
+    <Interlude line="Now find {solo.city} among the 50 cities." route="swoop" />
 
     <div id="stop-rank" class="scene">
       <RankSection
@@ -486,9 +486,10 @@
       {#if arriveFare === 'round'}
         {@const target = byName.get(nextCompare || compare)}
         {#if target && target.city === compare}
-          <button class="board" onclick={boardArrival}>Back to {solo.city} and {target.city}</button>
+          <button class="board" onclick={boardArrival}>Back to comparing {solo.city} and {target.city}</button>
         {:else if target}
-          <button class="board" onclick={boardArrival}>Board the round trip: {solo.city} and {target.city}</button>
+          <!-- Names the thing the trip does, not just the two cities on it. -->
+          <button class="board" onclick={boardArrival}>Board a round trip: compare {solo.city} and {target.city}</button>
         {:else}
           <button class="board" disabled>Choose a city to compare</button>
         {/if}
@@ -499,7 +500,9 @@
           </p>
         {/if}
       {:else if nextDest}
-        <button class="board" onclick={boardArrival}>Board the flight to {nextDest}</button>
+        <!-- Echoes the fare's own blurb: the one way looks at one city alone,
+             the round trip holds two side by side. -->
+        <button class="board" onclick={boardArrival}>Board a one way: see {nextDest} on its own</button>
       {:else}
         <button class="board" disabled>Choose your next city</button>
       {/if}

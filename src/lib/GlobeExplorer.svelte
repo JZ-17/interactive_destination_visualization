@@ -74,7 +74,7 @@
 
 <div class="explore">
   <header class="scene-head">
-    <h2>Compare any two of the fifty</h2>
+    <h2>Compare any two of the 50 cities</h2>
     <p class="lede">
       Drag the globe to turn it. Click a city on the globe or in the deck to see its card.
     </p>

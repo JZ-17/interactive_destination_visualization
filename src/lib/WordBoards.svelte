@@ -131,7 +131,7 @@
 
   <p class="foot">
     These are raw counts, so longer sites add more words. {city.city}’s runs {city.wordCount.toLocaleString('en-US')} words, which is
-    {lengthPhrase} description of the fifty.
+    {lengthPhrase} description of the 50 cities.
   </p>
 
 </div>

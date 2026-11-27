@@ -154,6 +154,9 @@
             <span class="tag {sideOf(p)} {placeOf(p)}">
               <span class="tag-kicker">Your destination</span>
               <span class="tag-city">{p.city}</span>
+              <!-- Category, same dot-and-name pairing the hover card uses: the
+                   chosen city was the one place it did not appear. -->
+              <span class="kind"><i class:gem={p.gem}></i>{p.gem ? 'Hidden gem' : 'Big destination'}</span>
               {#if p.link}
                 <a href={p.link} target="_blank" rel="noopener noreferrer">
                   {host(p.link)}
@@ -392,6 +395,16 @@
     gap: 6px;
     margin-top: 4px;
     font-size: 0.76rem;
+    color: #121212;
+  }
+  /* The tag is centred, so its category line centres with it. */
+  .tag .kind {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 3px;
+    font-size: 0.72rem;
     color: #121212;
   }
   .kind i { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--big, #1668e3); }

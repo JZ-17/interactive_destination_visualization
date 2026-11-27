@@ -6,30 +6,84 @@
    * Mentioned themes come first, then rows run by rank among all fifty (a
    * never-mentioned theme can still rank well when most sites skip it too).
    */
-  import { THEMES, axisById, rankCities, themeMentions, mentionWords } from './data.js';
+  import { THEMES, THEME_BLURB, ARCHETYPE_OF_THEME, axisById, rankCities, themeMentions, mentionWords } from './data.js';
 
   let { cities = [], city } = $props();
 
-  const W = 400;
   const PAD = 6;
 
+  /** The strips' width in px, measured. Every row shares the grid column. */
+  let trackW = $state(0);
+  let W = $derived(Math.max(1, trackW));
+  /**
+   * The least space two ticks may sit apart: wide enough to count them and to
+   * give each its own hit target, narrow enough that the nudge is worth a word
+   * or two of the description. Shrinks with the strip on a phone.
+   */
+  let gap = $derived(Math.max(4, Math.min(8, W / 135)));
+
+  /**
+   * Drawn at their exact spots, repeated mentions fuse into one blob and their
+   * hit targets stack, so only the last one drawn can be hovered. Push any run
+   * tighter than `gap` out to exactly `gap`, keeping the run centred on where
+   * its ticks really sat, then hold the result inside the strip. Positions
+   * arrive sorted, so one pass of merges settles it.
+   */
+  function spread(xs, gap, lo, hi) {
+    if (xs.length < 2) return xs;
+    const blocks = [];
+    for (const x of xs) {
+      let b = { n: 1, sum: x, start: x };
+      // Merge back into any block this one would now overlap.
+      while (blocks.length) {
+        const prev = blocks[blocks.length - 1];
+        if (prev.start + prev.n * gap <= b.start) break;
+        blocks.pop();
+        b = { n: prev.n + b.n, sum: prev.sum + b.sum, start: 0 };
+        b.start = b.sum / b.n - ((b.n - 1) * gap) / 2;
+      }
+      blocks.push(b);
+    }
+    const out = [];
+    for (const b of blocks) for (let k = 0; k < b.n; k++) out.push(b.start + k * gap);
+    const shift = Math.min(0, hi - out[out.length - 1]) + Math.max(0, lo - out[0]);
+    return out.map((v) => v + shift);
+  }
+
   let mentions = $derived(themeMentions(city));
+
+  /** The theme whose bubble is pinned open by a click; hover handles a mouse. */
+  let openTheme = $state(null);
 
   /** The tick being read: its theme and its index in that theme's mentions. */
   let tip = $state(null);
   const isTip = (theme, i) => tip?.theme === theme && tip?.i === i;
   const toggle = (theme, i) => (tip = isTip(theme, i) ? null : { theme, i });
 
+  let placed = $derived((ms) => {
+    const lo = PAD;
+    const hi = Math.max(lo + 1, W - PAD);
+    // Never ask for more room than the strip has. On a phone a busy row holds
+    // more marks than fit at the full gap; take whatever is left over rather
+    // than give up on where the words actually are.
+    const g = Math.min(gap, (hi - lo) / Math.max(1, ms.length - 1));
+    const x = spread(ms.map((m) => lo + m.at * (hi - lo)), g, lo, hi);
+    // Hit targets exactly tile the gap, so a tap lands on the nearest tick.
+    return { hit: g, ticks: ms.map((m, i) => ({ ...m, i, x: x[i] })) };
+  });
+
   let rows = $derived(
     THEMES.map((theme) => {
       const measure = axisById(`theme:${theme}`);
       const { rank } = rankCities(cities, measure);
+      const { ticks, hit } = placed(mentions[theme]);
       return {
         theme,
         value: measure.get(city),
         rank: rank.get(city.city),
         words: mentionWords(mentions[theme]),
-        ticks: mentions[theme].map((m, i) => ({ ...m, i, x: PAD + m.at * (W - 2 * PAD) }))
+        ticks,
+        hit
       };
     }).sort((a, b) => (b.ticks.length > 0) - (a.ticks.length > 0) || a.rank - b.rank || b.value - a.value)
   );
@@ -48,7 +102,12 @@
 
   <div class="board">
   <h3 class="card-title">Theme words through {city.city}’s description</h3>
-  <p class="card-hint">Each mark is a word from the description, placed where it appears, first word to last. Hover a tick to see the sentence.</p>
+  <p class="card-hint">
+    Each strip is {city.city}’s whole description read left to right: the left end is
+    its opening words, the right end its last. A tick marks each spot where that row’s
+    theme comes up. Hover a tick to read the sentence around it, or a theme name to
+    read what it counts.
+  </p>
   <div class="head" aria-hidden="true">
     <span></span>
     <span class="ends"><span>first word</span><span>last word</span></span>
@@ -56,14 +115,36 @@
   </div>
 
   <ul>
-    {#each rows as r (r.theme)}
-      <li class="row" class:silent={r.ticks.length === 0} aria-label="{r.theme}: {r.ticks.length} {r.ticks.length === 1 ? 'mention' : 'mentions'}, {r.value.toFixed(1)} per 1,000 words, number {r.rank} of 50">
-        <span class="label" aria-hidden="true">
+    {#each rows as r, i (r.theme)}
+      {@const silent = r.ticks.length === 0}
+      <li class="row" class:silent aria-label="{r.theme}: {r.ticks.length} {r.ticks.length === 1 ? 'mention' : 'mentions'}, {r.value.toFixed(1)} per 1,000 words, number {r.rank} of 50">
+        <!-- A button, not a span: the bubble has to reach the keyboard and
+             touch too. The row's own name is already in its aria-label. A theme
+             the city never names has an empty strip, so there is nothing to
+             explain: it is disabled and drops its cue with the rest of the row. -->
+        <button
+          class="label"
+          class:open={openTheme === r.theme}
+          disabled={silent}
+          aria-describedby={silent ? undefined : `strip-tip-${r.theme}`}
+          aria-expanded={silent ? undefined : openTheme === r.theme}
+          onclick={() => (openTheme = openTheme === r.theme ? null : r.theme)}
+        >
           <span class="theme">{r.theme}</span>
           <span class="rate">{r.value.toFixed(1)} per 1,000 words</span>
-        </span>
-        <span class="track" aria-hidden="true">
-          <svg viewBox="0 0 {W} 24" preserveAspectRatio="none">
+          {#if !silent}
+            <!-- Below the first row, above the rest, so it never covers the hint. -->
+            <span class="site-tip name-tip" class:down={i === 0} id="strip-tip-{r.theme}" role="tooltip"
+              >{r.theme} counts words like {THEME_BLURB[r.theme]}. A city that leads on it is <strong
+                >{ARCHETYPE_OF_THEME[r.theme]}</strong
+              >.</span
+            >
+          {/if}
+        </button>
+        <span class="track" aria-hidden="true" bind:clientWidth={trackW}>
+          <!-- One unit is one px, so a tick keeps its width and its gap at
+               any strip width. -->
+          <svg viewBox="0 0 {W} 24">
             <line class="base" x1="0" x2={W} y1="12" y2="12" />
             {#each r.ticks as t (t.i)}
               <g
@@ -74,7 +155,7 @@
                 onpointerleave={(e) => { if (e.pointerType === 'mouse' && isTip(r.theme, t.i)) tip = null; }}
                 onclick={() => toggle(r.theme, t.i)}
               >
-                <rect class="hit" x={t.x - 4} y="0" width="8" height="24" />
+                <rect class="hit" x={t.x - r.hit / 2} y="0" width={r.hit} height="24" />
                 <line class="tick" x1={t.x} x2={t.x} y1="3" y2="21" />
               </g>
             {/each}
@@ -116,7 +197,9 @@
      up: name and rate, the strip and its words, the rank alone at the right. */
   .head, .row {
     display: grid;
-    grid-template-columns: 11em minmax(0, 1fr) 4.5em;
+    /* rem, not em: .head sets a smaller font-size, and em would resolve its
+       columns against that, pulling the end labels off the ends of the strips. */
+    grid-template-columns: 11rem minmax(0, 1fr) 4.5rem;
     column-gap: 18px;
   }
   /* Everything under the subtitle sits on one white card, so the strips read
@@ -142,8 +225,51 @@
 
   /* Themes the site never mentions step back, so the ones it does lead. */
   .row.silent { opacity: 0.42; }
-  .label { grid-row: 1 / 3; display: flex; flex-direction: column; gap: 2px; padding-top: 1px; }
-  .theme { font-size: 0.98rem; line-height: 1.25; }
+  .label {
+    position: relative;
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 1px 0 0;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+  }
+  .label:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; border-radius: 6px; }
+  /* A dotted underline is the usual sign that a word carries a definition. */
+  .theme {
+    font-size: 0.98rem;
+    line-height: 1.25;
+    text-decoration: underline dotted;
+    text-decoration-color: var(--text-muted);
+    text-underline-offset: 2px;
+  }
+  .label:hover .theme, .label.open .theme, .label:focus-visible .theme {
+    text-decoration: underline solid;
+    text-decoration-color: currentColor;
+  }
+  /* Nothing to read, so nothing to invite a reader in. */
+  .label:disabled { cursor: default; }
+  .label:disabled .theme { text-decoration: none; }
+
+  /* The shared tooltip look, re-anchored on the name and let to wrap. */
+  .name-tip {
+    left: 0;
+    white-space: normal;
+    max-width: min(280px, 60vw);
+    transform: translateY(calc(-100% - 10px));
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.12s ease;
+  }
+  .name-tip.down { top: 100%; transform: translateY(10px); }
+  .label:hover .name-tip, .label:focus-visible .name-tip, .label.open .name-tip { opacity: 1; visibility: visible; }
+  @media (prefers-reduced-motion: reduce) {
+    .name-tip { transition: none; }
+  }
   .rate { font-size: 0.76rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
   /* The rank is the row's comparable number, so it is broken out and set large. */
@@ -197,6 +323,6 @@
 
 
   @media (max-width: 600px) {
-    .head, .row { grid-template-columns: 7.2em minmax(0, 1fr) 3.2em; column-gap: 10px; }
+    .head, .row { grid-template-columns: 7.2rem minmax(0, 1fr) 3.2rem; column-gap: 10px; }
   }
 </style>
