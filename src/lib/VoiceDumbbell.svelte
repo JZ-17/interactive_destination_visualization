@@ -129,7 +129,7 @@
       >
         <span class="mini"><Emblem name={p} /></span>
         <span class="text">
-          <strong class:lead={a.personality === p || b.personality === p}>{p.replace('The ', '')}</strong>
+          <strong class:lead={a.personality === p || b.personality === p}>{p}</strong>
           <small>{VOICE_SHORT[p]}</small>
         </span>
         <!-- Below the first row, above the rest, so it never leaves the card. -->

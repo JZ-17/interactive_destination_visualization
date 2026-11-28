@@ -69,11 +69,12 @@
       .range([labelW + 18, W - M.right])
   );
   const barY = (i) => layout.tops[i] + (narrow ? ROW - 24 : ROW / 2 - 8);
-  const name = (p) => p.replace(/^The /, '');
 </script>
 
 <section class="persona-scene">
   <header>
+    <!-- The other half of the pair the archetype scene opened. -->
+    <p class="kicker">How it sells · label 2 of 2</p>
     <h2>{city.city} is <span class="persona">{city.personality}</span></h2>
     <p class="lede">
       {#if under}
@@ -159,7 +160,9 @@
         >
           <span class="mini"><Emblem name={m.p} /></span>
           <span class="text">
-            <strong class:lead={m.p === lead}>{name(m.p)}</strong>
+            <!-- The full name, as the theme chart's rows carry theirs, so the
+                 row reads back the headline word for word. -->
+            <strong class:lead={m.p === lead}>{m.p}</strong>
             <small>{VOICE_SHORT[m.p]}</small>
           </span>
           <!-- One sentence saying what the move is, from the glosses in
@@ -180,6 +183,7 @@
   h2 { font-family: var(--display); font-size: var(--scene-h2); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; text-wrap: balance; }
   .persona { color: var(--ticket); transition: color 0.4s ease; }
   .lede { margin-top: 8px; color: var(--text-secondary); line-height: 1.5; }
+  .kicker { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
   .lede strong { color: var(--text-primary); font-weight: 650; }
 
   /* Two pieces with large outer and small inner corners, under one shadow. */

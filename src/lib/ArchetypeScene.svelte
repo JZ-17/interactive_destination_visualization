@@ -40,7 +40,7 @@
   // theme, and what it counts underneath; above the bar on a narrow screen.
   let W = $state(900);
   let narrow = $derived(W < 620);
-  let labelW = $derived(narrow ? 0 : 240);
+  let labelW = $derived(narrow ? 0 : 266);
   let ROW = $derived(narrow ? 58 : 44);
   let M = $derived({ top: 4, right: 64, bottom: 44, left: labelW + 18 });
   const GAP = 52; // the band that sets the rare themes apart
@@ -62,6 +62,9 @@
 
 <section class="arch-scene">
   <header>
+    <!-- Which of the two labels this is. The key before these scenes sets out
+         both halves; without this the reader has no sign which one they are in. -->
+    <p class="kicker">What it talks about · label 1 of 2</p>
     <h2>{city.city} is <span class="persona">{city.archetype}</span></h2>
     <p class="lede">
       {#if allRounder}
@@ -72,6 +75,7 @@
         even though {lower(mostMentioned.theme)} comes up more often{/if}.
       {/if}
     </p>
+    <p class="next">Its other label, how {city.city} sells, comes next.</p>
   </header>
 
   <figure class="profile">
@@ -79,7 +83,8 @@
       <h3 class="card-title">Each theme against the fifty-city average</h3>
       <p class="card-hint">
         Each bar is how often {city.city} mentions a theme (per 1,000 words), as a multiple of
-        the fifty-city average for that theme. Hover a theme to read what it counts.
+        the fifty-city average for that theme. Each row is named for the label that theme
+        awards; hover one to read what it counts.
       </p>
     </figcaption>
     <div class="plot" bind:clientWidth={W}>
@@ -119,19 +124,18 @@
           onclick={() => (openTheme = openTheme === r.theme ? null : r.theme)}
         >
           <span class="mini"><ArchetypeEmblem name={ARCHETYPE_OF_THEME[r.theme]} /></span>
+          <!-- The name the row awards, not the theme: this chart's question is
+               which label the city gets, so the longest bar reads back the
+               headline. The theme and the words it counts sit underneath, and
+               the sales-pitch chart names its rows the same way. -->
           <span class="text">
-            <strong class:win={r.theme === city.dominantTheme}>{r.theme}</strong>
-            <small>{THEME_SHORT[r.theme]}</small>
+            <strong class:win={r.theme === city.dominantTheme}>{ARCHETYPE_OF_THEME[r.theme]}</strong>
+            <small>{r.theme} · {THEME_SHORT[r.theme]}</small>
           </span>
-          <!-- What the theme counts, then the archetype it would earn a city.
-               The archetype is here rather than in the row label because it
-               names a city, not the bar, and only the longest bar above 1.5x
-               awards it; it is the sentence's point, so it is set in bold.
-               Below the first row, above the rest, so it never leaves the card. -->
+          <!-- Below the first row, above the rest, so it never leaves the card. -->
           <span class="site-tip tip" class:down={i === 0} id="theme-tip-{i}" role="tooltip"
-            >{r.theme} counts words like {THEME_BLURB[r.theme]}. A city that leads on it is <strong
-              >{ARCHETYPE_OF_THEME[r.theme]}</strong
-            >.</span
+            ><strong>{ARCHETYPE_OF_THEME[r.theme]}</strong> is what a city is called when it leads on
+            {r.theme}, which counts words like {THEME_BLURB[r.theme]}.</span
           >
         </button>
       {/each}
@@ -144,6 +148,8 @@
   h2 { font-family: var(--display); font-size: var(--scene-h2); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; text-wrap: balance; }
   .persona { color: var(--ticket); transition: color 0.4s ease; }
   .lede { margin-top: 8px; color: var(--text-secondary); line-height: 1.5; }
+  .kicker { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+  .next { margin-top: 10px; font-size: 0.9rem; color: var(--text-muted); }
 
   /* The same white card and chart as the personality scene after it. */
   .profile {
@@ -208,7 +214,7 @@
     text-decoration-color: currentColor;
   }
   .text strong.win { font-weight: 700; }
-  .text small { font-size: 0.72rem; color: var(--text-secondary); }
+  .text small { font-size: 0.7rem; color: var(--text-secondary); }
   .row-label.under strong { color: var(--text-muted); }
   svg { display: block; overflow: visible; }
   .zero { stroke: #8b90a3; stroke-width: 1; }
