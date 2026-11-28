@@ -31,6 +31,7 @@
   import PersonalityScene from '$lib/PersonalityScene.svelte';
   import ArchetypeScene from '$lib/ArchetypeScene.svelte';
   import ThemeDuel from '$lib/ThemeDuel.svelte';
+  import LabelKey from '$lib/LabelKey.svelte';
   import VoiceDumbbell from '$lib/VoiceDumbbell.svelte';
   import PairWords from '$lib/PairWords.svelte';
   import RankSection from '$lib/RankSection.svelte';
@@ -104,6 +105,7 @@
     { id: 'flight', label: 'Shared words' },
     { id: 'boards', label: 'Most common words' },
     { id: 'left', label: 'What is left' },
+    { id: 'key', label: 'The two labels' },
     { id: 'talk', label: 'What it talks about' },
     { id: 'arch', label: 'Its archetype' },
     { id: 'sells', label: 'How it sells' },
@@ -399,6 +401,13 @@
     </div>
 
     <Interlude line="Are there patterns in the words {solo.city} uses?" route="swoop" />
+
+    <!-- The key, before any city wears a label: the two scenes after this one
+         both hand out a name we invented, and a tooltip on each name only ever
+         answers "what is this one?". -->
+    <div id="stop-key" class="scene">
+      <LabelKey {cities} />
+    </div>
 
     <!-- Themes come before the personality: what a city talks about is the
          ground its selling stands on. -->

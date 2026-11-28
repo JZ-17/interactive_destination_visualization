@@ -24,7 +24,11 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
   a control); TO is the page's one dropdown at the gate, so a first-time reader
   makes exactly one choice. The destination gets a journey about how it
   compares to the other 49 (its shared words, the two word boards, what is
-  unique to it, who it sounds like, Rank the 50). Only then does an arrival
+  unique to it, who it sounds like, Rank the 50). `LabelKey` sits between the
+  word cloud and the theme scenes, before any city wears a name we invented: it
+  says in two columns that both labels are ours and how each is assigned. The
+  per-name bubbles elsewhere are reference; this is the only place that answers
+  "what *are* these?". Only then does an arrival
   scene ("You've arrived in …") offer a second city, on two stacked passes
   leaving from that city: ROUND TRIP (in front) compares the two, adding a
   second leg below (personality cards, themes, selling moves, shared words);
