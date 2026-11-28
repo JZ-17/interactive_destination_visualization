@@ -16,7 +16,7 @@
 
   let width = $state(760);
   let narrow = $derived(compact || width < 620);
-  let labelW = $derived(narrow ? 0 : 240);
+  let labelW = $derived(narrow ? 0 : 266);
   const ROW = 44;
   const M = { top: 26, right: 18, bottom: 40, left: 18 };
 
@@ -91,7 +91,7 @@
   <h3 class="card-title">How often each theme comes up</h3>
   <p class="card-hint">
     Each row is one theme, placed by how often each site mentions it per 1,000 words.
-    Hover a theme to read what it counts.
+    Each row is named for the label that theme awards; hover one to read what it counts.
   </p>
 
   <div class="plot" bind:clientWidth={width} style="height:{height}px">
@@ -135,17 +135,20 @@
         onclick={() => (openTheme = openTheme === t ? null : t)}
       >
         <!-- Beside the globe there is no room for the emblem and the gloss,
-             so the row keeps just the theme; the bubble still carries both. -->
+             so the row keeps the name and its theme; the bubble carries both. -->
         {#if !compact}<span class="mini"><ArchetypeEmblem name={ARCHETYPE_OF_THEME[t]} /></span>{/if}
+        <!-- Named for the label the theme awards, as the single-city theme
+             chart names its rows, so the two read the same way. -->
         <span class="text">
-          <strong class:lead={both.some((c) => c.dominantTheme === t && c.archetype !== 'The All-Rounder')}>{t}</strong>
-          {#if !compact}<small>{THEME_SHORT[t]}</small>{/if}
+          <strong class:lead={both.some((c) => c.dominantTheme === t && c.archetype !== 'The All-Rounder')}
+            >{ARCHETYPE_OF_THEME[t]}</strong
+          >
+          <small>{compact ? t : `${t} \u00b7 ${THEME_SHORT[t]}`}</small>
         </span>
         <!-- Below the first row, above the rest, so it never leaves the card. -->
         <span class="site-tip tip" class:down={i === 0} id="duel-theme-{i}" role="tooltip"
-          >{t} counts words like {THEME_BLURB[t]}. A city that leads on it is <strong
-            >{ARCHETYPE_OF_THEME[t]}</strong
-          >.</span
+          ><strong>{ARCHETYPE_OF_THEME[t]}</strong> is what a city is called when it leads on {t},
+          which counts words like {THEME_BLURB[t]}.</span
         >
       </button>
     {/each}
@@ -244,7 +247,7 @@
     text-underline-offset: 2px;
   }
   .text strong.lead { font-weight: 700; }
-  .text small { font-size: 0.72rem; color: var(--text-secondary); }
+  .text small { font-size: 0.7rem; color: var(--text-secondary); }
 
   /* Beside the globe: already on the globe's white background, so no card of
      its own, and a heading sized to a column a third as wide. */
