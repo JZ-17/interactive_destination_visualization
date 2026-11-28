@@ -35,8 +35,6 @@
 
   /** The move whose bubble is pinned open by a click; hover handles a mouse. */
   let openMove = $state(null);
-  /** One sentence saying what the move is, from the glosses in data.js. */
-  const tipOf = (p) => `${p} ${VOICE_BLURB[p]}.`;
 
   // The same figures the move's bar shows in the chart below.
   let distinct = $derived(under ? [] : (city.voiceTerms?.[lead] ?? []));
@@ -164,8 +162,12 @@
             <strong class:lead={m.p === lead}>{name(m.p)}</strong>
             <small>{VOICE_SHORT[m.p]}</small>
           </span>
-          <!-- Below the first row, above the rest, so it never leaves the card. -->
-          <span class="site-tip tip" class:down={i === 0} id="voice-tip-{i}" role="tooltip">{tipOf(m.p)}</span>
+          <!-- One sentence saying what the move is, from the glosses in
+               data.js, led by the move's name in bold as the theme chart does.
+               Below the first row, above the rest, so it never leaves the card. -->
+          <span class="site-tip tip" class:down={i === 0} id="voice-tip-{i}" role="tooltip"
+            ><strong>{m.p}</strong> {VOICE_BLURB[m.p]}.</span
+          >
         </button>
       {/each}
     </div>

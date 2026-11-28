@@ -6,7 +6,7 @@
    */
   import { scaleLinear } from 'd3-scale';
   import Emblem from './Emblem.svelte';
-  import { PERSONALITIES, VOICE_SHORT, VOICE_TICKET, voiceRate } from './data.js';
+  import { PERSONALITIES, VOICE_BLURB, VOICE_SHORT, VOICE_TICKET, voiceRate } from './data.js';
 
   let { a, b } = $props();
   /** How often a city uses a pitch, per 1,000 words. */
@@ -64,6 +64,9 @@
   let behind = $derived(ahead === a ? b : a);
 
 
+  /** The pitch whose bubble is pinned open by a click; hover handles a mouse. */
+  let openMove = $state(null);
+
   /** The hovered mark's tooltip, in the site's one tooltip style. */
   let tip = $state(null);
   const show = (x, y, city, text) => (tip = { x, y, city, text });
@@ -81,7 +84,10 @@
 
   <div class="board">
   <h3 class="card-title">How often each sales pitch comes up</h3>
-  <p class="card-hint">Each row is one sales pitch, placed by how often each site uses it per 1,000 words.</p>
+  <p class="card-hint">
+    Each row is one sales pitch, placed by how often each site uses it per 1,000 words.
+    Hover a pitch name to read what it means.
+  </p>
 
   <div class="plot" bind:clientWidth={width} style="height:{height}px">
     <svg {width} {height} role="img" aria-label="{a.city} and {b.city} on nine selling moves, in uses per 1,000 words">
@@ -109,13 +115,28 @@
 
     {#each rows as p, i (p)}
       {@const y = rowY(i, rowH)}
-      <div class="label" class:narrow style="top:{narrow ? y - 37 : y - 17}px">
+      <!-- A button, not a div: the definition has to reach the keyboard and
+           touch too. The same bubble as the single-city chart, so a pitch means
+           the same thing on both. -->
+      <button
+        class="label"
+        class:narrow
+        class:open={openMove === p}
+        style="top:{narrow ? y - 37 : y - 17}px"
+        aria-describedby="duel-voice-{i}"
+        aria-expanded={openMove === p}
+        onclick={() => (openMove = openMove === p ? null : p)}
+      >
         <span class="mini"><Emblem name={p} /></span>
         <span class="text">
           <strong class:lead={a.personality === p || b.personality === p}>{p.replace('The ', '')}</strong>
           <small>{VOICE_SHORT[p]}</small>
         </span>
-      </div>
+        <!-- Below the first row, above the rest, so it never leaves the card. -->
+        <span class="site-tip tip" class:down={i === 0} id="duel-voice-{i}" role="tooltip"
+          ><strong>{p}</strong> {VOICE_BLURB[p]}.</span
+        >
+      </button>
     {/each}
   </div>
   <p class="who">
@@ -136,8 +157,7 @@
     line-height: 1.1;
     text-wrap: balance;
   }
-  /* inherit: the row labels set `strong` small, and that must not reach the intro. */
-  .intro strong { font-size: inherit; font-weight: 700; color: var(--text-primary); }
+  .intro strong { font-weight: 700; color: var(--text-primary); }
   .intro { margin-top: 8px; font-size: 1rem; line-height: 1.5; color: var(--text-secondary); }
   .board {
     --surface: #fff;
@@ -160,12 +180,57 @@
   .grid.zero { stroke: rgba(25, 30, 59, 0.5); }
   .tick, .axis { font-size: 11px; fill: var(--text-secondary); }
   .link { stroke: rgba(25, 30, 59, 0.3); stroke-width: 2; }
-  .label { position: absolute; left: 0; display: flex; align-items: center; gap: 8px; height: 34px; }
+  .label {
+    position: absolute;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    /* Reset the button; .label.narrow still wins on its own background. */
+    padding: 0;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+  }
+  .label:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; border-radius: 6px; }
+  .label:hover .text strong, .label.open .text strong, .label:focus-visible .text strong {
+    text-decoration: underline solid;
+    text-decoration-color: currentColor;
+  }
+  /* The shared tooltip look, re-anchored on the label and let to wrap. */
+  .tip {
+    left: 0;
+    white-space: normal;
+    max-width: min(280px, 60vw);
+    transform: translateY(calc(-100% - 10px));
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.12s ease;
+  }
+  .tip.down { top: 100%; transform: translateY(10px); }
+  .label:hover .tip, .label:focus-visible .tip, .label.open .tip { opacity: 1; visibility: visible; }
+  .tip strong { font-size: 1em; font-weight: 700; color: var(--text-primary); }
+  @media (prefers-reduced-motion: reduce) {
+    .tip { transition: none; }
+  }
   .label.narrow { height: 24px; }
   .mini { flex: none; width: 24px; height: 24px; color: var(--text-secondary); }
-  .text { display: flex; flex-direction: column; line-height: 1.15; }
+  /* The gap is the underline's clearance: without it the dots land on the
+     gloss below. .narrow sets its own gap for the one-line layout. */
+  .text { display: flex; flex-direction: column; gap: 3px; line-height: 1.15; }
   .narrow .text { flex-direction: row; align-items: baseline; gap: 6px; padding-right: 6px; background: var(--surface, #f3f6fb); }
-  strong { font-size: 0.86rem; font-weight: 500; }
-  strong.lead { font-weight: 700; }
-  small { font-size: 0.72rem; color: var(--text-secondary); }
+  /* A dotted underline is the usual sign that a word carries a definition,
+     so the bubble is findable without hovering to look for it. */
+  .text strong {
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    text-decoration: underline dotted;
+    text-decoration-color: var(--text-muted);
+    text-underline-offset: 2px;
+  }
+  .text strong.lead { font-weight: 700; }
+  .text small { font-size: 0.72rem; color: var(--text-secondary); }
 </style>

@@ -342,6 +342,22 @@ export const THEME_BLURB = {
 };
 
 /**
+ * What an archetype means, in one clause: the theme its city leans on hardest
+ * against the fifty-city average, and the kind of words that theme counts.
+ * Built from ARCHETYPE_OF_THEME and THEME_SHORT so the personality card and
+ * the theme chart never drift apart. The All-Rounder is the absence of one.
+ */
+export const ARCHETYPE_BLURB = {
+  ...Object.fromEntries(
+    Object.entries(ARCHETYPE_OF_THEME).map(([t, name]) => [
+      name,
+      `leans on ${t.replace('&', 'and').toLowerCase()} \u2014 ${THEME_SHORT[t]} \u2014 more than the average city does`
+    ])
+  ),
+  [ALL_ROUNDER]: 'leans on no single theme: none of the ten reaches 1.5\u00d7 the fifty-city average'
+};
+
+/**
  * The four twin definitions, which disagree on purpose (METHODOLOGY.md).
  * Two are similarities and two are distances, hence `lowerIsCloser`.
  */

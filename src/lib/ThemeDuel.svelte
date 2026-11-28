@@ -7,7 +7,7 @@
    */
   import { scaleLinear } from 'd3-scale';
   import ArchetypeEmblem from './ArchetypeEmblem.svelte';
-  import { THEMES, VOICE_TICKET, ARCHETYPE_OF_THEME } from './data.js';
+  import { THEMES, VOICE_TICKET, ARCHETYPE_OF_THEME, THEME_SHORT, THEME_BLURB } from './data.js';
 
   /** `b` may be null: one city alone draws its dots with no links, and a
       second city adds its rings and the line between them. */
@@ -65,6 +65,9 @@
   let top = $derived(rows[0]);
 
 
+  /** The theme whose bubble is pinned open by a click; hover handles a mouse. */
+  let openTheme = $state(null);
+
   /** The hovered mark's tooltip, in the site's one tooltip style. */
   let tip = $state(null);
   const show = (x, y, city, text) => (tip = { x, y, city, text });
@@ -86,7 +89,10 @@
 
   <div class="board">
   <h3 class="card-title">How often each theme comes up</h3>
-  <p class="card-hint">Each row is one theme, placed by how often each site mentions it per 1,000 words.</p>
+  <p class="card-hint">
+    Each row is one theme, placed by how often each site mentions it per 1,000 words.
+    Hover a theme to read what it counts.
+  </p>
 
   <div class="plot" bind:clientWidth={width} style="height:{height}px">
     <svg {width} {height} role="img" aria-label="{b ? `${a.city} and ${b.city}` : a.city} on ten themes, in mentions per 1,000 words">
@@ -116,15 +122,32 @@
 
     {#each rows as t, i (t)}
       {@const y = rowY(i, rowH)}
-      <div class="label" class:narrow style="top:{narrow ? y - 37 : y - 17}px">
-        <!-- Beside the globe there is no room for the emblem and the
-             archetype's name, so the row keeps just the theme. -->
+      <!-- A button, not a div: the definition has to reach the keyboard and
+           touch too. The same bubble as the single-city theme chart, so a theme
+           means the same thing on both. -->
+      <button
+        class="label"
+        class:narrow
+        class:open={openTheme === t}
+        style="top:{narrow ? y - 37 : y - 17}px"
+        aria-describedby="duel-theme-{i}"
+        aria-expanded={openTheme === t}
+        onclick={() => (openTheme = openTheme === t ? null : t)}
+      >
+        <!-- Beside the globe there is no room for the emblem and the gloss,
+             so the row keeps just the theme; the bubble still carries both. -->
         {#if !compact}<span class="mini"><ArchetypeEmblem name={ARCHETYPE_OF_THEME[t]} /></span>{/if}
         <span class="text">
           <strong class:lead={both.some((c) => c.dominantTheme === t && c.archetype !== 'The All-Rounder')}>{t}</strong>
-          {#if !compact}<small>{ARCHETYPE_OF_THEME[t]}</small>{/if}
+          {#if !compact}<small>{THEME_SHORT[t]}</small>{/if}
         </span>
-      </div>
+        <!-- Below the first row, above the rest, so it never leaves the card. -->
+        <span class="site-tip tip" class:down={i === 0} id="duel-theme-{i}" role="tooltip"
+          >{t} counts words like {THEME_BLURB[t]}. A city that leads on it is <strong
+            >{ARCHETYPE_OF_THEME[t]}</strong
+          >.</span
+        >
+      </button>
     {/each}
   </div>
   <p class="who">
@@ -146,8 +169,7 @@
     line-height: 1.1;
     text-wrap: balance;
   }
-  /* inherit: the row labels set `strong` small, and that must not reach the intro. */
-  .intro strong { font-size: inherit; font-weight: 700; color: var(--text-primary); }
+  .intro strong { font-weight: 700; color: var(--text-primary); }
   .intro { margin-top: 8px; font-size: 1rem; line-height: 1.5; color: var(--text-secondary); }
   .board {
     --surface: #fff;
@@ -170,14 +192,59 @@
   .grid.zero { stroke: rgba(25, 30, 59, 0.5); }
   .tick, .axis { font-size: 11px; fill: var(--text-secondary); }
   .link { stroke: rgba(25, 30, 59, 0.3); stroke-width: 2; }
-  .label { position: absolute; left: 0; display: flex; align-items: center; gap: 8px; height: 34px; }
+  .label {
+    position: absolute;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    /* Reset the button; .label.narrow still wins on its own background. */
+    padding: 0;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+  }
+  .label:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; border-radius: 6px; }
+  .label:hover .text strong, .label.open .text strong, .label:focus-visible .text strong {
+    text-decoration: underline solid;
+    text-decoration-color: currentColor;
+  }
+  /* The shared tooltip look, re-anchored on the label and let to wrap. */
+  .tip {
+    left: 0;
+    white-space: normal;
+    max-width: min(280px, 60vw);
+    transform: translateY(calc(-100% - 10px));
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.12s ease;
+  }
+  .tip.down { top: 100%; transform: translateY(10px); }
+  .label:hover .tip, .label:focus-visible .tip, .label.open .tip { opacity: 1; visibility: visible; }
+  .tip strong { font-size: 1em; font-weight: 700; color: var(--text-primary); }
+  @media (prefers-reduced-motion: reduce) {
+    .tip { transition: none; }
+  }
   .label.narrow { height: 24px; }
   .mini { flex: none; width: 24px; height: 24px; color: var(--text-secondary); }
-  .text { display: flex; flex-direction: column; line-height: 1.15; }
+  /* The gap is the underline's clearance: without it the dots land on the
+     gloss below. .narrow sets its own gap for the one-line layout. */
+  .text { display: flex; flex-direction: column; gap: 3px; line-height: 1.15; }
   .narrow .text { flex-direction: row; align-items: baseline; gap: 6px; padding-right: 6px; background: var(--surface, #f3f6fb); }
-  strong { font-size: 0.86rem; font-weight: 500; }
-  strong.lead { font-weight: 700; }
-  small { font-size: 0.72rem; color: var(--text-secondary); }
+  /* A dotted underline is the usual sign that a word carries a definition,
+     so the bubble is findable without hovering to look for it. */
+  .text strong {
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    text-decoration: underline dotted;
+    text-decoration-color: var(--text-muted);
+    text-underline-offset: 2px;
+  }
+  .text strong.lead { font-weight: 700; }
+  .text small { font-size: 0.72rem; color: var(--text-secondary); }
 
   /* Beside the globe: already on the globe's white background, so no card of
      its own, and a heading sized to a column a third as wide. */
