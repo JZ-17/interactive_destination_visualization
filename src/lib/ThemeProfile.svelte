@@ -6,11 +6,26 @@
    * Mentioned themes come first, then rows run by rank among all fifty (a
    * never-mentioned theme can still rank well when most sites skip it too).
    */
-  import { THEMES, THEME_BLURB, ARCHETYPE_OF_THEME, axisById, rankCities, themeMentions, mentionWords } from './data.js';
+  import ArchetypeEmblem from './ArchetypeEmblem.svelte';
+  import {
+    THEMES, THEME_BLURB, THEME_SHORT, ARCHETYPE_OF_THEME, ALL_ROUNDER,
+    axisById, rankCities, themeMentions, mentionWords
+  } from './data.js';
 
   let { cities = [], city } = $props();
 
   const PAD = 6;
+
+  /**
+   * The card's width, so the labels can carry the emblem and the gloss where
+   * there is room for them, as the theme duel's do. Measured, not a media
+   * query, because the columns are set from the same number.
+   */
+  let cardW = $state(0);
+  let narrow = $derived(cardW > 0 && cardW < 620);
+
+  /** The theme this city is named for, bolded as it is in the other two charts. */
+  let leadTheme = $derived(city.archetype === ALL_ROUNDER ? '' : city.dominantTheme);
 
   /** The strips' width in px, measured. Every row shares the grid column. */
   let trackW = $state(0);
@@ -100,13 +115,17 @@
     {/if}
   </p>
 
-  <div class="board">
+  <div
+    class="board"
+    bind:clientWidth={cardW}
+    style="--label-w:{narrow ? '7.2rem' : '17.5rem'}; --rank-w:{narrow ? '3.2rem' : '4.5rem'}"
+  >
   <h3 class="card-title">Theme words through {city.city}’s description</h3>
   <p class="card-hint">
     Each strip is {city.city}’s whole description read left to right: the left end is
     its opening words, the right end its last. A tick marks each spot where that row’s
-    theme comes up. Hover a tick to read the sentence around it, or a theme name to
-    read what it counts.
+    theme comes up. Each row is named for the label that theme awards; hover a tick to
+    read the sentence around it, or a row name to read what it counts.
   </p>
   <div class="head" aria-hidden="true">
     <span></span>
@@ -117,7 +136,7 @@
   <ul>
     {#each rows as r, i (r.theme)}
       {@const silent = r.ticks.length === 0}
-      <li class="row" class:silent aria-label="{r.theme}: {r.ticks.length} {r.ticks.length === 1 ? 'mention' : 'mentions'}, {r.value.toFixed(1)} per 1,000 words, number {r.rank} of 50">
+      <li class="row" class:silent aria-label="{ARCHETYPE_OF_THEME[r.theme]}, {r.theme}: {r.ticks.length} {r.ticks.length === 1 ? 'mention' : 'mentions'}, {r.value.toFixed(1)} per 1,000 words, number {r.rank} of 50">
         <!-- A button, not a span: the bubble has to reach the keyboard and
              touch too. The row's own name is already in its aria-label. A theme
              the city never names has an empty strip, so there is nothing to
@@ -130,14 +149,20 @@
           aria-expanded={silent ? undefined : openTheme === r.theme}
           onclick={() => (openTheme = openTheme === r.theme ? null : r.theme)}
         >
-          <span class="theme">{r.theme}</span>
-          <span class="rate">{r.value.toFixed(1)} per 1,000 words</span>
+          <!-- Named and dressed like the theme duel's rows and the archetype
+               chart's: the emblem, the label the theme awards, then the theme
+               and the words it counts. Beside a narrow card the emblem and
+               the gloss go, and the theme's own name takes the small line. -->
+          {#if !narrow}<span class="mini"><ArchetypeEmblem name={ARCHETYPE_OF_THEME[r.theme]} /></span>{/if}
+          <span class="text">
+            <strong class:win={r.theme === leadTheme}>{ARCHETYPE_OF_THEME[r.theme]}</strong>
+            <small>{narrow ? r.theme : `${r.theme} \u00b7 ${THEME_SHORT[r.theme]}`}</small>
+          </span>
           {#if !silent}
             <!-- Below the first row, above the rest, so it never covers the hint. -->
             <span class="site-tip name-tip" class:down={i === 0} id="strip-tip-{r.theme}" role="tooltip"
-              >{r.theme} counts words like {THEME_BLURB[r.theme]}. A city that leads on it is <strong
-                >{ARCHETYPE_OF_THEME[r.theme]}</strong
-              >.</span
+              ><strong>{ARCHETYPE_OF_THEME[r.theme]}</strong> is what a city is called when it leads
+              on {r.theme}, which counts words like {THEME_BLURB[r.theme]}.</span
             >
           {/if}
         </button>
@@ -177,6 +202,9 @@
           {#if r.words.length}
             {#each r.words.slice(0, 6) as w (w)}<span>{w}</span>{/each}
             {#if r.words.length > 6}<span class="more">+{r.words.length - 6}</span>{/if}
+            <!-- The rate follows the words it is counted from, now that the
+                 label carries the name and the gloss instead. -->
+            <span class="rate">{r.value.toFixed(1)} per 1,000 words</span>
           {:else}
             <span class="none">never mentioned</span>
           {/if}
@@ -194,12 +222,13 @@
   .lede { margin-top: 8px; color: var(--text-secondary); line-height: 1.5; }
 
   /* One grid template shared by the header and every row, so the columns line
-     up: name and rate, the strip and its words, the rank alone at the right. */
+     up: the label, the strip and its evidence, the rank alone at the right.
+     The two widths come from the card's own measure, set on .board. */
   .head, .row {
     display: grid;
     /* rem, not em: .head sets a smaller font-size, and em would resolve its
        columns against that, pulling the end labels off the ends of the strips. */
-    grid-template-columns: 11rem minmax(0, 1fr) 4.5rem;
+    grid-template-columns: var(--label-w, 17.5rem) minmax(0, 1fr) var(--rank-w, 4.5rem);
     column-gap: 18px;
   }
   /* Everything under the subtitle sits on one white card, so the strips read
@@ -225,13 +254,14 @@
 
   /* Themes the site never mentions step back, so the ones it does lead. */
   .row.silent { opacity: 0.42; }
+  /* The theme duel's label, to the pixel: emblem, the name the theme awards,
+     the theme and what it counts underneath. */
   .label {
     position: relative;
     grid-row: 1 / 3;
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 3px;
+    align-items: center;
+    gap: 8px;
     padding: 1px 0 0;
     border: none;
     background: none;
@@ -239,21 +269,26 @@
     cursor: pointer;
   }
   .label:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; border-radius: 6px; }
+  .mini { flex: none; width: 24px; height: 24px; color: var(--text-secondary); }
+  .text { display: flex; flex-direction: column; gap: 3px; min-width: 0; line-height: 1.15; }
   /* A dotted underline is the usual sign that a word carries a definition. */
-  .theme {
-    font-size: 0.98rem;
-    line-height: 1.25;
+  .text strong {
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text-primary);
     text-decoration: underline dotted;
     text-decoration-color: var(--text-muted);
     text-underline-offset: 2px;
   }
-  .label:hover .theme, .label.open .theme, .label:focus-visible .theme {
+  .text strong.win { font-weight: 700; }
+  .text small { font-size: 0.7rem; color: var(--text-secondary); }
+  .label:hover .text strong, .label.open .text strong, .label:focus-visible .text strong {
     text-decoration: underline solid;
     text-decoration-color: currentColor;
   }
   /* Nothing to read, so nothing to invite a reader in. */
   .label:disabled { cursor: default; }
-  .label:disabled .theme { text-decoration: none; }
+  .label:disabled .text strong { text-decoration: none; }
 
   /* The shared tooltip look, re-anchored on the name and let to wrap. */
   .name-tip {
@@ -270,8 +305,6 @@
   @media (prefers-reduced-motion: reduce) {
     .name-tip { transition: none; }
   }
-  .rate { font-size: 0.76rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-
   /* The rank is the row's comparable number, so it is broken out and set large. */
   .rank {
     grid-column: 3;
@@ -319,10 +352,14 @@
   /* The words sit under the strip, in its column, so they read as its evidence. */
   .words { grid-column: 2; grid-row: 2; display: flex; flex-wrap: wrap; gap: 4px; }
   .words span { font-size: 0.78rem; padding: calc(1px + 0.14em) 8px calc(1px - 0.14em); border-radius: 6px; background: #e8edf5; color: var(--text-secondary); }
-  .words .more, .words .none { background: none; padding-inline: 2px; color: var(--text-muted); }
+  .words .more, .words .none, .words .rate { background: none; padding-inline: 2px; color: var(--text-muted); }
+  /* Set off from the chips it is counted from, not another chip. */
+  .words .rate { margin-left: 6px; font-variant-numeric: tabular-nums; }
 
 
+  /* The columns themselves come from --label-w / --rank-w; only the gutter
+     between them is a question of viewport. */
   @media (max-width: 600px) {
-    .head, .row { grid-template-columns: 7.2rem minmax(0, 1fr) 3.2rem; column-gap: 10px; }
+    .head, .row { column-gap: 10px; }
   }
 </style>
