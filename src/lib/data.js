@@ -351,7 +351,7 @@ export const ARCHETYPE_BLURB = {
   ...Object.fromEntries(
     Object.entries(ARCHETYPE_OF_THEME).map(([t, name]) => [
       name,
-      `leans on ${t.replace('&', 'and').toLowerCase()} \u2014 ${THEME_SHORT[t]} \u2014 more than the average city does`
+      `leans on ${t.replace('&', 'and').toLowerCase()} (${THEME_SHORT[t]}) more than the average city does`
     ])
   ),
   [ALL_ROUNDER]: 'leans on no single theme: none of the ten reaches 1.5\u00d7 the fifty-city average'

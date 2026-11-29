@@ -2,8 +2,8 @@
   /**
    * The key to the two labels, placed before the first city ever wears one.
    * Forty tooltips answer "what is this one?"; nothing answered "what are
-   * these?". It borrows the personality card's own device — talks × sells —
-   * so the card the reader meets later is already familiar, and it shows the
+   * these?". It borrows the personality card's own device (talks × sells) so
+   * the card the reader meets later is already familiar, and it shows the
    * whole set of emblems rather than naming one, which is the shape of the
    * answer: there are ten of these and nine of those.
    */
@@ -38,9 +38,9 @@
         </ul>
         <h3>What it talks about</h3>
         <p>
-          {Spell(THEMES.length)} themes — history, food, nature, nightlife and {spell(THEMES.length - 4)} more.
+          {Spell(THEMES.length)} themes: history, food, nature, nightlife and {spell(THEMES.length - 4)} more.
           Whichever one a city mentions furthest above the fifty-city average gives it its first
-          label: lean hardest on history and you are <strong>{ARCHETYPE_OF_THEME['History']}</strong>.
+          label, so lean hardest on history and you are <strong>{ARCHETYPE_OF_THEME['History']}</strong>.
         </p>
       </div>
 
@@ -52,9 +52,9 @@
         </ul>
         <h3>How it sells</h3>
         <p>
-          {Spell(PERSONALITIES.length)} sales pitches — rankings, urgency, price, talking straight
+          {Spell(PERSONALITIES.length)} sales pitches: rankings, urgency, price, talking straight
           to “you” and {spell(PERSONALITIES.length - 4)} more. Whichever one it uses furthest above the average
-          gives it its second: reach for the stock travel phrases and you are
+          gives it its second, so reach for the stock travel phrases and you are
           <strong>The Cliche Machine</strong>.
         </p>
       </div>

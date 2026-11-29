@@ -63,7 +63,7 @@
     <div class="empty">
       <p class="note">
         <strong>Pick two cities</strong> to compare them head to head. Click one,
-        then another — in any view on this page.
+        then another, in any view on this page.
       </p>
       {#if a}
         <p class="note holding">Holding <strong>{a.city}</strong>. Pick a second.</p>
@@ -155,7 +155,7 @@
       </svg>
       <p class="note">
         Mentions per 1,000 words. The <strong>bold figure</strong> on each side
-        is that city's archetype theme — the one it over-indexes on, which is
+        is that city's archetype theme: the one it over-indexes on, which is
         not always its longest bar.
       </p>
     </section>
@@ -169,7 +169,7 @@
           scored against the fifty-city average and spread, and a move's
           strength is the mean of its rates. 1.41 sd means that city sits 1.41
           standard deviations above average on that kind of language. Below
-          0.5 sd a city is called <em>The Understated</em> — it is not leaning
+          0.5 sd a city is called <em>The Understated</em>: it is not leaning
           on anything.
         </p>
         <dl class="voice">
@@ -205,7 +205,7 @@
           </ul>
         {:else}
           <p class="note">
-            No overlap in their top-8 distinctive words — these two pitch
+            No overlap in their top-8 distinctive words. These two pitch
             themselves with different vocabulary entirely.
           </p>
         {/if}
@@ -217,7 +217,7 @@
             </p>
           {/if}
         {:else}
-          <p class="note siglabel">Signature word — most over-used against the rest of the corpus</p>
+          <p class="note siglabel">Signature word: most over-used against the rest of the corpus</p>
           <dl class="sigs">
             <dt>{a.city}</dt>
             <dd>{a.signatureWord || '—'}</dd>

@@ -88,7 +88,7 @@
     <p class="note">
       Every city sits on the spoke of the theme it over-indexes on, and the
       further out it sits, the more it says it. Cities sharing a spoke are
-      selling the same thing — the distance tells you who is loudest.
+      selling the same thing, and the distance tells you who is loudest.
       Shape is the city's world region.
     </p>
   </figcaption>
@@ -148,7 +148,7 @@
           class:gem={d.city.category === 'hidden'}
           d={shapeFor(d.city, on || hot ? 150 : 86)}
           style={d.city.hue !== undefined ? `--dot-city: hsl(${d.city.hue} 62% 52%);` : undefined}
-        ><title>{d.city.city}, {d.city.country} — {d.theme} {d.value.toFixed(1)} per 1,000 words</title></path>
+        ><title>{d.city.city}, {d.city.country}: {d.theme} {d.value.toFixed(1)} per 1,000 words</title></path>
         {#if on || hot}
           <text class="marklabel" x="12" y="4">{d.city.city}</text>
         {/if}

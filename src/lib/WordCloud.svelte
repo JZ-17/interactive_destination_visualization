@@ -11,7 +11,7 @@
 
   let { city, cloudIndex, ticket = '#7b6a60' } = $props();
 
-  // Starts at 0 — the words no other city uses. That is the point of the view,
+  // Starts at 0: the words no other city uses. That is the point of the view,
   // so it should be what the reader lands on, not somewhere to drag to.
   let maxOthers = $state(0);
   let hover = $state(null);

@@ -1,9 +1,11 @@
 <script>
   /**
-   * The boarding pass with its TO code as the one dropdown: a native <select>
-   * laid invisibly over the code, reaching past it on a phone to stay easy to
-   * hit. FROM is printed: Boston at the gate, or the city just left. Fields are
-   * percentages of the 671x297 artboard so they stay registered at any width.
+   * The boarding pass with its TO code as a dropdown: a native <select> laid
+   * invisibly over the code, reaching past it on a phone to stay easy to hit.
+   * FROM is printed (Boston at the gate, or the city just left) unless
+   * onpickHome is given, which turns it into a second dropdown so a pass can
+   * be filled at both ends. Fields are percentages of the 671x297 artboard so
+   * they stay registered at any width.
    */
   import BoardingPass from './BoardingPass.svelte';
   import { IATA } from './data.js';
@@ -12,9 +14,11 @@
     cities = [],
     /** Where this pass leaves from; Boston when not given. */
     home = null,
+    /** Given, FROM becomes a dropdown too and the pass starts empty at both ends. */
+    onpickHome = null,
     /** null at the gate, or 'oneway' / 'round' at the arrival. */
     fare = null,
-    /** Keeps the dropdown's id unique when more than one pass is on the page. */
+    /** Keeps the dropdowns' ids unique when more than one pass is on the page. */
     idPrefix = 'ticket',
     to = null,
     /** The city whose personality the ticket is wearing, if any. */
@@ -24,14 +28,41 @@
     onpick = () => {}
   } = $props();
 
-  const X = 255;
+  /* One box, twice: over the TO code, and mirrored over FROM when that is a
+     dropdown too. Both sit on the 671x297 artboard the pass is drawn on. */
   const Y = 99;
   const W = 110;
   const H = 42;
-
-  let value = $derived(to?.city ?? '');
-  let id = $derived(`${idPrefix}-to`);
+  const TO_X = 255;
+  const FROM_X = 33;
 </script>
+
+{#snippet field(id, label, x, value, taken, pick)}
+  <!-- Outlined until it holds a city, so the one thing to do is obvious. -->
+  <div
+    class="field"
+    class:next={!value}
+    style="left:{(x / 671) * 100}%; top:{(Y / 297) * 100}%; width:{(W / 671) * 100}%; height:{(H / 297) * 100}%"
+  >
+    <label class="sr-only" for={id}>{label}</label>
+    <select
+      {id}
+      {value}
+      disabled={!cities.length}
+      onchange={(e) => pick(e.currentTarget.value)}
+    >
+      {#if value}
+        <option value="">Clear this city</option>
+      {:else}
+        <option value="" disabled>Choose a city</option>
+      {/if}
+      {#each cities as c (c.city)}
+        <option value={c.city} disabled={c.city === taken}>{c.city}</option>
+      {/each}
+    </select>
+    <svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.6 6 6.6 11 1.6Z" /></svg>
+  </div>
+{/snippet}
 
 <div class="wrap">
   <BoardingPass
@@ -40,39 +71,26 @@
     code={to ? IATA[to.city] : '———'}
     city={to ? to.city : 'Choose a city'}
     country={to ? to.country : ''}
-    fromCode={home ? IATA[home.city] : 'BOS'}
-    fromCity={home ? home.city : 'Boston'}
-    fromCountry={home ? home.country : 'United States'}
+    fromCode={home ? IATA[home.city] : onpickHome ? '———' : 'BOS'}
+    fromCity={home ? home.city : onpickHome ? 'Choose a city' : 'Boston'}
+    fromCountry={home ? home.country : onpickHome ? '' : 'United States'}
     vibeOf={vibeCity?.city ?? ''}
     vibe={vibeCity?.personality ?? ''}
     {time}
     {date}
   />
 
-  <!-- Outlined until it holds a city, so the one thing to do is obvious. -->
-  <div
-    class="field"
-    class:next={!value}
-    style="left:{(X / 671) * 100}%; top:{(Y / 297) * 100}%; width:{(W / 671) * 100}%; height:{(H / 297) * 100}%"
-  >
-    <label class="sr-only" for={id}>{fare === 'round' ? 'Round trip to' : 'Flying to'}</label>
-    <select
-      {id}
-      {value}
-      disabled={!cities.length}
-      onchange={(e) => onpick(e.currentTarget.value)}
-    >
-      {#if value}
-        <option value="">Clear this city</option>
-      {:else}
-        <option value="" disabled>Choose a city</option>
-      {/if}
-      {#each cities as c (c.city)}
-        <option value={c.city} disabled={c.city === home?.city}>{c.city}</option>
-      {/each}
-    </select>
-    <svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.6 6 6.6 11 1.6Z" /></svg>
-  </div>
+  {#if onpickHome}
+    {@render field(`${idPrefix}-from`, 'Flying from', FROM_X, home?.city ?? '', to?.city, onpickHome)}
+  {/if}
+  {@render field(
+    `${idPrefix}-to`,
+    fare === 'round' ? 'Round trip to' : 'Flying to',
+    TO_X,
+    to?.city ?? '',
+    home?.city,
+    onpick
+  )}
 </div>
 
 <style>

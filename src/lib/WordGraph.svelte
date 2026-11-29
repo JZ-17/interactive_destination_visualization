@@ -224,13 +224,13 @@
 
   <p class="note readout" aria-live="polite">
     {#if active}
-      <strong>{active.word}</strong> — written by {active.count} of {cities.length}
+      <strong>{active.word}</strong>: written by {active.count} of {cities.length}
       cities: {active.used.slice(0, 8).join(', ')}{active.used.length > 8
         ? ` and ${active.used.length - 8} more`
         : ''}.
     {:else}
       Showing the {hubs.length} most widely shared {pool.label.toLowerCase()}.
-      The number under each is how many of the {cities.length} cities use it —
+      The number under each is how many of the {cities.length} cities use it,
       click one to bring those cities in.
     {/if}
   </p>

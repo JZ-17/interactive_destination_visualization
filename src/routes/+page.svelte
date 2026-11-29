@@ -37,6 +37,7 @@
   import RankSection from '$lib/RankSection.svelte';
   import Stamp from '$lib/Stamp.svelte';
   import GlobeExplorer from '$lib/GlobeExplorer.svelte';
+  import FlyAgain from '$lib/FlyAgain.svelte';
 
   let cities = $state([]);
   let land = $state(null);        // country polygons, for the atlas map
@@ -114,7 +115,8 @@
     { id: 'twins', label: 'Who it sounds like' },
     { id: 'book', label: 'Where to next' },
     ...(other ? PAIR_STOPS : []),
-    { id: 'globe', label: 'All fifty on the globe' }
+    { id: 'globe', label: 'All fifty on the globe' },
+    { id: 'again', label: 'Fly again' }
   ]);
 
   // --- the globe at the end ----------------------------------------------
@@ -187,15 +189,35 @@
     if (pool.length) setDest(pool[Math.floor(Math.random() * pool.length)].city);
   }
 
-  /** Set when a one-way pass from the arrival is boarded, so the page lands on its first scene. */
-  let flyingOn = false;
+  /**
+   * Where the page should land when a boarded pass replaces the journey, since
+   * the scroll position it was boarded from means nothing in the new one.
+   */
+  let boardTo = '';
 
-  /** One way from the arrival: a new journey with the next city, leaving from this one. */
+  /** One way: a new journey with the next city, leaving from this one. */
   function flyOn(name) {
-    flyingOn = true;
+    boardTo = 'flight';
     origin = dest;
     compare = '';
     dest = name;
+  }
+
+  /**
+   * A round trip from the last stop, the one place both ends are the reader's
+   * to choose. The comparison is what they asked for, so the page opens on it;
+   * the first city's own journey is still above, where it always is.
+   */
+  function flyPair(a, b) {
+    // The pair already on screen: nothing to rebuild, just fly back up to it.
+    if (a === dest && b === compare) {
+      goTo('cards');
+      return;
+    }
+    boardTo = 'cards';
+    if (a !== dest) origin = dest;
+    dest = a;
+    compare = b;
   }
 
   function boardArrival() {
@@ -237,9 +259,10 @@
       if (wasD) window.scrollTo(0, 0);
       return;
     }
-    if (flyingOn) {
-      flyingOn = false;
-      tick().then(() => goTo('flight', true));
+    if (boardTo) {
+      const land = boardTo;
+      boardTo = '';
+      tick().then(() => goTo(land, true));
       return;
     }
     if (c === wasC) return;
@@ -572,6 +595,12 @@
         start="theme:{topTheme}"
         onslots={setExplore}
       />
+    </div>
+
+    <!-- The way back round, before the page goes quiet: the arrival's two
+         passes again, the round trip now free at both ends. -->
+    <div id="stop-again">
+      <FlyAgain cities={sorted} here={solo} comparing={compare} {time} {date} onsolo={flyOn} onpair={flyPair} />
     </div>
 
     <footer class="sunset">
@@ -948,6 +977,9 @@
   .suggest[aria-pressed='true'] { background: var(--ticket); color: #fff; }
   .suggest:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
 
+  /* The last stop already ends on a screen of its own, with the trip strip's
+     clearance below the button, so the sunset follows it straight away. */
+  #stop-again + .sunset { margin-top: 0; }
   .sunset {
     margin-top: 80px;
     padding: 90px max(16px, calc((100% - 760px) / 2)) 130px;
