@@ -1,15 +1,8 @@
 <script>
   /**
-   * PROTOTYPE A — "Rank the 50."
-   *
-   * Pick a theme; all 50 cities sort into a card gallery, highest or lowest
-   * first. Reading down a sorted column needs no chart literacy, which suits
-   * the audience better than a scatter does for "who leads on X?".
-   *
-   *   theme + direction --SORT----->  card order
-   *   category pills    --FILTER--->  cards + the summary numbers
-   *   hover             --LINK----->  cards (highlight, nothing removed)
-   *   two clicks        --SELECT--->  head-to-head
+   * Prototype A, "Rank the 50": pick a theme and all 50 cities sort into a card
+   * gallery, which needs no chart literacy. Theme and direction sort, category
+   * pills filter cards and summary, hover links, two clicks fill the head-to-head.
    */
   import { onMount } from 'svelte';
   import { loadCities, AXIS_OPTIONS, axisById, rankSummary } from '$lib/data.js';
@@ -32,12 +25,7 @@
   let yKey = $state('theme:Food');
   let wordPool = $state('adjectives');   // which vocabulary the graph shows
   let selectedWord = $state(null);       // LINK into the shared-word graph
-  /**
-   * Two comparison slots, same as Prototype B. Unlike B the card is not
-   * removed from the gallery when it is dropped — this is a ranking, and a
-   * city vanishing out of its rank would break the thing the view is for. It
-   * is marked as picked instead.
-   */
+  /** Two comparison slots. A picked card stays in the gallery, marked, so no rank goes missing. */
   let slots = $state([null, null]);
   let picks = $derived(slots.filter(Boolean));
   let dragOver = $state(null);
@@ -199,8 +187,8 @@
       <div class="legend-slot"><Legend note={false} /></div>
     </div>
 
-    <!-- Drag a card up here, or click two. Sits on the first screen so the
-         comparison is something you build while scanning, not after it. -->
+    <!-- Drag a card up here, or click two. On the first screen so the comparison
+         is built while scanning. -->
     <div class="dropbar panel">
       <div class="dropcopy">
         <span class="eyebrow">Compare two</span>
@@ -329,11 +317,8 @@
 </main>
 
 <style>
-  /* --- Apple-flavoured surface treatment, scoped to this prototype ---------
-     Prototype B keeps the Expedia tan; A is deliberately a different skin so
-     the two can be judged side by side. Only chrome changes here — the data
-     colours are untouched, and both were re-validated against this lighter
-     surface (both clear 3:1). */
+  /* A lighter skin for this prototype only. Data colours are unchanged and
+     clear 3:1 on this surface. */
   :global(body:has(main.apple)) {
     background:
       radial-gradient(1200px 600px at 50% -10%, #ffffff 0%, rgba(255,255,255,0) 60%),
@@ -347,7 +332,6 @@
     --lift-3: 0 18px 48px rgba(0, 0, 0, 0.1);
   }
 
-  /* Panels: soft, layered, generously rounded. */
   main.apple :global(.panel) {
     background: rgba(255, 255, 255, 0.78);
     backdrop-filter: saturate(180%) blur(20px);
@@ -388,7 +372,6 @@
       var(--lift-2);
   }
 
-  /* Controls: pill-shaped, with a hairline and a soft press state. */
   main.apple :global(button),
   main.apple :global(select) {
     border-radius: 980px;
@@ -434,7 +417,6 @@
     font-size: 1.02rem; line-height: 1.55;
     letter-spacing: -0.01em;
   }
-  nav { display: flex; gap: 14px; font-size: 0.78rem; white-space: nowrap; }
 
   .controls { display: flex; gap: 22px; align-items: flex-end; flex-wrap: wrap; }
   .field { display: flex; flex-direction: column; gap: 5px; }
@@ -484,8 +466,7 @@
      rather than as two more panels in the stack. */
   .trendwrap {
     display: grid;
-    /* min(560px, 100%) — a bare 560px minimum cannot shrink, and forced the
-       page to 576px of horizontal scroll on a 390px phone. */
+    /* min() so the column can shrink on a phone instead of forcing a scroll. */
     grid-template-columns: repeat(auto-fit, minmax(min(560px, 100%), 1fr));
     gap: 14px;
     align-items: start;

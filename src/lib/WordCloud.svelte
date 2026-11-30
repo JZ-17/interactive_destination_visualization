@@ -1,11 +1,8 @@
 <script>
   /**
-   * What is left of a city once the words everyone shares go out.
-   *
-   * Every word the site writes, in a fixed scatter. The slider only lights and
-   * dims them, so a word never moves while you watch it. This one view dims
-   * where the rest of the site filters because watching the common words go out
-   * is the point, and nothing downstream reads from it.
+   * Every word a city's site writes, in a fixed scatter. The slider dims rather
+   * than filters, so a word never moves while you watch it; nothing downstream
+   * reads from this view.
    */
   import Stamp from './Stamp.svelte';
   import { cloudField, litWords, IATA } from './data.js';
@@ -14,7 +11,9 @@
 
   let { city, cloudIndex, ticket = '#7b6a60' } = $props();
 
-  let maxOthers = $state(2);
+  // Starts at 0: the words no other city uses. That is the point of the view,
+  // so it should be what the reader lands on, not somewhere to drag to.
+  let maxOthers = $state(0);
   let hover = $state(null);
   const still = prefersStill();
 
@@ -22,6 +21,8 @@
   let lit = $derived(litWords(field, { maxOthers }));
   let top = $derived(Math.max(1, ...field.map((w) => w.count)));
   let score = $derived(cloudIndex.scores.get(city.city));
+  /** Rank of its unique-word share among the fifty, 1 = highest. */
+  let shareRank = $derived(1 + [...cloudIndex.scores.values()].filter((s) => s.share > score.share).length);
   // A big site's cloud shrinks, but the floor stays readable.
   let zoom = $derived(Math.min(1, Math.max(0.55, Math.sqrt(170 / Math.max(1, field.length)))));
 
@@ -40,35 +41,32 @@
 </script>
 
 <div class="cloud-scene">
-  <!-- What the cloud is and what the slider does, said once, before either:
-       the same heading-and-line opening as every other scene. -->
   <header class="scene-head">
-    <h2>Explore {city.city}’s fingerprint</h2>
+    <h2>Explore {city.city}’s word fingerprint</h2>
     <p class="lede">
-      Every word on {city.city}’s site, sized by how often it writes it. Drag the slider to
-      fade out the words other cities use too. The words that stay dark are the ones
-      few or no other cities write.
+      {score.total - score.unique} of its {score.total} notable words also show up on other cities’ sites.
     </p>
   </header>
 
-  <!-- The slider and the cloud it filters share one box, so the slider stays
-       pinned while the cloud scrolls past and lets go before the stamp. -->
+  <!-- One box, so the slider stays pinned over the cloud and lets go before the stamp. -->
   <div class="cloud-area">
+  <h3 class="card-title">Notable words in {city.city}’s site description</h3>
+  <p class="card-hint">Sized by how often it appears. Drag the slider to fade out the words other cities use too.</p>
   <div class="dial">
     <label for="others">
       <span>
         {#if maxOthers === 0}
-          Showing words <strong>no other city</strong> uses
+          Showing only the words <strong>no other city</strong> uses
         {:else if maxOthers === 49}
           Showing <strong>every word</strong>, however common
         {:else}
-          Showing words that at most <strong>{maxOthers}</strong> other {maxOthers === 1 ? 'city uses' : 'cities use'}
+          Showing words shared with <strong>{maxOthers} or fewer</strong> other cities
         {/if}
       </span>
       <span class="left" aria-live="polite"><strong>{lit.size}</strong> of {field.length} words left</span>
     </label>
     <input id="others" type="range" min="0" max="49" bind:value={maxOthers} style="--plane:{thumb(ticket)}" />
-    <p class="scale" aria-hidden="true"><span>only {city.city}</span><span>every word</span></p>
+    <p class="scale" aria-hidden="true"><span>{city.city}’s alone</span><span>Shared by all</span></p>
   </div>
 
   <ul class="cloud" aria-label="Every word {city.city} writes" onmouseleave={() => (hover = null)}>
@@ -100,10 +98,13 @@
     </div>
     <div>
       <p class="big">
-        {score.unique} of the {score.total} different words {city.city} writes, no other city writes at all.
+        {score.unique} of {city.city}’s {score.total} notable words show up nowhere else.
+      </p>
+      <p class="rank">
+        That share is the {shareRank === 1 ? 'highest' : `${ord(shareRank)} highest`} of the 50 cities.
       </p>
       <p class="small">
-        Keep in mind that its description runs {city.wordCount.toLocaleString('en-US')} words, {score.lengthRank === 1 ? 'the longest' : score.lengthRank === 50 ? 'the shortest' : `the ${ord(score.lengthRank)} longest`} of the fifty.
+        Its description runs {city.wordCount.toLocaleString('en-US')} words, {score.lengthRank === 1 ? 'the longest' : score.lengthRank === 50 ? 'the shortest' : `the ${ord(score.lengthRank)} longest`} of the 50 cities.
         Longer sites have more room for a word nobody else used.
       </p>
     </div>
@@ -112,28 +113,31 @@
 
 <style>
   .cloud-scene { width: min(1180px, 100%); margin-inline: auto; padding-inline: 16px; }
-  /* The heading keeps the shared scene measure even though the cloud runs wider. */
+  /* The heading keeps the shared scene measure; the cloud runs wider. */
   .scene-head { width: min(calc(var(--scene-w) - 32px), 100%); margin: 0 auto 8px; }
   h2 { font-family: var(--display); font-size: var(--scene-h2); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; text-wrap: balance; }
-  .lede { margin-top: 8px; max-width: 62ch; line-height: 1.5; color: var(--text-secondary); }
+  .lede { margin-top: 8px; line-height: 1.5; color: var(--text-secondary); }
 
-  /* Pinned to the top of the screen while the cloud below it is in view: the
-     reader can drag the threshold and watch words drop out without scrolling
-     back up. The page colour behind it, fading out at its foot, keeps the
-     words passing underneath from showing through its labels. */
+  .cloud-area {
+    --surface: #fff;
+    margin-top: 28px;
+    padding: var(--card-pad);
+    border-radius: var(--card-radius);
+    background: #fff;
+    box-shadow: var(--card-shadow);
+  }
   .dial {
     position: sticky;
     top: 0;
     z-index: 4;
-    /* The band spans the whole cloud so no word shows beside the slider; the
-       slider and its labels keep their own narrower measure inside it. */
+    /* Full width with a white fade, so no word shows beside or through the slider. */
     width: 100%;
     padding: 14px 0 22px;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 6px;
-    background: linear-gradient(180deg, #f3f6fb 80%, rgba(243, 246, 251, 0));
+    background: linear-gradient(180deg, #fff 80%, rgba(255, 255, 255, 0));
   }
   /* :is() lifts this above the range input's own `width: 100%`. */
   .dial > :is(label, input, .scale) { width: min(620px, 100%); }
@@ -181,7 +185,7 @@
     align-items: center;
     justify-content: center;
     gap: 6px 15px;
-    margin: 34px 0 0;
+    margin: 18px 0 0;
     padding: 10px 0;
     list-style: none;
   }
@@ -205,11 +209,14 @@
     bottom: calc(100% - 2px);
     left: 50%;
     z-index: 3;
-    padding: 3px 9px 4px;
-    border-radius: 999px;
-    background: var(--text-primary);
-    color: #fff;
-    font-size: 0.7rem;
+    /* The site's one tooltip look (app.css .site-tip): a white card. */
+    padding: calc(7px + 0.14em) 11px calc(7px - 0.14em);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(25, 30, 59, 0.16), 0 0 0 1px rgba(25, 30, 59, 0.08);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    line-height: 1.4;
     white-space: nowrap;
     /* display, not opacity: a transparent tip at the edge still widens the page. */
     display: none;
@@ -217,9 +224,8 @@
     pointer-events: none;
   }
   .cloud li:hover .tip, .cloud li:focus-within .tip { display: block; }
+  .tip strong { color: var(--text-primary); font-weight: 650; }
 
-  /* The verdict gets a screen of its own: once the cloud has scrolled away,
-     the stamp and its sentence sit alone, centred, with nothing else in view. */
   .verdict {
     display: grid;
     grid-template-columns: minmax(150px, 230px) minmax(0, 560px);
@@ -229,8 +235,10 @@
     gap: clamp(20px, 4vw, 48px);
     min-height: 100svh;
     padding-block: 48px;
+    /* No snap point: one here would make the page jump past the cloud. */
   }
   .big { font-family: var(--display); font-size: clamp(1.5rem, 3.2vw, 2.3rem); line-height: 1.16; letter-spacing: -0.012em; }
+  .rank { margin-top: 14px; font-size: 1.05rem; line-height: 1.45; color: var(--text-primary); }
   .small { margin-top: 12px; font-size: 0.86rem; line-height: 1.5; color: var(--text-secondary); }
 
   @media (max-width: 620px) {

@@ -1,13 +1,8 @@
 <script>
   /**
-   * Josh's sketch 15, with one correction from the methodology: similarity is
-   * cosine on descriptive TF-IDF and the corpus maximum is 0.169, so the sketch's
-   * "Overall similarity 95%" is not a number this data can produce, and no
-   * single similarity score is shown.
-   *
-   * Comparison is a diverging bar chart: themes down the middle, city A's
-   * rate to the left, city B's to the right, on one shared length scale with a
-   * zero baseline at the centre.
+   * Two cities head to head as a diverging bar chart: themes down the middle,
+   * A's rate left, B's right, on one shared scale. No similarity score is shown:
+   * cosine TF-IDF peaks at 0.169 across the corpus, so a percentage would mislead.
    */
   import { scaleLinear } from 'd3-scale';
   import {
@@ -21,43 +16,28 @@
     cities = [],
     /** Narrow geometry, for the column beside the globe. */
     compact = false,
-    /**
-     * Prompt shown before two cities are chosen. Prototype B turns it off:
-     * its two empty drop slots already say what to do.
-     */
+    /** Prompt shown before two cities are chosen. */
     showEmptyState = true,
-    /**
-     * Colour each side by the city's own hue instead of its category. Worth
-     * it beyond matching the deck: two hidden gems otherwise draw two
-     * identical amber bars, told apart only by which side they sit on.
-     */
+    /** Colour each side by the city's hue, so two same-category cities differ. */
     cityColor = false,
     onclear = () => {},
     onhovercity = () => {}
   } = $props();
 
-  // Drawn near its real display size: an SVG much smaller than its container
-  // gets upscaled, and the 10px type scales with it. The compact geometry
-  // exists for the same reason in reverse — at full width the chart would be
-  // squeezed into ~370px and every label would shrink with it.
+  // Drawn near its display size so the SVG's type is not scaled up or down.
   let ROW = $derived(compact ? 21 : 27);
   let LABEL_W = $derived(compact ? 118 : 150);
   let ARM = $derived(compact ? 92 : 230);
   let GUTTER = $derived(compact ? 8 : 14);
-  /**
-   * Every row carries both values, so each side reserves a fixed column for
-   * them at the outer edge. Putting the number against the end of its own bar
-   * does not work when every bar is labelled: a zero-length bar would push its
-   * value into the theme names in the middle.
-   */
+  // A fixed value column at each outer edge; a label at a zero-length bar's
+  // end would collide with the theme names.
   let VAL_W = $derived(compact ? 30 : 44);
   let width = $derived(GUTTER * 2 + VAL_W * 2 + ARM * 2 + LABEL_W);
   let LEFT_BASE = $derived(GUTTER + VAL_W + ARM);     // zero baseline for city A
   let RIGHT_BASE = $derived(LEFT_BASE + LABEL_W);     // zero baseline for city B
   let height = $derived(THEMES.length * ROW + 36);
 
-  // One fixed length scale across every pairing, so a bar of a given length
-  // means the same rate no matter which two cities are on screen.
+  // One scale across every pairing, so a bar length always means the same rate.
   let themeMax = $derived(
     Math.max(1, ...cities.flatMap((c) => THEMES.map((t) => c.themes[t])))
   );
@@ -66,12 +46,7 @@
   let km = $derived(a && b ? greatCircleKm(a, b) : 0);
   let shared = $derived(a && b ? sharedDescriptiveWords(a, b) : []);
 
-  /** The strongest rhetorical moves a city leans on, for the voice read-out. */
-  /**
-   * The next strongest moves after the one the city is named for. The winner
-   * is excluded: listing it again produced "The Cliche Machine 1.68 sd Cliche
-   * Machine · Braggart · Closer", which says the same thing twice.
-   */
+  /** The next strongest moves after the one the city is named for. */
   function alsoLeansOn(c, n = 2) {
     return [...PERSONALITIES]
       .filter((p) => p !== c.personality)
@@ -88,7 +63,7 @@
     <div class="empty">
       <p class="note">
         <strong>Pick two cities</strong> to compare them head to head. Click one,
-        then another — in any view on this page.
+        then another, in any view on this page.
       </p>
       {#if a}
         <p class="note holding">Holding <strong>{a.city}</strong>. Pick a second.</p>
@@ -129,7 +104,6 @@
     </p>
 
 
-    <!-- Diverging bars: zero baseline down the centre, one shared length scale. -->
     <section>
       <h3>What they talk about</h3>
       <svg viewBox="0 0 {width} {height}" role="img"
@@ -145,7 +119,6 @@
             <text class="tlabel" x={(LEFT_BASE + RIGHT_BASE) / 2} y={midY}
                   text-anchor="middle" dominant-baseline="middle">{t}</text>
 
-            <!-- left arm: city A, growing away from the centre -->
             <rect
               class="bar side-a" class:gem={a.category === 'hidden'}
               x={LEFT_BASE - len(a.themes[t])}
@@ -155,7 +128,6 @@
               rx="2"
             ><title>{a.city} · {t}: {fmt(a.themes[t])} per 1,000 words</title></rect>
 
-            <!-- right arm: city B -->
             <rect
               class="bar side-b" class:gem={b.category === 'hidden'}
               x={RIGHT_BASE}
@@ -165,10 +137,7 @@
               rx="2"
             ><title>{b.city} · {t}: {fmt(b.themes[t])} per 1,000 words</title></rect>
 
-            <!-- Every theme carries its number, in a fixed column at each
-                 outer edge so the figures line up and never collide with a
-                 bar or with the theme names. The archetype theme is set in
-                 heavier ink rather than being the only one labelled. -->
+            <!-- The archetype theme is set in heavier ink. -->
             <text
               class="flag" class:arch={a.dominantTheme === t}
               x={GUTTER + VAL_W - 6} y={midY}
@@ -186,7 +155,7 @@
       </svg>
       <p class="note">
         Mentions per 1,000 words. The <strong>bold figure</strong> on each side
-        is that city's archetype theme — the one it over-indexes on, which is
+        is that city's archetype theme: the one it over-indexes on, which is
         not always its longest bar.
       </p>
     </section>
@@ -200,7 +169,7 @@
           scored against the fifty-city average and spread, and a move's
           strength is the mean of its rates. 1.41 sd means that city sits 1.41
           standard deviations above average on that kind of language. Below
-          0.5 sd a city is called <em>The Understated</em> — it is not leaning
+          0.5 sd a city is called <em>The Understated</em>: it is not leaning
           on anything.
         </p>
         <dl class="voice">
@@ -236,20 +205,19 @@
           </ul>
         {:else}
           <p class="note">
-            No overlap in their top-8 distinctive words — these two pitch
+            No overlap in their top-8 distinctive words. These two pitch
             themselves with different vocabulary entirely.
           </p>
         {/if}
         {#if a.signatureWord && a.signatureWord === b.signatureWord}
           {#if !shared.includes(a.signatureWord)}
-          <!-- Both over-use the same word: say it once rather than printing
-               the same word twice with a city name after each. -->
+          <!-- A shared signature word is printed once. -->
             <p class="note sig">
               Both over-use the same word: <strong>{a.signatureWord}</strong>
             </p>
           {/if}
         {:else}
-          <p class="note siglabel">Signature word — most over-used against the rest of the corpus</p>
+          <p class="note siglabel">Signature word: most over-used against the rest of the corpus</p>
           <dl class="sigs">
             <dt>{a.city}</dt>
             <dd>{a.signatureWord || '—'}</dd>
@@ -305,8 +273,7 @@
           text-transform: uppercase; letter-spacing: 0.05em; }
   .bar { fill: var(--big); }
   .bar.gem { fill: var(--gem); }
-  /* Repeat .gem so the city hue wins on specificity rather than source order
-     — the same trap that silently collapsed the deck to one gem colour. */
+  /* .gem is repeated so the city hue wins on specificity, not source order. */
   .h2h.city-color {
     --a-color: hsl(var(--a-h) var(--city-s, 58%) var(--city-l, 47%));
     --b-color: hsl(var(--b-h) var(--city-s, 58%) var(--city-l, 47%));
@@ -320,11 +287,10 @@
     font-size: 9.5px; font-weight: 500; fill: var(--text-muted);
     font-variant-numeric: tabular-nums;
   }
-  /* The archetype theme: heavier, since it is no longer the only one labelled. */
+  /* The archetype theme stands out among the labelled ones. */
   .flag.arch { font-weight: 750; fill: var(--text-primary); }
 
   .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  /* In the narrow column there is no room for two; stack them. */
   .h2h.compact .two-up { grid-template-columns: 1fr; gap: 14px; }
   .h2h.compact header .card h2 { font-size: 1rem; }
   .h2h.compact .sub { font-size: 0.68rem; }

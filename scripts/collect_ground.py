@@ -36,9 +36,32 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MASTERS = [ROOT / 'data' / 'city_master.csv', ROOT / 'static' / 'city_master.csv']
+MASTERS = [ROOT / 'data' / 'city_master.csv', ROOT / 'static' / 'city_master.csv',
+           ROOT / 'pipeline' / '3-story-analysis' / 'city_master.csv']
 CACHE = ROOT / '.ground-cache'
 UA = 'city-marketing-language/0.1 (student project; nathanzhang@college.harvard.edu)'
+
+# The English Wikipedia article behind each city, for its Wikidata item. The
+# pipeline used to carry these as `Wikipedia title`; it no longer does.
+WIKIPEDIA = {
+    'Bangkok': 'Bangkok', 'Athens': 'Athens', 'London': 'London',
+    'Istanbul': 'Istanbul', 'Dubai': 'Dubai', 'Mecca': 'Mecca',
+    'Sydney': 'Sydney', 'Tokyo': 'Tokyo', 'Rome': 'Rome',
+    'Barcelona': 'Barcelona', 'Paris': 'Paris', 'Los Angeles': 'Los Angeles',
+    'Berlin': 'Berlin', 'Singapore': 'Singapore', 'Seoul': 'Seoul',
+    'Prague': 'Prague', 'New York City': 'New York City', 'Vienna': 'Vienna',
+    'Marrakech': 'Marrakesh', 'Bali': 'Bali', 'Zurich': 'Zurich',
+    'Taipei': 'Taipei', 'Lisbon': 'Lisbon', 'Reykjavík': 'Reykjavík',
+    'Cusco': 'Cusco', 'Bucharest': 'Bucharest', 'Chicago': 'Chicago',
+    'Warsaw': 'Warsaw', 'Zagreb': 'Zagreb', 'Vilnius': 'Vilnius',
+    'The Hague': 'The Hague', 'Almaty': 'Almaty', 'Helsinki': 'Helsinki',
+    'Bologna': 'Bologna', 'Hamburg': 'Hamburg', 'Sao Paulo': 'São Paulo',
+    'Belgrade': 'Belgrade', 'Bogota': 'Bogotá', 'Ohrid': 'Ohrid',
+    'Marseille': 'Marseille', 'Ottawa': 'Ottawa', 'Malmö': 'Malmö',
+    'Penang': 'Penang', 'Tasmania': 'Tasmania',
+    'Mendoza': 'Mendoza, Argentina', 'Tbilisi': 'Tbilisi', 'Ghent': 'Ghent',
+    'Yerevan': 'Yerevan', 'Brno': 'Brno', 'Luxembourg City': 'Luxembourg City'
+}
 
 # Where each place is measured from. The same centres as src/lib/coords.js,
 # except Bali, whose map pin sits mid-island in the mountains: measured from
@@ -376,7 +399,7 @@ def tall_buildings(lat, lon, km=TOWN_KM, metres=150):
 # --- assembly ----------------------------------------------------------------
 
 def collect(cities):
-    titles = {c['City']: c['Wikipedia title'] for c in cities}
+    titles = {c['City']: WIKIPEDIA[c['City']] for c in cities}
     pops = population(titles)
     codes = sorted({a for aps in AIRPORTS.values() for a in aps})
     articles = airport_articles(codes)

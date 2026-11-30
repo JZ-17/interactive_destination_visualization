@@ -1,18 +1,8 @@
 <script>
   /**
-   * PROTOTYPE B — "Spin the globe, pick two."
-   *
-   * A large orthographic globe is the entry point and the only way in. Click a
-   * city to select it; click a second and every comparison view below fills in
-   * at once — the theme-by-theme diverging bars, the shared vocabulary, and the
-   * scatter with both cities called out.
-   *
-   *   globe click --SELECT-->  head-to-head + scatter callouts + arc
-   *   archetype pills --LINK->  globe + scatter (highlight, nothing removed)
-   *   hover --LINK----------->  every view
-   *
-   * The contrast with Prototype A is the entry point: A starts from a measure
-   * and ranks all fifty; B starts from a place and drills into a pair.
+   * Prototype B, "Spin the globe, pick two": the globe is the only way in. Click
+   * two cities and the comparison fills in; archetype pills and hover link every
+   * view. A starts from a measure and ranks all fifty; B starts from a place.
    */
   import { onMount } from 'svelte';
   import { loadCities, loadCountries, greatCircleKm, AXIS_OPTIONS, axisById, rankCities } from '$lib/data.js';
@@ -30,11 +20,7 @@
   let error = $state(null);
 
   // --- shared selection state, one owner each ---------------------------
-  /**
-   * Two comparison slots. These are the source of truth for the selection:
-   * a city is either in the inventory or in a slot, never both, so picking
-   * one physically moves its card across.
-   */
+  /** Two comparison slots, the source of truth: a city is in the inventory or a slot, never both. */
   let slots = $state([null, null]);
   let picks = $derived(slots.filter(Boolean));
   let dragOver = $state(null);       // slot index currently under a drag
@@ -56,7 +42,7 @@
   let shown = $derived(
     categoryFilter === 'all' ? cities : cities.filter((c) => c.category === categoryFilter)
   );
-  // A city held in a slot is out of the inventory — the card moved.
+  // A city held in a slot is out of the inventory.
   let shownNames = $derived(
     new Set(shown.map((c) => c.city).filter((n) => !slots.includes(n)))
   );
@@ -73,7 +59,7 @@
   );
 
   // The slots render the real card, so they need the same scale and rank the
-  // deck uses — ranks over all 50, so a card keeps its standing in the slot.
+  // deck uses, ranks over all 50, so a card keeps its standing in the slot.
   let maxMeasure = $derived(Math.max(1e-9, ...cities.map((c) => measure.get(c))));
   let rankOf = $derived(rankCities(cities, measure).rank);
 
@@ -226,9 +212,7 @@
 
         </aside>
 
-        <!-- The comparator: its own box in the bottom-right corner, so the
-             deck on the left and the result on the right never crowd the
-             globe between them. -->
+        <!-- The comparator gets its own box, so the deck and the result never crowd the globe. -->
         <aside class="comparator">
         <!-- Two slots you can drag a card into. A city is either in the
              inventory or in a slot, so selecting one visibly moves it. -->
@@ -274,9 +258,6 @@
         </aside>
         </div>
 
-        <!-- The result appears on the right once both spots are filled. The
-             globe reserves this width whether or not it is showing, so it
-             never jumps when a pair completes. -->
         {#if cityA && cityB}
           <aside class="result">
             <HeadToHead
@@ -294,9 +275,8 @@
       </div>
 
       <div class="hero-stack">
-      <!-- Selection sits directly under the globe: it is click feedback, so it
-           has to stay next to the thing being clicked. Fixed min-height so the
-           page does not jump as picks come and go. -->
+      <!-- Under the globe, since it is click feedback; a fixed min-height keeps the
+           page still as picks come and go. -->
       <div class="selected-bar" class:empty={picks.length === 0} aria-live="polite">
         {#if picks.length > 0}
           <ul class="picklist">
@@ -390,16 +370,9 @@
 </main>
 
 <style>
-  /* --- Space skin, scoped to this prototype -------------------------------
-     Reference: Linear's dark, luminous precision crossed with NASA's "Eyes on
-     the Solar System", whose orbital arcs this view already echoes. The page
-     goes to deep space so the globe reads as a lit planet rather than a
-     diagram — the one thing that stays bright.
-
-     Prototype A keeps its Apple light skin. Only chrome changes: the two data
-     colours are the validated dark steps (#3b87f0 / #bf8228, all six checks
-     pass on this surface), and the per-city hues are the same hues re-lit for
-     a dark background rather than a second palette. */
+  /* Space skin, so the globe reads as a lit planet. Chrome only: the data
+     colours use their validated dark steps (#3b87f0 / #bf8228) and the city hues
+     are the same hues re-lit. */
   :global(body:has(main.space)) {
     background:
       radial-gradient(900px 520px at 72% -8%, rgba(74, 110, 220, 0.3), transparent 62%),
@@ -426,8 +399,8 @@
     --city-l: 62%;
     --city-ws: 38%;
     --city-wl: 15%;
-    /* Nearly opaque: at 50% the border composited over each card's dark wash
-       and read as the city's hue rather than its category. */
+    /* Nearly opaque: at 50% the border mixed with the card's wash and read as
+       the city's hue rather than its category. */
     --cat-border: rgba(90, 160, 250, 0.92);
     --cat-border-gem: rgba(214, 152, 60, 0.92);
     --track-bg: rgba(255, 255, 255, 0.1);
@@ -436,7 +409,6 @@
     color: var(--text-primary);
   }
 
-  /* Panels are glass with a lit top edge, the way Linear draws a surface. */
   main.space :global(.panel),
   main.space .inventory,
   main.space .comparator,
@@ -470,7 +442,6 @@
   }
   main.space :global(select option) { background: #12151f; color: #e9edf7; }
 
-  /* Empty drop spots read as sockets waiting for a card. */
   main.space .slot:not(.filled) {
     border-color: rgba(132, 164, 255, 0.3);
     background: rgba(132, 164, 255, 0.04);
@@ -489,10 +460,8 @@
     main.space :global(button) { transition: none; }
   }
 
-  /* Two screens, and no resting place between them: scrolling down lands on
-     the trends, scrolling up returns to the globe. The scroll container is
-     this page rather than the document, so the snap never leaks to other
-     routes. */
+  /* Two snapping screens. The page, not the document, is the scroller, so the
+     snap never leaks to other routes. */
   .snap {
     height: calc(100dvh - var(--nav-h));
     overflow-y: auto;
@@ -501,28 +470,22 @@
   }
   .hero, .trends { scroll-snap-align: start; scroll-snap-stop: always; }
 
-  /* The hero is exactly one screen: header / globe / controls stacked, with
-     the globe taking whatever is left so it is always as large as it can be. */
-  /* Controls float over the globe rather than stacking above and below it.
-     Stacked, the header and the control rows took ~340px of an 900px screen
-     and the sphere could only reach 560. Overlaid, it reaches ~720. */
+  /* One screen, with the controls floating over the globe rather than stacked
+     around it: the sphere reaches ~720px of a 900px screen instead of 560. */
   .hero {
     position: relative;
     height: calc(100dvh - var(--nav-h));
     overflow: hidden;
   }
-  /* Globe and inventory share the hero. The globe keeps the centre of
-     attention; the inventory makes the far side of the sphere reachable. */
-  /* The globe stays centred on the page; the inventory floats over the right
-     instead of taking a grid column, which would push the sphere off centre. */
+  /* The rail floats over the hero rather than taking a grid column, which
+     would push the sphere off centre. */
   .hero-body {
     position: absolute;
     inset: 0;
     padding: 62px 20px 104px;
   }
-  /* The globe owns whatever is left between the rail and the result panel,
-     and centres in it. With no pair chosen there is no right panel, so it
-     spreads out — capped at two thirds of the viewport. */
+  /* The globe fills the space between the rail and the result panel, or runs
+     to the right edge when no pair is chosen. */
   .globe-slot {
     position: absolute;
     top: 62px;
@@ -536,11 +499,8 @@
   }
   .globe-slot.with-result { right: 420px; }
   .globe-slot :global(figure) { height: 100%; width: 100%; justify-content: center; }
-  /* Size the sphere from one dimension and let aspect-ratio supply the other.
-     Letting flex resolve both left it square only by accident. */
-  /* Driven by the slot's real height rather than a guess at the page chrome,
-     so the sphere uses every pixel the layout actually leaves it. Width then
-     follows from aspect-ratio, capped at two thirds of the viewport. */
+  /* Height from the slot, width from aspect-ratio: letting flex resolve both
+     kept it square only by accident. */
   .globe-slot :global(.stage) {
     flex: none;
     height: 100%;
@@ -549,8 +509,7 @@
     max-width: min(100%, 66vw);
   }
 
-  /* Both panels stack in one left rail: deck on top, drop slots and the
-     comparison beneath it in the bottom-left corner. */
+  /* One left rail: the deck above the drop slots. */
   .left-rail {
     position: absolute;
     top: 62px;
@@ -592,8 +551,7 @@
     padding: 2px 6px 2px 2px;
   }
 
-  /* The tray cards get dropped into, at the foot of the rail. Sized to its
-     two spots now that the result has moved to the right. */
+  /* The tray cards are dropped into, at the foot of the rail. */
   .comparator {
     flex: none;
     display: flex;
@@ -605,7 +563,7 @@
     padding: 12px 6px 12px 12px;
   }
 
-  /* Two portrait spots side by side — the same proportions as a deck card, so
+  /* Two portrait spots side by side, the same proportions as a deck card, so
      a dragged card lands in a slot shaped like itself. */
   .slots {
     display: grid;
@@ -625,7 +583,7 @@
     cursor: default;
     transition: border-color 120ms, background-color 120ms;
   }
-  /* A filled slot is simply the card itself — the dashed frame belongs to the
+  /* A filled slot is simply the card itself, the dashed frame belongs to the
      empty state. */
   .slot.filled {
     border: none;
@@ -639,17 +597,7 @@
     background: var(--wash);
     border-style: solid;
   }
-  .slot-rank {
-    height: 4px; width: 34px; border-radius: 2px;
-    background: var(--big); flex: none; margin-bottom: 4px;
-  }
-  .slot-rank.gem { background: var(--gem); }
-  .slot-name { font-weight: 650; }
-  .slot-sub { color: var(--text-muted); font-size: 0.68rem; max-width: 100%;
-              overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .slot-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .slot { position: relative; }
-  .slot:hover .slot-x { color: var(--text-primary); }
   .slot-empty { color: var(--text-muted); font-size: 0.75rem; }
 
   /* Its own scroller too, so a long comparison never pushes the deck off. */
@@ -742,9 +690,8 @@
     justify-content: center;
     flex-wrap: wrap;
     gap: 10px 14px;
-    /* Fixed, not min-: the picked state's chips are a hair taller than the
-       hint text, and the bar is bottom-anchored, so any height change nudges
-       it. Both states are one line, so a fixed height is safe here. */
+    /* Fixed, not min-: the picked chips are a hair taller than the hint, and the
+       bar is bottom-anchored, so any height change would nudge it. */
     height: 42px;
     transition: background-color 120ms, border-color 120ms;
     padding: 6px 14px;
@@ -779,8 +726,6 @@
     text-align: center;
     max-width: 620px;
   }
-  .pill { font-size: 0.68rem; padding: 3px 8px; border-radius: 999px; }
-  .clear-pill { color: var(--text-muted); }
 
   .hint { border-top: 1px solid var(--border); padding-top: 9px; margin-top: 10px; }
   .error { color: var(--text-primary); }

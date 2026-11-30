@@ -1,11 +1,8 @@
 <script>
   /**
-   * The boarding pass. Christine's ticket SVG rebuilt with real <text>, so the
-   * destination code, city and country update when the picker changes; the
-   * world wash, the jet and the ticket silhouette are her paths unchanged.
-   *
-   * Coordinates are the original 671x297 artboard throughout — the viewBox
-   * scales the whole thing, so nothing here needs to know the display size.
+   * The boarding pass: Christine's ticket artwork with real <text>, so the
+   * destination code, city and country follow the picker. Coordinates are the
+   * 671x297 artboard throughout; the viewBox does all the scaling.
    */
   import { PLANE, WORLD } from '$lib/ticketArt.js';
 
@@ -60,8 +57,7 @@
   xmlns="http://www.w3.org/2000/svg"
 >
   <defs>
-    <!-- The world wash is clipped to the upper half so it stops at the
-         perforation, exactly as it does in the source artwork. -->
+    <!-- Clipped to the upper half so the world wash stops at the perforation. -->
     <clipPath id="bp-world"><rect x="63" y="73" width="341" height="174" /></clipPath>
     <clipPath id="bp-stub-top"><rect x="16" y="16" width="435" height="180" /></clipPath>
     <filter id="bp-shadow" x="0" y="0" width="671" height="297" filterUnits="userSpaceOnUse">
@@ -102,7 +98,7 @@
 
     <text class="tag" x="262" y="92">TO</text>
     <text class="code" x="262" y="132">{code}</text>
-    <!-- Two lines, not "CITY · COUNTRY": at one line the longest pairs ran off
+    <!-- Two lines, not "CITY · COUNTRY": on one line the longest pairs run off
          the coloured panel, and white type on the white stub disappears. -->
     <text class="place" x="262" y="158">{city.toUpperCase()}</text>
     {#if country}<text class="country" x="262" y="176">{country.toUpperCase()}</text>{/if}

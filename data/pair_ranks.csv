@@ -1,0 +1,2451 @@
+City,Other,Same words,Same distinctive words,Same themes,Same sales pitch
+Bangkok,Athens,39,24,8,43
+Bangkok,London,22,8,44,44
+Bangkok,Istanbul,27,8,42,49
+Bangkok,Dubai,48,24,32,9
+Bangkok,Mecca,11,8,1,15
+Bangkok,Sydney,35,14,46,24
+Bangkok,Tokyo,4,14,2,4
+Bangkok,Rome,40,6,26,19
+Bangkok,Barcelona,33,24,16,6
+Bangkok,Paris,2,1,3,8
+Bangkok,Los Angeles,29,14,41,26
+Bangkok,Berlin,13,1,7,41
+Bangkok,Singapore,16,14,6,32
+Bangkok,Seoul,23,14,40,17
+Bangkok,Prague,19,24,19,38
+Bangkok,New York City,42,24,29,37
+Bangkok,Vienna,24,14,37,30
+Bangkok,Marrakech,14,24,21,28
+Bangkok,Bali,8,14,30,36
+Bangkok,Zurich,15,24,9,27
+Bangkok,Taipei,21,14,33,16
+Bangkok,Lisbon,34,24,47,21
+Bangkok,Reykjavík,36,24,36,25
+Bangkok,Cusco,37,24,17,40
+Bangkok,Bucharest,1,1,45,3
+Bangkok,Chicago,44,24,35,39
+Bangkok,Warsaw,3,1,13,1
+Bangkok,Zagreb,38,24,20,18
+Bangkok,Vilnius,45,24,18,46
+Bangkok,The Hague,17,1,48,22
+Bangkok,Almaty,41,24,31,42
+Bangkok,Helsinki,49,24,10,20
+Bangkok,Bologna,46,8,14,45
+Bangkok,Hamburg,25,24,23,33
+Bangkok,Sao Paulo,28,6,15,23
+Bangkok,Belgrade,6,24,38,2
+Bangkok,Bogota,5,8,25,10
+Bangkok,Ohrid,31,24,4,12
+Bangkok,Marseille,12,24,24,11
+Bangkok,Ottawa,20,24,12,14
+Bangkok,Malmö,30,24,27,13
+Bangkok,Penang,43,24,28,47
+Bangkok,Tasmania,47,24,49,7
+Bangkok,Mendoza,26,14,39,34
+Bangkok,Tbilisi,32,24,11,31
+Bangkok,Ghent,7,8,43,48
+Bangkok,Yerevan,18,24,34,29
+Bangkok,Brno,10,24,5,5
+Bangkok,Luxembourg City,9,14,22,35
+Athens,Bangkok,41,20,27,39
+Athens,London,10,8,23,31
+Athens,Istanbul,17,2,29,45
+Athens,Dubai,4,2,7,19
+Athens,Mecca,26,20,20,47
+Athens,Sydney,40,20,40,5
+Athens,Tokyo,8,2,35,37
+Athens,Rome,46,20,11,14
+Athens,Barcelona,21,20,1,16
+Athens,Paris,15,8,12,20
+Athens,Los Angeles,39,20,45,40
+Athens,Berlin,6,2,13,32
+Athens,Singapore,2,8,37,35
+Athens,Seoul,14,8,42,26
+Athens,Prague,9,8,26,11
+Athens,New York City,31,20,14,33
+Athens,Vienna,25,20,43,27
+Athens,Marrakech,44,20,15,4
+Athens,Bali,38,20,31,29
+Athens,Zurich,43,20,36,36
+Athens,Taipei,33,20,39,21
+Athens,Lisbon,20,20,44,44
+Athens,Reykjavík,1,1,28,17
+Athens,Cusco,24,20,9,34
+Athens,Bucharest,18,8,47,23
+Athens,Chicago,12,2,41,18
+Athens,Warsaw,16,20,4,8
+Athens,Zagreb,29,20,18,38
+Athens,Vilnius,34,20,30,43
+Athens,The Hague,45,20,48,1
+Athens,Almaty,22,8,24,10
+Athens,Helsinki,32,8,38,9
+Athens,Bologna,37,8,19,46
+Athens,Hamburg,28,20,32,30
+Athens,Sao Paulo,49,20,21,3
+Athens,Belgrade,3,2,5,28
+Athens,Bogota,23,20,6,12
+Athens,Ohrid,19,8,8,13
+Athens,Marseille,13,20,22,6
+Athens,Ottawa,11,20,2,15
+Athens,Malmö,7,20,34,25
+Athens,Penang,35,20,17,48
+Athens,Tasmania,47,20,49,24
+Athens,Mendoza,48,20,46,42
+Athens,Tbilisi,5,8,25,22
+Athens,Ghent,27,20,33,49
+Athens,Yerevan,36,20,16,7
+Athens,Brno,42,20,3,41
+Athens,Luxembourg City,30,8,10,2
+London,Bangkok,31,9,43,39
+London,Athens,19,24,5,33
+London,Istanbul,16,10,34,12
+London,Dubai,42,24,21,16
+London,Mecca,49,35,42,42
+London,Sydney,30,24,1,40
+London,Tokyo,43,24,46,28
+London,Rome,46,2,10,43
+London,Barcelona,29,35,6,13
+London,Paris,21,35,32,15
+London,Los Angeles,26,4,38,30
+London,Berlin,1,1,13,44
+London,Singapore,2,3,23,4
+London,Seoul,14,35,45,8
+London,Prague,15,10,40,5
+London,New York City,13,35,7,2
+London,Vienna,36,10,37,37
+London,Marrakech,48,35,41,26
+London,Bali,40,35,36,1
+London,Zurich,4,4,30,34
+London,Taipei,20,24,33,6
+London,Lisbon,47,35,4,32
+London,Reykjavík,18,35,22,10
+London,Cusco,8,10,9,45
+London,Bucharest,22,10,47,27
+London,Chicago,35,35,39,23
+London,Warsaw,10,10,20,29
+London,Zagreb,41,35,14,25
+London,Vilnius,12,24,27,48
+London,The Hague,9,4,48,21
+London,Almaty,39,35,31,3
+London,Helsinki,32,10,16,18
+London,Bologna,45,10,28,9
+London,Hamburg,17,4,35,35
+London,Sao Paulo,33,23,15,46
+London,Belgrade,28,35,17,24
+London,Bogota,3,10,24,14
+London,Ohrid,25,24,18,20
+London,Marseille,6,24,12,11
+London,Ottawa,7,10,3,31
+London,Malmö,5,10,29,36
+London,Penang,38,24,26,47
+London,Tasmania,44,10,49,19
+London,Mendoza,34,35,44,7
+London,Tbilisi,11,24,11,17
+London,Ghent,24,4,19,49
+London,Yerevan,23,35,2,22
+London,Brno,27,24,8,38
+London,Luxembourg City,37,10,25,41
+Istanbul,Bangkok,40,7,41,47
+Istanbul,Athens,27,8,8,8
+Istanbul,London,16,8,26,1
+Istanbul,Dubai,13,4,33,15
+Istanbul,Mecca,49,33,44,48
+Istanbul,Sydney,5,1,40,33
+Istanbul,Tokyo,44,33,46,39
+Istanbul,Rome,38,2,28,45
+Istanbul,Barcelona,8,33,5,19
+Istanbul,Paris,2,8,17,22
+Istanbul,Los Angeles,41,8,48,35
+Istanbul,Berlin,33,33,20,25
+Istanbul,Singapore,6,17,32,7
+Istanbul,Seoul,7,33,19,24
+Istanbul,Prague,4,17,22,4
+Istanbul,New York City,46,33,21,2
+Istanbul,Vienna,10,17,10,21
+Istanbul,Marrakech,48,33,37,10
+Istanbul,Bali,42,33,4,3
+Istanbul,Zurich,37,33,30,40
+Istanbul,Taipei,30,33,35,18
+Istanbul,Lisbon,12,33,42,37
+Istanbul,Reykjavík,11,17,38,17
+Istanbul,Cusco,1,8,31,44
+Istanbul,Bucharest,36,33,39,31
+Istanbul,Chicago,3,8,9,9
+Istanbul,Warsaw,15,17,7,34
+Istanbul,Zagreb,34,17,34,32
+Istanbul,Vilnius,21,17,18,46
+Istanbul,The Hague,29,17,47,16
+Istanbul,Almaty,9,8,6,5
+Istanbul,Helsinki,18,8,43,12
+Istanbul,Bologna,31,4,2,23
+Istanbul,Hamburg,43,33,15,29
+Istanbul,Sao Paulo,32,2,29,41
+Istanbul,Belgrade,19,33,1,36
+Istanbul,Bogota,24,17,16,13
+Istanbul,Ohrid,26,33,25,26
+Istanbul,Marseille,14,17,27,14
+Istanbul,Ottawa,25,17,3,27
+Istanbul,Malmö,22,17,11,38
+Istanbul,Penang,35,4,23,43
+Istanbul,Tasmania,39,17,49,30
+Istanbul,Mendoza,28,8,45,6
+Istanbul,Tbilisi,17,33,12,11
+Istanbul,Ghent,23,17,36,49
+Istanbul,Yerevan,20,17,14,20
+Istanbul,Brno,45,17,13,42
+Istanbul,Luxembourg City,47,33,24,28
+Dubai,Bangkok,48,30,42,10
+Dubai,Athens,4,7,21,43
+Dubai,London,43,16,36,39
+Dubai,Istanbul,11,2,44,48
+Dubai,Mecca,47,30,23,22
+Dubai,Sydney,45,30,40,25
+Dubai,Tokyo,35,30,34,12
+Dubai,Rome,49,30,4,27
+Dubai,Barcelona,12,30,19,3
+Dubai,Paris,8,7,22,9
+Dubai,Los Angeles,24,7,46,13
+Dubai,Berlin,40,30,12,42
+Dubai,Singapore,7,16,38,28
+Dubai,Seoul,29,30,41,20
+Dubai,Prague,14,16,10,26
+Dubai,New York City,28,16,18,35
+Dubai,Vienna,25,30,39,40
+Dubai,Marrakech,31,30,14,34
+Dubai,Bali,39,30,37,32
+Dubai,Zurich,36,16,20,31
+Dubai,Taipei,9,7,28,18
+Dubai,Lisbon,23,30,35,19
+Dubai,Reykjavík,19,16,26,24
+Dubai,Cusco,6,7,2,41
+Dubai,Bucharest,15,30,47,5
+Dubai,Chicago,13,2,30,37
+Dubai,Warsaw,18,30,5,8
+Dubai,Zagreb,34,30,6,14
+Dubai,Vilnius,30,16,24,47
+Dubai,The Hague,32,7,45,21
+Dubai,Almaty,27,16,17,44
+Dubai,Helsinki,38,30,15,16
+Dubai,Bologna,21,2,27,45
+Dubai,Hamburg,20,16,31,29
+Dubai,Sao Paulo,2,1,7,33
+Dubai,Belgrade,22,16,32,4
+Dubai,Bogota,33,30,11,2
+Dubai,Ohrid,26,16,8,11
+Dubai,Marseille,10,7,9,1
+Dubai,Ottawa,17,16,29,17
+Dubai,Malmö,16,30,13,6
+Dubai,Penang,46,30,16,46
+Dubai,Tasmania,44,16,49,15
+Dubai,Mendoza,42,16,43,23
+Dubai,Tbilisi,1,7,25,30
+Dubai,Ghent,37,7,48,49
+Dubai,Yerevan,3,2,33,36
+Dubai,Brno,41,30,3,7
+Dubai,Luxembourg City,5,2,1,38
+Mecca,Bangkok,9,4,1,8
+Mecca,Athens,25,26,23,45
+Mecca,London,42,26,43,42
+Mecca,Istanbul,46,26,46,48
+Mecca,Dubai,37,26,15,12
+Mecca,Sydney,41,12,42,19
+Mecca,Tokyo,27,26,4,7
+Mecca,Rome,47,26,26,5
+Mecca,Barcelona,12,5,12,26
+Mecca,Paris,3,12,6,15
+Mecca,Los Angeles,43,26,44,21
+Mecca,Berlin,35,12,20,43
+Mecca,Singapore,38,26,8,35
+Mecca,Seoul,15,12,40,28
+Mecca,Prague,20,26,2,38
+Mecca,New York City,40,26,31,34
+Mecca,Vienna,17,26,37,25
+Mecca,Marrakech,48,26,18,36
+Mecca,Bali,6,12,33,32
+Mecca,Zurich,18,5,14,30
+Mecca,Taipei,13,5,30,27
+Mecca,Lisbon,36,12,41,13
+Mecca,Reykjavík,8,12,25,18
+Mecca,Cusco,29,26,11,40
+Mecca,Bucharest,1,1,35,9
+Mecca,Chicago,39,12,38,37
+Mecca,Warsaw,21,26,10,17
+Mecca,Zagreb,26,26,22,3
+Mecca,Vilnius,45,26,32,46
+Mecca,The Hague,33,5,48,33
+Mecca,Almaty,24,12,34,41
+Mecca,Helsinki,22,5,7,11
+Mecca,Bologna,31,12,28,44
+Mecca,Hamburg,5,5,27,16
+Mecca,Sao Paulo,44,26,16,23
+Mecca,Belgrade,19,12,39,4
+Mecca,Bogota,10,26,24,22
+Mecca,Ohrid,23,12,5,6
+Mecca,Marseille,4,1,19,14
+Mecca,Ottawa,14,12,29,10
+Mecca,Malmö,16,26,17,2
+Mecca,Penang,11,3,21,47
+Mecca,Tasmania,49,26,49,24
+Mecca,Mendoza,7,5,45,20
+Mecca,Tbilisi,2,26,13,31
+Mecca,Ghent,30,12,47,49
+Mecca,Yerevan,34,26,36,29
+Mecca,Brno,28,26,9,1
+Mecca,Luxembourg City,32,26,3,39
+Sydney,Bangkok,42,19,44,22
+Sydney,Athens,45,35,19,34
+Sydney,London,28,20,1,44
+Sydney,Istanbul,1,1,42,47
+Sydney,Dubai,47,35,25,17
+Sydney,Mecca,48,20,39,21
+Sydney,Tokyo,17,20,45,20
+Sydney,Rome,11,2,12,5
+Sydney,Barcelona,29,20,9,29
+Sydney,Paris,9,8,35,24
+Sydney,Los Angeles,35,8,23,38
+Sydney,Berlin,36,20,20,27
+Sydney,Singapore,10,20,18,41
+Sydney,Seoul,31,35,47,35
+Sydney,Prague,19,8,41,39
+Sydney,New York City,5,8,6,37
+Sydney,Vienna,20,8,36,33
+Sydney,Marrakech,49,35,43,25
+Sydney,Bali,30,35,22,42
+Sydney,Zurich,37,35,24,26
+Sydney,Taipei,8,35,15,36
+Sydney,Lisbon,38,35,2,18
+Sydney,Reykjavík,2,8,5,19
+Sydney,Cusco,13,20,16,13
+Sydney,Bucharest,21,20,48,23
+Sydney,Chicago,34,8,38,40
+Sydney,Warsaw,24,20,26,15
+Sydney,Zagreb,32,35,13,8
+Sydney,Vilnius,16,4,27,46
+Sydney,The Hague,40,20,46,30
+Sydney,Almaty,46,35,30,43
+Sydney,Helsinki,25,20,7,2
+Sydney,Bologna,44,8,34,45
+Sydney,Hamburg,33,20,40,32
+Sydney,Sao Paulo,26,7,21,6
+Sydney,Belgrade,6,4,32,14
+Sydney,Bogota,14,8,28,10
+Sydney,Ohrid,23,35,11,1
+Sydney,Marseille,18,20,8,7
+Sydney,Ottawa,7,8,4,16
+Sydney,Malmö,27,35,33,4
+Sydney,Penang,15,20,14,48
+Sydney,Tasmania,3,4,49,28
+Sydney,Mendoza,43,20,37,31
+Sydney,Tbilisi,22,35,17,11
+Sydney,Ghent,4,3,29,49
+Sydney,Yerevan,12,8,3,3
+Sydney,Brno,39,35,10,9
+Sydney,Luxembourg City,41,35,31,12
+Tokyo,Bangkok,6,7,1,7
+Tokyo,Athens,15,2,10,45
+Tokyo,London,47,8,46,43
+Tokyo,Istanbul,43,20,45,49
+Tokyo,Dubai,38,20,13,19
+Tokyo,Mecca,41,20,2,21
+Tokyo,Sydney,18,8,44,26
+Tokyo,Rome,46,20,30,23
+Tokyo,Barcelona,34,20,17,14
+Tokyo,Paris,9,8,4,2
+Tokyo,Los Angeles,22,8,42,33
+Tokyo,Berlin,27,2,5,44
+Tokyo,Singapore,7,8,14,27
+Tokyo,Seoul,1,20,16,12
+Tokyo,Prague,33,20,11,38
+Tokyo,New York City,37,20,27,25
+Tokyo,Vienna,24,1,41,29
+Tokyo,Marrakech,36,8,3,32
+Tokyo,Bali,13,2,28,36
+Tokyo,Zurich,2,20,18,22
+Tokyo,Taipei,29,20,36,15
+Tokyo,Lisbon,26,20,43,10
+Tokyo,Reykjavík,4,8,22,16
+Tokyo,Cusco,16,20,29,41
+Tokyo,Bucharest,23,20,47,6
+Tokyo,Chicago,30,20,32,28
+Tokyo,Warsaw,17,20,20,4
+Tokyo,Zagreb,28,20,21,13
+Tokyo,Vilnius,11,20,25,46
+Tokyo,The Hague,44,20,48,30
+Tokyo,Almaty,49,20,23,40
+Tokyo,Helsinki,31,20,7,20
+Tokyo,Bologna,32,8,33,42
+Tokyo,Hamburg,40,20,35,37
+Tokyo,Sao Paulo,39,20,19,35
+Tokyo,Belgrade,12,8,38,1
+Tokyo,Bogota,10,20,9,17
+Tokyo,Ohrid,21,2,15,3
+Tokyo,Marseille,19,20,24,8
+Tokyo,Ottawa,5,8,26,11
+Tokyo,Malmö,3,8,12,18
+Tokyo,Penang,35,20,37,47
+Tokyo,Tasmania,45,20,49,5
+Tokyo,Mendoza,48,20,40,34
+Tokyo,Tbilisi,14,20,8,31
+Tokyo,Ghent,25,2,39,48
+Tokyo,Yerevan,20,20,34,24
+Tokyo,Brno,8,8,6,9
+Tokyo,Luxembourg City,42,20,31,39
+Rome,Bangkok,40,9,39,14
+Rome,Athens,49,34,24,35
+Rome,London,39,2,33,44
+Rome,Istanbul,24,6,42,48
+Rome,Dubai,45,34,9,20
+Rome,Mecca,48,34,31,3
+Rome,Sydney,4,2,37,5
+Rome,Tokyo,35,34,41,15
+Rome,Barcelona,1,16,22,27
+Rome,Paris,9,16,21,17
+Rome,Los Angeles,42,16,44,29
+Rome,Berlin,33,34,15,43
+Rome,Singapore,20,16,40,39
+Rome,Seoul,18,34,45,31
+Rome,Prague,21,10,34,37
+Rome,New York City,19,10,4,40
+Rome,Vienna,31,16,35,21
+Rome,Marrakech,23,16,32,32
+Rome,Bali,14,16,38,38
+Rome,Zurich,29,16,10,34
+Rome,Taipei,27,34,20,30
+Rome,Lisbon,44,34,43,22
+Rome,Reykjavík,34,34,30,19
+Rome,Cusco,10,16,3,41
+Rome,Bucharest,25,16,48,13
+Rome,Chicago,46,34,19,36
+Rome,Warsaw,15,34,11,12
+Rome,Zagreb,30,16,1,10
+Rome,Vilnius,36,34,7,46
+Rome,The Hague,11,2,47,24
+Rome,Almaty,6,6,12,42
+Rome,Helsinki,26,34,18,8
+Rome,Bologna,7,1,23,45
+Rome,Hamburg,12,6,27,16
+Rome,Sao Paulo,47,15,2,1
+Rome,Belgrade,5,10,36,9
+Rome,Bogota,13,34,16,23
+Rome,Ohrid,37,16,5,6
+Rome,Marseille,3,16,6,11
+Rome,Ottawa,16,16,14,7
+Rome,Malmö,17,10,25,2
+Rome,Penang,32,16,13,47
+Rome,Tasmania,43,34,49,25
+Rome,Mendoza,38,16,29,28
+Rome,Tbilisi,22,34,28,33
+Rome,Ghent,41,16,46,49
+Rome,Yerevan,28,16,26,18
+Rome,Brno,8,10,8,4
+Rome,Luxembourg City,2,2,17,26
+Barcelona,Bangkok,49,27,40,11
+Barcelona,Athens,44,27,26,45
+Barcelona,London,42,27,38,36
+Barcelona,Istanbul,25,27,36,48
+Barcelona,Dubai,32,27,33,10
+Barcelona,Mecca,38,5,34,35
+Barcelona,Sydney,45,14,39,30
+Barcelona,Tokyo,48,27,43,12
+Barcelona,Rome,23,13,25,34
+Barcelona,Paris,11,14,13,4
+Barcelona,Los Angeles,39,27,47,27
+Barcelona,Berlin,22,5,32,43
+Barcelona,Singapore,24,27,15,18
+Barcelona,Seoul,3,14,42,8
+Barcelona,Prague,21,27,28,28
+Barcelona,New York City,46,27,4,32
+Barcelona,Vienna,2,5,7,31
+Barcelona,Marrakech,40,27,37,15
+Barcelona,Bali,36,27,17,24
+Barcelona,Zurich,19,14,3,26
+Barcelona,Taipei,1,2,20,2
+Barcelona,Lisbon,43,27,44,25
+Barcelona,Reykjavík,6,5,22,19
+Barcelona,Cusco,17,27,14,44
+Barcelona,Bucharest,9,5,46,6
+Barcelona,Chicago,34,27,35,40
+Barcelona,Warsaw,20,27,10,5
+Barcelona,Zagreb,35,14,18,21
+Barcelona,Vilnius,30,14,27,47
+Barcelona,The Hague,31,14,48,13
+Barcelona,Almaty,29,14,24,39
+Barcelona,Helsinki,7,5,31,16
+Barcelona,Bologna,41,27,30,38
+Barcelona,Hamburg,15,2,29,42
+Barcelona,Sao Paulo,27,4,8,37
+Barcelona,Belgrade,13,14,19,9
+Barcelona,Bogota,14,14,5,3
+Barcelona,Ohrid,33,27,1,14
+Barcelona,Marseille,8,27,11,7
+Barcelona,Ottawa,16,14,2,17
+Barcelona,Malmö,4,27,12,22
+Barcelona,Penang,47,27,16,46
+Barcelona,Tasmania,37,14,49,1
+Barcelona,Mendoza,5,1,41,41
+Barcelona,Tbilisi,28,27,9,23
+Barcelona,Ghent,18,5,45,49
+Barcelona,Yerevan,26,14,23,29
+Barcelona,Brno,10,5,6,20
+Barcelona,Luxembourg City,12,27,21,33
+Paris,Bangkok,17,3,18,13
+Paris,Athens,45,16,37,45
+Paris,London,42,35,43,42
+Paris,Istanbul,19,4,40,48
+Paris,Dubai,35,4,33,14
+Paris,Mecca,40,16,23,27
+Paris,Sydney,33,4,45,33
+Paris,Tokyo,29,16,36,8
+Paris,Rome,43,15,22,29
+Paris,Barcelona,15,16,10,6
+Paris,Los Angeles,11,4,42,31
+Paris,Berlin,30,4,2,44
+Paris,Singapore,27,16,30,17
+Paris,Seoul,14,35,39,3
+Paris,Prague,18,35,28,28
+Paris,New York City,39,16,25,35
+Paris,Vienna,3,16,19,26
+Paris,Marrakech,31,35,21,25
+Paris,Bali,36,35,26,23
+Paris,Zurich,7,4,14,36
+Paris,Taipei,13,16,29,1
+Paris,Lisbon,46,35,44,20
+Paris,Reykjavík,20,35,38,12
+Paris,Cusco,24,35,24,43
+Paris,Bucharest,1,1,46,4
+Paris,Chicago,28,4,5,40
+Paris,Warsaw,2,4,9,9
+Paris,Zagreb,32,35,20,16
+Paris,Vilnius,37,16,15,47
+Paris,The Hague,21,2,48,22
+Paris,Almaty,41,16,16,34
+Paris,Helsinki,22,16,27,18
+Paris,Bologna,44,35,17,39
+Paris,Hamburg,25,16,3,32
+Paris,Sao Paulo,47,35,7,38
+Paris,Belgrade,8,16,32,5
+Paris,Bogota,4,16,1,11
+Paris,Ohrid,10,16,11,10
+Paris,Marseille,5,16,12,7
+Paris,Ottawa,9,4,6,15
+Paris,Malmö,6,4,4,21
+Paris,Penang,38,16,34,46
+Paris,Tasmania,49,35,49,2
+Paris,Mendoza,48,16,41,37
+Paris,Tbilisi,12,35,13,30
+Paris,Ghent,16,4,47,49
+Paris,Yerevan,23,35,31,24
+Paris,Brno,26,35,8,19
+Paris,Luxembourg City,34,16,35,41
+Los Angeles,Bangkok,38,21,31,20
+Los Angeles,Athens,44,36,30,44
+Los Angeles,London,27,3,16,38
+Los Angeles,Istanbul,39,7,47,47
+Los Angeles,Dubai,19,7,34,1
+Los Angeles,Mecca,47,36,32,21
+Los Angeles,Sydney,35,7,6,33
+Los Angeles,Tokyo,17,23,38,22
+Los Angeles,Rome,46,22,18,25
+Los Angeles,Barcelona,29,36,24,13
+Los Angeles,Paris,1,7,10,16
+Los Angeles,Berlin,37,23,8,45
+Los Angeles,Singapore,25,23,14,29
+Los Angeles,Seoul,21,7,46,26
+Los Angeles,Prague,23,36,43,9
+Los Angeles,New York City,7,7,20,40
+Los Angeles,Vienna,6,7,29,41
+Los Angeles,Marrakech,16,23,22,32
+Los Angeles,Bali,48,36,11,11
+Los Angeles,Zurich,34,23,33,28
+Los Angeles,Taipei,4,3,2,15
+Los Angeles,Lisbon,28,36,15,24
+Los Angeles,Reykjavík,13,23,7,17
+Los Angeles,Cusco,9,23,23,43
+Los Angeles,Bucharest,3,2,48,2
+Los Angeles,Chicago,2,7,27,39
+Los Angeles,Warsaw,14,7,37,12
+Los Angeles,Zagreb,32,36,19,7
+Los Angeles,Vilnius,40,36,36,48
+Los Angeles,The Hague,41,7,45,19
+Los Angeles,Almaty,36,23,39,42
+Los Angeles,Helsinki,15,23,4,14
+Los Angeles,Bologna,42,7,42,36
+Los Angeles,Hamburg,26,23,9,5
+Los Angeles,Sao Paulo,49,36,17,34
+Los Angeles,Belgrade,24,36,25,6
+Los Angeles,Bogota,10,36,12,18
+Los Angeles,Ohrid,43,36,13,23
+Los Angeles,Marseille,12,7,1,3
+Los Angeles,Ottawa,5,23,5,8
+Los Angeles,Malmö,8,7,35,4
+Los Angeles,Penang,18,1,21,46
+Los Angeles,Tasmania,33,3,49,27
+Los Angeles,Mendoza,45,23,44,30
+Los Angeles,Tbilisi,20,36,28,31
+Los Angeles,Ghent,30,23,40,49
+Los Angeles,Yerevan,22,7,3,37
+Los Angeles,Brno,31,36,26,10
+Los Angeles,Luxembourg City,11,3,41,35
+Berlin,Bangkok,23,2,38,32
+Berlin,Athens,14,5,26,36
+Berlin,London,2,1,41,44
+Berlin,Istanbul,22,24,44,48
+Berlin,Dubai,42,24,14,19
+Berlin,Mecca,48,13,32,43
+Berlin,Sydney,37,13,43,6
+Berlin,Tokyo,24,5,28,22
+Berlin,Rome,43,24,13,38
+Berlin,Barcelona,9,5,22,13
+Berlin,Paris,11,5,3,24
+Berlin,Los Angeles,36,13,45,41
+Berlin,Singapore,26,24,35,20
+Berlin,Seoul,17,13,33,31
+Berlin,Prague,30,24,25,34
+Berlin,New York City,25,24,19,23
+Berlin,Vienna,39,24,40,27
+Berlin,Marrakech,40,24,15,4
+Berlin,Bali,47,24,36,40
+Berlin,Zurich,3,13,23,7
+Berlin,Taipei,31,24,34,37
+Berlin,Lisbon,49,24,39,15
+Berlin,Reykjavík,21,24,29,28
+Berlin,Cusco,20,24,21,1
+Berlin,Bucharest,34,24,47,26
+Berlin,Chicago,1,3,8,35
+Berlin,Warsaw,8,13,17,16
+Berlin,Zagreb,35,24,16,21
+Berlin,Vilnius,18,24,11,30
+Berlin,The Hague,41,24,48,29
+Berlin,Almaty,29,13,7,45
+Berlin,Helsinki,13,24,10,5
+Berlin,Bologna,44,24,24,46
+Berlin,Hamburg,5,3,27,42
+Berlin,Sao Paulo,45,24,12,33
+Berlin,Belgrade,12,5,31,25
+Berlin,Bogota,7,13,2,3
+Berlin,Ohrid,28,13,20,11
+Berlin,Marseille,16,24,18,10
+Berlin,Ottawa,15,5,5,12
+Berlin,Malmö,6,24,6,14
+Berlin,Penang,4,13,37,49
+Berlin,Tasmania,46,24,49,18
+Berlin,Mendoza,33,13,42,39
+Berlin,Tbilisi,27,24,4,2
+Berlin,Ghent,19,5,46,47
+Berlin,Yerevan,10,5,9,9
+Berlin,Brno,32,24,1,17
+Berlin,Luxembourg City,38,24,30,8
+Singapore,Bangkok,44,6,21,37
+Singapore,Athens,7,9,32,45
+Singapore,London,1,1,36,23
+Singapore,Istanbul,16,9,44,47
+Singapore,Dubai,19,9,37,16
+Singapore,Mecca,49,30,5,42
+Singapore,Sydney,24,9,33,39
+Singapore,Tokyo,14,9,35,22
+Singapore,Rome,41,7,38,44
+Singapore,Barcelona,17,30,2,7
+Singapore,Paris,11,9,6,3
+Singapore,Los Angeles,37,9,43,34
+Singapore,Berlin,39,30,16,40
+Singapore,Seoul,9,30,45,4
+Singapore,Prague,2,2,13,1
+Singapore,New York City,23,2,28,26
+Singapore,Vienna,3,9,15,35
+Singapore,Marrakech,45,30,40,17
+Singapore,Bali,8,2,9,5
+Singapore,Zurich,38,30,8,38
+Singapore,Taipei,29,30,26,2
+Singapore,Lisbon,30,30,30,10
+Singapore,Reykjavík,13,9,19,8
+Singapore,Cusco,12,30,25,43
+Singapore,Bucharest,27,9,41,13
+Singapore,Chicago,21,9,42,32
+Singapore,Warsaw,28,30,17,21
+Singapore,Zagreb,33,30,29,24
+Singapore,Vilnius,36,30,34,48
+Singapore,The Hague,40,9,48,28
+Singapore,Almaty,20,9,39,19
+Singapore,Helsinki,34,9,3,15
+Singapore,Bologna,46,9,27,11
+Singapore,Hamburg,43,30,18,29
+Singapore,Sao Paulo,48,7,20,46
+Singapore,Belgrade,18,30,31,18
+Singapore,Bogota,4,9,23,12
+Singapore,Ohrid,32,30,12,14
+Singapore,Marseille,25,30,14,9
+Singapore,Ottawa,5,30,7,25
+Singapore,Malmö,6,9,4,30
+Singapore,Penang,10,9,24,41
+Singapore,Tasmania,35,9,49,6
+Singapore,Mendoza,47,30,47,36
+Singapore,Tbilisi,15,30,1,20
+Singapore,Ghent,26,9,46,49
+Singapore,Yerevan,42,9,11,27
+Singapore,Brno,31,30,10,31
+Singapore,Luxembourg City,22,2,22,33
+Seoul,Bangkok,48,7,39,15
+Seoul,Athens,37,8,18,44
+Seoul,London,26,26,44,32
+Seoul,Istanbul,21,26,15,47
+Seoul,Dubai,46,26,21,19
+Seoul,Mecca,45,8,30,35
+Seoul,Sydney,47,26,45,36
+Seoul,Tokyo,13,26,19,9
+Seoul,Rome,41,26,36,37
+Seoul,Barcelona,3,8,12,4
+Seoul,Paris,6,26,6,2
+Seoul,Los Angeles,38,2,47,34
+Seoul,Berlin,32,8,4,45
+Seoul,Singapore,16,26,27,12
+Seoul,Prague,11,26,8,26
+Seoul,New York City,20,8,26,28
+Seoul,Vienna,10,2,11,31
+Seoul,Marrakech,29,8,2,23
+Seoul,Bali,23,8,14,14
+Seoul,Zurich,17,8,34,33
+Seoul,Taipei,5,8,29,1
+Seoul,Lisbon,33,26,40,25
+Seoul,Reykjavík,9,8,16,10
+Seoul,Cusco,34,26,41,43
+Seoul,Bucharest,4,2,48,7
+Seoul,Chicago,22,2,9,39
+Seoul,Warsaw,15,26,23,8
+Seoul,Zagreb,27,26,37,16
+Seoul,Vilnius,28,26,25,48
+Seoul,The Hague,43,26,46,21
+Seoul,Almaty,18,8,7,20
+Seoul,Helsinki,30,26,38,18
+Seoul,Bologna,35,8,28,22
+Seoul,Hamburg,31,8,22,40
+Seoul,Sao Paulo,25,1,33,42
+Seoul,Belgrade,1,8,3,5
+Seoul,Bogota,2,8,1,13
+Seoul,Ohrid,39,8,32,11
+Seoul,Marseille,7,2,31,6
+Seoul,Ottawa,12,26,20,24
+Seoul,Malmö,14,26,5,30
+Seoul,Penang,24,8,42,46
+Seoul,Tasmania,49,26,49,3
+Seoul,Mendoza,42,26,43,38
+Seoul,Tbilisi,8,8,10,29
+Seoul,Ghent,36,26,24,49
+Seoul,Yerevan,19,26,13,17
+Seoul,Brno,40,26,17,27
+Seoul,Luxembourg City,44,26,35,41
+Prague,Bangkok,43,21,35,39
+Prague,Athens,27,12,25,38
+Prague,London,26,5,43,16
+Prague,Istanbul,14,12,41,46
+Prague,Dubai,29,12,5,11
+Prague,Mecca,46,21,4,44
+Prague,Sydney,33,5,44,37
+Prague,Tokyo,45,21,34,32
+Prague,Rome,39,4,30,40
+Prague,Barcelona,19,21,7,14
+Prague,Paris,11,21,9,10
+Prague,Los Angeles,35,21,47,9
+Prague,Berlin,41,21,16,45
+Prague,Singapore,4,5,18,2
+Prague,Seoul,9,21,31,12
+Prague,New York City,36,21,39,31
+Prague,Vienna,17,12,29,43
+Prague,Marrakech,34,21,10,22
+Prague,Bali,13,12,37,1
+Prague,Zurich,31,21,19,36
+Prague,Taipei,8,21,32,5
+Prague,Lisbon,40,21,42,28
+Prague,Reykjavík,24,21,26,4
+Prague,Cusco,18,21,13,42
+Prague,Bucharest,3,1,17,18
+Prague,Chicago,20,21,38,33
+Prague,Warsaw,5,5,3,21
+Prague,Zagreb,10,21,27,20
+Prague,Vilnius,48,21,36,48
+Prague,The Hague,32,21,45,8
+Prague,Almaty,47,21,22,17
+Prague,Helsinki,22,5,23,15
+Prague,Bologna,37,21,15,7
+Prague,Hamburg,28,21,20,6
+Prague,Sao Paulo,49,21,21,41
+Prague,Belgrade,1,3,33,27
+Prague,Bogota,21,21,12,19
+Prague,Ohrid,23,21,11,26
+Prague,Marseille,15,21,24,3
+Prague,Ottawa,12,21,28,23
+Prague,Malmö,16,5,2,29
+Prague,Penang,44,21,14,47
+Prague,Tasmania,30,12,49,25
+Prague,Mendoza,25,12,46,34
+Prague,Tbilisi,7,12,8,24
+Prague,Ghent,42,12,48,49
+Prague,Yerevan,38,21,40,30
+Prague,Brno,2,1,6,35
+Prague,Luxembourg City,6,5,1,13
+New York City,Bangkok,48,18,38,35
+New York City,Athens,38,18,28,44
+New York City,London,9,18,34,2
+New York City,Istanbul,42,18,40,45
+New York City,Dubai,28,9,20,21
+New York City,Mecca,49,18,37,38
+New York City,Sydney,4,3,29,29
+New York City,Tokyo,34,18,42,6
+New York City,Rome,26,2,2,39
+New York City,Barcelona,31,18,9,20
+New York City,Paris,8,9,19,16
+New York City,Los Angeles,6,3,45,41
+New York City,Berlin,25,18,16,37
+New York City,Singapore,7,3,36,17
+New York City,Seoul,5,9,44,12
+New York City,Prague,23,18,39,25
+New York City,Vienna,27,18,31,36
+New York City,Marrakech,46,18,41,31
+New York City,Bali,47,18,25,5
+New York City,Zurich,13,18,7,11
+New York City,Taipei,32,18,18,14
+New York City,Lisbon,37,18,43,24
+New York City,Reykjavík,19,18,32,3
+New York City,Cusco,1,9,10,42
+New York City,Bucharest,43,18,49,28
+New York City,Chicago,3,3,13,1
+New York City,Warsaw,11,18,17,26
+New York City,Zagreb,22,9,1,18
+New York City,Vilnius,18,18,3,47
+New York City,The Hague,40,9,47,34
+New York City,Almaty,29,9,12,19
+New York City,Helsinki,35,18,15,15
+New York City,Bologna,36,3,23,33
+New York City,Hamburg,12,3,35,40
+New York City,Sao Paulo,41,18,4,46
+New York City,Belgrade,16,18,33,22
+New York City,Bogota,10,18,14,7
+New York City,Ohrid,20,18,11,9
+New York City,Marseille,14,18,5,8
+New York City,Ottawa,15,18,8,27
+New York City,Malmö,24,18,27,32
+New York City,Penang,33,18,21,48
+New York City,Tasmania,39,9,48,23
+New York City,Mendoza,44,18,26,4
+New York City,Tbilisi,17,18,24,13
+New York City,Ghent,21,9,46,49
+New York City,Yerevan,2,1,22,10
+New York City,Brno,30,18,6,30
+New York City,Luxembourg City,45,18,30,43
+Vienna,Bangkok,41,14,41,23
+Vienna,Athens,45,32,38,42
+Vienna,London,46,4,40,43
+Vienna,Istanbul,22,16,29,47
+Vienna,Dubai,26,32,36,28
+Vienna,Mecca,40,32,39,22
+Vienna,Sydney,33,4,42,25
+Vienna,Tokyo,30,2,46,12
+Vienna,Rome,49,15,31,8
+Vienna,Barcelona,2,4,2,19
+Vienna,Paris,1,16,5,6
+Vienna,Los Angeles,17,4,43,40
+Vienna,Berlin,47,32,21,39
+Vienna,Singapore,4,16,16,27
+Vienna,Seoul,6,4,32,18
+Vienna,Prague,13,16,30,38
+Vienna,New York City,36,32,20,35
+Vienna,Marrakech,32,16,35,3
+Vienna,Bali,43,32,10,34
+Vienna,Zurich,28,32,13,41
+Vienna,Taipei,35,32,9,21
+Vienna,Lisbon,48,32,44,29
+Vienna,Reykjavík,5,16,25,13
+Vienna,Cusco,44,32,28,45
+Vienna,Bucharest,9,4,45,4
+Vienna,Chicago,31,16,8,36
+Vienna,Warsaw,24,16,19,15
+Vienna,Zagreb,16,32,26,16
+Vienna,Vilnius,21,32,22,48
+Vienna,The Hague,39,4,48,30
+Vienna,Almaty,37,32,15,31
+Vienna,Helsinki,10,4,34,2
+Vienna,Bologna,42,16,24,44
+Vienna,Hamburg,23,16,1,32
+Vienna,Sao Paulo,29,1,14,24
+Vienna,Belgrade,7,2,3,9
+Vienna,Bogota,12,32,4,17
+Vienna,Ohrid,20,32,17,5
+Vienna,Marseille,15,16,12,7
+Vienna,Ottawa,8,4,6,1
+Vienna,Malmö,3,16,7,11
+Vienna,Penang,27,16,23,49
+Vienna,Tasmania,38,32,49,20
+Vienna,Mendoza,19,16,37,33
+Vienna,Tbilisi,14,32,18,26
+Vienna,Ghent,34,4,47,46
+Vienna,Yerevan,11,32,11,14
+Vienna,Brno,18,16,27,10
+Vienna,Luxembourg City,25,16,33,37
+Marrakech,Bangkok,18,20,29,29
+Marrakech,Athens,41,20,10,27
+Marrakech,London,43,20,43,42
+Marrakech,Istanbul,46,20,44,47
+Marrakech,Dubai,22,20,4,25
+Marrakech,Mecca,48,20,8,44
+Marrakech,Sydney,47,20,45,22
+Marrakech,Tokyo,25,3,7,26
+Marrakech,Rome,24,2,23,35
+Marrakech,Barcelona,20,20,15,3
+Marrakech,Paris,3,20,3,11
+Marrakech,Los Angeles,8,3,42,39
+Marrakech,Berlin,37,20,2,21
+Marrakech,Singapore,29,20,36,19
+Marrakech,Seoul,7,3,6,13
+Marrakech,Prague,13,20,5,24
+Marrakech,New York City,44,20,33,40
+Marrakech,Vienna,14,3,32,10
+Marrakech,Bali,42,20,38,33
+Marrakech,Zurich,28,3,34,34
+Marrakech,Taipei,12,3,31,12
+Marrakech,Lisbon,32,20,40,37
+Marrakech,Reykjavík,15,20,13,18
+Marrakech,Cusco,35,20,21,36
+Marrakech,Bucharest,17,20,47,9
+Marrakech,Chicago,39,20,28,43
+Marrakech,Warsaw,11,3,17,7
+Marrakech,Zagreb,23,20,24,28
+Marrakech,Vilnius,30,20,37,46
+Marrakech,The Hague,38,20,48,5
+Marrakech,Almaty,31,3,25,31
+Marrakech,Helsinki,9,3,27,1
+Marrakech,Bologna,1,3,39,38
+Marrakech,Hamburg,27,20,14,41
+Marrakech,Sao Paulo,33,20,18,30
+Marrakech,Belgrade,5,3,11,20
+Marrakech,Bogota,2,3,1,4
+Marrakech,Ohrid,21,3,19,17
+Marrakech,Marseille,6,3,22,2
+Marrakech,Ottawa,19,3,30,6
+Marrakech,Malmö,4,3,9,23
+Marrakech,Penang,45,20,35,49
+Marrakech,Tasmania,49,20,49,14
+Marrakech,Mendoza,40,3,46,45
+Marrakech,Tbilisi,16,20,20,8
+Marrakech,Ghent,36,20,41,48
+Marrakech,Yerevan,10,1,26,15
+Marrakech,Brno,26,20,12,32
+Marrakech,Luxembourg City,34,20,16,16
+Bali,Bangkok,18,4,38,36
+Bali,Athens,42,19,29,42
+Bali,London,40,19,44,4
+Bali,Istanbul,36,19,23,44
+Bali,Dubai,37,19,37,17
+Bali,Mecca,19,6,35,38
+Bali,Sydney,29,19,36,39
+Bali,Tokyo,10,1,41,26
+Bali,Rome,21,5,32,41
+Bali,Barcelona,12,19,1,12
+Bali,Paris,7,19,3,10
+Bali,Los Angeles,49,19,42,15
+Bali,Berlin,43,19,19,46
+Bali,Singapore,3,1,11,6
+Bali,Seoul,8,6,34,7
+Bali,Prague,4,6,31,1
+Bali,New York City,47,19,9,13
+Bali,Vienna,32,19,8,37
+Bali,Marrakech,45,19,40,29
+Bali,Zurich,6,6,18,35
+Bali,Taipei,1,6,10,5
+Bali,Lisbon,26,19,45,32
+Bali,Reykjavík,5,1,26,3
+Bali,Cusco,35,19,33,45
+Bali,Bucharest,16,19,48,14
+Bali,Chicago,46,19,15,34
+Bali,Warsaw,20,6,20,27
+Bali,Zagreb,33,19,30,11
+Bali,Vilnius,38,19,17,48
+Bali,The Hague,17,19,46,22
+Bali,Almaty,15,6,21,9
+Bali,Helsinki,24,19,27,18
+Bali,Bologna,44,6,22,2
+Bali,Hamburg,28,19,13,25
+Bali,Sao Paulo,48,19,28,43
+Bali,Belgrade,11,6,7,16
+Bali,Bogota,27,19,12,19
+Bali,Ohrid,13,19,24,21
+Bali,Marseille,2,6,5,8
+Bali,Ottawa,31,19,2,30
+Bali,Malmö,23,19,4,31
+Bali,Penang,9,6,25,47
+Bali,Tasmania,30,6,49,23
+Bali,Mendoza,39,19,43,20
+Bali,Tbilisi,25,19,6,24
+Bali,Ghent,41,19,47,49
+Bali,Yerevan,22,19,16,28
+Bali,Brno,14,6,14,33
+Bali,Luxembourg City,34,19,39,40
+Zurich,Bangkok,39,35,34,20
+Zurich,Athens,48,35,36,44
+Zurich,London,13,3,41,42
+Zurich,Istanbul,41,35,42,49
+Zurich,Dubai,46,17,24,10
+Zurich,Mecca,42,9,28,37
+Zurich,Sydney,45,35,37,23
+Zurich,Tokyo,15,35,40,2
+Zurich,Rome,47,15,12,35
+Zurich,Barcelona,17,17,8,5
+Zurich,Paris,2,9,17,22
+Zurich,Los Angeles,43,17,46,31
+Zurich,Berlin,10,17,23,25
+Zurich,Singapore,38,35,27,34
+Zurich,Seoul,19,17,44,26
+Zurich,Prague,33,35,31,33
+Zurich,New York City,32,35,11,13
+Zurich,Vienna,35,35,29,41
+Zurich,Marrakech,44,17,39,29
+Zurich,Bali,21,17,33,36
+Zurich,Taipei,18,17,15,24
+Zurich,Lisbon,27,35,43,7
+Zurich,Reykjavík,12,3,30,12
+Zurich,Cusco,24,17,5,27
+Zurich,Bucharest,25,9,45,18
+Zurich,Chicago,34,17,25,11
+Zurich,Warsaw,9,17,9,4
+Zurich,Zagreb,23,17,4,19
+Zurich,Vilnius,14,1,3,45
+Zurich,The Hague,40,17,48,30
+Zurich,Almaty,26,17,14,46
+Zurich,Helsinki,22,35,13,14
+Zurich,Bologna,49,35,16,43
+Zurich,Hamburg,3,3,32,40
+Zurich,Sao Paulo,31,15,2,38
+Zurich,Belgrade,20,35,38,9
+Zurich,Bogota,16,17,26,1
+Zurich,Ohrid,1,3,1,15
+Zurich,Marseille,7,9,10,3
+Zurich,Ottawa,5,35,18,6
+Zurich,Malmö,6,3,21,16
+Zurich,Penang,37,17,7,48
+Zurich,Tasmania,30,3,47,17
+Zurich,Mendoza,11,1,20,39
+Zurich,Tbilisi,4,17,22,8
+Zurich,Ghent,29,17,49,47
+Zurich,Yerevan,8,9,35,28
+Zurich,Brno,28,35,6,21
+Zurich,Luxembourg City,36,9,19,32
+Taipei,Bangkok,43,11,40,17
+Taipei,Athens,48,31,38,43
+Taipei,London,30,12,41,30
+Taipei,Istanbul,35,31,45,47
+Taipei,Dubai,23,6,22,15
+Taipei,Mecca,38,6,34,36
+Taipei,Sydney,22,31,37,40
+Taipei,Tokyo,39,31,42,11
+Taipei,Rome,47,31,11,38
+Taipei,Barcelona,2,2,7,3
+Taipei,Paris,9,12,16,2
+Taipei,Los Angeles,16,2,35,27
+Taipei,Berlin,42,31,25,45
+Taipei,Singapore,31,31,32,9
+Taipei,Seoul,8,12,43,1
+Taipei,Prague,13,31,33,19
+Taipei,New York City,44,31,12,31
+Taipei,Vienna,36,31,18,34
+Taipei,Marrakech,34,12,39,23
+Taipei,Bali,4,12,21,12
+Taipei,Zurich,17,12,5,33
+Taipei,Lisbon,37,12,44,25
+Taipei,Reykjavík,7,12,4,10
+Taipei,Cusco,27,31,9,44
+Taipei,Bucharest,11,6,48,5
+Taipei,Chicago,49,12,26,39
+Taipei,Warsaw,24,12,20,8
+Taipei,Zagreb,40,31,6,18
+Taipei,Vilnius,41,12,17,48
+Taipei,The Hague,32,12,46,16
+Taipei,Almaty,18,31,14,24
+Taipei,Helsinki,14,12,19,20
+Taipei,Bologna,46,12,29,22
+Taipei,Hamburg,21,12,13,35
+Taipei,Sao Paulo,45,31,8,42
+Taipei,Belgrade,12,12,30,7
+Taipei,Bogota,5,12,15,13
+Taipei,Ohrid,25,31,3,14
+Taipei,Marseille,1,6,1,6
+Taipei,Ottawa,3,2,10,21
+Taipei,Malmö,10,12,27,29
+Taipei,Penang,6,2,2,46
+Taipei,Tasmania,19,1,47,4
+Taipei,Mendoza,15,6,24,37
+Taipei,Tbilisi,29,31,36,32
+Taipei,Ghent,28,12,49,49
+Taipei,Yerevan,20,31,31,28
+Taipei,Brno,26,31,23,26
+Taipei,Luxembourg City,33,31,28,41
+Lisbon,Bangkok,45,11,45,19
+Lisbon,Athens,26,11,27,47
+Lisbon,London,47,11,2,43
+Lisbon,Istanbul,3,11,43,48
+Lisbon,Dubai,14,11,12,9
+Lisbon,Mecca,46,4,38,18
+Lisbon,Sydney,39,11,1,24
+Lisbon,Tokyo,18,11,44,1
+Lisbon,Rome,49,11,28,26
+Lisbon,Barcelona,27,11,14,20
+Lisbon,Paris,16,11,32,5
+Lisbon,Los Angeles,24,11,24,33
+Lisbon,Berlin,48,11,6,41
+Lisbon,Singapore,12,11,11,17
+Lisbon,Seoul,10,11,40,22
+Lisbon,Prague,28,11,16,30
+Lisbon,New York City,41,11,21,34
+Lisbon,Vienna,43,11,41,39
+Lisbon,Marrakech,38,11,33,37
+Lisbon,Bali,23,11,31,38
+Lisbon,Zurich,5,11,30,25
+Lisbon,Taipei,17,4,34,23
+Lisbon,Reykjavík,15,11,7,16
+Lisbon,Cusco,35,11,20,36
+Lisbon,Bucharest,36,4,48,14
+Lisbon,Chicago,31,11,39,28
+Lisbon,Warsaw,19,11,15,12
+Lisbon,Zagreb,7,11,26,6
+Lisbon,Vilnius,4,1,36,45
+Lisbon,The Hague,21,4,47,40
+Lisbon,Almaty,37,11,22,42
+Lisbon,Helsinki,13,4,5,13
+Lisbon,Bologna,32,11,37,44
+Lisbon,Hamburg,30,4,42,21
+Lisbon,Sao Paulo,42,11,23,35
+Lisbon,Belgrade,8,11,35,7
+Lisbon,Bogota,6,11,17,15
+Lisbon,Ohrid,11,11,19,3
+Lisbon,Marseille,2,1,13,10
+Lisbon,Ottawa,33,11,9,8
+Lisbon,Malmö,1,11,10,4
+Lisbon,Penang,29,4,25,46
+Lisbon,Tasmania,44,11,49,11
+Lisbon,Mendoza,40,11,46,32
+Lisbon,Tbilisi,20,11,3,29
+Lisbon,Ghent,9,1,29,49
+Lisbon,Yerevan,22,11,4,27
+Lisbon,Brno,34,11,8,2
+Lisbon,Luxembourg City,25,11,18,31
+Reykjavík,Bangkok,49,27,44,38
+Reykjavík,Athens,2,1,28,44
+Reykjavík,London,33,27,39,40
+Reykjavík,Istanbul,25,11,46,46
+Reykjavík,Dubai,37,11,11,27
+Reykjavík,Mecca,44,11,29,35
+Reykjavík,Sydney,17,4,12,31
+Reykjavík,Tokyo,16,11,41,10
+Reykjavík,Rome,48,27,24,29
+Reykjavík,Barcelona,3,4,2,20
+Reykjavík,Paris,13,27,21,4
+Reykjavík,Los Angeles,31,11,40,34
+Reykjavík,Berlin,43,27,9,45
+Reykjavík,Singapore,22,11,16,19
+Reykjavík,Seoul,8,11,38,6
+Reykjavík,Prague,27,27,22,16
+Reykjavík,New York City,41,27,18,22
+Reykjavík,Vienna,6,11,30,37
+Reykjavík,Marrakech,42,27,20,30
+Reykjavík,Bali,18,4,26,9
+Reykjavík,Zurich,11,1,10,36
+Reykjavík,Taipei,4,11,1,8
+Reykjavík,Lisbon,40,27,32,23
+Reykjavík,Cusco,21,27,15,43
+Reykjavík,Bucharest,35,11,49,12
+Reykjavík,Chicago,26,11,43,39
+Reykjavík,Warsaw,24,27,31,14
+Reykjavík,Zagreb,32,27,17,2
+Reykjavík,Vilnius,28,11,35,47
+Reykjavík,The Hague,38,11,47,32
+Reykjavík,Almaty,23,11,14,15
+Reykjavík,Helsinki,14,27,6,7
+Reykjavík,Bologna,36,27,42,26
+Reykjavík,Hamburg,20,11,37,24
+Reykjavík,Sao Paulo,47,10,25,42
+Reykjavík,Belgrade,10,11,34,3
+Reykjavík,Bogota,7,27,5,17
+Reykjavík,Ohrid,30,27,3,5
+Reykjavík,Marseille,9,27,7,1
+Reykjavík,Ottawa,1,1,8,13
+Reykjavík,Malmö,12,27,23,18
+Reykjavík,Penang,19,4,4,48
+Reykjavík,Tasmania,5,4,48,21
+Reykjavík,Mendoza,15,4,36,33
+Reykjavík,Tbilisi,29,27,27,28
+Reykjavík,Ghent,39,27,45,49
+Reykjavík,Yerevan,46,27,13,11
+Reykjavík,Brno,45,27,19,25
+Reykjavík,Luxembourg City,34,27,33,41
+Cusco,Bangkok,48,16,36,26
+Cusco,Athens,43,16,26,35
+Cusco,London,17,1,35,46
+Cusco,Istanbul,1,1,43,47
+Cusco,Dubai,14,1,10,20
+Cusco,Mecca,47,16,23,37
+Cusco,Sydney,20,7,38,3
+Cusco,Tokyo,25,16,41,22
+Cusco,Rome,29,5,4,32
+Cusco,Barcelona,3,16,13,18
+Cusco,Paris,7,16,20,24
+Cusco,Los Angeles,18,7,44,39
+Cusco,Berlin,32,16,22,2
+Cusco,Singapore,9,16,32,28
+Cusco,Seoul,27,16,46,25
+Cusco,Prague,8,16,24,29
+Cusco,New York City,4,7,12,33
+Cusco,Vienna,42,16,34,42
+Cusco,Marrakech,45,16,33,15
+Cusco,Bali,44,16,40,38
+Cusco,Zurich,16,7,9,10
+Cusco,Taipei,24,16,17,34
+Cusco,Lisbon,41,16,42,13
+Cusco,Reykjavík,10,16,30,21
+Cusco,Bucharest,11,16,45,27
+Cusco,Chicago,30,16,29,41
+Cusco,Warsaw,37,16,6,14
+Cusco,Zagreb,38,16,2,12
+Cusco,Vilnius,6,7,14,44
+Cusco,The Hague,23,1,47,30
+Cusco,Almaty,34,16,19,43
+Cusco,Helsinki,13,16,15,7
+Cusco,Bologna,49,16,16,45
+Cusco,Hamburg,31,16,27,40
+Cusco,Sao Paulo,40,5,3,31
+Cusco,Belgrade,15,16,39,19
+Cusco,Bogota,5,16,21,5
+Cusco,Ohrid,22,7,1,8
+Cusco,Marseille,2,7,8,9
+Cusco,Ottawa,28,16,18,23
+Cusco,Malmö,35,16,25,11
+Cusco,Penang,46,16,7,48
+Cusco,Tasmania,33,16,49,17
+Cusco,Mendoza,36,16,37,36
+Cusco,Tbilisi,26,16,28,1
+Cusco,Ghent,39,7,48,49
+Cusco,Yerevan,21,16,31,4
+Cusco,Brno,19,16,11,16
+Cusco,Luxembourg City,12,7,5,6
+Bucharest,Bangkok,10,7,23,7
+Bucharest,Athens,35,19,24,45
+Bucharest,London,31,10,42,42
+Bucharest,Istanbul,38,31,18,48
+Bucharest,Dubai,26,31,17,11
+Bucharest,Mecca,16,3,6,23
+Bucharest,Sydney,37,19,45,34
+Bucharest,Tokyo,33,31,41,9
+Bucharest,Rome,43,18,38,24
+Bucharest,Barcelona,9,10,9,5
+Bucharest,Paris,1,1,14,2
+Bucharest,Los Angeles,17,3,48,20
+Bucharest,Berlin,40,31,27,44
+Bucharest,Singapore,25,19,5,27
+Bucharest,Seoul,6,10,39,12
+Bucharest,Prague,7,3,1,30
+Bucharest,New York City,47,31,43,39
+Bucharest,Vienna,12,10,19,26
+Bucharest,Marrakech,36,31,30,22
+Bucharest,Bali,30,31,25,28
+Bucharest,Zurich,23,10,16,35
+Bucharest,Taipei,8,10,35,8
+Bucharest,Lisbon,41,19,32,25
+Bucharest,Reykjavík,28,19,36,19
+Bucharest,Cusco,20,31,15,43
+Bucharest,Chicago,27,19,40,41
+Bucharest,Warsaw,2,1,3,3
+Bucharest,Zagreb,29,31,34,17
+Bucharest,Vilnius,44,31,33,47
+Bucharest,The Hague,24,8,44,21
+Bucharest,Almaty,39,31,31,40
+Bucharest,Helsinki,19,19,22,16
+Bucharest,Bologna,42,31,7,38
+Bucharest,Hamburg,22,19,10,29
+Bucharest,Sao Paulo,45,31,20,31
+Bucharest,Belgrade,13,19,29,1
+Bucharest,Bogota,5,19,28,13
+Bucharest,Ohrid,21,10,13,18
+Bucharest,Marseille,15,19,26,4
+Bucharest,Ottawa,11,31,21,6
+Bucharest,Malmö,3,3,4,15
+Bucharest,Penang,34,19,12,46
+Bucharest,Tasmania,49,31,49,10
+Bucharest,Mendoza,46,31,46,37
+Bucharest,Tbilisi,4,10,8,32
+Bucharest,Ghent,48,31,47,49
+Bucharest,Yerevan,32,31,37,33
+Bucharest,Brno,18,8,11,14
+Bucharest,Luxembourg City,14,31,2,36
+Chicago,Bangkok,48,32,39,40
+Chicago,Athens,23,6,36,39
+Chicago,London,39,32,42,30
+Chicago,Istanbul,5,6,30,48
+Chicago,Dubai,15,3,27,8
+Chicago,Mecca,47,18,40,43
+Chicago,Sydney,36,6,44,32
+Chicago,Tokyo,32,32,41,3
+Chicago,Rome,49,32,10,34
+Chicago,Barcelona,22,32,21,18
+Chicago,Paris,6,6,3,10
+Chicago,Los Angeles,4,6,43,42
+Chicago,Berlin,1,3,5,44
+Chicago,Singapore,12,18,37,13
+Chicago,Seoul,11,6,32,20
+Chicago,Prague,7,32,35,15
+Chicago,New York City,10,6,6,1
+Chicago,Vienna,27,18,12,41
+Chicago,Marrakech,42,32,33,36
+Chicago,Bali,46,32,24,26
+Chicago,Zurich,25,18,18,2
+Chicago,Taipei,44,18,26,14
+Chicago,Lisbon,33,32,45,4
+Chicago,Reykjavík,13,18,38,5
+Chicago,Cusco,24,32,25,46
+Chicago,Bucharest,21,18,47,25
+Chicago,Warsaw,18,32,17,11
+Chicago,Zagreb,41,32,13,28
+Chicago,Vilnius,3,1,1,24
+Chicago,The Hague,31,18,48,22
+Chicago,Almaty,14,18,4,35
+Chicago,Helsinki,19,32,28,12
+Chicago,Bologna,40,18,15,45
+Chicago,Hamburg,37,32,16,29
+Chicago,Sao Paulo,45,17,7,33
+Chicago,Belgrade,16,6,22,21
+Chicago,Bogota,8,18,2,16
+Chicago,Ohrid,26,18,23,9
+Chicago,Marseille,20,18,14,7
+Chicago,Ottawa,2,1,8,6
+Chicago,Malmö,9,3,9,27
+Chicago,Penang,30,6,31,47
+Chicago,Tasmania,35,6,49,19
+Chicago,Mendoza,29,6,29,17
+Chicago,Tbilisi,17,32,20,38
+Chicago,Ghent,38,18,46,49
+Chicago,Yerevan,28,32,19,23
+Chicago,Brno,34,32,11,31
+Chicago,Luxembourg City,43,32,34,37
+Warsaw,Bangkok,11,2,36,6
+Warsaw,Athens,36,24,26,40
+Warsaw,London,24,3,39,45
+Warsaw,Istanbul,29,11,33,48
+Warsaw,Dubai,33,24,8,14
+Warsaw,Mecca,47,24,25,30
+Warsaw,Sydney,42,11,43,25
+Warsaw,Tokyo,31,24,41,8
+Warsaw,Rome,41,24,11,23
+Warsaw,Barcelona,15,24,17,3
+Warsaw,Paris,2,3,18,5
+Warsaw,Los Angeles,32,3,47,29
+Warsaw,Berlin,13,11,20,43
+Warsaw,Singapore,26,24,30,31
+Warsaw,Seoul,10,24,45,15
+Warsaw,Prague,8,3,10,34
+Warsaw,New York City,30,24,23,38
+Warsaw,Vienna,25,11,31,33
+Warsaw,Marrakech,37,11,35,21
+Warsaw,Bali,35,11,32,36
+Warsaw,Zurich,9,11,9,26
+Warsaw,Taipei,23,11,28,12
+Warsaw,Lisbon,39,24,44,22
+Warsaw,Reykjavík,18,24,38,20
+Warsaw,Cusco,40,24,4,39
+Warsaw,Bucharest,1,1,40,2
+Warsaw,Chicago,27,24,29,37
+Warsaw,Zagreb,14,24,16,19
+Warsaw,Vilnius,22,24,14,46
+Warsaw,The Hague,20,3,46,13
+Warsaw,Almaty,48,24,13,41
+Warsaw,Helsinki,28,24,27,18
+Warsaw,Bologna,44,24,1,44
+Warsaw,Hamburg,34,24,22,35
+Warsaw,Sao Paulo,46,24,7,24
+Warsaw,Belgrade,6,11,34,7
+Warsaw,Bogota,17,24,24,9
+Warsaw,Ohrid,21,11,3,11
+Warsaw,Marseille,3,3,15,1
+Warsaw,Ottawa,7,3,19,10
+Warsaw,Malmö,4,3,12,16
+Warsaw,Penang,38,11,6,47
+Warsaw,Tasmania,49,24,49,4
+Warsaw,Mendoza,43,24,42,42
+Warsaw,Tbilisi,5,24,21,32
+Warsaw,Ghent,45,24,48,49
+Warsaw,Yerevan,19,24,37,27
+Warsaw,Brno,16,11,5,17
+Warsaw,Luxembourg City,12,11,2,28
+Zagreb,Bangkok,48,14,39,22
+Zagreb,Athens,42,14,29,45
+Zagreb,London,47,14,35,43
+Zagreb,Istanbul,25,3,44,47
+Zagreb,Dubai,39,14,10,15
+Zagreb,Mecca,43,14,27,8
+Zagreb,Sydney,36,14,37,18
+Zagreb,Tokyo,27,14,41,9
+Zagreb,Rome,45,2,1,17
+Zagreb,Barcelona,18,3,15,27
+Zagreb,Paris,10,14,21,11
+Zagreb,Los Angeles,35,14,43,28
+Zagreb,Berlin,37,14,17,44
+Zagreb,Singapore,22,14,36,30
+Zagreb,Seoul,14,14,45,21
+Zagreb,Prague,1,14,33,32
+Zagreb,New York City,24,3,5,34
+Zagreb,Vienna,6,14,32,33
+Zagreb,Marrakech,33,14,34,35
+Zagreb,Bali,38,14,38,29
+Zagreb,Zurich,8,3,7,31
+Zagreb,Taipei,31,14,16,20
+Zagreb,Lisbon,16,14,42,14
+Zagreb,Reykjavík,17,14,28,7
+Zagreb,Cusco,26,14,3,39
+Zagreb,Bucharest,20,14,47,10
+Zagreb,Chicago,46,14,22,42
+Zagreb,Warsaw,5,14,12,19
+Zagreb,Vilnius,28,14,8,46
+Zagreb,The Hague,40,3,48,37
+Zagreb,Almaty,41,3,14,40
+Zagreb,Helsinki,4,14,11,6
+Zagreb,Bologna,32,14,23,41
+Zagreb,Hamburg,15,14,31,24
+Zagreb,Sao Paulo,30,14,2,36
+Zagreb,Belgrade,7,3,40,1
+Zagreb,Bogota,19,14,20,12
+Zagreb,Ohrid,12,3,4,3
+Zagreb,Marseille,11,14,6,5
+Zagreb,Ottawa,9,14,19,13
+Zagreb,Malmö,2,1,24,2
+Zagreb,Penang,44,14,13,48
+Zagreb,Tasmania,49,3,49,26
+Zagreb,Mendoza,34,3,26,23
+Zagreb,Tbilisi,3,3,25,25
+Zagreb,Ghent,21,14,46,49
+Zagreb,Yerevan,23,14,30,16
+Zagreb,Brno,29,14,9,4
+Zagreb,Luxembourg City,13,14,18,38
+Vilnius,Bangkok,47,18,32,38
+Vilnius,Athens,42,18,31,6
+Vilnius,London,13,6,42,47
+Vilnius,Istanbul,21,6,35,48
+Vilnius,Dubai,32,6,25,24
+Vilnius,Mecca,48,18,38,46
+Vilnius,Sydney,19,3,40,10
+Vilnius,Tokyo,10,18,41,14
+Vilnius,Rome,44,18,4,30
+Vilnius,Barcelona,15,6,19,26
+Vilnius,Paris,9,6,15,25
+Vilnius,Los Angeles,40,18,45,45
+Vilnius,Berlin,22,18,16,3
+Vilnius,Singapore,27,18,37,19
+Vilnius,Seoul,18,18,43,36
+Vilnius,Prague,45,18,34,27
+Vilnius,New York City,26,18,2,23
+Vilnius,Vienna,7,18,28,33
+Vilnius,Marrakech,37,18,39,12
+Vilnius,Bali,41,18,27,44
+Vilnius,Zurich,3,1,3,5
+Vilnius,Taipei,31,6,20,37
+Vilnius,Lisbon,17,4,44,4
+Vilnius,Reykjavík,12,6,33,31
+Vilnius,Cusco,5,6,13,13
+Vilnius,Bucharest,38,18,48,34
+Vilnius,Chicago,2,1,8,1
+Vilnius,Warsaw,8,18,12,9
+Vilnius,Zagreb,29,18,7,40
+Vilnius,The Hague,30,6,49,16
+Vilnius,Almaty,24,18,1,41
+Vilnius,Helsinki,11,18,23,21
+Vilnius,Bologna,49,18,5,49
+Vilnius,Hamburg,34,18,29,35
+Vilnius,Sao Paulo,36,18,9,11
+Vilnius,Belgrade,28,18,36,39
+Vilnius,Bogota,23,6,21,22
+Vilnius,Ohrid,14,18,11,17
+Vilnius,Marseille,6,18,17,15
+Vilnius,Ottawa,4,6,10,7
+Vilnius,Malmö,1,4,22,28
+Vilnius,Penang,43,18,18,8
+Vilnius,Tasmania,46,18,46,18
+Vilnius,Mendoza,39,6,14,42
+Vilnius,Tbilisi,16,18,24,29
+Vilnius,Ghent,20,18,47,43
+Vilnius,Yerevan,33,18,30,20
+Vilnius,Brno,25,18,6,32
+Vilnius,Luxembourg City,35,18,26,2
+The Hague,Bangkok,28,6,46,20
+The Hague,Athens,49,41,16,9
+The Hague,London,8,7,45,40
+The Hague,Istanbul,21,22,28,47
+The Hague,Dubai,33,10,4,13
+The Hague,Mecca,45,10,34,42
+The Hague,Sydney,42,22,26,26
+The Hague,Tokyo,43,41,42,23
+The Hague,Rome,19,2,29,28
+The Hague,Barcelona,10,22,21,3
+The Hague,Paris,4,3,23,8
+The Hague,Los Angeles,38,10,31,22
+The Hague,Berlin,40,41,17,45
+The Hague,Singapore,26,22,41,27
+The Hague,Seoul,24,41,33,14
+The Hague,Prague,20,41,7,16
+The Hague,New York City,41,22,32,41
+The Hague,Vienna,31,10,40,36
+The Hague,Marrakech,39,41,25,4
+The Hague,Bali,16,41,1,24
+The Hague,Zurich,27,22,36,32
+The Hague,Taipei,15,22,3,6
+The Hague,Lisbon,22,22,20,38
+The Hague,Reykjavík,14,22,8,19
+The Hague,Cusco,12,10,24,43
+The Hague,Bucharest,9,7,44,5
+The Hague,Chicago,25,22,39,39
+The Hague,Warsaw,6,10,5,1
+The Hague,Zagreb,35,22,37,31
+The Hague,Vilnius,29,22,30,46
+The Hague,Almaty,18,10,10,30
+The Hague,Helsinki,30,10,27,18
+The Hague,Bologna,44,10,13,37
+The Hague,Hamburg,13,10,15,35
+The Hague,Sao Paulo,36,9,38,15
+The Hague,Belgrade,32,41,22,17
+The Hague,Bogota,11,22,18,10
+The Hague,Ohrid,5,3,14,21
+The Hague,Marseille,1,10,6,2
+The Hague,Ottawa,23,41,19,12
+The Hague,Malmö,7,10,9,25
+The Hague,Penang,2,3,2,48
+The Hague,Tasmania,47,22,49,11
+The Hague,Mendoza,46,22,47,44
+The Hague,Tbilisi,17,22,35,34
+The Hague,Ghent,34,22,48,49
+The Hague,Yerevan,48,22,43,29
+The Hague,Brno,37,22,12,33
+The Hague,Luxembourg City,3,1,11,7
+Almaty,Bangkok,48,31,39,40
+Almaty,Athens,33,9,33,26
+Almaty,London,44,31,43,6
+Almaty,Istanbul,8,5,35,43
+Almaty,Dubai,23,9,22,33
+Almaty,Mecca,41,9,38,44
+Almaty,Sydney,46,31,42,34
+Almaty,Tokyo,47,31,41,25
+Almaty,Rome,16,1,9,35
+Almaty,Barcelona,9,9,18,18
+Almaty,Paris,17,9,14,10
+Almaty,Los Angeles,37,9,45,41
+Almaty,Berlin,30,9,6,46
+Almaty,Singapore,5,9,40,7
+Almaty,Seoul,3,9,36,4
+Almaty,Prague,35,31,28,9
+Almaty,New York City,31,9,10,12
+Almaty,Vienna,29,31,26,23
+Almaty,Marrakech,38,9,37,14
+Almaty,Bali,20,9,31,1
+Almaty,Zurich,7,9,8,42
+Almaty,Taipei,2,31,21,5
+Almaty,Lisbon,36,31,44,36
+Almaty,Reykjavík,4,9,27,2
+Almaty,Cusco,25,31,17,45
+Almaty,Bucharest,34,31,49,20
+Almaty,Chicago,10,9,4,30
+Almaty,Warsaw,39,31,5,21
+Almaty,Zagreb,42,9,13,22
+Almaty,Vilnius,21,31,1,47
+Almaty,The Hague,22,5,46,13
+Almaty,Helsinki,12,5,30,16
+Almaty,Bologna,43,9,2,3
+Almaty,Hamburg,27,9,29,31
+Almaty,Sao Paulo,45,31,16,38
+Almaty,Belgrade,28,31,34,19
+Almaty,Bogota,18,9,12,24
+Almaty,Ohrid,1,9,11,15
+Almaty,Marseille,19,9,23,11
+Almaty,Ottawa,14,31,7,28
+Almaty,Malmö,24,31,20,37
+Almaty,Penang,13,2,15,48
+Almaty,Tasmania,32,2,48,17
+Almaty,Mendoza,6,2,19,29
+Almaty,Tbilisi,15,31,24,27
+Almaty,Ghent,49,31,47,49
+Almaty,Yerevan,11,5,32,8
+Almaty,Brno,40,31,3,39
+Almaty,Luxembourg City,26,9,25,32
+Helsinki,Bangkok,49,25,31,26
+Helsinki,Athens,47,12,42,43
+Helsinki,London,44,2,38,44
+Helsinki,Istanbul,25,2,45,47
+Helsinki,Dubai,46,25,15,17
+Helsinki,Mecca,42,2,14,27
+Helsinki,Sydney,37,12,27,9
+Helsinki,Tokyo,40,25,35,21
+Helsinki,Rome,45,25,11,19
+Helsinki,Barcelona,1,2,17,20
+Helsinki,Paris,7,12,16,15
+Helsinki,Los Angeles,26,12,40,34
+Helsinki,Berlin,17,25,8,39
+Helsinki,Singapore,30,12,10,32
+Helsinki,Seoul,23,25,44,25
+Helsinki,Prague,14,2,28,36
+Helsinki,New York City,41,25,13,38
+Helsinki,Vienna,3,2,41,18
+Helsinki,Marrakech,27,12,36,14
+Helsinki,Bali,33,25,33,35
+Helsinki,Zurich,11,25,4,37
+Helsinki,Taipei,4,12,20,24
+Helsinki,Lisbon,28,12,30,22
+Helsinki,Reykjavík,5,25,21,13
+Helsinki,Cusco,16,25,9,40
+Helsinki,Bucharest,9,12,47,11
+Helsinki,Chicago,22,25,34,42
+Helsinki,Warsaw,21,25,18,16
+Helsinki,Zagreb,8,25,5,5
+Helsinki,Vilnius,18,25,22,46
+Helsinki,The Hague,38,2,48,31
+Helsinki,Almaty,20,2,29,41
+Helsinki,Bologna,48,25,32,45
+Helsinki,Hamburg,32,25,37,30
+Helsinki,Sao Paulo,34,25,3,28
+Helsinki,Belgrade,6,25,43,7
+Helsinki,Bogota,31,25,25,6
+Helsinki,Ohrid,12,1,6,3
+Helsinki,Marseille,15,12,1,1
+Helsinki,Ottawa,13,25,19,4
+Helsinki,Malmö,2,25,12,2
+Helsinki,Penang,35,12,24,48
+Helsinki,Tasmania,39,25,49,23
+Helsinki,Mendoza,43,25,39,29
+Helsinki,Tbilisi,29,25,7,10
+Helsinki,Ghent,19,12,46,49
+Helsinki,Yerevan,24,2,26,12
+Helsinki,Brno,36,12,2,8
+Helsinki,Luxembourg City,10,2,23,33
+Bologna,Bangkok,46,7,32,36
+Bologna,Athens,40,14,27,40
+Bologna,London,44,8,41,8
+Bologna,Istanbul,14,3,24,46
+Bologna,Dubai,11,3,25,29
+Bologna,Mecca,34,14,33,41
+Bologna,Sydney,38,8,44,39
+Bologna,Tokyo,19,14,42,26
+Bologna,Rome,8,1,13,42
+Bologna,Barcelona,18,33,15,11
+Bologna,Paris,12,33,11,9
+Bologna,Los Angeles,37,8,47,23
+Bologna,Berlin,39,33,19,44
+Bologna,Singapore,27,14,34,7
+Bologna,Seoul,10,14,43,6
+Bologna,Prague,17,33,23,4
+Bologna,New York City,24,8,18,22
+Bologna,Vienna,23,14,30,34
+Bologna,Marrakech,1,14,40,16
+Bologna,Bali,42,14,28,1
+Bologna,Zurich,49,33,8,31
+Bologna,Taipei,30,14,29,3
+Bologna,Lisbon,21,33,45,30
+Bologna,Reykjavík,9,33,38,5
+Bologna,Cusco,47,33,9,43
+Bologna,Bucharest,28,33,39,12
+Bologna,Chicago,33,14,16,38
+Bologna,Warsaw,22,33,1,21
+Bologna,Zagreb,20,33,17,17
+Bologna,Vilnius,48,33,2,49
+Bologna,The Hague,36,8,46,14
+Bologna,Almaty,31,14,4,2
+Bologna,Helsinki,45,33,31,24
+Bologna,Hamburg,26,14,22,28
+Bologna,Sao Paulo,13,1,12,45
+Bologna,Belgrade,4,14,36,15
+Bologna,Bogota,6,14,26,18
+Bologna,Ohrid,29,33,5,25
+Bologna,Marseille,3,14,20,10
+Bologna,Ottawa,7,33,7,27
+Bologna,Malmö,16,14,14,33
+Bologna,Penang,25,3,6,47
+Bologna,Tasmania,35,8,49,13
+Bologna,Mendoza,32,14,37,35
+Bologna,Tbilisi,5,33,21,20
+Bologna,Ghent,41,14,48,48
+Bologna,Yerevan,15,14,35,19
+Bologna,Brno,43,33,3,37
+Bologna,Luxembourg City,2,3,10,32
+Hamburg,Bangkok,40,25,37,33
+Hamburg,Athens,45,25,34,42
+Hamburg,London,19,2,41,43
+Hamburg,Istanbul,48,25,36,48
+Hamburg,Dubai,22,12,33,12
+Hamburg,Mecca,24,6,32,13
+Hamburg,Sydney,41,12,45,21
+Hamburg,Tokyo,47,25,43,20
+Hamburg,Rome,27,1,24,7
+Hamburg,Barcelona,2,2,9,31
+Hamburg,Paris,7,12,1,17
+Hamburg,Los Angeles,31,12,39,2
+Hamburg,Berlin,3,2,17,45
+Hamburg,Singapore,35,25,23,23
+Hamburg,Seoul,21,12,40,30
+Hamburg,Prague,17,25,19,5
+Hamburg,New York City,23,6,31,41
+Hamburg,Vienna,16,12,2,34
+Hamburg,Marrakech,44,25,29,36
+Hamburg,Bali,36,25,16,18
+Hamburg,Zurich,1,2,22,39
+Hamburg,Taipei,12,12,8,26
+Hamburg,Lisbon,38,12,46,10
+Hamburg,Reykjavík,10,12,38,6
+Hamburg,Cusco,26,25,18,44
+Hamburg,Bucharest,14,12,42,14
+Hamburg,Chicago,42,25,12,35
+Hamburg,Warsaw,25,25,6,19
+Hamburg,Zagreb,18,25,27,3
+Hamburg,Vilnius,39,25,30,47
+Hamburg,The Hague,20,6,47,27
+Hamburg,Almaty,32,12,25,38
+Hamburg,Helsinki,33,25,35,9
+Hamburg,Bologna,43,12,14,40
+Hamburg,Sao Paulo,29,11,13,24
+Hamburg,Belgrade,13,25,7,15
+Hamburg,Bogota,4,25,3,28
+Hamburg,Ohrid,9,6,10,16
+Hamburg,Marseille,5,25,5,8
+Hamburg,Ottawa,11,25,4,4
+Hamburg,Malmö,8,25,11,1
+Hamburg,Penang,15,6,15,46
+Hamburg,Tasmania,46,25,49,32
+Hamburg,Mendoza,34,25,44,22
+Hamburg,Tbilisi,30,25,28,37
+Hamburg,Ghent,49,25,48,49
+Hamburg,Yerevan,37,25,21,29
+Hamburg,Brno,28,25,26,11
+Hamburg,Luxembourg City,6,12,20,25
+Sao Paulo,Bangkok,23,7,37,13
+Sao Paulo,Athens,48,26,32,12
+Sao Paulo,London,27,15,39,45
+Sao Paulo,Istanbul,12,5,43,47
+Sao Paulo,Dubai,1,3,13,16
+Sao Paulo,Mecca,45,26,27,17
+Sao Paulo,Sydney,15,8,40,2
+Sao Paulo,Tokyo,29,26,41,20
+Sao Paulo,Rome,46,14,3,1
+Sao Paulo,Barcelona,3,8,14,26
+Sao Paulo,Paris,14,26,12,22
+Sao Paulo,Los Angeles,47,26,44,30
+Sao Paulo,Berlin,38,26,19,39
+Sao Paulo,Singapore,39,15,31,41
+Sao Paulo,Seoul,5,8,45,32
+Sao Paulo,Prague,41,26,30,37
+Sao Paulo,New York City,34,26,7,42
+Sao Paulo,Vienna,9,5,28,24
+Sao Paulo,Marrakech,25,26,34,23
+Sao Paulo,Bali,43,26,35,43
+Sao Paulo,Zurich,7,15,6,33
+Sao Paulo,Taipei,26,26,22,31
+Sao Paulo,Lisbon,35,26,42,29
+Sao Paulo,Reykjavík,22,15,33,27
+Sao Paulo,Cusco,17,15,2,38
+Sao Paulo,Bucharest,32,26,46,15
+Sao Paulo,Chicago,40,15,20,34
+Sao Paulo,Warsaw,21,26,9,5
+Sao Paulo,Zagreb,16,26,1,21
+Sao Paulo,Vilnius,20,26,11,44
+Sao Paulo,The Hague,28,8,48,9
+Sao Paulo,Almaty,37,26,24,40
+Sao Paulo,Helsinki,13,26,10,7
+Sao Paulo,Bologna,8,2,23,46
+Sao Paulo,Hamburg,11,15,26,25
+Sao Paulo,Belgrade,4,1,38,14
+Sao Paulo,Bogota,2,3,17,18
+Sao Paulo,Ohrid,31,26,5,8
+Sao Paulo,Marseille,10,8,4,6
+Sao Paulo,Ottawa,36,15,18,3
+Sao Paulo,Malmö,33,26,21,4
+Sao Paulo,Penang,44,15,16,48
+Sao Paulo,Tasmania,49,26,49,28
+Sao Paulo,Mendoza,24,8,36,36
+Sao Paulo,Tbilisi,6,26,25,35
+Sao Paulo,Ghent,30,15,47,49
+Sao Paulo,Yerevan,19,26,29,19
+Sao Paulo,Brno,42,26,8,11
+Sao Paulo,Luxembourg City,18,15,15,10
+Belgrade,Bangkok,35,32,43,8
+Belgrade,Athens,21,8,11,45
+Belgrade,London,45,32,30,43
+Belgrade,Istanbul,39,32,7,48
+Belgrade,Dubai,40,12,27,17
+Belgrade,Mecca,48,12,41,20
+Belgrade,Sydney,27,3,40,24
+Belgrade,Tokyo,29,12,44,6
+Belgrade,Rome,37,7,28,22
+Belgrade,Barcelona,13,12,4,13
+Belgrade,Paris,6,12,9,3
+Belgrade,Los Angeles,43,32,45,25
+Belgrade,Berlin,26,8,14,44
+Belgrade,Singapore,28,32,32,32
+Belgrade,Seoul,1,12,8,16
+Belgrade,Prague,4,3,25,36
+Belgrade,New York City,41,32,18,37
+Belgrade,Vienna,11,3,2,30
+Belgrade,Marrakech,31,12,15,31
+Belgrade,Bali,30,12,10,28
+Belgrade,Zurich,19,32,38,29
+Belgrade,Taipei,9,12,23,14
+Belgrade,Lisbon,38,32,42,21
+Belgrade,Reykjavík,10,12,22,18
+Belgrade,Cusco,25,32,31,42
+Belgrade,Bucharest,14,12,47,1
+Belgrade,Chicago,34,8,12,40
+Belgrade,Warsaw,7,12,20,9
+Belgrade,Zagreb,23,12,36,2
+Belgrade,Vilnius,46,32,35,46
+Belgrade,The Hague,47,32,48,27
+Belgrade,Almaty,44,32,17,39
+Belgrade,Helsinki,16,32,39,15
+Belgrade,Bologna,36,12,29,41
+Belgrade,Hamburg,24,32,5,33
+Belgrade,Sao Paulo,32,1,24,35
+Belgrade,Bogota,5,12,1,11
+Belgrade,Ohrid,33,32,26,5
+Belgrade,Marseille,12,32,19,4
+Belgrade,Ottawa,2,2,6,19
+Belgrade,Malmö,3,12,13,10
+Belgrade,Penang,22,12,34,47
+Belgrade,Tasmania,49,32,49,12
+Belgrade,Mendoza,42,12,46,34
+Belgrade,Tbilisi,8,32,16,26
+Belgrade,Ghent,17,3,33,49
+Belgrade,Yerevan,15,12,3,23
+Belgrade,Brno,20,12,21,7
+Belgrade,Luxembourg City,18,8,37,38
+Bogota,Bangkok,36,3,40,12
+Bogota,Athens,48,27,29,45
+Bogota,London,13,4,42,40
+Bogota,Istanbul,41,9,39,47
+Bogota,Dubai,47,27,15,4
+Bogota,Mecca,45,27,36,37
+Bogota,Sydney,33,4,44,22
+Bogota,Tokyo,26,27,38,13
+Bogota,Rome,44,27,17,34
+Bogota,Barcelona,14,9,7,2
+Bogota,Paris,4,9,1,10
+Bogota,Los Angeles,30,27,45,32
+Bogota,Berlin,19,9,2,31
+Bogota,Singapore,11,9,37,27
+Bogota,Seoul,2,9,20,18
+Bogota,Prague,21,27,28,33
+Bogota,New York City,32,27,19,29
+Bogota,Vienna,17,27,8,38
+Bogota,Marrakech,24,9,3,19
+Bogota,Bali,46,27,31,30
+Bogota,Zurich,16,9,30,23
+Bogota,Taipei,7,9,24,15
+Bogota,Lisbon,34,27,43,26
+Bogota,Reykjavík,10,27,27,24
+Bogota,Cusco,18,27,25,28
+Bogota,Bucharest,5,9,47,11
+Bogota,Chicago,23,9,5,41
+Bogota,Warsaw,22,27,23,8
+Bogota,Zagreb,38,27,18,14
+Bogota,Vilnius,40,9,26,46
+Bogota,The Hague,35,9,48,25
+Bogota,Almaty,39,9,9,43
+Bogota,Helsinki,43,27,32,3
+Bogota,Bologna,37,9,35,44
+Bogota,Hamburg,15,27,11,42
+Bogota,Sao Paulo,25,1,10,39
+Bogota,Belgrade,6,9,4,6
+Bogota,Ohrid,27,27,21,7
+Bogota,Marseille,8,4,13,1
+Bogota,Ottawa,1,4,12,20
+Bogota,Malmö,3,9,6,16
+Bogota,Penang,42,27,34,48
+Bogota,Tasmania,49,27,49,9
+Bogota,Mendoza,9,2,41,35
+Bogota,Tbilisi,20,27,22,5
+Bogota,Ghent,28,4,46,49
+Bogota,Yerevan,12,27,14,21
+Bogota,Brno,29,9,16,17
+Bogota,Luxembourg City,31,27,33,36
+Ohrid,Bangkok,44,31,33,21
+Ohrid,Athens,39,14,28,44
+Ohrid,London,38,14,40,43
+Ohrid,Istanbul,33,31,42,47
+Ohrid,Dubai,32,14,16,20
+Ohrid,Mecca,46,14,21,24
+Ohrid,Sydney,41,31,39,12
+Ohrid,Tokyo,29,6,41,6
+Ohrid,Rome,49,13,7,18
+Ohrid,Barcelona,26,31,11,22
+Ohrid,Paris,2,14,19,5
+Ohrid,Los Angeles,48,31,44,39
+Ohrid,Berlin,42,14,23,42
+Ohrid,Singapore,31,31,30,30
+Ohrid,Seoul,34,14,45,19
+Ohrid,Prague,14,31,26,37
+Ohrid,New York City,37,31,15,31
+Ohrid,Vienna,12,31,32,28
+Ohrid,Marrakech,43,14,37,29
+Ohrid,Bali,27,31,35,35
+Ohrid,Zurich,1,2,3,34
+Ohrid,Taipei,20,31,10,23
+Ohrid,Lisbon,28,31,43,15
+Ohrid,Reykjavík,24,31,24,14
+Ohrid,Cusco,23,14,1,38
+Ohrid,Bucharest,10,6,46,16
+Ohrid,Chicago,35,14,31,40
+Ohrid,Warsaw,15,14,6,11
+Ohrid,Zagreb,22,14,5,3
+Ohrid,Vilnius,19,31,13,46
+Ohrid,The Hague,11,1,47,32
+Ohrid,Almaty,6,14,20,41
+Ohrid,Helsinki,9,2,18,4
+Ohrid,Bologna,45,31,17,45
+Ohrid,Hamburg,7,6,25,33
+Ohrid,Sao Paulo,47,31,4,27
+Ohrid,Belgrade,21,31,38,1
+Ohrid,Bogota,16,31,22,10
+Ohrid,Marseille,3,14,8,2
+Ohrid,Ottawa,8,14,14,17
+Ohrid,Malmö,5,6,27,9
+Ohrid,Penang,36,2,2,48
+Ohrid,Tasmania,30,6,49,13
+Ohrid,Mendoza,25,14,34,26
+Ohrid,Tbilisi,4,6,29,25
+Ohrid,Ghent,40,31,48,49
+Ohrid,Yerevan,17,6,36,8
+Ohrid,Brno,18,14,12,7
+Ohrid,Luxembourg City,13,2,9,36
+Marseille,Bangkok,49,32,41,20
+Marseille,Athens,46,32,35,44
+Marseille,London,25,16,38,43
+Marseille,Istanbul,37,16,44,47
+Marseille,Dubai,30,3,16,11
+Marseille,Mecca,42,1,32,34
+Marseille,Sydney,44,16,33,23
+Marseille,Tokyo,43,32,43,15
+Marseille,Rome,28,15,4,26
+Marseille,Barcelona,7,32,13,8
+Marseille,Paris,4,16,15,7
+Marseille,Los Angeles,39,3,39,27
+Marseille,Berlin,33,32,19,45
+Marseille,Singapore,29,32,31,30
+Marseille,Seoul,10,3,45,17
+Marseille,Prague,20,32,34,29
+Marseille,New York City,47,32,7,37
+Marseille,Vienna,23,16,30,36
+Marseille,Marrakech,35,16,37,22
+Marseille,Bali,5,16,24,28
+Marseille,Zurich,8,3,9,31
+Marseille,Taipei,2,3,5,14
+Marseille,Lisbon,27,3,42,25
+Marseille,Reykjavík,13,32,28,10
+Marseille,Cusco,18,16,6,41
+Marseille,Bucharest,17,16,47,5
+Marseille,Chicago,40,16,23,40
+Marseille,Warsaw,3,3,12,3
+Marseille,Zagreb,36,32,2,9
+Marseille,Vilnius,22,32,18,46
+Marseille,The Hague,14,3,46,19
+Marseille,Almaty,45,16,25,39
+Marseille,Helsinki,24,16,8,4
+Marseille,Bologna,38,16,26,42
+Marseille,Hamburg,19,32,21,35
+Marseille,Sao Paulo,48,2,1,33
+Marseille,Belgrade,16,32,36,1
+Marseille,Bogota,6,3,17,2
+Marseille,Ohrid,11,16,3,6
+Marseille,Ottawa,9,16,14,12
+Marseille,Malmö,1,3,20,13
+Marseille,Penang,34,3,10,48
+Marseille,Tasmania,41,32,49,16
+Marseille,Mendoza,31,16,40,38
+Marseille,Tbilisi,12,32,27,24
+Marseille,Ghent,26,32,48,49
+Marseille,Yerevan,32,32,29,21
+Marseille,Brno,15,32,11,18
+Marseille,Luxembourg City,21,3,22,32
+Ottawa,Bangkok,46,30,38,17
+Ottawa,Athens,36,30,27,42
+Ottawa,London,30,7,31,45
+Ottawa,Istanbul,39,19,34,49
+Ottawa,Dubai,34,19,36,14
+Ottawa,Mecca,44,19,40,22
+Ottawa,Sydney,28,7,33,24
+Ottawa,Tokyo,21,19,45,8
+Ottawa,Rome,41,17,13,11
+Ottawa,Barcelona,18,19,2,19
+Ottawa,Paris,6,7,5,9
+Ottawa,Los Angeles,22,19,43,29
+Ottawa,Berlin,31,7,6,40
+Ottawa,Singapore,15,30,28,34
+Ottawa,Seoul,14,30,44,28
+Ottawa,Prague,17,30,39,36
+Ottawa,New York City,38,30,4,39
+Ottawa,Vienna,12,7,25,13
+Ottawa,Marrakech,42,19,42,20
+Ottawa,Bali,47,30,24,37
+Ottawa,Zurich,9,30,15,30
+Ottawa,Taipei,5,5,22,26
+Ottawa,Lisbon,48,30,41,15
+Ottawa,Reykjavík,3,5,32,16
+Ottawa,Cusco,37,30,23,43
+Ottawa,Bucharest,13,30,47,1
+Ottawa,Chicago,7,3,19,35
+Ottawa,Warsaw,8,7,12,5
+Ottawa,Zagreb,27,30,21,12
+Ottawa,Vilnius,20,19,3,46
+Ottawa,The Hague,43,30,48,27
+Ottawa,Almaty,32,30,8,41
+Ottawa,Helsinki,26,30,30,2
+Ottawa,Bologna,35,30,10,44
+Ottawa,Hamburg,25,30,20,25
+Ottawa,Sao Paulo,49,17,16,21
+Ottawa,Belgrade,1,1,26,7
+Ottawa,Bogota,2,7,14,18
+Ottawa,Ohrid,24,19,7,10
+Ottawa,Marseille,10,19,11,4
+Ottawa,Malmö,4,3,29,3
+Ottawa,Penang,23,7,17,47
+Ottawa,Tasmania,33,7,49,23
+Ottawa,Mendoza,11,1,37,38
+Ottawa,Tbilisi,19,30,18,33
+Ottawa,Ghent,40,30,46,48
+Ottawa,Yerevan,29,7,1,31
+Ottawa,Brno,16,19,9,6
+Ottawa,Luxembourg City,45,30,35,32
+Malmö,Bangkok,48,31,41,17
+Malmö,Athens,34,31,38,42
+Malmö,London,25,7,43,45
+Malmö,Istanbul,36,20,37,48
+Malmö,Dubai,35,31,11,10
+Malmö,Mecca,46,31,28,9
+Malmö,Sydney,45,31,45,11
+Malmö,Tokyo,23,20,40,16
+Malmö,Rome,44,6,32,8
+Malmö,Barcelona,9,31,8,23
+Malmö,Paris,6,7,4,18
+Malmö,Los Angeles,31,7,46,20
+Malmö,Berlin,22,31,6,39
+Malmö,Singapore,18,20,15,36
+Malmö,Seoul,17,31,34,31
+Malmö,Prague,27,7,3,35
+Malmö,New York City,43,31,27,40
+Malmö,Vienna,11,20,17,29
+Malmö,Marrakech,33,20,29,33
+Malmö,Bali,42,31,20,38
+Malmö,Zurich,10,4,14,30
+Malmö,Taipei,12,20,35,27
+Malmö,Lisbon,26,31,39,13
+Malmö,Reykjavík,20,31,36,21
+Malmö,Cusco,39,31,25,37
+Malmö,Bucharest,3,2,42,12
+Malmö,Chicago,30,4,10,41
+Malmö,Warsaw,8,7,7,14
+Malmö,Zagreb,21,7,26,2
+Malmö,Vilnius,14,7,24,46
+Malmö,The Hague,32,7,47,34
+Malmö,Almaty,38,31,19,43
+Malmö,Helsinki,16,31,13,3
+Malmö,Bologna,41,20,18,44
+Malmö,Hamburg,28,31,21,19
+Malmö,Sao Paulo,49,31,9,22
+Malmö,Belgrade,4,20,30,5
+Malmö,Bogota,5,20,5,15
+Malmö,Ohrid,24,7,22,6
+Malmö,Marseille,2,7,12,7
+Malmö,Ottawa,7,2,23,4
+Malmö,Penang,19,7,33,47
+Malmö,Tasmania,47,31,49,24
+Malmö,Mendoza,37,20,44,28
+Malmö,Tbilisi,1,1,1,26
+Malmö,Ghent,40,31,48,49
+Malmö,Yerevan,29,20,31,25
+Malmö,Brno,13,7,2,1
+Malmö,Luxembourg City,15,7,16,32
+Penang,Bangkok,47,35,38,32
+Penang,Athens,44,35,27,48
+Penang,London,39,19,39,35
+Penang,Istanbul,25,4,41,43
+Penang,Dubai,45,35,17,11
+Penang,Mecca,28,4,26,45
+Penang,Sydney,15,19,35,47
+Penang,Tokyo,34,35,44,15
+Penang,Rome,42,17,9,46
+Penang,Barcelona,33,35,10,8
+Penang,Paris,11,19,22,7
+Penang,Los Angeles,17,1,43,24
+Penang,Berlin,3,19,28,31
+Penang,Singapore,7,19,31,1
+Penang,Seoul,13,19,47,14
+Penang,Prague,32,35,21,3
+Penang,New York City,35,35,18,33
+Penang,Vienna,20,19,30,37
+Penang,Marrakech,48,35,40,18
+Penang,Bali,12,19,29,23
+Penang,Zurich,27,19,5,22
+Penang,Taipei,1,4,4,10
+Penang,Lisbon,30,19,42,2
+Penang,Reykjavík,6,11,19,29
+Penang,Cusco,40,35,3,49
+Penang,Bucharest,21,19,46,13
+Penang,Chicago,24,11,33,5
+Penang,Warsaw,23,19,2,12
+Penang,Zagreb,38,35,11,38
+Penang,Vilnius,43,35,15,4
+Penang,The Hague,2,3,45,20
+Penang,Almaty,16,4,14,39
+Penang,Helsinki,26,19,23,26
+Penang,Bologna,37,4,8,36
+Penang,Hamburg,10,11,20,16
+Penang,Sao Paulo,46,17,12,44
+Penang,Belgrade,9,19,36,30
+Penang,Bogota,19,35,25,21
+Penang,Ohrid,22,4,1,28
+Penang,Marseille,14,11,7,17
+Penang,Ottawa,8,11,13,9
+Penang,Malmö,5,11,24,27
+Penang,Tasmania,4,1,48,6
+Penang,Mendoza,36,19,34,42
+Penang,Tbilisi,29,35,32,34
+Penang,Ghent,49,35,49,40
+Penang,Yerevan,41,19,37,41
+Penang,Brno,31,35,16,25
+Penang,Luxembourg City,18,4,6,19
+Tasmania,Bangkok,44,26,31,12
+Tasmania,Athens,46,26,43,45
+Tasmania,London,36,8,47,43
+Tasmania,Istanbul,23,16,45,48
+Tasmania,Dubai,38,16,33,13
+Tasmania,Mecca,48,26,34,32
+Tasmania,Sydney,6,3,19,29
+Tasmania,Tokyo,33,26,32,6
+Tasmania,Rome,42,26,18,30
+Tasmania,Barcelona,11,16,12,3
+Tasmania,Paris,32,26,24,1
+Tasmania,Los Angeles,22,3,40,35
+Tasmania,Berlin,35,26,25,44
+Tasmania,Singapore,14,16,27,15
+Tasmania,Seoul,34,26,39,2
+Tasmania,Prague,10,16,37,28
+Tasmania,New York City,29,16,8,33
+Tasmania,Vienna,16,26,22,31
+Tasmania,Marrakech,47,26,46,24
+Tasmania,Bali,21,16,10,27
+Tasmania,Zurich,9,3,3,26
+Tasmania,Taipei,5,2,2,4
+Tasmania,Lisbon,30,26,41,14
+Tasmania,Reykjavík,1,8,6,18
+Tasmania,Cusco,13,26,23,40
+Tasmania,Bucharest,39,26,49,8
+Tasmania,Chicago,19,8,20,38
+Tasmania,Warsaw,27,26,26,5
+Tasmania,Zagreb,41,16,14,19
+Tasmania,Vilnius,43,26,4,47
+Tasmania,The Hague,37,16,42,21
+Tasmania,Almaty,17,3,5,36
+Tasmania,Helsinki,18,26,13,20
+Tasmania,Bologna,31,8,17,39
+Tasmania,Hamburg,26,26,38,41
+Tasmania,Sao Paulo,49,26,21,37
+Tasmania,Belgrade,40,26,44,7
+Tasmania,Bogota,24,26,29,9
+Tasmania,Ohrid,12,8,9,11
+Tasmania,Marseille,8,26,15,10
+Tasmania,Ottawa,7,8,11,17
+Tasmania,Malmö,20,26,28,23
+Tasmania,Penang,3,1,7,46
+Tasmania,Mendoza,2,8,1,42
+Tasmania,Tbilisi,15,26,30,25
+Tasmania,Ghent,25,3,48,49
+Tasmania,Yerevan,28,8,35,22
+Tasmania,Brno,4,16,16,16
+Tasmania,Luxembourg City,45,26,36,34
+Mendoza,Bangkok,28,14,32,35
+Mendoza,Athens,49,34,38,45
+Mendoza,London,33,34,44,14
+Mendoza,Istanbul,17,7,43,44
+Mendoza,Dubai,37,16,30,4
+Mendoza,Mecca,16,7,36,12
+Mendoza,Sydney,40,16,35,18
+Mendoza,Tokyo,43,34,39,17
+Mendoza,Rome,47,15,8,22
+Mendoza,Barcelona,3,1,13,28
+Mendoza,Paris,25,16,21,15
+Mendoza,Los Angeles,44,16,46,30
+Mendoza,Berlin,26,16,20,46
+Mendoza,Singapore,39,34,31,29
+Mendoza,Seoul,21,34,41,27
+Mendoza,Prague,12,16,40,31
+Mendoza,New York City,42,34,4,2
+Mendoza,Vienna,9,16,24,34
+Mendoza,Marrakech,41,16,42,39
+Mendoza,Bali,38,34,27,11
+Mendoza,Zurich,6,3,2,38
+Mendoza,Taipei,7,7,6,23
+Mendoza,Lisbon,34,34,45,20
+Mendoza,Reykjavík,8,7,16,6
+Mendoza,Cusco,19,34,17,41
+Mendoza,Bucharest,36,34,49,25
+Mendoza,Chicago,20,7,11,26
+Mendoza,Warsaw,22,34,25,33
+Mendoza,Zagreb,27,16,5,1
+Mendoza,Vilnius,32,16,1,47
+Mendoza,The Hague,45,16,48,40
+Mendoza,Almaty,10,4,3,36
+Mendoza,Helsinki,30,34,19,5
+Mendoza,Bologna,35,16,23,43
+Mendoza,Hamburg,24,34,34,19
+Mendoza,Sao Paulo,31,6,10,37
+Mendoza,Belgrade,18,16,37,9
+Mendoza,Bogota,2,4,22,13
+Mendoza,Ohrid,14,16,7,3
+Mendoza,Marseille,13,16,15,7
+Mendoza,Ottawa,5,1,9,24
+Mendoza,Malmö,15,16,26,10
+Mendoza,Penang,29,16,12,48
+Mendoza,Tasmania,4,7,18,32
+Mendoza,Tbilisi,11,34,28,21
+Mendoza,Ghent,46,16,47,49
+Mendoza,Yerevan,23,34,29,16
+Mendoza,Brno,1,7,14,8
+Mendoza,Luxembourg City,48,34,33,42
+Tbilisi,Bangkok,48,14,34,33
+Tbilisi,Athens,22,6,31,45
+Tbilisi,London,24,6,39,36
+Tbilisi,Istanbul,32,14,40,46
+Tbilisi,Dubai,12,2,25,16
+Tbilisi,Mecca,28,14,19,41
+Tbilisi,Sydney,42,14,43,10
+Tbilisi,Tokyo,26,14,38,28
+Tbilisi,Rome,47,14,30,38
+Tbilisi,Barcelona,20,14,5,11
+Tbilisi,Paris,6,14,7,18
+Tbilisi,Los Angeles,37,14,47,37
+Tbilisi,Berlin,45,14,4,6
+Tbilisi,Singapore,18,14,3,19
+Tbilisi,Seoul,8,6,41,22
+Tbilisi,Prague,11,6,13,30
+Tbilisi,New York City,38,14,16,23
+Tbilisi,Vienna,17,14,29,35
+Tbilisi,Marrakech,40,14,36,8
+Tbilisi,Bali,43,14,15,29
+Tbilisi,Zurich,5,6,12,15
+Tbilisi,Taipei,30,14,42,26
+Tbilisi,Lisbon,41,14,28,27
+Tbilisi,Reykjavík,23,14,35,13
+Tbilisi,Cusco,34,14,27,5
+Tbilisi,Bucharest,2,2,44,24
+Tbilisi,Chicago,27,14,23,44
+Tbilisi,Warsaw,4,14,10,21
+Tbilisi,Zagreb,13,6,26,9
+Tbilisi,Vilnius,25,14,21,47
+Tbilisi,The Hague,35,6,48,34
+Tbilisi,Almaty,31,14,24,40
+Tbilisi,Helsinki,36,14,6,2
+Tbilisi,Bologna,29,14,17,39
+Tbilisi,Hamburg,39,14,33,42
+Tbilisi,Sao Paulo,33,14,14,43
+Tbilisi,Belgrade,7,14,32,14
+Tbilisi,Bogota,16,14,11,1
+Tbilisi,Ohrid,9,2,20,7
+Tbilisi,Marseille,10,14,18,3
+Tbilisi,Ottawa,14,14,8,25
+Tbilisi,Malmö,1,1,1,12
+Tbilisi,Penang,46,14,37,48
+Tbilisi,Tasmania,44,14,49,20
+Tbilisi,Mendoza,21,14,46,32
+Tbilisi,Ghent,49,14,45,49
+Tbilisi,Yerevan,3,2,9,4
+Tbilisi,Brno,19,6,2,17
+Tbilisi,Luxembourg City,15,14,22,31
+Ghent,Bangkok,15,6,24,33
+Ghent,Athens,36,33,2,49
+Ghent,London,20,2,4,38
+Ghent,Istanbul,17,18,17,42
+Ghent,Dubai,39,7,28,28
+Ghent,Mecca,42,18,29,48
+Ghent,Sydney,5,1,6,41
+Ghent,Tokyo,23,7,21,12
+Ghent,Rome,48,16,33,44
+Ghent,Barcelona,3,7,11,10
+Ghent,Paris,1,7,18,17
+Ghent,Los Angeles,28,18,22,35
+Ghent,Berlin,22,7,8,4
+Ghent,Singapore,9,18,13,14
+Ghent,Seoul,16,33,10,22
+Ghent,Prague,30,18,38,32
+Ghent,New York City,26,18,19,8
+Ghent,Vienna,25,7,26,5
+Ghent,Marrakech,40,33,16,1
+Ghent,Bali,43,33,14,30
+Ghent,Zurich,13,18,44,2
+Ghent,Taipei,11,18,41,21
+Ghent,Lisbon,12,7,12,23
+Ghent,Reykjavík,19,33,15,16
+Ghent,Cusco,29,18,39,43
+Ghent,Bucharest,46,33,47,11
+Ghent,Chicago,34,18,30,6
+Ghent,Warsaw,32,33,37,18
+Ghent,Zagreb,18,33,36,34
+Ghent,Vilnius,14,33,40,19
+Ghent,The Hague,33,18,48,27
+Ghent,Almaty,47,33,32,40
+Ghent,Helsinki,8,18,25,7
+Ghent,Bologna,44,18,43,36
+Ghent,Hamburg,41,33,31,45
+Ghent,Sao Paulo,37,16,35,47
+Ghent,Belgrade,2,2,3,25
+Ghent,Bogota,7,7,9,13
+Ghent,Ohrid,27,33,34,31
+Ghent,Marseille,6,33,27,15
+Ghent,Ottawa,21,33,5,3
+Ghent,Malmö,24,33,23,26
+Ghent,Penang,49,33,45,20
+Ghent,Tasmania,35,2,49,24
+Ghent,Mendoza,45,18,46,46
+Ghent,Tbilisi,38,33,7,9
+Ghent,Yerevan,10,7,1,37
+Ghent,Brno,31,18,20,29
+Ghent,Luxembourg City,4,2,42,39
+Yerevan,Bangkok,40,25,44,35
+Yerevan,Athens,47,25,20,40
+Yerevan,London,26,25,3,43
+Yerevan,Istanbul,23,16,35,47
+Yerevan,Dubai,7,1,36,32
+Yerevan,Mecca,48,25,43,39
+Yerevan,Sydney,20,3,15,2
+Yerevan,Tokyo,24,25,46,13
+Yerevan,Rome,44,15,25,18
+Yerevan,Barcelona,15,16,7,24
+Yerevan,Paris,6,25,8,10
+Yerevan,Los Angeles,29,3,38,45
+Yerevan,Berlin,10,3,2,37
+Yerevan,Singapore,37,16,12,29
+Yerevan,Seoul,12,25,39,11
+Yerevan,Prague,35,25,42,38
+Yerevan,New York City,8,1,9,22
+Yerevan,Vienna,5,25,10,28
+Yerevan,Marrakech,25,3,34,16
+Yerevan,Bali,33,25,24,34
+Yerevan,Zurich,2,3,33,36
+Yerevan,Taipei,9,25,32,21
+Yerevan,Lisbon,34,25,22,25
+Yerevan,Reykjavík,38,25,21,4
+Yerevan,Cusco,21,25,30,17
+Yerevan,Bucharest,27,25,47,27
+Yerevan,Chicago,31,25,14,42
+Yerevan,Warsaw,13,25,31,12
+Yerevan,Zagreb,28,25,26,7
+Yerevan,Vilnius,42,25,29,46
+Yerevan,The Hague,49,16,48,33
+Yerevan,Almaty,18,3,27,23
+Yerevan,Helsinki,22,3,17,3
+Yerevan,Bologna,32,16,37,44
+Yerevan,Hamburg,41,25,23,41
+Yerevan,Sao Paulo,43,25,19,30
+Yerevan,Belgrade,4,16,5,9
+Yerevan,Bogota,3,25,4,8
+Yerevan,Ohrid,16,3,28,1
+Yerevan,Marseille,19,25,13,5
+Yerevan,Ottawa,14,3,1,20
+Yerevan,Malmö,11,16,16,15
+Yerevan,Penang,46,16,40,48
+Yerevan,Tasmania,45,3,49,14
+Yerevan,Mendoza,36,25,45,31
+Yerevan,Tbilisi,1,3,6,6
+Yerevan,Ghent,17,3,18,49
+Yerevan,Brno,39,25,11,19
+Yerevan,Luxembourg City,30,16,41,26
+Brno,Bangkok,26,22,32,9
+Brno,Athens,47,22,26,45
+Brno,London,27,7,38,43
+Brno,Istanbul,46,7,42,48
+Brno,Dubai,45,22,9,11
+Brno,Mecca,44,22,27,2
+Brno,Sydney,42,22,41,18
+Brno,Tokyo,12,7,36,6
+Brno,Rome,20,3,12,14
+Brno,Barcelona,4,4,19,20
+Brno,Paris,9,22,18,15
+Brno,Los Angeles,38,22,46,23
+Brno,Berlin,33,22,3,41
+Brno,Singapore,22,22,29,33
+Brno,Seoul,24,22,44,27
+Brno,Prague,2,1,23,38
+Brno,New York City,32,22,7,39
+Brno,Vienna,13,7,39,30
+Brno,Marrakech,40,22,33,32
+Brno,Bali,21,7,30,37
+Brno,Zurich,19,22,11,31
+Brno,Taipei,18,22,31,25
+Brno,Lisbon,39,22,40,10
+Brno,Reykjavík,28,22,34,21
+Brno,Cusco,17,22,10,36
+Brno,Bucharest,8,2,45,12
+Brno,Chicago,34,22,24,40
+Brno,Warsaw,11,7,1,17
+Brno,Zagreb,30,22,8,4
+Brno,Vilnius,23,22,6,46
+Brno,The Hague,43,7,48,34
+Brno,Almaty,41,22,16,42
+Brno,Helsinki,29,7,15,8
+Brno,Bologna,48,22,13,44
+Brno,Hamburg,25,22,35,22
+Brno,Sao Paulo,49,22,4,26
+Brno,Belgrade,10,7,37,3
+Brno,Bogota,16,7,22,16
+Brno,Ohrid,15,7,14,5
+Brno,Marseille,5,22,17,13
+Brno,Ottawa,6,7,21,7
+Brno,Malmö,3,4,5,1
+Brno,Penang,36,22,25,47
+Brno,Tasmania,7,7,49,19
+Brno,Mendoza,1,4,43,29
+Brno,Tbilisi,14,7,2,28
+Brno,Ghent,35,7,47,49
+Brno,Yerevan,31,22,28,24
+Brno,Luxembourg City,37,22,20,35
+Luxembourg City,Bangkok,27,17,33,36
+Luxembourg City,Athens,40,19,19,4
+Luxembourg City,London,41,9,37,46
+Luxembourg City,Istanbul,47,27,42,48
+Luxembourg City,Dubai,13,3,5,18
+Luxembourg City,Mecca,44,27,10,43
+Luxembourg City,Sydney,43,27,43,2
+Luxembourg City,Tokyo,42,27,40,34
+Luxembourg City,Rome,16,2,14,20
+Luxembourg City,Barcelona,4,27,12,17
+Luxembourg City,Paris,17,19,18,22
+Luxembourg City,Los Angeles,21,3,47,35
+Luxembourg City,Berlin,39,27,22,21
+Luxembourg City,Singapore,18,9,29,29
+Luxembourg City,Seoul,32,27,45,33
+Luxembourg City,Prague,1,9,3,9
+Luxembourg City,New York City,46,27,27,42
+Luxembourg City,Vienna,23,19,34,40
+Luxembourg City,Marrakech,38,27,30,6
+Luxembourg City,Bali,37,27,39,38
+Luxembourg City,Zurich,30,9,13,30
+Luxembourg City,Taipei,25,27,28,32
+Luxembourg City,Lisbon,31,27,41,19
+Luxembourg City,Reykjavík,24,27,31,23
+Luxembourg City,Cusco,12,19,2,10
+Luxembourg City,Bucharest,5,27,32,26
+Luxembourg City,Chicago,45,27,35,37
+Luxembourg City,Warsaw,10,19,1,5
+Luxembourg City,Zagreb,22,27,11,28
+Luxembourg City,Vilnius,36,27,26,41
+Luxembourg City,The Hague,2,1,46,1
+Luxembourg City,Almaty,29,19,21,39
+Luxembourg City,Helsinki,11,9,17,8
+Luxembourg City,Bologna,19,3,9,44
+Luxembourg City,Hamburg,8,19,25,24
+Luxembourg City,Sao Paulo,33,18,8,7
+Luxembourg City,Belgrade,6,9,36,27
+Luxembourg City,Bogota,20,27,23,14
+Luxembourg City,Ohrid,15,3,4,15
+Luxembourg City,Marseille,9,9,15,3
+Luxembourg City,Ottawa,34,27,24,12
+Luxembourg City,Malmö,3,9,16,13
+Luxembourg City,Penang,26,3,6,47
+Luxembourg City,Tasmania,49,27,49,25
+Luxembourg City,Mendoza,48,27,44,45
+Luxembourg City,Tbilisi,7,27,20,16
+Luxembourg City,Ghent,14,3,48,49
+Luxembourg City,Yerevan,28,19,38,11
+Luxembourg City,Brno,35,27,7,31

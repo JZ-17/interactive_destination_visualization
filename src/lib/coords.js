@@ -1,9 +1,7 @@
 // Latitude / longitude / world region for the 50 cities in city_master.csv.
-//
-// NOT part of the scrape — the master CSV has no coordinates. Added here so the
-// map view can place each city. Regions follow the same buckets the pipeline's
-// REGION map uses, so `Twin region` and `Cross-region twin` stay consistent with
-// what we draw. "Tasmania" is placed at Hobart, its capital.
+// Not part of the scrape: the CSV has no coordinates. Regions follow the
+// pipeline's REGION map so `Twin region` and `Cross-region twin` match the map.
+// "Tasmania" is placed at Hobart, its capital.
 export const COORDS = {
   'Bangkok':       { lat: 13.7563, lon: 100.5018, region: 'Asia' },
   'Athens':        { lat: 37.9838, lon: 23.7275, region: 'Europe' },

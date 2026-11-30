@@ -1,16 +1,21 @@
 <script>
   /**
-   * Two ranked lists: this city's most-written words, and all fifty's, on the
-   * same white cards and in the same row style as every other ranking on the
-   * page. The city's bars wear its ticket colour; all fifty's are neutral, and
-   * faded where the city never uses the word. Pointing at a word tints its row.
-   *
-   * Each board holds every word and scrolls on its own, twelve rows tall.
-   * Pointing at a word lights it on both boards; if it is scrolled out of view
-   * on the other one, it gets a row of its own at that board's foot with its
-   * true rank, and clicking that row scrolls the board to it.
+   * Two ranked lists: this city's most-written words and all fifty's. The city's
+   * bars wear its ticket colour; all fifty's are neutral, faded where the city
+   * never uses the word. Pointing at a word lights it on both boards; if it is
+   * out of view on the other, a row at that board's foot shows it and scrolls to it.
    */
-  let { city, ranked = [], corpus = [] } = $props();
+  let { city, cities = [], ranked = [], corpus = [] } = $props();
+
+  /** Where its description's length sits among the fifty, 1 = longest. */
+  let lengthRank = $derived(1 + cities.filter((c) => c.wordCount > city.wordCount).length);
+  const ord = (n) => {
+    const teen = n % 100 >= 11 && n % 100 <= 13;
+    return n + (teen ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th');
+  };
+  let lengthPhrase = $derived(
+    lengthRank === 1 ? 'the longest' : lengthRank >= cities.length ? 'the shortest' : `the ${ord(lengthRank)} longest`
+  );
 
   let lit = $state(null);
   /** Each board's scrolling list, to tell whether a row is in view. */
@@ -19,13 +24,23 @@
   let scrolled = $state(0);
 
   let own = $derived(new Set(ranked.map((w) => w.word)));
+  /** Every word tied at the top of the city's board, for the result line. */
+  let top = $derived(ranked.length ? ranked.filter((w) => w.own === ranked[0].own) : []);
+  const quote = (ws) => ws.map((w) => `“${w.word}”`);
+  const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
   let cityMax = $derived(Math.max(1, ...ranked.map((w) => w.own)));
   let corpusMax = $derived(corpus.length ? corpus[0].mentions : 1);
   let wcol = $derived(`${Math.max(9, ...corpus.map((w) => w.word.length)) + 1}ch`);
+  /** The city's board widens its word column when it carries "only here" tags. */
+  let wcolCity = $derived(
+    ranked.some((w) => w.only)
+      ? `${Math.max(9, ...ranked.map((w) => w.word.length + (w.only ? 9 : 0))) + 1}ch`
+      : wcol
+  );
 
   let boards = $derived([
-    { id: 'city', title: city.city, unit: `times ${city.city} writes it`, rows: ranked, value: (w) => w.own, max: cityMax },
-    { id: 'all', title: 'All fifty', unit: 'times all fifty write it', rows: corpus, value: (w) => w.mentions, max: corpusMax }
+    { id: 'city', title: `${city.city}’s most-written words`, unit: '# times', hint: `Hover a word to find it on both boards.`, rows: ranked, value: (w) => w.own, max: cityMax },
+    { id: 'all', title: 'All fifty’s most-written words', unit: '# times', hint: `Faded words are ones ${city.city} doesn’t use.`, rows: corpus, value: (w) => w.mentions, max: corpusMax }
   ]);
 
   /** The lit word's row on this board, if it is scrolled out of view. */
@@ -54,9 +69,18 @@
   <header class="scene-head">
     <h2>The words {city.city} writes most</h2>
     <p class="lede">
-      Beside the words all fifty write most. These are raw counts, so longer sites add
-      more: {city.city}’s runs {city.wordCount.toLocaleString('en-US')} words. Faded words
-      on the right are ones {city.city} doesn’t use.
+      {#if ranked.length && corpus.length}
+        {#if top[0].own === 1}
+          No describing word appears more than once.
+        {:else if top.length === 1}
+          Its most-written word is “{top[0].word}”, {top[0].own} times.
+        {:else if top.length <= 4}
+          Its most-written words are {list(quote(top))}, {top[0].own} times each.
+        {:else}
+          Its most-written words appear {top[0].own} times each: {list([...quote(top.slice(0, 3)), `${top.length - 3} others`])}.
+        {/if}
+        Across all fifty it is “{corpus[0].word}”.
+      {/if}
     </p>
   </header>
 
@@ -65,9 +89,10 @@
       {@const pin = pinned(b)}
       <article class="board" class:mine={b.id === 'city'}>
         <header>
-          <h3>{b.title}</h3>
+          <h3 class="card-title">{b.title}</h3>
           <p>{b.unit}</p>
         </header>
+        <p class="card-hint">{b.hint}</p>
         <ol bind:this={lists[b.id]} onscroll={() => scrolled++} aria-label="{b.title}, all {b.rows.length} words">
           {#each b.rows as w, i (w.word)}
             <li>
@@ -78,10 +103,10 @@
                 onmouseenter={() => (lit = w.word)}
                 onfocus={() => (lit = w.word)}
                 onclick={() => (lit = w.word)}
-                style="--wcol:{wcol}"
+                style="--wcol:{b.id === 'city' ? wcolCity : wcol}"
               >
                 <span class="n">{i + 1}</span>
-                <span class="w">{w.word}</span>
+                <span class="w">{w.word}{#if w.only}<small class="only">only here</small>{/if}</span>
                 <span class="bar"><span style="width:{(b.value(w) / b.max) * 100}%"></span></span>
                 <span class="c">{b.value(w)}</span>
               </button>
@@ -90,28 +115,31 @@
         </ol>
         <div class="pin" class:on={!!pin} aria-live="polite">
           {#if pin}
-            <button class="row lit" style="--wcol:{wcol}" onclick={() => reveal(b, pin.n)} title="Scroll to #{pin.n}">
+            <button class="row lit" style="--wcol:{b.id === 'city' ? wcolCity : wcol}" onclick={() => reveal(b, pin.n)}>
               <span class="n">{pin.n}</span>
               <span class="w">{pin.w.word}</span>
               <span class="bar"><span style="width:{(b.value(pin.w) / b.max) * 100}%"></span></span>
               <span class="c">{b.value(pin.w)}</span>
             </button>
           {:else if lit && !b.rows.some((w) => w.word === lit)}
-            <span class="pin-hint">{city.city} never writes “{lit}”</span>
-          {:else}
-            <span class="pin-hint">Point at a word to find it on both boards. Scroll for all {b.rows.length}.</span>
+            <span class="pin-hint">{b.id === 'all' && own.has(lit) ? `Only ${city.city} writes “${lit}”, so it isn’t on this board` : `${city.city} never writes “${lit}”`}</span>
           {/if}
         </div>
       </article>
     {/each}
   </div>
 
+  <p class="foot">
+    These are raw counts, so longer sites add more words. {city.city}’s runs {city.wordCount.toLocaleString('en-US')} words, which is
+    {lengthPhrase} description of the 50 cities.
+  </p>
+
 </div>
 
 <style>
   .wrap { width: min(var(--scene-w), 100%); margin-inline: auto; padding-inline: 16px; }
   h2 { font-family: var(--display); font-size: var(--scene-h2); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; text-wrap: balance; }
-  .lede { margin-top: 8px; max-width: 62ch; line-height: 1.5; color: var(--text-secondary); }
+  .lede { margin-top: 8px; line-height: 1.5; color: var(--text-secondary); }
 
   .boards { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 24px; }
   .board {
@@ -122,7 +150,6 @@
     box-shadow: var(--card-shadow);
   }
   header:not(.scene-head) { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
-  h3 { font-family: var(--display); font-size: 1.45rem; font-weight: 400; }
   header:not(.scene-head) p { font-size: 0.76rem; color: var(--text-muted); text-align: right; }
 
   /* Twelve rows tall: each row is --row-h plus its 2px gap. Positioned so a
@@ -131,14 +158,13 @@
     --row-h: 30px;
     position: relative;
     max-height: calc(12 * (var(--row-h) + 2px) - 2px);
-    margin: 14px 0 0;
+    margin: 0;
     padding: 0 4px 0 0;
     list-style: none;
     overflow-y: auto;
     scrollbar-color: #c9d0e3 transparent;
   }
 
-  /* The same row as Rank the 50's list: rank, word, bar on a track, count. */
   .row {
     display: grid;
     grid-template-columns: 2em var(--wcol) minmax(0, 1fr) 2.6em;
@@ -161,15 +187,19 @@
   .row:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 1px; }
   .n { color: var(--text-muted); text-align: right; font-size: 0.84rem; }
   .w { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .only { margin-left: 7px; padding: calc(1px + 0.14em) 6px calc(1px - 0.14em); border-radius: 6px; background: #eef1f7; font-size: 0.68rem; font-weight: 400; color: var(--text-secondary); }
   .bar { display: block; height: 8px; border-radius: 4px; background: #eef1f7; }
-  .bar span { display: block; height: 100%; border-radius: 4px; background: #b8c1d4; }
+  .bar span { display: block; height: 100%; border-radius: 4px; background: #8d95aa; }
   .mine .bar span, .row.lit .bar span { background: var(--ticket); }
   .c { text-align: right; }
-  .row.theirs:not(.lit) .w, .row.theirs:not(.lit) .c { color: #a3a9ba; }
-  .row.theirs:not(.lit) .bar span { background: #d3d9e5; }
+  /* Faded by lightness, not hue, so it reads the same to every eye. Hovering
+     a faded word brings it back to full ink. */
+  .row.theirs:not(.lit) .w, .row.theirs:not(.lit) .c { color: #b4b9c7; }
+  .row.theirs:not(.lit) .bar span { background: #dfe3eb; }
 
   .pin { min-height: 32px; margin-top: 10px; }
   .pin-hint { display: block; padding: 3px 8px; font-size: 0.76rem; color: var(--text-muted); }
+  .foot { margin-top: 24px; font-size: 0.82rem; line-height: 1.5; color: var(--text-secondary); }
 
   @media (max-width: 520px) {
     .row { grid-template-columns: 1.8em minmax(0, 10ch) minmax(0, 1fr) 2.2em; gap: 7px; }

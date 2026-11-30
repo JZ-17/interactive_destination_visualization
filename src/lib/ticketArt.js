@@ -1,10 +1,7 @@
 /**
- * Vector art for the boarding pass, lifted verbatim from Christine's ticket
- * SVG. Kept out of the component so BoardingPass.svelte stays readable: these
- * are opaque path strings, nothing here is derived from the data.
- *
- * All coordinates are in the original 671x297 artboard, so the component can
- * place real <text> against them.
+ * Vector art for the boarding pass, verbatim from Christine's ticket SVG.
+ * Opaque path strings, nothing derived from data. Coordinates are in the
+ * 671x297 artboard so components can place real <text> against them.
  */
 
 /** The jet between FROM and TO. Drawn inside a 45deg-rotated 30.72 box. */
@@ -12,22 +9,22 @@ export const PLANE =
   'M188.468 125.412C189.182 124.701 190.283 124.409 191.722 124.289L190.321 118.065C190.184 117.72 190.337 117.579 190.649 117.545L192.147 117.663C192.384 117.72 192.578 117.837 192.7 118.051L196.61 123.552L204.777 123.227L201.816 107.881C201.721 107.513 201.855 107.34 202.272 107.4L204.647 107.667L213.226 122.953L220.519 122.709C222.726 122.868 224.332 123.559 224.997 124.659C225.363 125.265 225.39 125.581 225.084 126.188C224.481 127.374 222.826 128.123 220.519 128.291L213.226 128.047L204.647 143.333L202.272 143.6C201.857 143.658 201.723 143.485 201.816 143.119L204.774 127.773L196.609 127.446L192.698 132.948C192.578 133.16 192.385 133.278 192.145 133.335L190.648 133.453C190.337 133.421 190.183 133.278 190.319 132.933L191.721 126.709C190.276 126.587 189.175 126.295 188.459 125.58C188.395 125.512 188.404 125.475 188.468 125.412Z';
 
 /**
- * The map pin, from Christine's design, in its own 46x53 box.
- *
- * Here beside the jet rather than in the component that draws it, because
- * two frames draw it now — the atlas map and the flight strip — and a pin
- * that differs between them would be a second pin.
- *
- * Two subpaths with opposite winding: the teardrop clockwise, the hole
- * counter-clockwise, so the default nonzero fill rule punches the ring.
- * Its TIP is at (23, 44.6) — dead centre across, 84.15% down — which is
- * the point that has to land on the thing being pinned.
+ * The map pin, in its own 46x53 box, shared so the atlas map and the flight
+ * strip draw the same pin. Each hole winds opposite the teardrop so the nonzero
+ * fill rule punches it. The tip, (23, 44.6), is what lands on the pinned point.
  */
-export const PIN =
+const TEARDROP =
   'M23 8C31.2843 8 38 14.7157 38 23C38 27.1702 36.2968 30.9414 33.5498 33.6602L23.0996 '
-  + '44.6006L12.5391 33.749C9.73952 31.024 8 27.2154 8 23C8.00003 14.7157 14.7157 8.00003 23 8ZM22.7646 '
-  + '15.0703C18.2856 15.0704 14.6543 18.7016 14.6543 23.1807C14.6543 27.6597 18.2856 31.2909 22.7646 '
+  + '44.6006L12.5391 33.749C9.73952 31.024 8 27.2154 8 23C8.00003 14.7157 14.7157 8.00003 23 8Z';
+
+/** A round hole: the pin for a big destination, and the flight strip's pin. */
+export const PIN =
+  TEARDROP
+  + 'M22.7646 15.0703C18.2856 15.0704 14.6543 18.7016 14.6543 23.1807C14.6543 27.6597 18.2856 31.2909 22.7646 '
   + '31.291C27.2438 31.291 30.875 27.6598 30.875 23.1807C30.875 18.7015 27.2438 15.0703 22.7646 15.0703Z';
+
+/** A diamond hole, for a hidden gem, as in the category key elsewhere. */
+export const PIN_GEM = TEARDROP + 'M22.7646 13.9L13.5 23.18L22.7646 32.46L32.03 23.18Z';
 
 /**
  * The world behind the FROM/TO block, as a faint wash. Nine paths: the

@@ -1,16 +1,9 @@
 <script>
   /**
-   * The boarding pass, with its TO code as the one dropdown. FROM is printed,
-   * not picked: Boston at the gate, or the city just landed in at the
-   * arrival, where `fare` prints ONE WAY or ROUND TRIP across the head of the
-   * pass (a round trip also draws the return jet).
-   *
-   * A native <select> lies invisibly over the code, so the printed code IS the
-   * control and the browser's own menu does the picking. The visible field is
-   * only as big as the code; the city and country print quietly beneath it. On
-   * a phone the select reaches past the visible field, so it stays easy to hit.
-   * Fields are placed in percentages of the ticket's 671x297 artboard, so they
-   * stay registered at any width.
+   * The boarding pass with its TO code as the one dropdown: a native <select>
+   * laid invisibly over the code, reaching past it on a phone to stay easy to
+   * hit. FROM is printed: Boston at the gate, or the city just left. Fields are
+   * percentages of the 671x297 artboard so they stay registered at any width.
    */
   import BoardingPass from './BoardingPass.svelte';
   import { IATA, BOSTON, greatCircleKm } from './data.js';

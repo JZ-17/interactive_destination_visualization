@@ -1,50 +1,36 @@
 <script>
   /**
-   * The fifty, where they actually are.
-   *
-   * The introduction to the whole project: before any claim about which
-   * cities sound alike, here is the set the claim is made over — fifty
-   * tourism sites, scattered far enough apart that "they all say the same
-   * thing" is a finding rather than a sampling accident.
-   *
-   * Pins are one colour, deliberately. Colour across this project encodes
-   * city category and nothing else, and nothing here encodes category — so
-   * the pins take the intro palette's brown, the same ink as the boarding
-   * pass, and carry identity only. Same reasoning as the country tints on
-   * the globe.
-   *
-   * Each pin is a real <button> in an HTML layer over the map rather than a
-   * shape inside the SVG: it gets keyboard focus, a hover state and a card
-   * for free, and the card can then hold a working hyperlink out to the
-   * site the description was scraped from. The card is a child of its own
-   * pin, so tabbing runs pin, its link, next pin.
+   * The fifty cities on a world map. Pins are one neutral grey; category is the
+   * hole's shape (round for a big destination, diamond for a hidden gem). Only
+   * the reader's destination wears its ticket colour.
+   * Each pin is a real <button> in an HTML layer, so it gets focus and a card
+   * with a working link; tabbing runs pin, its link, next pin.
    */
   import { geoNaturalEarth1, geoPath } from 'd3-geo';
-  import { PIN } from './ticketArt.js';
+  import { PIN, PIN_GEM } from './ticketArt.js';
 
   let { cities = [], land = null, selected = '' } = $props();
 
-  // The projection's own box. Everything positions in percentages of it, so
-  // the map and the pin layer stay registered at any width.
+  // Pins position in percentages of this box, so map and pins stay registered at any width.
   const W = 1000;
   const H = 500;
 
-  // Natural Earth, as the project's other map uses: the poles are not worth
-  // the area Mercator would hand them when every city here is a city.
   const projection = geoNaturalEarth1().fitExtent([[6, 6], [W - 6, H - 6]], { type: 'Sphere' });
   const path = geoPath(projection);
 
   let shapes = $derived(land ? land.features.map((f) => path(f)).filter(Boolean) : []);
 
-  /**
-   * Projected, then sorted north to south.
-   *
-   * Fifty pins on one world map means Europe is a pile — twenty of the fifty
-   * are inside a few hundred miles of each other. Painting southern pins
-   * last is the usual map answer: the overlap then reads as depth, the way a
-   * crowd does, instead of as an arbitrary stacking order. Hovering lifts
-   * whichever one you are pointing at clear of the rest.
-   */
+  // Crop to the land, not the sphere, so there is no empty band of sea below.
+  const PAD = 8;
+  let box = $derived.by(() => {
+    if (!land) return { x: 0, y: 0, w: W, h: H };
+    const [[x0, y0], [x1, y1]] = path.bounds(land);
+    const x = Math.max(0, x0 - PAD);
+    const y = Math.max(0, y0 - PAD);
+    return { x, y, w: Math.min(W, x1 + PAD) - x, h: Math.min(H, y1 + PAD) - y };
+  });
+
+  // Sorted north to south so southern pins paint last and Europe's overlap reads as depth.
   let pins = $derived(
     cities
       .filter((c) => Number.isFinite(c.lon) && Number.isFinite(c.lat))
@@ -53,20 +39,16 @@
         return {
           city: c.city,
           country: c.country,
+          gem: c.category === 'hidden',
           link: c.siteLink,
-          x: (x / W) * 100,
-          y: (y / H) * 100
+          x: ((x - box.x) / box.w) * 100,
+          y: ((y - box.y) / box.h) * 100
         };
       })
       .sort((a, b) => a.y - b.y)
   );
 
-  /**
-   * `hovered` follows the pointer; `held` is a pin clicked open. Held exists
-   * for two reasons: a card you have to keep hovering is a card you cannot
-   * click the link in on a touch screen, and on the European pile it is the
-   * only way to keep one card still long enough to read it.
-   */
+  // `held` is a pin clicked open, so its card stays still on touch screens and in Europe's pile.
   let hovered = $state(null);
   let held = $state(null);
   let shown = $derived(held ?? hovered);
@@ -74,25 +56,14 @@
   let plate = $state(null);
 
   /**
-   * Hover resolves to the NEAREST pin, not the one whose art happens to be
-   * on top.
-   *
-   * Measured on the real map, hit-testing the pin shapes left ten of the
-   * fifty with under a quarter of themselves exposed — The Hague showed 6%,
-   * Prague 7%, which is a sliver a pointer cannot land on. Twenty of these
-   * cities are inside a few hundred miles of each other and the art is
-   * wider than the gaps between them, so no amount of shrinking fixes it
-   * and moving the pins apart would be a lie about where the cities are.
-   *
-   * Nearest-centre gives every pin a contiguous patch of map that belongs
-   * to it, however buried its art is, and it makes the whole map easier to
-   * use besides: you aim near a city rather than at a 15px target.
+   * Hover resolves to the nearest pin, not the art on top. In Europe some pins
+   * show under 10% of their shape, so hit-testing the art leaves them unreachable.
    */
-  const REACH = 38; // px; past this the pointer is over open sea, not a city
+  const REACH = 38; // px; past this the pointer is over open sea
 
   function aim(e) {
-    if (held) return;                        // a card clicked open stays put
-    if (e.target.closest?.('.card')) return; // reading one, not picking another
+    if (held) return;
+    if (e.target.closest?.('.card')) return;
     const r = plate.getBoundingClientRect();
     const mx = e.clientX - r.left;
     const my = e.clientY - r.top;
@@ -110,11 +81,7 @@
     hovered = best && bestD <= REACH * REACH ? best.city : null;
   }
 
-  /**
-   * Which way a card opens. Near an edge it would otherwise hang off the
-   * map — and the map is as wide as the page, so "off the map" is off the
-   * screen. Cards on the top row drop below their pin instead of above it.
-   */
+  // Which way a card opens, so cards near an edge stay on screen.
   const sideOf = (p) => (p.x < 15 ? 'start' : p.x > 85 ? 'end' : 'mid');
   const placeOf = (p) => (p.y < 26 ? 'below' : 'above');
 
@@ -133,11 +100,11 @@
   }
 </script>
 
-<!-- Pointer-driven, with a keyboard path through the pins themselves; the
-     wrapper's handlers only clear, so they need no role of their own. -->
+<!-- The wrapper's handlers only clear; the keyboard path runs through the pins. -->
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <figure
   class="atlas-map"
+  style="--aspect: {box.w / box.h}"
   onmouseleave={() => (hovered = null)}
   onkeydown={(e) => {
     if (e.key === 'Escape') {
@@ -149,15 +116,12 @@
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div
     class="plate"
-    style="aspect-ratio: {W} / {H}"
+    style="aspect-ratio: {box.w} / {box.h}"
     bind:this={plate}
     onmousemove={aim}
   >
-    <svg class="land" viewBox="0 0 {W} {H}" role="img" aria-label="World map">
+    <svg class="land" viewBox="{box.x} {box.y} {box.w} {box.h}" role="img" aria-label="World map">
       {#each shapes as d, i (i)}
-        <!-- A hairline stroke in the fill colour closes the antialiased gaps
-             between neighbouring countries, so the land reads as one shape
-             rather than a political map. -->
         <path {d} />
       {/each}
     </svg>
@@ -171,8 +135,6 @@
           style="left:{p.x}%; top:{p.y}%"
         >
           {#if p.city === selected}
-            <!-- The ring and halo that say "this is the one you picked".
-                 Not a colour: see the note on `.halo` in the styles. -->
             <span class="halo" aria-hidden="true"></span>
           {/if}
 
@@ -184,26 +146,20 @@
             onfocus={() => (hovered = p.city)}
             onclick={() => toggle(p.city)}
           >
-            <svg viewBox="0 0 46 53" aria-hidden="true"><path d={PIN} /></svg>
+            <svg viewBox="0 0 46 53" aria-hidden="true"><path d={p.gem ? PIN_GEM : PIN} /></svg>
           </button>
 
-          <!-- The destination carries its name without being asked — but
-               only at rest. The moment any card is open the tag steps aside,
-               its own included: two name boxes on one map read as two
-               answers to the same question, and the one you are pointing at
-               should be the one that speaks. The filled ring keeps the
-               destination marked while the tag is away. -->
-          {#if p.city === selected && !shown}
-            <span class="tag {sideOf(p)} {placeOf(p)}">
-              <span class="tag-kicker">Your destination</span>
-              <span class="tag-city">{p.city}</span>
-            </span>
-          {/if}
-
-          {#if shown === p.city}
+          <!-- One card for every city. The destination's carries a "Your
+               destination" line and stays up at rest; any other city's card
+               replaces it while that city is hovered or held. -->
+          {#if shown === p.city || (p.city === selected && !shown)}
             <div class="card {sideOf(p)} {placeOf(p)}">
+              {#if p.city === selected}<p class="kicker">Your destination</p>{/if}
               <p class="city">{p.city}</p>
               <p class="country">{p.country}</p>
+              <!-- Category as a grey shape, as across the site: circle for a big
+                   destination, diamond for a hidden gem, with its name beside it. -->
+              <p class="kind"><svg class="mk" viewBox="0 0 12 12" aria-hidden="true">{#if p.gem}<path d="M6 0.6 11.4 6 6 11.4 0.6 6Z" />{:else}<circle cx="6" cy="6" r="5" />{/if}</svg>{p.gem ? 'Hidden gem' : 'Big destination'}</p>
               {#if p.link}
                 <a href={p.link} target="_blank" rel="noopener noreferrer">
                   {host(p.link)}
@@ -237,8 +193,7 @@
     width: 100%;
     height: 100%;
   }
-  /* Flat, one colour, no borders: the countries are a backdrop for the pins,
-     not a subject. The stroke matches the fill and only closes the seams. */
+  /* One flat colour; the matching stroke closes antialiased seams between countries. */
   .land path {
     fill: #e0c5c5;
     stroke: #e0c5c5;
@@ -250,9 +205,8 @@
     inset: 0;
   }
 
-  /* A zero-size point at the city. The pin, the halo, the name tag and the
-     card all hang off it, and all of them size off `--pw`, so the chosen
-     pin can grow without anything coming unstuck from it. */
+  /* A zero-size point at the city. Everything hangs off it and sizes off
+     `--pw`, so the chosen pin can grow without coming unstuck. */
   .pin-at {
     position: absolute;
     width: 0;
@@ -286,77 +240,40 @@
     display: block;
     width: 100%;
     height: auto;
-    fill: var(--ink-pin, #5f3f2c);
-    /* The drop shadow from the design, as a CSS filter so it scales with the
-       pin instead of being baked at one size. */
+    fill: var(--ink-pin, #6b7084);
     filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.22));
     transition: fill 0.14s ease, opacity 0.14s ease;
   }
 
-  /*
-   * Once a destination is picked the other forty-nine step back — by
-   * COLOUR, not by opacity.
-   *
-   * Opacity was the obvious move and it looked grubby: it fades the drop
-   * shadow along with the art, so forty-nine pins turned into forty-nine
-   * grey smudges and the map read as dirty rather than as quiet. Moving
-   * the fill up the same brown instead keeps every pin a clean, solid
-   * shape at full strength — only lighter — so the chosen one stands out
-   * by being the darkest thing on the map rather than the only sharp one.
-   *
-   * Still a tint of one hue, not a second colour. Across this project
-   * colour means city category and nothing else, and nothing here encodes
-   * category; a genuinely different hue for "yours" would be the one
-   * coloured thing on a map where colour carries no meaning. A cool grey
-   * for the forty-nine was the better-looking option and was rejected for
-   * exactly that reason — it would have made the chosen pin the only warm
-   * mark on the map, which reads as a kind, not as a selection.
-   *
-   * How far up the brown is a contrast question, not a taste one. The
-   * land is #e0c5c5, so the old #9b8071 sat at 2.27:1 against it — under
-   * the 3:1 floor a graphical object needs to hold an edge, which is why
-   * it looked washed out rather than quiet. This clears it at 3.42:1 on
-   * land and 4.80:1 on ocean, and still reads as plainly stepped back
-   * from the chosen pin's 7.70:1.
-   */
+  /* Grey at 3.03:1 on land and 4.13:1 on sea, so every pin holds an edge;
+     opacity would fade the shadow too. The destination wears its ticket colour. */
   .pins.picked .pin-at:not(.chosen) {
-    --ink-pin: #7d6355;
+    --ink-pin: #6b7084;
   }
   .pin-at.chosen {
-    --ink-pin: #4a2d1c;
+    --ink-pin: var(--ticket, #4a2d1c);
   }
-  /* …and whichever one you point at comes straight back to full ink. Keyed
-     off the open card rather than `:hover`, since hover here resolves by
-     nearest centre and the pointer is often not over the art at all. */
-  .pins.picked .pin-at.open {
-    --ink-pin: #2f1b0f;
+  /* Keyed off the open card, not `:hover`: hover resolves by nearest centre,
+     so the pointer is often not over the art. */
+  .pins.picked .pin-at.open:not(.chosen) {
+    --ink-pin: #191e3b;
   }
   .pin:hover,
   .pin.lit {
     transform: translate(-50%, -84.15%) scale(1.34);
   }
-  .pin.lit svg {
-    fill: #2f1b0f;
+  .pin-at:not(.chosen) .pin.lit svg {
+    fill: #191e3b;
   }
   .pin:focus-visible {
     outline: none;
   }
   .pin:focus-visible svg {
-    fill: #40281a;
-    filter: drop-shadow(0 0 0 2px #40281a) drop-shadow(0 0 4px rgba(0, 0, 0, 0.3));
+    filter: drop-shadow(0 0 0 2px #191e3b) drop-shadow(0 0 4px rgba(0, 0, 0, 0.3));
   }
 
-  /*
-   * The chosen destination, marked the way this project marks a selection
-   * everywhere else: a thicker ring and an ink halo, never a new hue. The
-   * pins carry no encoding, so inventing a colour for "yours" would be the
-   * one coloured thing on a map where colour means nothing — and it would
-   * read as a category. Size, a ring and its own name do the work instead.
-   *
-   * Centred on the pin's HEAD, not on the city: the head sits at (23, 23)
-   * in the art and the tip at (23, 44.6), so the circle rides 21.6 of 53
-   * box-heights above the anchor — the 0.47 below.
-   */
+  /* The selection ring and halo. Centred on the pin's head, which sits 21.6
+     of 53 box-heights above the tip: the 0.47 below. */
   .halo {
     position: absolute;
     left: 0;
@@ -365,61 +282,15 @@
     aspect-ratio: 1;
     transform: translate(-50%, -50%) translateY(calc(var(--pw) * -0.47));
     border-radius: 50%;
-    border: 2px solid rgba(74, 45, 28, 0.42);
-    /* Part-filled, not solid: it has to lift the pin off both the pink land
-       and the pale ocean without becoming a white dot of its own, and the
-       land's detail should still read through it. It also carries the mark
-       on its own while the name tag is away — hovering the destination
-       swaps that tag for the city's card. */
+    border: 2px solid color-mix(in srgb, var(--ticket, #4a2d1c) 42%, transparent);
+    /* Part-filled so it lifts the pin off land and sea without becoming a dot. */
     background: rgba(255, 255, 255, 0.5);
     box-shadow:
-      0 0 0 5px rgba(95, 63, 44, 0.07),
-      0 6px 18px rgba(95, 63, 44, 0.14);
+      0 0 0 5px rgba(25, 30, 59, 0.05),
+      0 6px 18px rgba(25, 30, 59, 0.12);
     pointer-events: none;
   }
 
-  /* Its name, always on. The reader picked this city three frames ago and
-     should not have to hunt the pile for it. */
-  .tag {
-    position: absolute;
-    display: block;
-    width: max-content;
-    max-width: 190px;
-    padding: 5px 12px 7px;
-    background: #fff;
-    border-radius: 12px;
-    box-shadow:
-      0 5px 16px rgba(0, 0, 0, 0.13),
-      inset 0 -1.5px 0 rgba(0, 0, 0, 0.07);
-    font-family: var(--display);
-    text-align: center;
-    white-space: nowrap;
-    pointer-events: none;
-  }
-  /* Says what the marker IS, so the halo needs no legend. */
-  .tag-kicker {
-    display: block;
-    font-size: 0.6rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #121212;
-    opacity: 0.45;
-  }
-  .tag-city {
-    display: block;
-    margin-top: 1px;
-    font-size: 0.86rem;
-    font-weight: 700;
-    color: #4a2d1c;
-  }
-  .tag.above { bottom: calc(var(--pw) * 1.3); }
-  .tag.below { top: calc(var(--pw) * 0.42); }
-  .tag.mid   { left: 50%; transform: translateX(-50%); }
-  .tag.start { left: -10px; }
-  .tag.end   { right: -10px; }
-
-  /* The project's raised-white surface, the same one the gate's pills and
-     the cloud's filter bar sit on. */
   .card {
     position: absolute;
     width: max-content;
@@ -433,9 +304,7 @@
     text-align: left;
     pointer-events: auto;
   }
-  /* Clear of the art rather than a flat offset from the city point: the pin
-     stands about one `--pw` above its own tip, so a fixed 0.4em put every
-     card on top of the pin it was describing. */
+  /* Offset by `--pw`, since the pin stands about that high above its tip. */
   .card.above { bottom: calc(var(--pw) * 1.12); }
   .card.below { top: calc(var(--pw) * 0.34); }
   .card.mid   { left: 50%; transform: translateX(-50%); }
@@ -446,25 +315,49 @@
     margin: 0;
     line-height: 1.25;
   }
+  /* Marks the reader's destination; otherwise the card is the hover card. */
+  .kicker {
+    margin-bottom: 5px;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #121212;
+    opacity: 0.45;
+  }
   .city {
     font-family: var(--display);
     font-size: 1.02rem;
     font-weight: 700;
     color: #121212;
   }
+  /* The destination's name in its ticket colour, like its pin and pass. */
+  .chosen .city {
+    color: var(--ticket, #121212);
+  }
   .country {
     font-size: 0.78rem;
     color: #121212;
     opacity: 0.6;
   }
+  .card .kind {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: 0.76rem;
+    color: #121212;
+  }
+  /* Manjari sits its letters low in the line box, so centring on the box
+     leaves the shape low; the nudge centres it on the letters instead. */
+  .kind .mk { width: 9px; height: 9px; flex: none; fill: #8d95aa; transform: translateY(-0.11em); }
   .card a {
     display: inline-flex;
     align-items: center;
     gap: 4px;
     margin-top: 5px;
     font-size: 0.76rem;
-    color: #5f3f2c;
-    text-decoration-color: rgba(95, 63, 44, 0.4);
+    color: var(--text-secondary, #4a5068);
+    text-decoration-color: rgba(25, 30, 59, 0.35);
     text-underline-offset: 2px;
   }
   .card a:hover {

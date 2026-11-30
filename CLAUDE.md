@@ -24,22 +24,42 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
   a control); TO is the page's one dropdown at the gate, so a first-time reader
   makes exactly one choice. The destination gets a journey about how it
   compares to the other 49 (its shared words, the two word boards, what is
-  unique to it, what it talks about, how it sells, who it sounds like, then
-  Rank the 50, which ranks on what is on the ground rather than on the
-  site's words: the nine place counts, people, flyers per resident,
-  altitude and this month's highs). Only then does an arrival
+  unique to it, what it talks about, how it sells, then Rank the 50, which
+  ranks on what is on the ground rather than on the site's words: the nine
+  place counts, people, flyers per resident, altitude and this month's highs).
+  `LabelKey` sits between the
+  word cloud and the theme scenes, before any city wears a name we invented: it
+  says in two columns that both labels are ours and how each is assigned. The
+  per-name bubbles elsewhere are reference; this is the only place that answers
+  "what *are* these?". Only then does an arrival
   scene ("You've arrived in …", with the distance, weather, altitude and
-  crowds the site never mentions) offer a second city, on two stacked passes
+  crowds the site never mentions, then who it sounds like) offer a second
+  city, on two stacked passes
   leaving from that city: ROUND TRIP (in front) compares the two, adding a
   second leg below (personality cards, themes, on the ground, selling moves,
   shared words);
   ONE WAY flies on and starts a fresh journey with the next city, its stamp
   and strip reading FROM the city just left. Do not reintroduce a second city at the gate: offering
   the comparison up front was found overwhelming. A stacked one-way /
-  round-trip pair of passes was tried at the gate and moved to the arrival. Add new views slowly; the globe is out for now.
-- `/board`, `/prototype-a`, `/prototype-b` and `/story` are earlier drafts, kept
-  in the menu bar for reference. Prototype B's dark skin predates the light-only
-  rule and stays with the draft.
+  round-trip pair of passes was tried at the gate and moved to the arrival. Add new views slowly.
+  The journey ends on Prototype B's globe ("Pick any two of the fifty",
+  `GlobeExplorer`), in the light skin, where any two of the fifty can be
+  compared; its two seats open on the reader's own cities. Then the data
+  caveats, whose download link offers `city_descriptions.csv` (City, Country,
+  Category, Site link, Description only). There is no repeat of the arrival's
+  passes after the globe: it would be a third way to start a comparison.
+- `/board`, `/prototype-a`, `/prototype-b` and `/story` are earlier drafts, still
+  served at their URLs but no longer linked: there is no menu bar. Prototype B's
+  dark skin predates the light-only rule and stays with the draft.
+
+## Data pipeline
+
+The Python pipeline that builds the dataset lives in `pipeline/` (scrape and
+rank → word extraction → story analysis; `pipeline/README.md`). Its output,
+`pipeline/3-story-analysis/city_master.csv`, is copied to `data/` and `static/`;
+keep the three identical. The same goes for `pair_ranks.csv` and
+`city_descriptions.csv`, the clean five-column table the download link offers. Its Python 3.12 environment (`pipeline/.venv`) and
+caches are not committed; rebuild them from `pipeline/requirements.txt`.
 
 ## Stack
 
@@ -51,6 +71,9 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
 
 ## Conventions
 
+- **No em dashes anywhere** in copy, comments or commit messages. Use a colon,
+  a comma, parentheses or a full stop. (The ticket's `———` placeholder for a
+  missing airport code is artwork, not punctuation, and stays.)
 - One component per `.svelte` file in `src/lib/`; import with the `$lib` alias.
 - `src/lib/data.js` owns all loading and derivation. Components receive plain
   arrays/objects through props and never load anything themselves.
@@ -79,27 +102,38 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
   and contrast — run the dataviz skill's `validate_palette.js` before changing
   either. Expedia's own yellow `#ffc94d` fails (1.49:1, lightness 0.863) and
   must not be used for data.
-- **On the globe a marker is its city's hue, ringed white for a big
-  destination and near-black for a hidden gem**, each with an
-  opposite-toned halo so the ring reads on dark ocean and pale desert alike.
-  Luminance is the one channel that survives any terrain underneath and any
-  colour blindness, which is why category sits there rather than in a hue.
+- **On the main page's globe, category is the marker's shape**: circle = big
+  destination, diamond = hidden gem, as in Rank the 50. Each marker wears its
+  city's ticket colour (`ticketPanel` in `data.js`, or the reader's
+  `VOICE_TICKET`), the same colour as its pass in the deck, so a pass and its
+  dot read as one city. That colour is identity only, with no legend; a thin
+  white edge and soft dark halo keep every marker readable on sea and land.
+  (Prototype B's dark globe keeps the older rule: hue fill, white ring for a
+  big destination, near-black for a hidden gem.)
 - **The reader's own cities are the one exception to "colour is category".**
   The boarding pass, the personality cards and the reader's two cities (their
   deck cards and comparison marks) wear `VOICE_TICKET` from `data.js`, chosen by
   personality. It is stationery, not an encoding: the personality is printed
   beside it, there is no legend, and the other 48 cards never use it. Every
   colour must keep white type at 4.5:1 or better.
+  The ten ticket colours FAIL as a categorical palette (Bargain/Understated
+  collapse under protanopia, Bargain/Good Citizen are near-identical even in
+  full colour), so wherever two cities' ticket colours meet, identity must
+  ride on something else too: position with names (theme duel), shape (the
+  dumbbell's dot vs ring), or a name flag (Rank the 50).
 - **In Prototype A each city carries its own hue** for its card wash and its
   value bar, with category moved to a translucent border round the card. Same
   device as the country tints: identity only, no legend, no meaning. Hues are
   assigned off alphabetical order so they never shift when the deck re-sorts.
-  Rank the 50's dot strip on the main page uses the same device: each dot is
-  the city's hue inside a ring in its category colour (white gap between), and
-  the reader's cities have their ticket colour inside the ring.
-  Its deck draws each city as a small sideways boarding pass (`ticket` on CityCard):
-  the left panel in the city's hue at low saturation, darkened until white type
-  clears 5:1, with category in the outline. The last row is centred.
+  Rank the 50's dot strip on the main page is the exception to colour-as-
+  category: category is the mark's SHAPE (circle = big destination, diamond =
+  hidden gem) in one neutral ink, and the reader's cities alone carry colour
+  (their ticket colour inside a ring).
+  The globe's deck draws each city as a small sideways boarding pass (`ticket`
+  on CityCard), kept sparse: its code and name on a left panel in its ticket
+  colour (the city's hue at low saturation, darkened until white type clears
+  5:1), and on the stub its rank, its category as a circle or diamond, and its
+  value with a bar. The last row is centred.
 - **Country tints are basemap separation, not an encoding.** Golden-angle hues
   at fixed low saturation / high lightness, the way a political map gives
   neighbours different colours. There is no legend for them and nothing in the
@@ -116,14 +150,13 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
 
 ## Data constraints (from data/METHODOLOGY.md — read it before adding a measure)
 
-- 50 cities, 25 `popular` / 25 `hidden`, one row each. 157 columns: the
-  pipeline's 139, then 18 "on the ground" columns.
-- **Prefer `Obscurity` over `Category`** for any claim we intend to defend.
-  `Category` is hand-assigned and ~20% disagrees with Wikipedia pageviews
-  (Chicago is labelled hidden on 3.6M views/yr). We still *show* Category
-  because the project's question is framed around it — but any quantitative
-  claim about "hidden gems vs big destinations" is partly measuring the labels.
-  Say so in the UI.
+- 50 cities, 25 `popular` / 25 `hidden`, one row each. 154 columns: the
+  pipeline's 136, then 18 "on the ground" columns.
+- **`Category` is hand-assigned, and the dataset has no external measure of
+  how known a city is** (the Wikipedia pageview and obscurity columns were
+  removed). We still *show* Category because the project's question is framed
+  around it, but any claim about "hidden gems vs big destinations" is a claim
+  about our labels. Say so in the UI.
 - **Similarity is cosine on descriptive TF-IDF and its corpus maximum is 0.169.**
   It is a *ranking*, not a percentage. Never render it as "95% similar" or as a
   percentage of anything. Show rank and the shared words instead.
@@ -135,17 +168,30 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
   `Twin (personality profile)` (Euclidean, **lower is closer**). They agree for
   at most 8 of 50 cities. Never present one as "the" twin; show them together
   so the disagreement is visible.
+- `pair_ranks.csv` (pipeline output, copied to `data/` and `static/`) holds every
+  ordered pair's rank on those four measures (1 = closest of 49). Its rank-1
+  rows reproduce the twin columns for all 50 cities; the round trip's "How close
+  they are among the fifty" reads it. Ranks, never scores.
 - **`Archetype` is not the most-mentioned theme.** It is the theme with the
   highest rate ÷ corpus-mean ratio, among themes clearing 9.0 mentions/1k words.
+  The winner must also reach 1.5× its average (`ARCHETYPE_FLOOR`, matching
+  `VOICE_FLOOR`); otherwise the city is **The All-Rounder** (7 of 50), with
+  `Dominant theme` still naming the theme it leans on most.
   History, Nature and Food lead corpus-wide (13 cities each by raw rate), so raw
   counts would split nearly everyone between three labels.
 - `Personality` is the rhetorical counterpart: how a city sells, from the tagged
-  vocabulary rates. 9 personalities + **The Understated** (8 of 50 cities scored
-  below 0.5 sd and are not leaning on anything).
+  vocabulary rates: the move with the highest ratio to the fifty-city average,
+  among moves at 3+ per 1,000 words (`VOICE_RATE_FLOOR`), if it reaches 1.5×
+  (`VOICE_FLOOR`). 9 personalities + **The Understated** (12 of 50 cities). A single city's charts draw moves and
+  themes as × the average from zero, never as signed z-scores. The round
+  trip's two comparison charts draw mentions per 1,000 words from zero, with no
+  average or 1.5× line: they compare two cities, they do not assign a label.
 - `Annual tourists` and `Annual international tourists` are **empty for all 50
   rows**. Do not build a view on them.
 - `UNESCO` is also inside `Authority borrowing`; `Surprise` is also inside
-  `Defensive qualifiers`. **Never sum those columns together.**
+  `Defensive qualifiers` (the pipeline folds each child's patterns into its
+  parent). **Never sum those columns together**: The Name-Dropper reads
+  Authority borrowing alone and The Underdog Defensive qualifiers alone.
 - `<Theme> count` counts repeats; `<Theme> words` lists distinct matches only.
   They are expected to differ.
 - `Sustainability` appears for 7/50 cities — a flag, not a rate.

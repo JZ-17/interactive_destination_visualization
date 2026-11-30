@@ -1,21 +1,9 @@
 <script>
   /**
    * The flight strip: where you are in the story, and the one control that
-   * changes where you are going.
-   *
-   * It exists because the destination used to be changeable only from
-   * whichever sentence happened to name it — a dropdown hidden inside a
-   * headline, then another inside a card heading, each one a surprise. One
-   * control, always in the same place, is both easier to find and easier to
-   * ignore; the sentences above can go back to being sentences.
-   *
-   * The track is the flight. The plane sits at how far through the story you
-   * have scrolled, the pin at the end is the destination, and the dots are
-   * the frames between here and there — clickable, which is what makes this
-   * a navigation bar rather than a progress bar.
-   *
-   * Art comes from ticketArt.js: the same jet as the boarding pass and the
-   * same pin as the atlas map, so there is one of each in this project.
+   * changes where you are going. The plane sits at scroll progress, the pin is
+   * the destination, and the dots are clickable frames, which makes it a
+   * navigation bar rather than a progress bar. Art is shared via ticketArt.js.
    */
   import CitySelect from './CitySelect.svelte';
   import { PLANE, PIN } from './ticketArt.js';
@@ -102,10 +90,8 @@
 
   /* Inset by the cap radius at both ends so the first and last dash sit
      inside the bar rather than being clipped by it. */
-  /* An explicit width, because an <svg> carrying no width attribute has no
-     intrinsic size: `width: auto` then resolves to the replaced-element
-     default of 300px and the dashes stop a third of the way across,
-     whatever `left` and `right` say. */
+  /* An explicit width: an <svg> with no width attribute has no intrinsic size,
+     so `width: auto` falls back to 300px whatever `left` and `right` say. */
   .rule {
     position: absolute;
     left: 3px;
@@ -182,8 +168,8 @@
     fill: #5f3f2c;
   }
 
-  /* The pin's tip lands on the line, the dot sits under it, same as the
-     map — so the end of the track reads as a place, not a stop button. */
+  /* The pin's tip lands on the line with the dot under it, as on the map, so
+     the end of the track reads as a place, not a stop button. */
   .dest {
     position: absolute;
     right: 0;

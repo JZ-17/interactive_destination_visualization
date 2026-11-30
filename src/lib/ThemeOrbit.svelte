@@ -1,17 +1,9 @@
 <script>
   /**
-   * Josh's metro-map sketch, adapted.
-   *
    * Ten spokes, one per theme. A city sits on the spoke of the theme it
-   * over-indexes on, and its distance from the centre is how hard it pushes
-   * that theme — mentions per 1,000 words. So the question "which cities are
-   * selling the same thing, and who is loudest about it?" is one glance.
-   *
-   * The sketch coloured the lines by theme. Ten hues is more than any
-   * categorical palette carries safely, and colour here already means city
-   * category, so theme moves to the ANGLE and is labelled at the rim. Colour
-   * stays the city's own hue, and region becomes the marker's SHAPE — the
-   * sketch's third channel, kept.
+   * over-indexes on, at a radius set by its rate (mentions per 1,000 words).
+   * Ten themes are too many hues, so theme is angle with rim labels, and
+   * region is the marker's shape.
    */
   import { scaleSqrt } from 'd3-scale';
   import { symbol, symbolCircle, symbolSquare, symbolTriangle, symbolDiamond,
@@ -33,7 +25,6 @@
   const R_MAX = 268;
   const R_MIN = 34;
 
-  /** One symbol per world region — the sketch's "shape is the continent". */
   const REGION_SHAPE = {
     'Europe': symbolCircle,
     'Asia': symbolSquare,
@@ -47,13 +38,11 @@
     [...new Set(cities.map((c) => c.region))].sort((a, b) => a.localeCompare(b))
   );
 
-  /** How hard a city pushes the theme it over-indexes on. */
   const push = (c) => c.themes[c.dominantTheme] ?? 0;
 
   let maxPush = $derived(Math.max(1, ...cities.map(push)));
-  /* Square-root, not linear: one city sits at 111 mentions per 1,000 words
-     and most sit under 30, so a linear radius pinned almost everyone to the
-     middle. The rings carry the numbers, so the scale stays readable. */
+  /* Square-root, not linear: one city reaches 111 per 1,000 words and most sit
+     under 30, so a linear radius would pin nearly everyone to the middle. */
   let r = $derived(scaleSqrt().domain([0, maxPush]).range([R_MIN, R_MAX]).nice());
   let ticks = $derived(r.ticks(4).filter((t) => t > 0));
 
@@ -61,11 +50,7 @@
     new Map(THEMES.map((t, i) => [t, (i / THEMES.length) * Math.PI * 2 - Math.PI / 2]))
   );
 
-  /**
-   * Cities grouped onto their theme's spoke. Several cities on one spoke at a
-   * similar rate would sit on top of each other, so they fan out slightly by
-   * angle — the radius, which carries the number, is left untouched.
-   */
+  // Cities sharing a spoke fan out slightly by angle; the radius carries the number.
   let placed = $derived.by(() => {
     const out = [];
     for (const theme of THEMES) {
@@ -103,7 +88,7 @@
     <p class="note">
       Every city sits on the spoke of the theme it over-indexes on, and the
       further out it sits, the more it says it. Cities sharing a spoke are
-      selling the same thing — the distance tells you who is loudest.
+      selling the same thing, and the distance tells you who is loudest.
       Shape is the city's world region.
     </p>
   </figcaption>
@@ -156,15 +141,14 @@
         onfocus={() => onhovercity(d.city.city)}
         onblur={() => onhovercity(null)}
       >
-        <!-- 9px, not 13: cities bunched on one spoke had overlapping discs,
-             so a click landed on a neighbour rather than the mark aimed at. -->
+        <!-- 9px: larger hit discs overlap on a crowded spoke. -->
         <circle class="hit" r="9" />
         <path
           class="sym"
           class:gem={d.city.category === 'hidden'}
           d={shapeFor(d.city, on || hot ? 150 : 86)}
           style={d.city.hue !== undefined ? `--dot-city: hsl(${d.city.hue} 62% 52%);` : undefined}
-        ><title>{d.city.city}, {d.city.country} — {d.theme} {d.value.toFixed(1)} per 1,000 words</title></path>
+        ><title>{d.city.city}, {d.city.country}: {d.theme} {d.value.toFixed(1)} per 1,000 words</title></path>
         {#if on || hot}
           <text class="marklabel" x="12" y="4">{d.city.city}</text>
         {/if}

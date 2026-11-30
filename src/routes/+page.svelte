@@ -1,31 +1,19 @@
 <script>
   /**
-   * The main page: one flight, from dawn at the gate to sunset at the end.
-   *
-   * Every ticket leaves Boston, so the gate asks for one thing, a destination.
-   * The journey then unfolds in two legs:
-   *
-   *   destination  how it compares to the rest: its words in the sky, counted
-   *                on two boards, what is left of it alone, what it talks about,
-   *                how it sells, who it sounds like, and where it sits among
-   *                the fifty on what is actually there (places, people, weather)
-   *   arrival      "you've arrived", with the distance, weather, altitude and
-   *                crowds the site never mentions; only now is the reader offered a second
-   *                city, on two stacked passes leaving from here: a round trip
-   *                compares the two, a one-way flight starts a new journey
-   *                with the next city, leaving from this one
-   *   compare      how the two compare to each other: personality cards, what
-   *                each talks about, what each has on the ground, how each
-   *                sells, the words they share
-   *
+   * The main page: one flight from the gate to the sunset footer. Every ticket
+   * leaves Boston, so the gate asks only for a destination. The journey compares
+   * it with the fifty, on its words and then on what is actually there. The
+   * arrival adds what the site never mentions and offers a second city: a round trip
+   * compares the two, a one-way flight starts a new journey from here.
    * The page owns both cities; every control reports to it.
    */
   import { onMount, tick, untrack } from 'svelte';
   import { afterNavigate } from '$app/navigation';
+  import { base } from '$app/paths';
   import {
-    loadCities, loadCountries, wordIndex, commonWords, corpusWords, cityWords, mentionIndex,
-    descriptionIndex, greatCircleKm, DESCRIBING_POOL, VOICE_TICKET, TICKET_DEFAULT, SCRAPED,
-    TWIN_METHODS, IATA, GROUND_MEASURES, rankBy
+    loadCities, loadCountries, loadPairRanks, wordIndex, commonWords, corpusWords, cityWords, mentionIndex,
+    descriptionIndex, greatCircleKm, sharedWords, DESCRIBING_POOL, VOICE_TICKET, TICKET_DEFAULT, SCRAPED,
+    TWIN_METHODS, IATA, THEMES, axisById, rankCities, GROUND_MEASURES, rankBy
   } from '$lib/data.js';
   import { prefersStill } from '$lib/scroll.js';
   import { PLANE } from '$lib/ticketArt.js';
@@ -38,20 +26,24 @@
   import WordBoards from '$lib/WordBoards.svelte';
   import WordCloud from '$lib/WordCloud.svelte';
   import PersonalityCard from '$lib/PersonalityCard.svelte';
+  import PairCloseness from '$lib/PairCloseness.svelte';
   import TwinTags from '$lib/TwinTags.svelte';
-  import TwinGrid from '$lib/TwinGrid.svelte';
   import ThemeProfile from '$lib/ThemeProfile.svelte';
   import PersonalityScene from '$lib/PersonalityScene.svelte';
+  import ArchetypeScene from '$lib/ArchetypeScene.svelte';
   import ThemeDuel from '$lib/ThemeDuel.svelte';
+  import LabelKey from '$lib/LabelKey.svelte';
   import VoiceDumbbell from '$lib/VoiceDumbbell.svelte';
   import PairWords from '$lib/PairWords.svelte';
   import RankSection from '$lib/RankSection.svelte';
   import Stamp from '$lib/Stamp.svelte';
   import ArrivalFacts from '$lib/ArrivalFacts.svelte';
   import GroundDuel from '$lib/GroundDuel.svelte';
+  import GlobeExplorer from '$lib/GlobeExplorer.svelte';
 
   let cities = $state([]);
   let land = $state(null);        // country polygons, for the atlas map
+  let pairRanks = $state(null);   // every pair's rank on the four twin measures
   let error = $state(null);
 
   // --- shared selection state, one owner each ---------------------------
@@ -92,7 +84,7 @@
     }
     return others.size;
   });
-  let ranked = $derived(solo ? cityWords(solo, corpus, mentions.per.get(solo.city)) : []);
+  let ranked = $derived(solo ? cityWords(solo, corpus, mentions.per.get(solo.city), index) : []);
 
   /** Its sound-alikes, offered at the arrival for anyone without a city in mind. */
   let suggestions = $derived(
@@ -101,6 +93,7 @@
 
   // --- two cities --------------------------------------------------------
   let km = $derived(other ? greatCircleKm(solo, other) : 0);
+  let sharedCount = $derived(other ? sharedWords(solo, other, index, 999).length : 0);
 
   const PAIR_STOPS = [
     { id: 'cards', label: 'Personality cards' },
@@ -116,13 +109,51 @@
     { id: 'flight', label: 'Shared words' },
     { id: 'boards', label: 'Most common words' },
     { id: 'left', label: 'What is left' },
+    { id: 'key', label: 'The two labels' },
     { id: 'talk', label: 'What it talks about' },
+    { id: 'arch', label: 'Its archetype' },
     { id: 'sells', label: 'How it sells' },
-    { id: 'twins', label: 'Who it sounds like' },
     { id: 'rank', label: 'Rank the 50' },
     { id: 'arrive', label: 'Arrival' },
-    ...(other ? PAIR_STOPS : [])
+    { id: 'twins', label: 'Who it sounds like' },
+    { id: 'book', label: 'Where to next' },
+    ...(other ? PAIR_STOPS : []),
+    { id: 'globe', label: 'All fifty on the globe' }
   ]);
+
+  // --- the globe at the end ----------------------------------------------
+  // Its two seats open on the reader's own cities. Picks made there are kept
+  // with the trip they were made on, so a new journey reopens on its cities.
+  let explore = $state({ dest: '', compare: '', slots: null });
+  let exploreSlots = $derived(
+    explore.dest === dest && explore.compare === compare && explore.slots
+      ? explore.slots
+      : [dest || null, compare || null]
+  );
+  const setExplore = (slots) => (explore = { dest, compare, slots });
+  /** The reader's own cities wear their ticket colours in the globe's deck and seats. */
+  let spots = $derived(
+    new Map([solo, other].filter(Boolean).map((c) => [c.city, VOICE_TICKET[c.personality]]))
+  );
+
+  // --- the theme the globe opens on --------------------------------------
+  // The destination's strongest theme.
+  let topTheme = $derived.by(() => {
+    if (!solo) return THEMES[0];
+    let best = null;
+    for (const theme of THEMES) {
+      const m = axisById(`theme:${theme}`);
+      const rank = rankCities(cities, m).rank.get(solo.city);
+      const value = m.get(solo);
+      // A theme the city never mentions can still tie high when most sites skip
+      // it too, so mentioned themes always win over unmentioned ones.
+      const better = !best
+        || (value > 0) > (best.value > 0)
+        || ((value > 0) === (best.value > 0) && (rank < best.rank || (rank === best.rank && value > best.value)));
+      if (better) best = { theme, rank, value };
+    }
+    return best.theme;
+  });
 
   // --- the measure Rank the 50 opens on ----------------------------------
   // It opens on the count where the destination ranks highest. A pick is
@@ -148,8 +179,6 @@
     });
   }
 
-  /** Where to stay when the second city is put back from the ranking. */
-  let keepRank = false;
 
   /** A new destination is a new trip, so any comparison from the last one goes. */
   function setDest(name) {
@@ -164,12 +193,15 @@
     if (pool.length) setDest(pool[Math.floor(Math.random() * pool.length)].city);
   }
 
-  /** Set when a one-way pass from the arrival is boarded, so the page lands on its first scene. */
-  let flyingOn = false;
+  /**
+   * Where the page should land when a boarded pass replaces the journey, since
+   * the scroll position it was boarded from means nothing in the new one.
+   */
+  let boardTo = '';
 
-  /** One way from the arrival: a new journey with the next city, leaving from this one. */
+  /** One way: a new journey with the next city, leaving from this one. */
   function flyOn(name) {
-    flyingOn = true;
+    boardTo = 'flight';
     origin = dest;
     compare = '';
     dest = name;
@@ -200,6 +232,7 @@
   }
 
   /** A card or a dot in the ranking: compare with it, or put it back if held. */
+  let keepRank = false;
   function pickFromRank(name) {
     if (name === dest) return;
     if (name === compare) {
@@ -225,9 +258,10 @@
       if (wasD) window.scrollTo(0, 0);
       return;
     }
-    if (flyingOn) {
-      flyingOn = false;
-      tick().then(() => goTo('flight', true));
+    if (boardTo) {
+      const land = boardTo;
+      boardTo = '';
+      tick().then(() => goTo(land, true));
       return;
     }
     if (c === wasC) return;
@@ -239,7 +273,7 @@
       const cards = document.getElementById('stop-cards');
       if (!wasC || !cards || cards.getBoundingClientRect().top > 0) tick().then(() => goTo('cards', true));
     } else if (!stay) {
-      tick().then(() => goTo('arrive', true));
+      tick().then(() => goTo('book', true));
     }
   });
 
@@ -250,9 +284,10 @@
     try {
       // In parallel: the map is useless without the cities and the cities
       // have nothing to sit on without the map.
-      const [loaded, geo] = await Promise.all([loadCities(), loadCountries()]);
+      const [loaded, geo, ranks] = await Promise.all([loadCities(), loadCountries(), loadPairRanks()]);
       cities = loaded.cities;
       land = geo;
+      pairRanks = ranks;
     } catch (e) {
       error = e.message;
     }
@@ -299,18 +334,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
   <link
     rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;650;700&family=Manjari:wght@400;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Manjari:wght@100;400;700&display=swap"
   />
 </svelte:head>
 
 <main class="trip" style="--ticket:{ticketColor}">
   <section class="gate" class:alone={!solo}>
-    <!-- One thing is asked of the reader here and nothing is told to them
-         yet. The corpus, the question and the map that grounds both wait in
-         the atlas below, where the chosen city's pin can be lit among the
-         other 49; and the pass keeps BOARDING TIME rather than the city's
-         vibe, because the vibe is a finding and findings come after the
-         flight, not before the reader has chosen anything. -->
+    <!-- One choice here and no findings yet: the corpus and map wait in the
+         atlas, and the pass shows BOARDING TIME rather than the city's vibe. -->
     <h1>Where do you want to go today?</h1>
 
     <div class="ticket" bind:this={ticketEl}>
@@ -327,7 +358,7 @@
       <p class="error">Could not load the cities: {error}</p>
     {:else}
       <div class="gate-actions">
-        <!-- The dice from the board draft: for a reader with no city in mind. -->
+        <!-- For a reader with no city in mind. -->
         <button class="board with-icon" onclick={chooseForMe} disabled={!cities.length}>
           <svg class="dice" viewBox="0 0 20 20" aria-hidden="true">
             <rect x="1.4" y="1.4" width="17.2" height="17.2" rx="4.6" />
@@ -350,10 +381,8 @@
   </section>
 
   {#if solo}
-    <!-- The bridge, in both senses. It introduces the corpus — this is the
-         set every later claim is made over — and it carries the page off the
-         ground before the sky, with the chosen city's pin filled among the
-         other 49 so the reader can see what they picked out of. -->
+    <!-- Introduces the corpus every later claim is made over, with the chosen
+         city's pin filled among the other 49. -->
     <section id="stop-atlas" class="atlas">
       <header class="premise">
         <h2 class="setup">
@@ -361,72 +390,65 @@
           around the world to answer:
         </h2>
         <p class="question">
-          How do the ways cities describe themselves reveal how they wish to be perceived?
+          What does each city want to be known for?
         </p>
       </header>
 
-      <!-- The way on, above the map rather than after it: the map is the
-           thing to linger over, and a button underneath it reads as the end
-           of the section instead of an offer. -->
+      <!-- The way on sits above the map: a button under it would read as the
+           end of the section. -->
       <button class="board onward" onclick={() => goTo('flight')}>
         <svg class="jet" viewBox="188 107 38 37" aria-hidden="true"><path d={PLANE} /></svg>
         TAKE OFF
       </button>
 
-      <PinMap {cities} {land} selected={solo.city} />
+      <!-- The map takes whatever height the words and the button leave. -->
+      <div class="map-box"><PinMap {cities} {land} selected={solo.city} /></div>
 
-      <!-- When, which every claim downstream rests on: a tourism board can
-           rewrite its front page any week, so the corpus is a reading taken
-           on a date rather than a standing fact. -->
+      <!-- A tourism board can rewrite its page any week, so the corpus is dated. -->
       <p class="source"><span class="mark">*</span> Scanned in {SCRAPED}.</p>
     </section>
 
     <div id="stop-flight"><SkyFlight city={solo} {words} {echoes} /></div>
 
     <div class="descent">
-      <Interlude line="Now let’s count them." route="swoop" />
+      <Interlude line="Here they are, counted." route="swoop" />
     </div>
 
     <div id="stop-boards" class="scene">
-      <WordBoards city={solo} {ranked} {corpus} />
+      <WordBoards city={solo} {cities} {ranked} {corpus} />
     </div>
 
-    <Interlude line="But what lies beyond these words?" route="loop" />
+    <Interlude line="Some of {solo.city}’s words show up on no other site." route="loop" />
 
     <div id="stop-left" class="scene">
       <WordCloud city={solo} {cloudIndex} ticket={ticketColor} />
     </div>
 
-    <!-- The turn from the fingerprint to the themes: the stamp just counted the
-         words no other city writes, and the next scene looks for the patterns in
-         all of them, sorted into ten subjects. -->
     <Interlude line="Are there patterns in the words {solo.city} uses?" route="swoop" />
 
-    <!-- Its words sorted into the ten themes, and where each puts it among
-         the fifty. Before the personality, because what a city talks about is
-         the ground its way of selling stands on. -->
+    <!-- The key, before any city wears a label: the two scenes after this one
+         both hand out a name we invented, and a tooltip on each name only ever
+         answers "what is this one?". -->
+    <div id="stop-key" class="scene">
+      <LabelKey {cities} />
+    </div>
+
+    <!-- Themes come before the personality: what a city talks about is the
+         ground its selling stands on. -->
     <div id="stop-talk" class="scene">
       <ThemeProfile {cities} city={solo} />
     </div>
 
-    <Interlude line="What kind of salesperson is {solo.city}?" route="loop" />
-
-    <!-- What it talks about, then how it sells it: the personality, proved
-         from the site's own sentences, beside all nine selling moves. -->
-    <div id="stop-sells" class="scene">
-      <PersonalityScene city={solo} />
+    <!-- What the themes add up to: the one the city leans on hardest. -->
+    <div id="stop-arch" class="scene">
+      <ArchetypeScene {cities} city={solo} />
     </div>
 
-    <Interlude line="So who does {solo.city} really sound like?" route="climb" />
+    <Interlude line="How does {solo.city} sell itself?" route="loop" />
 
-    <div id="stop-twins" class="scene twin-scene">
-      <div class="own-card">{#key solo.city}<PersonalityCard city={solo} />{/key}</div>
-      <div class="twin-side">
-        <h2>Who {solo.city} sounds like</h2>
-        <!-- Read-only here: the comparison is offered at the arrival, where
-             these same cities come back as one-click suggestions. -->
-        <TwinGrid city={solo} />
-      </div>
+    <!-- The personality, shown in the site's own sentences, beside all nine moves. -->
+    <div id="stop-sells" class="scene">
+      <PersonalityScene city={solo} />
     </div>
 
     <Interlude line="Talk is cheap. What is actually in {solo.city}?" route="swoop" />
@@ -440,19 +462,32 @@
       />
     </div>
 
-    <!-- The end of the first leg, and the only place a second city is asked for. -->
-    <section id="stop-arrive" class="arrive" class:boarding={other}>
+    <!-- The end of the first leg. -->
+    <section id="stop-arrive" class="arrive arrive-land">
       <div class="arrive-stamp">
         <Stamp value={IATA[solo.city]} rim="ARRIVED • {solo.city.toUpperCase()} • ARRIVED • {solo.city.toUpperCase()} •" code="FROM {origin ? IATA[origin] : 'BOS'}" />
       </div>
       <h2>You’ve arrived in {solo.city}.</h2>
       <!-- What the captain says on landing: none of it from the site. -->
       <ArrivalFacts {cities} city={solo} from={origin ? (byName.get(origin) ?? null) : null} />
-      <p class="arrive-lede">Where to next? Take a round trip to compare it with another city, or fly one way to a new one.</p>
+    </section>
 
-      <!-- Two passes leaving from here, stacked as at a gate. The one behind
-           shows its fare along its top edge; clicking it brings it to the
-           front. Only the front pass can be used. -->
+    <div id="stop-twins" class="scene twin-scene">
+      <div class="own-card">{#key solo.city}<PersonalityCard city={solo} />{/key}</div>
+      <div class="twin-side">
+        <h2>Who {solo.city} sounds like</h2>
+        <!-- Read-only; the booking passes below do the picking. -->
+        <TwinTags city={solo} {cities} />
+      </div>
+    </div>
+
+    <!-- The only place a second city is asked for. With a comparison picked
+         it fades into the sky the second leg flies in. -->
+    <section id="stop-book" class="arrive arrive-book" class:boarding={other}>
+      <h2>Where to next?</h2>
+      <p class="arrive-lede">Take a round trip to compare it with another city, or fly one way to a new one.</p>
+
+      <!-- Clicking the pass behind brings it to the front; only the front one works. -->
       <div class="tickets">
         {#each ARRIVE_FARES as fare (fare.id)}
           {@const front = arriveFare === fare.id}
@@ -485,31 +520,35 @@
       {#if arriveFare === 'round'}
         {@const target = byName.get(nextCompare || compare)}
         {#if target && target.city === compare}
-          <button class="board" onclick={boardArrival}>Back to {solo.city} and {target.city}</button>
+          <button class="board" onclick={boardArrival}>Back to comparing {solo.city} and {target.city}</button>
         {:else if target}
-          <button class="board" onclick={boardArrival}>Board the round trip: {solo.city} and {target.city}</button>
+          <!-- Names the thing the trip does, not just the two cities on it. -->
+          <button class="board" onclick={boardArrival}>Board a round trip: compare {solo.city} and {target.city}</button>
         {:else}
           <button class="board" disabled>Choose a city to compare</button>
         {/if}
         {#if suggestions.length}
           <p class="arrive-hint">
-            Not sure? It sounds most like
+            It sounds most like
             {#each suggestions as name, i (name)}<button class="suggest" aria-pressed={(nextCompare || compare) === name} onclick={() => (nextCompare = name)}>{name}</button>{i < suggestions.length - 2 ? ', ' : i === suggestions.length - 2 ? ' and ' : '.'}{/each}
           </p>
         {/if}
       {:else if nextDest}
-        <button class="board" onclick={boardArrival}>Board the flight to {nextDest}</button>
+        <!-- Echoes the fare's own blurb: the one way looks at one city alone,
+             the round trip holds two side by side. -->
+        <button class="board" onclick={boardArrival}>Board a one way: see {nextDest} on its own</button>
       {:else}
         <button class="board" disabled>Choose your next city</button>
       {/if}
     </section>
+
   {/if}
 
   {#if other}
     <div id="stop-cards"><PairFlight a={solo} b={other} {km} /></div>
 
     <div class="descent">
-      <Interlude line="What does each one talk about?" route="swoop" />
+      <Interlude line="Let’s start with what they talk about." route="swoop" />
     </div>
 
     <div id="stop-themes" class="scene"><ThemeDuel a={solo} b={other} /></div>
@@ -518,33 +557,83 @@
 
     <div id="stop-landing" class="scene"><GroundDuel a={solo} b={other} /></div>
 
-    <Interlude line="And how do they sell it?" route="loop" />
+    <Interlude line="Next, how each one makes its pitch." route="loop" />
 
     <div id="stop-voices" class="scene"><VoiceDumbbell a={solo} b={other} /></div>
 
-    <Interlude line="Where do their words meet?" route="climb" />
+    <Interlude line="And the words that turn up on both sites." route="climb" />
 
     <div id="stop-meet" class="scene">
-      <PairWords a={solo} b={other} {index} />
-      <div class="pair-twins">
-        <h2>Who {solo.city} sounds like instead</h2>
-        <!-- Read-only, like the first leg's: a new comparison starts from the
-             arrival's round-trip pass. The one being compared stays filled. -->
-        <TwinTags city={solo} current={compare} />
+      <!-- Heading and result above; each chart below is a card with its own
+           title and how-to-read line. -->
+      <header class="meet-head">
+        <h2>Where {solo.city} and {other.city}’s words meet</h2>
+        <p class="meet-lede">
+          They share {sharedCount || 'no'} describing {sharedCount === 1 ? 'word' : 'words'}.
+          <!-- A city with no noun or adjective used twice (Bangkok) has no
+               signature word, so the sentence names only the one that does. -->
+          {#if solo.signatureWord && solo.signatureWord === other.signatureWord}
+            Both have the same signature word: <strong>{solo.signatureWord}</strong>.
+          {:else if solo.signatureWord && other.signatureWord}
+            {solo.city}’s signature word is <strong>{solo.signatureWord}</strong>; {other.city}’s, <strong>{other.signatureWord}</strong>.
+          {:else if solo.signatureWord || other.signatureWord}
+            {@const has = solo.signatureWord ? solo : other}
+            {has.city}’s signature word is <strong>{has.signatureWord}</strong>; {(has === solo ? other : solo).city} repeats no word enough to have one.
+          {/if}
+        </p>
+      </header>
+      <div class="pair-charts">
+        <PairWords a={solo} b={other} {index} />
+        <PairCloseness a={solo} b={other} {pairRanks} {cities} />
       </div>
     </div>
   {/if}
 
   {#if solo}
+    <Interlude line="See all fifty cities on the globe." route="loop" />
+
+    <div id="stop-globe" class="scene globe-scene">
+      <GlobeExplorer
+        {cities}
+        countries={land}
+        slots={exploreSlots}
+        {spots}
+        start="theme:{topTheme}"
+        onslots={setExplore}
+      />
+    </div>
+
     <footer class="sunset">
       <h2>What this data can and can’t tell you</h2>
       <ul>
-        <li>Everything comes from the text of each city’s official tourism site, read in {SCRAPED}. A zero means the site never says it, not that the city lacks it.</li>
-        <li>Theme numbers are mentions per 1,000 words, because the longest site is about 17 times the length of the shortest. Word counts on the two boards are the exception, and say so.</li>
-        <li>“Big destination” and “hidden gem” are our own labels, and 10 of the 50 sit on the wrong side of the median for Wikipedia traffic. Chicago is tagged hidden on 3.6M views a year, so any gap between the two groups partly reflects how we labelled them.</li>
-        <li>Each “sounds like” measure only ranks cities against each other. None of them is a percentage of similarity.</li>
-        <li>What is “on the ground” is not from the sites. Places are counted from Overture Maps and Wikidata, whose coverage varies by country, so we show ranks rather than exact comparisons; weather is the 1991–2020 average from Open-Meteo; population and airport passengers are the latest figures on Wikipedia and Wikidata, so their years differ. Bali, Penang and Tasmania are an island and two states, counted whole.</li>
+        <li>We read each city’s official tourism site in {SCRAPED}. If a site never mentions something, the city may still have it.</li>
+        <li>Most numbers are per 1,000 words, because some sites are 17 times longer than others. The word boards are the exception: they show raw counts.</li>
+        <li>We chose which cities count as big destinations and which as hidden gems.</li>
+        <li>The “sounds like” measures rank cities. They are not percentages.</li>
+        <li>What is “on the ground” (places, weather, people, flights) does not come from the sites. Places are counted from open maps that cover some countries better than others, so we show ranks, not exact numbers. Weather is the 1991–2020 average. Bali, Penang and Tasmania are counted whole.</li>
       </ul>
+
+      <!-- The method in brief, closed by default: enough to check any label on
+           the page without leaving it. data/METHODOLOGY.md has the detail. -->
+      <details class="method">
+        <summary>How we measured it</summary>
+        <dl>
+          <dt>Themes</dt>
+          <dd>We count words from ten theme lists (food, history, nature and so on) and divide by the site’s length.</dd>
+          <dt>What a city talks about</dt>
+          <dd>The theme it uses most above the fifty-city average. It has to reach 1.5 times the average and come up at least 9 times per 1,000 words. A city with no such theme is an All-Rounder.</dd>
+          <dt>How a city sells</dt>
+          <dd>Nine sales pitches, each a set of words: rankings and big numbers, outside authorities like UNESCO, words aimed at “you”, and so on. A city’s pitch is the one it uses most above the average, by the same 1.5 times rule, if it comes up at least 3 times per 1,000 words. A city with none is Understated.</dd>
+          <dt>Signature word</dt>
+          <dd>The noun or adjective a city repeats most, among words that three or fewer other sites use. Praise like “incredible” or “stunning” doesn’t count.</dd>
+          <dt>Sounds like</dt>
+          <dd>Four rankings of the other 49 cities: by the words they use, by the rarer words they share, by how much they talk about each theme, and by how they sell.</dd>
+        </dl>
+      </details>
+
+      <p class="data-link">
+        <a href="{base}/city_descriptions.csv" download>Download the city descriptions</a>: each city’s country, category, tourism site and the text we read from it.
+      </p>
     </footer>
 
     {#if ticketGone}
@@ -570,14 +659,21 @@
   :global(html:has(main.trip)),
   :global(body:has(main.trip)) { background: #f3f6fb; }
 
+  /* Every section's top is a snap point, so a flick lands on the next one.
+     A taller section still scrolls freely inside. */
+  :global(html:has(main.trip)) { scroll-snap-type: y mandatory; }
+  main.trip > :global(*) { scroll-snap-align: start; }
+
   main.trip {
+    /* Every white button on the page sits on the same solid lip: a soft
+       shadow below and a darker band along its bottom edge. */
+    --btn-shade: 0 2px 10px rgba(0, 0, 0, 0.08), inset 0 -2px 0 rgba(0, 0, 0, 0.14);
+    --btn-shade-hover: 0 6px 18px rgba(0, 0, 0, 0.12), inset 0 -2px 0 rgba(0, 0, 0, 0.18);
     --display: 'Manjari', system-ui, sans-serif;
-    --font: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font: 'Manjari', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --text-muted: #5d6378;
-    /* One set of measures for every scene, read by the components through the
-       cascade: the same width, the same heading size, and the same white card
-       wherever a chart or list sits. --surface is whatever a mark's halo must
-       match; a card resets it to white. */
+    /* Shared measures, read by components through the cascade. --surface is
+       whatever a mark's halo must match; a card resets it to white. */
     --scene-w: 1040px;
     --scene-h2: clamp(1.6rem, 3.2vw, 2.4rem);
     --card-radius: 20px;
@@ -587,6 +683,23 @@
     font-family: var(--font);
     /* clip, not hidden: hidden would make this a scroller and break every sticky stage. */
     overflow-x: clip;
+  }
+  /* Every chart: heading and result above a white card; inside, a title, a
+     grey how-to-read line, then the chart; caveats below. These two classes
+     are the inside-the-card pair. */
+  main.trip :global(.card-title) {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 1.3rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--text-primary);
+  }
+  main.trip :global(.card-hint) {
+    margin: 4px 0 16px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
   }
   main.trip :global(button),
   main.trip :global(select) { font-family: var(--font); }
@@ -616,11 +729,7 @@
     letter-spacing: -0.015em;
     line-height: 1.1;
   }
-  /* The project's framing, set above the headline: a quiet lead-in line, then
-     the question in full ink, held to a readable measure. */
-  /* Three steps down in size and weight: a small-caps lead-in, the question,
-     then a short rule in the ticket's colour that hands over to the headline.
-     `balance` keeps the question from leaving one word on its last line. */
+  /* `balance` keeps the question from leaving one word on its last line. */
   .premise {
     display: flex;
     flex-direction: column;
@@ -629,11 +738,10 @@
     max-width: 640px;
   }
   .setup {
-    font-size: 0.74rem;
-    font-weight: 650;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-secondary);
     text-wrap: balance;
   }
   .question {
@@ -643,36 +751,26 @@
     color: var(--text-secondary);
     text-wrap: balance;
   }
-  .premise::after {
-    content: '';
-    width: 44px;
-    height: 2px;
-    margin-top: 8px;
-    border-radius: 2px;
-    background: var(--ticket);
-    transition: background 0.4s ease;
-  }
-  /* The scrape date qualifies the corpus rather than saying anything about a
-     city, so it sits small and set back under the button. */
+  /* The scrape date qualifies the corpus, so it sits small and set back. */
   .source { font-size: 0.76rem; line-height: 1.45; color: var(--text-muted); }
   .ticket { width: min(740px, 100%); }
 
   .board {
-    padding: 14px 28px;
+    padding: calc(14px + 0.14em) 28px calc(14px - 0.14em);
     border: none;
     border-radius: 999px;
     background: #fff;
     color: var(--text-primary);
     font-family: var(--display);
     font-size: 1.1rem;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08), inset 0 -2px 0 rgba(0, 0, 0, 0.14);
+    box-shadow: var(--btn-shade);
     transition: transform 0.12s ease, box-shadow 0.12s ease;
   }
   main.trip .board { font-family: var(--display); }
   .board:hover:not(:disabled) {
     background: #fff;
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12), inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+    box-shadow: var(--btn-shade-hover);
   }
   .board:disabled { opacity: 0.6; cursor: default; }
   .board:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }
@@ -683,64 +781,67 @@
   .error { color: #8a2f2f; }
 
   /* --- the atlas ----------------------------------------------------------- */
-  /*
-   * The frame between the gate and the sky, and the only place on this page
-   * that says what the corpus is.
-   *
-   * Flat #e8ebf7, not a gradient: the gate's wash ends on that exact colour
-   * and SkyBackdrop's begins on it, so this section can sit between the two
-   * without a seam at either join. (The /board draft had to ramp paper to sky
-   * across this frame, and needed a dither film to keep the ramp from banding;
-   * here there is nothing to ramp.) Change either neighbour and this moves
-   * with it.
-   */
+  /* One screen, exactly: the question, the fifty and the way on are taken in
+     at once. The bottom padding keeps the button and the footnote clear of
+     the trip strip, which floats over the foot of the screen. */
   .atlas {
+    /* Flat: the gate's last colour and SkyBackdrop's first, so no seam shows.
+       Change either neighbour and this moves with it. */
     background: #e8ebf7;
-    padding: clamp(44px, 6vw, 76px) 16px clamp(52px, 7vw, 88px);
+    height: 100svh;
+    min-height: 540px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(24px, 4.5vh, 48px) 16px 78px;
     text-align: center;
-    /* Everything in this frame that is not the map, plus room for the trip
-       strip: the map sizes itself against what is left of the screen. */
-    --atlas-reserve: 430px;
   }
   .atlas > :global(*) {
-    width: min(1180px, 100%);
+    width: min(1280px, 100%);
     margin-inline: auto;
   }
-  /* Still an h2 — this is the section's heading and the document outline and
-     screen readers both rely on that — but set as the same quiet lead-in the
-     gate used to carry, because the three lines are one spoken sentence. */
+  /* Still an h2 for the outline and screen readers, set quietly because the
+     three lines are one spoken sentence. */
   .atlas .premise { align-items: center; }
-  .atlas h2 { font-weight: 650; }
-  /* The frame is meant to be taken in at once — the fifty, the question and
-     the way on — so the map is sized to whatever height the rest of the
-     section leaves rather than to the page width. The plate is 2:1, so the
-     width it can afford is twice that leftover height; on a tall window the
-     1180px box still wins and nothing shrinks. */
-  .atlas :global(.atlas-map) {
-    margin-top: clamp(18px, 3vw, 40px);
-    max-width: min(1180px, calc((100svh - var(--atlas-reserve)) * 2));
-    margin-inline: auto;
+  .atlas h2 { font-weight: 400; }
+  /* The map takes the height the rest of the section leaves, so the frame is
+     taken in at once. */
+  .map-box {
+    flex: 1 1 0;
+    min-height: 0;
+    margin-top: clamp(20px, 3.5vh, 40px);
+    container-type: size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* As wide as the box allows, or as wide as the box's height lets the
+     plate's own proportions (--aspect, set by the map) go, whichever runs
+     out first. */
+  .atlas :global(.atlas-map) { width: min(100cqw, calc(var(--aspect, 2) * 100cqh)); }
+  /* Portrait screens: the map is width-bound, so let the section grow. */
+  @media (max-aspect-ratio: 1 / 1) {
+    .atlas { height: auto; min-height: 100svh; justify-content: center; }
+    .map-box { flex: none; container-type: normal; }
+    .atlas :global(.atlas-map) { width: 100%; }
   }
   .atlas .source { margin-top: 14px; opacity: 0.8; }
   /* Raised a little and off the text's weight, so it reads as a marker
      rather than as punctuation inside the sentence. */
   .mark { font-size: 0.85em; vertical-align: 0.28em; opacity: 0.75; }
-  /* The same pill as the gate's, one step quieter: that button is the
-     decision, this one only carries you on. `width: auto` because the rule
-     above hands every direct child a 1180px box, which would otherwise
-     stretch a pill across the whole section. */
+  /* The gate's pill, one step quieter. `width: auto` because the rule above
+     gives every direct child the full box width. */
   .onward {
     width: auto;
     display: inline-flex;
     align-items: center;
     gap: 11px;
-    margin: clamp(22px, 3.6vw, 40px) auto 0;
+    margin: clamp(18px, 3vh, 32px) auto 0;
     padding: 12px 26px;
     font-size: 0.95rem;
     letter-spacing: 0.06em;
   }
-  /* Nose up, the way a departures board draws it — and the same jet as the
-     ticket and the trip strip, so the three read as one aircraft. */
+  /* Nose up like a departures board; the same jet as the ticket and trip strip. */
   .onward .jet {
     width: 18px;
     flex: none;
@@ -759,6 +860,9 @@
     scroll-margin-top: 16px;
     min-height: 100svh;
     display: grid;
+    /* minmax(0, 1fr), not auto: a chart that starts wider than a phone (it
+       measures its card after first paint) must not stretch the scene. */
+    grid-template-columns: minmax(0, 1fr);
     align-content: center;
     padding-block: clamp(56px, 9vh, 104px);
   }
@@ -778,11 +882,30 @@
     letter-spacing: -0.01em;
     line-height: 1.1;
   }
-  .pair-twins { width: min(var(--scene-w), 100%); margin: 88px auto 0; padding-inline: 16px; }
+  /* The globe's scene is the one white band on the pale page, edge to edge,
+     faded in and out of the page colour rather than cut. */
+  .globe-scene {
+    background: linear-gradient(180deg, #f3f6fb 0, #fff 120px, #fff calc(100% - 60px), #f3f6fb 100%);
+  }
+  /* Deck, globe and cards side by side: the section is exactly one screen,
+     and GlobeExplorer fills it (see its own wide-screen rule). */
+  @media (min-width: 1181px) {
+    .globe-scene {
+      height: 100svh;
+      min-height: 620px;
+      scroll-margin-top: 0;
+      /* The bottom clears the trip bar, which floats over the last 60px. */
+      padding-block: clamp(20px, 3.5vh, 40px) 72px;
+      grid-template-rows: minmax(0, 1fr);
+      align-content: stretch;
+    }
+  }
+  .meet-head { width: min(var(--scene-w), 100%); margin: 0 auto 28px; padding-inline: 16px; }
+  .meet-lede { margin-top: 8px; line-height: 1.5; color: var(--text-secondary); }
+  .meet-lede strong { color: var(--text-primary); font-weight: 650; }
+  .pair-charts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-inline: 16px; }
 
   /* --- the arrival ---------------------------------------------------------- */
-  /* A second gate. With a comparison picked it fades into the sky's first stop,
-     as the first gate does, so the next flight takes off without a seam. */
   .arrive {
     display: flex;
     flex-direction: column;
@@ -793,15 +916,18 @@
     text-align: center;
     scroll-margin-top: 16px;
   }
-  .arrive.boarding { background: linear-gradient(180deg in oklab, #f3f6fb 0%, #fbeef0 50%, #e8ebf7 100%); }
+  /* Landing and booking each get a screen: the stamp and "You've arrived",
+     then (after the twins) the passes. */
+  .arrive-land, .arrive-book { min-height: 100svh; justify-content: center; margin-top: 0; }
+  /* With a comparison picked, the booking fades into the sky's first stop so
+     the second leg takes off without a seam. */
+  .arrive-book.boarding { background: linear-gradient(180deg in oklab, #f3f6fb 0%, #fbeef0 50%, #e8ebf7 100%); }
   .arrive-stamp { width: clamp(130px, 18vw, 180px); margin-bottom: 6px; }
   .arrive h2 { font-size: clamp(2.1rem, 5.6vw, 3.6rem); letter-spacing: -0.015em; line-height: 1.1; }
-  .arrive-lede { max-width: 46ch; font-size: 1.04rem; line-height: 1.5; color: var(--text-secondary); }
-  /* The arrival's stack. The pass behind is the same size, nudged up and
-     right and turned a touch, so its fare along the top edge shows above the
-     front one. Its offset is a share of its own height (the pass is 297/671 as
-     tall as wide), and the padding on top is that same share of the width, so
-     the peek always has room. */
+  .arrive-lede { font-size: 1.04rem; line-height: 1.5; color: var(--text-secondary); }
+  /* The pass behind is nudged up, right and turned so its fare shows above the
+     front one. Top padding is the same share of the width (the pass is 297/671
+     as tall as wide), so the peek always has room. */
   .tickets {
     position: relative;
     width: min(640px, 100%);
@@ -837,19 +963,23 @@
   }
   .swap:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }
   .arrive .board { margin-top: 10px; }
-  .arrive-hint { max-width: 60ch; font-size: 0.92rem; line-height: 1.9; color: var(--text-secondary); }
+  .arrive-hint { font-size: 0.92rem; line-height: 1.9; color: var(--text-secondary); }
   .suggest {
     margin: 0 2px;
-    padding: 3px 11px;
-    border: 1px solid rgba(25, 30, 59, 0.16);
+    padding: calc(4px + 0.14em) 12px calc(3px - 0.14em);
+    border: none;
     border-radius: 999px;
     background: #fff;
     font-size: 0.88rem;
+    box-shadow: var(--btn-shade);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
   }
-  .suggest:hover { border-color: var(--ticket); }
-  .suggest[aria-pressed='true'] { background: var(--ticket); border-color: var(--ticket); color: #fff; }
+  .suggest:hover { transform: translateY(-1px); box-shadow: var(--btn-shade-hover); }
+  .suggest[aria-pressed='true'] { background: var(--ticket); color: #fff; }
   .suggest:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
 
+  /* The last stop already ends on a screen of its own, with the trip strip's
+     clearance below the button, so the sunset follows it straight away. */
   .sunset {
     margin-top: 80px;
     padding: 90px max(16px, calc((100% - 760px) / 2)) 130px;
@@ -857,6 +987,22 @@
   }
   .sunset ul { margin: 12px 0 0; padding-left: 18px; }
   .sunset li { margin-bottom: 7px; font-size: 0.86rem; line-height: 1.5; color: var(--text-secondary); }
+  .method { margin-top: 22px; }
+  .method summary {
+    display: inline-flex; align-items: center; gap: 8px;
+    cursor: pointer; list-style: none;
+    font-size: 0.95rem; color: var(--text-primary);
+  }
+  .method summary::-webkit-details-marker { display: none; }
+  .method summary::before { content: '+'; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: var(--btn-shade); font-size: 0.95rem; line-height: 1; }
+  .method[open] summary::before { content: '−'; }
+  .method summary:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; border-radius: 6px; }
+  .method dl { margin: 4px 0 0; }
+  .method dt { margin-top: 12px; font-size: 0.88rem; font-weight: 650; color: var(--text-primary); }
+  .method dd { margin: 2px 0 0; font-size: 0.86rem; line-height: 1.5; color: var(--text-secondary); }
+  .data-link { margin-top: 18px; font-size: 0.92rem; line-height: 1.5; color: var(--text-secondary); }
+  .data-link a { color: var(--text-primary); font-weight: 650; text-underline-offset: 3px; }
+  .data-link a:hover { color: var(--text-primary); text-decoration-thickness: 2px; }
 
   @media (max-width: 760px) {
     .twin-scene { grid-template-columns: 1fr; justify-items: center; }

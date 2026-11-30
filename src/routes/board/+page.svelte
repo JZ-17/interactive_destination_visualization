@@ -1,25 +1,8 @@
 <script>
   /**
-   * The front door, in three frames.
-   *
-   * FRAME 1 — pick a destination; the boarding pass fills in.
-   * FRAME 2 — the words that city uses that nearly everyone else uses too.
-   * FRAME 3 — landed: that city's ranked words beside all fifty cities',
-   *           on one shared scale, so the overlap is countable and not just
-   *           asserted.
-   *
-   * Frames 2 and 3 are the hook for the whole project: the reason "which
-   * cities sound alike?" is worth asking is that the answer is "most of them,
-   * quite a lot".
-   *
-   * After the boarding pass, every place the city is named is a dropdown, so
-   * a reader can swap destinations from wherever they happen to be reading
-   * rather than scrolling back to the gate.
-   *
-   * These frames have their own palette — the pink page and the brown ticket
-   * are the intro's look, not the project's. The two data colours stay
-   * reserved for city category and do not appear here, because nothing here
-   * encodes it.
+   * Draft front door: pick a destination at the gate, fly through the words it
+   * shares with nearly everyone, count them against all fifty, then see what is
+   * left once the shared words go. Own palette: nothing here encodes category.
    */
   import { onMount } from 'svelte';
   import { afterNavigate } from '$app/navigation';
@@ -48,7 +31,7 @@
   let land = $state(null);       // country polygons for the atlas map
   let error = $state(null);
   let selected = $state('');      // the one piece of shared state on this page
-  let atlas;                      // the map frame, now the first thing below the gate
+  let atlas;
   let sky;                        // frame 2's scroll track
   let arrival;                    // …and the two frames after it, for the strip
   let leftover;
@@ -60,7 +43,6 @@
   /** The frames the strip can jump to, as fractions of the same track. */
   let stops = $state([]);
 
-  /** The strip's waypoints, in the order you fly through them. */
   const FRAMES = [
     { id: 'atlas', label: 'The fifty' },
     { id: 'sky', label: 'Shared words' },
@@ -77,8 +59,6 @@
 
   onMount(async () => {
     try {
-      // In parallel: the map is useless without the cities and the cities
-      // have nothing to sit on without the map.
       const [loaded, geo] = await Promise.all([loadCities(), loadCountries()]);
       cities = loaded.cities;
       land = geo;
@@ -101,9 +81,7 @@
       const span = height - window.innerHeight;
       progress = span > 0 ? Math.min(1, Math.max(0, -top / span)) : 0;
 
-      // The strip runs the whole story: the atlas is its origin and the foot
-      // of the page is its destination, so the plane answers "how much of
-      // this is left" rather than "where am I in this one frame".
+      // The strip spans atlas to page foot, so the plane shows how much is left.
       if (!atlas) return;
       const start = atlas.offsetTop;
       const end = document.documentElement.scrollHeight - window.innerHeight;
@@ -134,16 +112,9 @@
   let city = $derived(cities.find((c) => c.city === selected) ?? null);
 
   /*
-   * A reload lands at the gate, with nothing selected.
-   *
-   * SvelteKit keeps its own scroll positions in sessionStorage and restores
-   * them after the page mounts — later than `afterNavigate`, later than any
-   * hook this component has. Racing it is a losing game, so the gate does
-   * not race it: while no city is picked the frames below are taken out of
-   * layout (see `.frame-set.gated` in the styles), the document is one
-   * screen tall, and a restored position of 4000px has nowhere to land and
-   * clamps to the top on its own. This call is the statement of intent; the
-   * layout is what makes it hold.
+   * A reload lands at the gate. SvelteKit restores scroll after mount, later
+   * than any hook here; the gated layout (`.frame-set.gated`) makes this hold by
+   * leaving nothing below the gate to scroll to.
    */
   afterNavigate(() => window.scrollTo(0, 0));
 
@@ -180,10 +151,7 @@
 
   function board() {
     if (!city) return;
-    // The atlas, not the sky: it is what the gate now opens onto, and the
-    // flight reads as a flight because you see the fifty on the ground
-    // first. The section exists by the time this runs — picking the city
-    // un-gated it on an earlier tick.
+    // The atlas is in layout by now: picking the city un-gated it a tick earlier.
     atlas?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -210,26 +178,18 @@
   const SPAN = 0.42;       // how much scroll one word takes to cross the frame
 
   /**
-   * Where each word is as the plane flies through it.
-   *
-   * Words start on the fuselage and accelerate outward past the wings, one
-   * after another, so there is always something in the air between the first
-   * line and the last. Only position and opacity animate: a word's SIZE still
-   * means "this many of the fifty use it", so depth is deliberately not
-   * encoded in scale as well, where it would corrupt that reading.
+   * Words launch from the fuselage one after another and accelerate outward.
+   * Only position and opacity animate: size already means how many of the fifty
+   * use the word.
    */
   let flight = $derived.by(() => {
     const n = words.length;
     return words.map((w, i) => {
       const start = n > 1 ? (i / (n - 1)) * SPAWN_LAST : 0;
       const t = Math.min(1, Math.max(0, (progress - start) / SPAN));
-      // Even index goes right of the plane, odd goes left; within each side
-      // the words fan away from the vertical, clear of the two text lines.
+      // Even words go right, odd left, fanned clear of the two text lines.
       const side = i % 2 === 0 ? 1 : -1;
-      // Stepping the fan by the golden ratio rather than sweeping it in
-      // order: words launch a few at a time, and this keeps ANY handful of
-      // them spread across the frame instead of all riding high early on.
-      // Same device as the per-city hues in data.js.
+      // Golden-ratio steps keep any handful of launched words spread out.
       const fan = (((i * 0.6180339887) % 1) - 0.5) * 1.6;
       const r = 0.28 + t * t * 1.05;
       return {
@@ -249,7 +209,7 @@
   );
   /** All 406 words more than one city uses, ranked by times used. */
   let corpus = $derived(cities.length ? corpusWords(index, mentions.total) : []);
-  /** The same words, filtered to this city's — plus how often IT writes them. */
+  /** The same words, filtered to this city's, plus how often IT writes them. */
   let ranked = $derived(
     city ? cityWords(city, corpus, mentions.per.get(city.city)) : []
   );
@@ -258,20 +218,13 @@
   let own = $derived(new Set(ranked.map((w) => w.word)));
 
   /**
-   * Scales. The two cards do not count the same thing — the left counts one
-   * description, the right counts fifty — so each is scaled to its own top
-   * word and labelled with what it is counting. Sharing an axis would squash
-   * every city bar to a stub and invite reading a city's 3 against the
-   * corpus's 69 as if they answered one question.
+   * Each card scales to its own top word: the left counts one description, the
+   * right counts fifty, and a shared axis would squash every city bar to a stub.
    */
   let barMax = $derived(corpus.length ? corpus[0].mentions : 1);
   let cityMax = $derived(Math.max(1, ...ranked.map((w) => w.own)));
 
-  /**
-   * One word column across BOTH cards, sized to the longest word on either
-   * side: every bar then starts at the same x and runs in the same track, so
-   * two equal counts are two equal lengths wherever they appear.
-   */
+  /** One word column across both cards, so equal counts are equal lengths. */
   let wcol = $derived(
     `${Math.max(9, ...corpus.map((w) => w.word.length)) + 1}ch`
   );
@@ -281,11 +234,7 @@
   let cityList = $state();    // the scroll container for this city's words
   let corpusList = $state();  // …and for all fifty
 
-  /**
-   * Centre a word inside one card. Scrolling the container itself rather
-   * than calling scrollIntoView, which would drag the whole page along with
-   * it and throw the reader out of the frame.
-   */
+  /** Centre a word in one card. Scrolling the box, not scrollIntoView, keeps the page still. */
   function reveal(box, word) {
     const row = box?.querySelector(`[data-word="${CSS.escape(word)}"]`);
     if (!row) return;
@@ -300,9 +249,8 @@
       box.scrollTop = to;
       return;
     }
-    // Hand-animated rather than `behavior: 'smooth'`, which some engines
-    // decline to run on a nested scroller — and the travel is the point
-    // here: it shows the reader how far down the other list the word sits.
+    // Hand-animated: some engines skip `behavior: 'smooth'` on a nested scroller,
+    // and the travel shows how far down the other list the word sits.
     const from = box.scrollTop;
     const t0 = performance.now();
     const step = (now) => {
@@ -314,11 +262,7 @@
     requestAnimationFrame(step);
   }
 
-  /**
-   * Click a word in either card and the OTHER card scrolls to find it. The
-   * card you clicked in stays where it is — moving the row out from under
-   * the cursor would lose your place in the list you are reading.
-   */
+  /** Scroll the OTHER card to the word; the clicked card stays put so the reader keeps their place. */
   function pick(word, from) {
     lit = word;
     reveal(from === 'city' ? corpusList : cityList, word);
@@ -333,20 +277,12 @@
       : { perCity: new Map(), docFreq: new Map(), typesOf: new Map(), scores: new Map() }
   );
 
-  /**
-   * Keep words at most this many OTHER cities also write. Two is the opening
-   * position because it is the one that answers the heading: strip what the
-   * corpus shares and the place itself is what remains.
-   */
+  /** Keep words at most this many OTHER cities write. Starts at 2: strip what is shared. */
   let maxOthers = $state(2);
   /** Which word types stay lit. All on, so the first view dims nothing. */
   let keepTypes = $state(new Set(WORD_TYPES.map((t) => t.id)));
 
-  /**
-   * The whole description, every word of it, in a fixed scattered order.
-   * Depends on the city alone — the filters never touch it, so nothing
-   * moves while the slider is being dragged.
-   */
+  /** Every word of the description, in a fixed order the filters never move. */
   let field = $derived(cloudField(city, cloudIndex));
   /** …and which of those words the filters leave burning. */
   let stillLit = $derived(litWords(field, { maxOthers, types: keepTypes }));
@@ -368,15 +304,9 @@
   }
 
   /**
-   * The slider's handle is the ticket's own jet, the same path the boarding
-   * pass draws between FROM and TO — imported rather than copied, so there
-   * is one plane in this project and it cannot drift.
-   *
-   * It has to go through a data URI because a range input's thumb is a
-   * pseudo-element and can only take a background image, not a child SVG.
-   * The artboard numbers are the jet's own bounds inside the 671x297
-   * ticket; `encodeURIComponent` is what makes the `#` in the colour safe
-   * to sit inside a url().
+   * The slider thumb is the ticket's jet, imported so there is one plane. A range
+   * thumb is a pseudo-element and takes only a background image, hence the data
+   * URI; the viewBox is the jet's bounds inside the 671x297 ticket.
    */
   const planeThumb = `url("data:image/svg+xml,${encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="188 107 38 37">` +
@@ -389,42 +319,23 @@
   }
 
   /**
-   * Type shrinks as the field grows, or Paris — 618 words against Bangkok's
-   * 72 — would run four screens deep and stop being one picture. It still
-   * runs taller, which is right: the board really did write more. Only the
-   * ramp moves, so a word's size still means the same thing within a cloud.
+   * Type shrinks as the field grows so Paris (618 words) stays one picture. Only
+   * the ramp moves, so size still compares within a cloud.
    */
   let zoom = $derived(Math.min(1, Math.max(0.55, Math.sqrt(170 / Math.max(1, field.length)))));
 
   /**
-   * A word written once sits at 12px and the city's most-written word tops
-   * the ramp, on a square root so a word written ten times does not swamp
-   * ten words written once. Only the TOP of the ramp shrinks on a big
-   * cloud: the floor stays at 12px, because a word too small to read is
-   * not in the picture at all, whatever the layout says.
-   *
-   * Size is the only channel here. Colour is reserved for city category
-   * across the project, and nothing in this cloud encodes it.
+   * 12px for a word written once up to the city's top word, on a square root.
+   * Only the top shrinks with zoom: below 12px a word is unreadable.
    */
   const cloudSize = (n) =>
     12 + Math.sqrt((n - 1) / Math.max(1, cloudMax - 1)) * 38 * zoom;
 
-  /**
-   * The scatter. Each word takes a small nudge off the baseline and a slight
-   * tilt, both deterministic from its own seed, so the block reads as a
-   * drift of words rather than justified prose. Kept small on purpose —
-   * past about three degrees a word stops being easy to read, and these are
-   * meant to be read.
-   */
+  /** A small deterministic nudge and tilt per word; past ~3 degrees words get hard to read. */
   const drift = (w) =>
     `translateY(${(w.seed - 0.5) * 16}px) rotate(${(((w.seed * 7) % 1) - 0.5) * 5}deg)`;
 
-  /**
-   * How long a word waits before it fades. Deliberately NOT the seed the
-   * field is sorted by — that would sweep the cloud in reading order, like
-   * a wipe. A second, unrelated number off the same word scatters the delay
-   * instead, so the lights go out all over the cloud at once.
-   */
+  /** Fade delay from a second number off the seed, so words go out all over, not as a wipe. */
   const delay = (w) => (reduced ? 0 : (((w.seed * 10007) % 1) * 0.45).toFixed(3));
 </script>
 
@@ -439,7 +350,7 @@
 </svelte:head>
 
 <div class="frame-set" class:gated={!city} class:strip-up={!!city && onStrip}>
-  <!-- ================= FRAME 1 — the gate ================= -->
+  <!-- ================= FRAME 1: the gate ================= -->
   <section class="gate">
     <h1>Where do you want to go today?</h1>
     <p class="choose-from">
@@ -496,12 +407,9 @@
     {/if}
   </section>
 
-  <!-- ============ FRAME 1.5 — the atlas ============ -->
-  <!-- The bridge, in both senses. It introduces the corpus — this is the
-       set every later claim is made over — and it carries the page out of
-       the gate's warm paper and into the sky's cold blue, so the flight
-       starts on the ground rather than cutting to altitude. The whole
-       gradient lives on this one section; see `.atlas` in the styles. -->
+  <!-- ============ FRAME 1.5: the atlas ============ -->
+  <!-- Introduces the corpus and carries the gate's warm paper into the sky's
+       blue; the whole gradient lives on `.atlas`. -->
   <section class="atlas" bind:this={atlas}>
     <h2>
       We scanned tourist sites<span class="mark">*</span> for {cities.length || 50} cities
@@ -510,11 +418,7 @@
     <p class="question">
       How do the ways cities describe themselves reveal how they wish to be perceived?
     </p>
-    <!-- The way on, above the map rather than after it: the map is the
-         thing to linger over, and a button underneath it reads as the end
-         of the section instead of an offer. Up here it sits with the words
-         that set the question, and the strip at the foot is navigation you
-         have to already know about. -->
+    <!-- Above the map: a button under it would read as the end of the section. -->
     <button class="pill onward" onclick={() => jump('sky')}>
       <svg class="jet" viewBox="188 107 38 37" aria-hidden="true"><path d={PLANE} /></svg>
       TAKE OFF
@@ -522,13 +426,11 @@
 
     <PinMap {cities} {land} {selected} />
 
-    <!-- When, which every claim downstream rests on: a tourism board can
-         rewrite its front page any week, so the corpus is a reading taken
-         on a date rather than a standing fact. -->
+    <!-- Boards rewrite their pages any week, so the corpus is dated. -->
     <p class="source"><span class="mark">*</span> Scanned in {SCRAPED}.</p>
   </section>
 
-  <!-- ================= FRAME 2 — the sky ================= -->
+  <!-- ================= FRAME 2: the sky ================= -->
   <!-- A tall track with a pinned stage inside it: the words need room to be
        flown through, and a one-screen section slides them away instantly. -->
   <section class="sky" class:still={reduced} bind:this={sky}>
@@ -550,10 +452,8 @@
           <ellipse cx="200" cy="690" rx="250" ry="52" />
           <ellipse cx="1030" cy="730" rx="220" ry="44" />
         </g>
-        <!-- The plane, head-on: a round fuselage and two long tapered wings.
-             Only lightly blurred — it is the one hard shape in the frame, and
-             the clouds read as cloud by contrast with it. It banks with the
-             scroll, about the fuselage centre. -->
+        <!-- The plane, head-on and lightly blurred: the one hard shape, so the clouds
+             read as cloud. Banks with scroll about the fuselage centre. -->
         <g fill="#fff" filter="url(#softer)" transform="rotate({bank} 600 400) translate(0 {bob})">
           <ellipse cx="600" cy="412" rx="545" ry="21" />
           <ellipse cx="600" cy="400" rx="108" ry="84" />
@@ -562,8 +462,7 @@
 
       <div class="sky-text">
         <p class="line top">
-          <!-- Plain text now. The strip at the foot of the page owns the
-               one dropdown, so a headline does not have to be a control. -->
+          <!-- Plain text: the strip at the foot owns the one dropdown. -->
           You might think that <strong>{city ? city.city : 'your city'}</strong> is unique…
         </p>
 
@@ -587,9 +486,8 @@
             </ul>
           </div>
         {:else}
-          <!-- Positions here are motion, which means nothing to a screen
-               reader, so the field is hidden from it and the plain list
-               below carries the same words and counts. -->
+          <!-- Hidden from screen readers, since position is motion; the list below
+               carries the same words and counts. -->
           <div class="field" aria-hidden="true">
             {#each flight as w (w.word)}
               <span
@@ -625,11 +523,8 @@
     </div>
   </section>
 
-  <!-- ================= FRAME 3 — landed ================= -->
-  <!-- Back on the pink page, out of the sky: the same words, now counted.
-       "All fifty" is the baseline rather than "the other 49" because the
-       selected city is one of the fifty and pulling it out would change the
-       numbers depending on who you picked. -->
+  <!-- ================= FRAME 3: landed ================= -->
+  <!-- Baseline is all fifty, not the other 49, so numbers do not shift with the pick. -->
   <section class="arrival" bind:this={arrival}>
     <div class="decks">
       <div class="deck">
@@ -712,12 +607,9 @@
     <p class="beyond">But what lies beyond these words?</p>
   </section>
 
-  <!-- ================= FRAME 4 — what is left ================= -->
-  <!-- The inverse of frame 3. That one ranked the words everybody shares;
-       this one throws them away and shows what the city has left. The pool
-       is the whole description, not the tagged vocabulary, because the words
-       a place actually owns are its landmarks and its geography — and those
-       are the ones the pipeline never tagged. -->
+  <!-- ================= FRAME 4: what is left ================= -->
+  <!-- The inverse of frame 3: drop the shared words and show what is left. The
+       pool is the whole description, since landmarks were never tagged. -->
   <section class="leftover" bind:this={leftover}>
     <h2 class="left-head">Let’s filter the common ones out. What’s left?</h2>
 
@@ -792,9 +684,7 @@
                   {stillLit.has(w.word) ? 'lit' : 'dimmed by the filters'}
                 </span>
               </button>
-              <!-- The counts where the eye already is. A screen reader
-                   gets the same numbers from the button's own sr-only
-                   text, which a hover tooltip could never give it. -->
+              <!-- Screen readers get the same counts from the button's sr-only text. -->
               <span class="tip" aria-hidden="true">
                 <strong>{w.count}×</strong> here ·
                 {w.others === 0 ? 'nobody else' : `${w.others} other ${w.others === 1 ? 'city' : 'cities'}`}
@@ -804,10 +694,7 @@
         </ul>
       </div>
 
-      <!-- The one state the cloud cannot explain itself in. Every word is
-           still there, only unlit, so without a line here a reader who
-           switched off all five types sees a blank field and no reason for
-           it. It says where the way back is; Reset is in the bar above. -->
+      <!-- With every type off the field is blank, so say why and where the way back is. -->
       {#if stillLit.size === 0}
         <p class="cloud-out" aria-live="polite">
           Everything is out. Nudge a filter back and the lights come on.
@@ -819,10 +706,7 @@
         {city.city} writes, no other city writes at all —
         {score.unique} of {score.total}.
       </p>
-      <!-- Length belongs next to that share, because the share climbs with
-           it: a longer site has more room for a word nobody else reached
-           for. Read alone, the percentage would flatter the wordiest
-           boards. -->
+      <!-- Length sits beside the share because the share climbs with length. -->
       <p class="uniqueness-note">
         Keep in mind that {city.city}’s description runs {city.wordCount} words,
         which is the {ord(score.lengthRank)} largest in the dataset.
@@ -830,10 +714,7 @@
     {/if}
   </section>
 
-  <!-- Fixed, outside the frames, so it is the one thing that does not
-       scroll away. It waits until the gate is behind you: at the gate the
-       big select pill is right there, and two controls for one value, a
-       screen apart, is one too many. -->
+  <!-- Fixed, and hidden at the gate, where the big select already sets the city. -->
   {#if city && onStrip}
     <FlightNav
       cities={sorted}
@@ -847,8 +728,7 @@
 </div>
 
 <style>
-  /* This frame's own palette. Deliberately not the project tokens — see the
-     comment at the top of the file. */
+  /* This frame's own palette, not the project tokens. */
   .frame-set {
     --paper: #fbf1ee;
     --ticket: #7b6a60;
@@ -857,21 +737,9 @@
   }
 
   /*
-   * The gate is a gate: everything below frame 1 is about one city, and
-   * until one is picked there is nothing down there to read — frame 2 flies
-   * through an empty sky and frames 3 and 4 say "pick a destination". So
-   * until then the page simply IS the gate: the frames below leave layout
-   * and the document is one screen tall.
-   *
-   * This rather than locking `overflow` on the root element, which was the
-   * first thing I reached for and is worse twice over. It cannot stop
-   * SvelteKit restoring a scroll position on reload — `scrollTo` still
-   * moves a root that is `overflow: hidden`, and no scroll event is even
-   * dispatched to catch it — so you came back stranded at the bottom of a
-   * page you could not scroll out of. And on a window too short for the
-   * gate's own contents it locked the dropdown itself out of reach. Taking
-   * the frames out of layout fixes both: there is nothing below to scroll
-   * to, and the gate can still scroll within itself when it has to.
+   * Until a city is picked, the frames below leave layout and the page is just
+   * the gate. Locking root `overflow` instead fails: SvelteKit's restored scroll
+   * still moves it, and a short window could lose the dropdown.
    */
   .frame-set.gated .atlas,
   .frame-set.gated .sky,
@@ -920,8 +788,6 @@
     text-align: center;
   }
 
-  /* The pills carry a soft drop shadow plus a darker hairline under the
-     bottom edge, which is what gives them the lifted, rounded look. */
   .pill {
     position: relative;
     font-family: var(--display);
@@ -1005,14 +871,9 @@
 
   /* ---------------- frame 1.5 ---------------- */
   /*
-   * The one gradient on the page, and the reason the three frames read as
-   * one descent: it starts on EXACTLY the gate's paper and ends on EXACTLY
-   * the first stop of the sky's own gradient (`#edeef7` in `#sky-grad`
-   * above), so both joins are seams you cannot find. Change either of those
-   * colours and this has to move with it.
-   *
-   * Interpolated in oklab, so the warm end does not go grey through the
-   * middle the way straight sRGB mixing takes it.
+   * Starts on the gate's paper and ends on the sky gradient's first stop
+   * (`#edeef7` in `#sky-grad`), so both joins are seamless: change them together.
+   * Oklab, so the warm end does not go grey midway.
    */
   .atlas {
     position: relative;
@@ -1024,35 +885,15 @@
     color: var(--ink);
     padding: 64px 16px 92px;
     text-align: center;
-    /* Everything in this frame that is not the map, plus room for the
-       flight strip: the map sizes itself against what is left. Measured,
-       not guessed — see the max-width on `.atlas-map`. */
+    /* Everything but the map, plus the flight strip; the map sizes to what is
+       left (see `.atlas-map`). */
     --atlas-reserve: 434px;
   }
 
   /*
-   * The dither, and the reason the gradient has no hard lines across it.
-   *
-   * Paper to sky is #fbf1ee -> #edeef7: fourteen steps of red, three of
-   * green, nine of blue, spread over the whole section. Eight-bit output
-   * has to round that to whole numbers, so it lands as a stack of flat
-   * bands with a visible edge at every rounding boundary — and the eye
-   * exaggerates those edges rather than forgiving them. More colour stops
-   * cannot help; the steps are in the output, not the ramp.
-   *
-   * A film of fine noise dissolves them: each pixel is nudged a level or so
-   * at random, so the boundary is scattered instead of straight. It is the
-   * same trick as dithering a low-bit image, and at this opacity you can
-   * only see it by the lines that stop being there.
-   *
-   * It has to be MEAN-PRESERVING, which the obvious version is not. Laying
-   * translucent noise straight over the gradient darkens it — the noise
-   * averages mid-grey and the background here is near-white — so the
-   * section as a whole sinks a few levels below the sky underneath it and
-   * grows a hard edge along its own bottom: the exact line this is here to
-   * remove, moved. Greyscale noise through `overlay` has no such bias,
-   * because overlay against mid-grey is the identity: the film lightens as
-   * often as it darkens and the average comes out where it started.
+   * Dither: a gradient this shallow bands visibly at 8 bits, and fine noise
+   * scatters the band edges. Greyscale noise through `overlay` keeps the mean;
+   * plain translucent noise would darken the section and leave an edge.
    */
   .atlas::before {
     content: '';
@@ -1072,16 +913,8 @@
     z-index: 1;
   }
 
-  /* Still an h2, because this is the section's heading and the document
-     outline and screen readers both rely on that — but set as body text.
-     The three lines are one spoken sentence that happens to break twice,
-     and a display-sized first line made it read as a title with a caption
-     under it instead.
-
-     `margin: 0 auto`, not 0: this rule outranks the `margin-inline: auto`
-     on `.atlas > *`, so a plain `margin: 0` quietly reset it and left the
-     1180px box flush against the section's left padding — measured 34px
-     off centre at 1280, while the line below it sat dead centre. */
+  /* An h2 for the outline, set as body text: the three lines are one sentence.
+     `margin: 0 auto` because this outranks `.atlas > *`'s `margin-inline: auto`. */
   .atlas h2 {
     width: min(62ch, 100%);
     margin: 0 auto;
@@ -1091,9 +924,7 @@
     line-height: 1.4;
     opacity: 0.8;
   }
-  /* The project's question, on its own line and held to a readable measure
-     — across the full 1180px it ran as one thin band of text and stopped
-     looking like a question at all. */
+  /* A readable measure: across 1180px it stopped reading as a question. */
   .atlas .question {
     width: min(58ch, 100%);
     margin: 4px auto 0;
@@ -1104,11 +935,8 @@
        emphasising, and holding it at 0.8 would mostly thicken a grey. */
     opacity: 0.92;
   }
-  /* The frame is meant to be taken in at once — the fifty, the question
-     and the way on — so the map is sized to whatever height the rest of
-     the section leaves rather than to the page width. The plate is 2:1,
-     so the width it can afford is twice that leftover height. On a tall
-     window the 1180px box still wins and nothing shrinks. */
+  /* Sized to the height the section leaves, so the frame fits one screen. The
+     plate is 2:1, so its width is twice that height. */
   .atlas :global(.atlas-map) {
     margin-top: clamp(20px, 3.4vw, 44px);
     max-width: min(1180px, calc((100svh - var(--atlas-reserve)) * 2));
@@ -1132,10 +960,8 @@
     opacity: 0.75;
   }
 
-  /* The same pill as BOARD FLIGHT, one step quieter: the gate's button is
-     the decision, this one only carries you on. `width: auto` because the
-     rule above hands every direct child of the atlas a 1180px box, which
-     would stretch a pill across the whole section. */
+  /* BOARD FLIGHT's pill, one step quieter. `width: auto` undoes the 1180px box
+     `.atlas > *` gives every child. */
   .atlas .onward {
     width: auto;
     display: inline-flex;
@@ -1146,7 +972,7 @@
     font-size: 0.95rem;
     letter-spacing: 0.06em;
   }
-  /* Nose up, the way a departures board draws it — and the same jet as the
+  /* Nose up, the way a departures board draws it, and the same jet as the
      ticket and the flight strip, so the three read as one aircraft. */
   .onward .jet {
     width: 19px;
@@ -1157,9 +983,7 @@
   }
   .onward:hover .jet { transform: rotate(-45deg) translateX(3px); }
 
-  /* The strip is fixed over the page, so the two frames whose content runs
-     to their own bottom edge have to give it room or it sits on top of
-     them: frame 2's closing line and frame 4's last paragraph. */
+  /* Room for the fixed strip under frame 2's closing line and frame 4's last paragraph. */
   .frame-set.strip-up .stage { padding-bottom: 112px; }
   .frame-set.strip-up .leftover { padding-bottom: 180px; }
 
@@ -1170,9 +994,7 @@
     position: relative;
     height: 340vh;
   }
-  /* No flight to scroll through, so the track collapses to the one screen
-     the static layout needs. Driven by the same flag that picks the static
-     layout, so the two can never disagree. */
+  /* No flight, so the track is one screen. Same flag as the static layout. */
   .sky.still { height: auto; }
   .sky.still .stage { position: static; }
   .stage {
@@ -1347,7 +1169,7 @@
     opacity: 0.65;
   }
 
-  /* position: relative so a row's offsetTop is measured inside the card —
+  /* position: relative so a row's offsetTop is measured inside the card,
      that is what `reveal` scrolls by. */
   .rank {
     position: relative;
@@ -1387,7 +1209,7 @@
     outline: 2px solid var(--ink);
     outline-offset: 1px;
   }
-  /* Words all fifty share that this city does not reach for. Still listed —
+  /* Words all fifty share that this city does not reach for. Still listed,
      the ranking is the corpus's — but not part of the comparison. */
   .row.theirs { opacity: 0.42; }
 
@@ -1423,20 +1245,6 @@
     opacity: 0.65;
   }
 
-  /* The outer block holds the deck's left edge; the span keeps the measure
-     readable without pulling the text into the middle of the page. */
-  .legend {
-    width: min(1060px, 100%);
-    margin: 22px auto 0;
-    font-size: 0.8rem;
-    line-height: 1.55;
-    opacity: 0.7;
-  }
-  .legend span {
-    display: block;
-    max-width: 74ch;
-  }
-
   /* Centred, and matched to frame 4's heading: the two are a question and
      its answer across a section break, so they sit on the same axis. */
   .beyond {
@@ -1459,17 +1267,12 @@
     width: min(1060px, 100%);
     margin-inline: auto;
   }
-  /* A tooltip on a word at the edge of a full-width cloud hangs off the
-     page and adds a horizontal scrollbar. `clip` rather than `hidden`: it
-     stops that without making a scroll container, so the tips above the
-     top row are still free to paint upward. */
+  /* Edge tooltips would add a horizontal scrollbar. `clip`, not `hidden`, so
+     there is no scroll container and top-row tips still paint upward. */
   .leftover { overflow-x: clip; }
 
-  /* Body text, not a headline, and still an h2 so the section keeps its
-     place in the outline and the flight strip's "What's left" stop has
-     something to point at. The display-sized line above it — "But what
-     lies beyond these words?" — is this frame's heading to the eye; two
-     big lines in a row made the reader ask which one was the title. */
+  /* Body text but still an h2, for the outline and the strip's stop; the
+     display line above is the heading to the eye. */
   .left-head {
     width: min(62ch, 100%);
     margin: 0 auto 28px;
@@ -1502,11 +1305,8 @@
     opacity: 0.62;
   }
   .filter-label strong { font-weight: 700; opacity: 1; }
-  /* The handle is the ticket's jet, so the native thumb goes and a
-     background image takes its place. Dropping `appearance` also drops the
-     default track, which is why both halves are drawn here, twice: WebKit
-     and Gecko expose them under names neither engine understands from the
-     other, and they cannot be combined into one rule. */
+  /* Dropping `appearance` drops the track too, so thumb and track are drawn
+     per engine: WebKit and Gecko selectors cannot share a rule. */
   .dial {
     -webkit-appearance: none;
     appearance: none;
@@ -1554,18 +1354,9 @@
   }
 
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  /* Each chip carries its own examples. "Noun modifier" is a term of art
-     nobody outside linguistics uses, and no label short enough to fit will
-     teach it — but "tourist attractions, wine region" does, instantly, and
-     the same trick saves the other four from having to be guessed at. */
-  /*
-   * On by default, so the ON state is the one the eye lives with and it is
-   * the one that has to be quiet. A grey fill inside a grey outline gave
-   * five boxed-in blocks; the fill alone, warmed to the project's brown and
-   * with the border gone, reads as one soft row. Off is then the absence of
-   * the fill rather than a second treatment: a hairline keeps the shape and
-   * the type steps back.
-   */
+  /* Each chip shows examples, since a label like "Noun modifier" teaches nothing alone. */
+  /* On is the default, so it is the quiet state: a warm fill, no border. Off
+     drops to a hairline. */
   .chip {
     display: flex;
     flex-direction: column;
@@ -1617,15 +1408,11 @@
   .leftover .cloud-out { margin: 14px auto 0 0; max-width: 74ch; }
   .cloud-empty { margin-top: 26px; }
 
-  /* No card. The cloud runs the full width of the page and sits straight on
-     the paper — a white panel round it made it look like one more chart,
-     and this is the one thing here that is not a chart. The negative margin
-     cancels the section's own gutter so it reaches the edges. */
+  /* No card: the cloud is not a chart. The negative margin cancels the gutter
+     so it runs full width. */
   .leftover .cloud-box {
     width: auto;
     max-width: none;
-    /* A little more air than the paragraph that used to sit here left: the
-       cloud now follows the control bar directly and wants the gap. */
     margin: 28px -16px 0;
     padding: 34px clamp(16px, 4vw, 64px) 40px;
     background: none;
@@ -1633,11 +1420,7 @@
     box-shadow: none;
   }
 
-  /* Scattered, but not overlapping. Big and small words are interleaved by
-     the hash order, and each one is nudged off the baseline and tilted a
-     degree or two, so the block drifts. Words that cross each other cannot
-     be read, and reading them is the whole point, so the drift stops well
-     short of a collision. */
+  /* Scattered but never overlapping, so every word stays readable. */
   .cloud-words {
     display: flex;
     flex-wrap: wrap;
@@ -1657,22 +1440,15 @@
     line-height: 1.1;
     color: var(--ink);
     cursor: pointer;
-    /* Slow enough to watch. Each word carries its own delay, set inline
-       from the same seed as its position, so a filter change sweeps across
-       the cloud instead of snapping it all at once. */
+    /* Slow enough to watch; per-word inline delays make a filter change sweep the cloud. */
     transition: opacity 0.5s ease;
   }
-  /* Hover dim sits on the LI, filter dim on the button inside it, so the
-     two can have their own timing on the same pixel: the filter's slow
-     staggered fade is worth watching, but a hover that takes half a second
-     to answer just feels broken. This one is instant, both ways. */
+  /* Hover dims the LI, filters dim the button, so each has its own timing:
+     the filter fades slowly, hover is instant. */
   .cloud-words li.dim { opacity: 0.26; }
 
-  /* Dimmed by a filter rather than removed by one. Everywhere else in the
-     project filtering means the thing leaves and the totals recompute; here
-     it means the word fades and stays put, because the whole point of this
-     frame is WATCHING the common words go out. Nothing downstream reads
-     from it, so no aggregate is being quietly misreported. */
+  /* Filtering dims here rather than removes: the frame is about watching the
+     common words go out, and nothing downstream reads it. */
   .cloud-words button.out { opacity: 0.085; }
   .cloud-words button.out:hover,
   .cloud-words button.out:focus-visible { opacity: 0.4; }
@@ -1682,9 +1458,7 @@
     border-radius: 4px;
   }
 
-  /* The counts, right where the cursor already is. Sits above the word so
-     it never covers the one being read, and takes no layout space, so
-     showing it cannot reflow the cloud underneath the pointer. */
+  /* Above the word and out of layout, so it never covers it or reflows the cloud. */
   .cloud-words li { position: relative; }
   .tip {
     position: absolute;

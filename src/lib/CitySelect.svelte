@@ -1,16 +1,9 @@
 <script>
   /**
-   * The destination name, made switchable wherever it appears in a sentence
-   * or a heading: a native <select> laid invisibly over the name itself, so
-   * the written name IS the control. The browser's own menu does the picking,
-   * which keeps keyboard and touch behaviour for free.
-   *
-   * Laying the select over the text is also the only way to size a native
-   * select to its current value rather than to its widest option — otherwise
-   * every mention of Brno would be as wide as "Luxembourg City".
-   *
-   * `sky` is the outlined version for the blue frame; `paper` is the white
-   * pill for the pink ones.
+   * The destination name as a control: a native <select> laid invisibly over
+   * the written name, so the browser's menu does the picking, keyboard and touch
+   * included. It is also the only way to size a select to its current value, not
+   * its widest option. `sky` is outlined for the blue frame; `paper` is a white pill.
    */
   let {
     value = '',
@@ -45,24 +38,10 @@
 
 <style>
   /*
-   * Centred on what you can SEE, on both axes, which is not what either
-   * default gives you.
-   *
-   * Across: the name and the caret are one group in normal flow, centred
-   * together. Centring the name alone and parking the caret in the padding
-   * is geometrically correct and looks wrong — the eye reads "Seoul ▾" as
-   * the content and sees it shunted right.
-   *
-   * Down: Manjari carries a deep descender slot for Malayalam, so a line box
-   * centred in the pill leaves a capitalised city name riding high — "Seoul"
-   * measured 6.5px of air above and 19.9px below. The padding is therefore
-   * asymmetric by design: it centres the CAP BAND, baseline to cap height,
-   * which is the band a Title Case name actually fills. Descenders hang
-   * below it, as they do in any well-set button.
-   *
-   * Both paddings are in ems of the surrounding type, and the line box is
-   * pinned to 1.2 rather than inherited, so the pill sits the same way in
-   * the 2.1rem sky headline and the 1.3rem deck heading.
+   * Centred on what you see. Across: name and caret centre together as one
+   * group, since the eye reads "Seoul ▾" as the content. Down: Manjari keeps a
+   * deep descender slot, so the padding is asymmetric to centre the cap band.
+   * Ems and a pinned 1.2 line height keep it the same at any type size.
    */
   .holder {
     position: relative;
@@ -106,9 +85,8 @@
      ever shows; dropping it off bold keeps the empty state from shouting. */
   .holder.empty .name { font-weight: 400; }
 
-  /* In flow, so it is centred as part of the group — but nudged back up by
-     the same amount the name was nudged down, since the name's padding
-     moves the caret with it and the caret has no cap band of its own. */
+  /* In flow, so it centres with the name, but nudged back up by the name's
+     nudge down: the name's padding moves it too, and it has no cap band. */
   .caret {
     width: 0.4em;
     flex: none;
