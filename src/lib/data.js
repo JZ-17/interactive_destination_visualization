@@ -1409,9 +1409,6 @@ export function quirksOf(cities, city, ranked = []) {
  *   weather  the twelve monthly highs and lows, mean gap in °C.
  *   size     residents, on a log scale (a city twice the size is as far away
  *            as one half the size).
- *   themes   the two counts where the city ranks highest among the fifty,
- *            each with its nearest city on a log scale. Zero counts sit out:
- *            two cities with no beach are not beach twins.
  *
  * Each twin carries both cities' values so a card can draw the pair.
  */
@@ -1451,17 +1448,5 @@ export function groundTwins(cities, city) {
     : null;
   const size = sizeBest && { twin: sizeBest.c, a: city.ground.population, b: sizeBest.c.ground.population };
 
-  const themes = GROUND_THEMES
-    .filter((g) => city.ground.counts[g.theme] > 0)
-    .map((g) => ({ g, rank: rankBy(cities, (c) => c.ground.counts[g.theme]).rank.get(city.city) }))
-    .sort((x, y) => x.rank - y.rank)
-    .slice(0, 2)
-    .map(({ g, rank }) => {
-      const a = city.ground.counts[g.theme];
-      const best = nearest((c) => (c.ground.counts[g.theme] > 0 ? Math.abs(Math.log(c.ground.counts[g.theme] / a)) : null));
-      return best && { ...g, rank, twin: best.c, a, b: best.c.ground.counts[g.theme] };
-    })
-    .filter(Boolean);
-
-  return { place, weather, size, themes };
+  return { place, weather, size };
 }

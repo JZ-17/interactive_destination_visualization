@@ -77,28 +77,26 @@
   <h2>What {city.city} says, and what is there</h2>
   <p class="lede">
     {#if sells}
-      For its size, {city.city} is #{under.placeRank} of the fifty for {under.what},
-      {#if under.talkRank == null}yet its site never mentions {lower(under.theme)}.{:else}yet only #{under.talkRank} for talking about {lower(under.theme)}.{/if}
+      {city.city} ranks #{under.placeRank} for {lower(under.place)}, but
+      {#if under.talkRank == null}never mentions {lower(under.theme)}.{:else}only #{under.talkRank} for talking about {lower(under.theme)}.{/if}
     {/if}
     {#if talks}
       {#if over.placeRank == null}
-        It talks up {lower(over.theme)} (#{over.talkRank} of 50), though there are no {over.what} within {over.within} km.
+        It talks up {lower(over.theme)} (#{over.talkRank}) with none nearby.
       {:else}
-        It talks up {lower(over.theme)} (#{over.talkRank} of 50) more than its {over.what} back it up (#{over.placeRank}).
+        It talks up {lower(over.theme)} (#{over.talkRank}) more than it has (#{over.placeRank}).
       {/if}
     {/if}
     {#if !sells && !talks}
-      {city.city}’s site talks about roughly what is there: no theme ranks more than ten places apart.
+      {city.city} talks about roughly what it has.
     {/if}
   </p>
 
   <div class="card">
     <h3 class="card-title">Pitch against place, theme by theme</h3>
     <p class="card-hint">
-      A slope chart: each line is one theme. On the left, where {city.city} ranks among the 50 for <em>talking</em> about it.
-      On the right, where it ranks for how much of that thing is on the ground, against what else is there (so a big
-      city does not top every row). A line that climbs means more on the ground than the site lets on; a line that
-      falls, a site that promises more than is there.
+      Each line is a theme: its rank among the 50 for talking about it (left) and for having it, given its size
+      (right). A rising line means more there than the site lets on.
     </p>
 
     <div class="chart" bind:clientWidth={width}>
@@ -150,18 +148,14 @@
       {#if hovered}
         {@const r = rows.find((d) => d.theme === hovered)}
         <strong>{r.theme}.</strong>
-        {r.talkRank ? `On its site, #${r.talkRank} of 50: ${r.rate.toFixed(1)} mentions per 1,000 words.` : 'Its site never mentions it.'}
-        {r.placeRank ? `On the ground, #${r.placeRank} of 50 for its size: ${r.count.toLocaleString('en-US')} ${r.what} within ${r.within} km.` : `No ${r.what} within ${r.within} km.`}
+        Site: {r.talkRank ? `#${r.talkRank} (${r.rate.toFixed(1)} per 1,000 words)` : 'never mentioned'} ·
+        Ground: {r.placeRank ? `#${r.placeRank} (${r.count.toLocaleString('en-US')} ${r.what}, ${r.within} km)` : `none within ${r.within} km`}
       {:else}
-        Hover a line to read both ranks.
+        Hover a line for its numbers.
       {/if}
     </p>
 
-    <p class="caveat">
-      Both sides are ranks among the 50. Places come from open maps (Overture Maps and Wikidata), which cover some
-      countries more thoroughly than others, so a gap of a few places means little and a gap of twenty is worth a look.
-      Architecture has no count of its own, so it is left out.
-    </p>
+    <p class="caveat">Place counts come from open maps, so treat small gaps as ties.</p>
   </div>
 </section>
 

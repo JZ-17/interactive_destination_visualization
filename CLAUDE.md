@@ -29,8 +29,9 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
   no other site writes, the ground fact where it is most extreme); **Its
   labels** (what it talks about, how it sells); **On the ground** (`PitchPlace`,
   a slope chart of its talk rank against its ground rank per theme, then
-  `GroundTwins`: cards naming the closest of the other 49 on the place mix,
-  the weather, size and its two strongest counts, none of it from the sites);
+  `GroundTwins`: three cards naming the closest of the other 49 on the place
+  mix, the weather and size, none of it from the sites. A card per place count
+  read as a dashboard, and the overall card already shows every count);
   then **Round trip**. **Rank the 50** comes last, after the round trip (or
   straight after the booking when there is none) and before the globe: it
   ranks on what is on the ground rather than on the site's words (the nine

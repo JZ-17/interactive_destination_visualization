@@ -1,9 +1,10 @@
 <script>
   /**
    * Who a city is like on the ground: a deck of cards, each the closest of the
-   * other 49 on one thing a traveller can feel (the mix of places, the weather
-   * month by month, its size, and the two things it has most of). None of it
-   * is from the sites. Derived in data.js (groundTwins).
+   * other 49 on one thing a traveller can feel: the mix of places, the weather
+   * month by month, and its size. None of it is from the sites. Derived in
+   * data.js (groundTwins). Kept to three cards: one count per card read as a
+   * dashboard, and the overall card already shows every count.
    *
    * Each card draws the pair: the reader's city in its ticket colour, the twin
    * in neutral ink, and both always named beside their marks, so identity
@@ -46,7 +47,7 @@
       Forget what the sites say. Counting what is actually there, {city.city} is most like
       <strong>{t.place.twin.city}</strong>.
     {/if}
-    Each card below finds its closest match on one thing you would notice when you land.
+    Here are its closest matches on the mix of places, the weather and size.
   </p>
 
   <div class="key" aria-hidden="true">
@@ -104,18 +105,6 @@
       </article>
     {/if}
 
-    {#each t.themes as th (th.theme)}
-      <article class="card">
-        <p class="kicker">{th.what}</p>
-        <p class="name">{th.twin.city} <span>{th.twin.country}</span></p>
-        <p class="fact">{city.city} is #{th.rank} of 50 here. {th.twin.city} is the nearest match.</p>
-        <ul class="rows two">
-          <li><span class="lab">{city.city}</span><span class="pair"><span class="bar me" style="width:{(th.a / Math.max(th.a, th.b)) * 100}%"></span></span><span class="vals"><b>{us(th.a)}</b></span></li>
-          <li><span class="lab">{th.twin.city}</span><span class="pair"><span class="bar them" style="width:{(th.b / Math.max(th.a, th.b)) * 100}%"></span></span><span class="vals">{us(th.b)}</span></li>
-        </ul>
-        <p class="note">Within {th.within} km of the centre.</p>
-      </article>
-    {/each}
   </div>
 
   <p class="caveat">
@@ -135,7 +124,9 @@
   i.me { background: var(--ticket); }
   i.them { background: #9aa1b5; }
 
-  .cards { margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 18px; }
+  /* The overall card on the left, weather and size stacked beside it. */
+  .cards { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; }
+  @media (max-width: 720px) { .cards { grid-template-columns: minmax(0, 1fr); } .card.wide { grid-row: auto; } }
   .card { display: flex; flex-direction: column; padding: 20px 22px; border-radius: var(--card-radius); background: #fff; box-shadow: var(--card-shadow); }
   .card.wide { grid-row: span 2; }
   .kicker { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
