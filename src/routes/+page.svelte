@@ -6,14 +6,17 @@
    * The journey then unfolds in two legs:
    *
    *   destination  how it compares to the rest: its words in the sky, counted
-   *                on two boards, what is left of it alone, who it sounds like,
-   *                and where it sits among the fifty
-   *   arrival      "you've arrived": only now is the reader offered a second
+   *                on two boards, what is left of it alone, what it talks about,
+   *                how it sells, who it sounds like, and where it sits among
+   *                the fifty on what is actually there (places, people, weather)
+   *   arrival      "you've arrived", with the distance, weather, altitude and
+   *                crowds the site never mentions; only now is the reader offered a second
    *                city, on two stacked passes leaving from here: a round trip
    *                compares the two, a one-way flight starts a new journey
    *                with the next city, leaving from this one
    *   compare      how the two compare to each other: personality cards, what
-   *                each talks about, how each sells, the words they share
+   *                each talks about, what each has on the ground, how each
+   *                sells, the words they share
    *
    * The page owns both cities; every control reports to it.
    */
@@ -22,7 +25,7 @@
   import {
     loadCities, loadCountries, wordIndex, commonWords, corpusWords, cityWords, mentionIndex,
     descriptionIndex, greatCircleKm, DESCRIBING_POOL, VOICE_TICKET, TICKET_DEFAULT, SCRAPED,
-    TWIN_METHODS, IATA, THEMES, PERSONALITIES, axisById, rankCities
+    TWIN_METHODS, IATA, GROUND_MEASURES, rankBy
   } from '$lib/data.js';
   import { prefersStill } from '$lib/scroll.js';
   import { PLANE } from '$lib/ticketArt.js';
@@ -44,6 +47,8 @@
   import PairWords from '$lib/PairWords.svelte';
   import RankSection from '$lib/RankSection.svelte';
   import Stamp from '$lib/Stamp.svelte';
+  import ArrivalFacts from '$lib/ArrivalFacts.svelte';
+  import GroundDuel from '$lib/GroundDuel.svelte';
 
   let cities = $state([]);
   let land = $state(null);        // country polygons, for the atlas map
@@ -100,6 +105,7 @@
   const PAIR_STOPS = [
     { id: 'cards', label: 'Personality cards' },
     { id: 'themes', label: 'What they talk about' },
+    { id: 'landing', label: 'On the ground' },
     { id: 'voices', label: 'How they sell it' },
     { id: 'meet', label: 'Where their words meet' }
   ];
@@ -118,35 +124,22 @@
     ...(other ? PAIR_STOPS : [])
   ]);
 
-  // --- the theme Rank the 50 opens on ------------------------------------
-  // It opens on the destination's strongest theme. A pick is
+  // --- the measure Rank the 50 opens on ----------------------------------
+  // It opens on the count where the destination ranks highest. A pick is
   // remembered with the destination it was made for, so a new journey opens
-  // on its own city's strongest theme without an effect to reset it.
-  let rankPick = $state({ dest: '', theme: '', by: 'theme', voice: '' });
-  let topTheme = $derived.by(() => {
-    if (!solo) return THEMES[0];
+  // on its own city's best count without an effect to reset it.
+  let rankPick = $state({ dest: '', by: '' });
+  let topCount = $derived.by(() => {
+    const counts = GROUND_MEASURES.filter((m) => m.theme);
+    if (!solo) return counts[0].id;
     let best = null;
-    for (const theme of THEMES) {
-      const m = axisById(`theme:${theme}`);
-      const rank = rankCities(cities, m).rank.get(solo.city);
-      const value = m.get(solo);
-      if (!best || rank < best.rank || (rank === best.rank && value > best.value)) best = { theme, rank, value };
+    for (const m of counts) {
+      const rank = rankBy(cities, m.get).rank.get(solo.city);
+      if (!best || rank < best.rank) best = { id: m.id, rank };
     }
-    return best.theme;
+    return best.id;
   });
-  // Ranked by a theme or by a selling move. A personality ranking opens on the
-  // destination's own personality, or its strongest lean if it is Understated.
-  let topVoice = $derived.by(() => {
-    if (!solo) return PERSONALITIES[0];
-    if (solo.personality !== 'The Understated') return solo.personality;
-    return [...PERSONALITIES].sort((p, q) => solo.voice[q] - solo.voice[p])[0];
-  });
-  let rankFresh = $derived(rankPick.dest === dest);
-  let rankTheme = $derived(rankFresh && rankPick.theme ? rankPick.theme : topTheme);
-  let rankBy = $derived(rankFresh ? rankPick.by : 'theme');
-  let rankVoice = $derived(rankFresh && rankPick.voice ? rankPick.voice : topVoice);
-  const setRank = (patch) =>
-    (rankPick = { ...(rankFresh ? rankPick : { theme: '', by: 'theme', voice: '' }), dest, ...patch });
+  let rankMeasure = $derived(rankPick.dest === dest && rankPick.by ? rankPick.by : topCount);
 
   function goTo(id, instant = false) {
     document.getElementById(`stop-${id}`)?.scrollIntoView({
@@ -436,15 +429,13 @@
       </div>
     </div>
 
-    <Interlude line="Now find {solo.city} among the fifty." route="swoop" />
+    <Interlude line="Talk is cheap. What is actually in {solo.city}?" route="swoop" />
 
     <div id="stop-rank" class="scene">
       <RankSection
         {cities} {dest} {compare}
-        by={rankBy} theme={rankTheme} voice={rankVoice}
-        onby={(by) => setRank({ by })}
-        ontheme={(theme) => setRank({ theme })}
-        onvoice={(voice) => setRank({ voice })}
+        by={rankMeasure}
+        onby={(by) => (rankPick = { dest, by })}
         onpick={pickFromRank}
       />
     </div>
@@ -455,6 +446,8 @@
         <Stamp value={IATA[solo.city]} rim="ARRIVED • {solo.city.toUpperCase()} • ARRIVED • {solo.city.toUpperCase()} •" code="FROM {origin ? IATA[origin] : 'BOS'}" />
       </div>
       <h2>You’ve arrived in {solo.city}.</h2>
+      <!-- What the captain says on landing: none of it from the site. -->
+      <ArrivalFacts {cities} city={solo} from={origin ? (byName.get(origin) ?? null) : null} />
       <p class="arrive-lede">Where to next? Take a round trip to compare it with another city, or fly one way to a new one.</p>
 
       <!-- Two passes leaving from here, stacked as at a gate. The one behind
@@ -521,6 +514,10 @@
 
     <div id="stop-themes" class="scene"><ThemeDuel a={solo} b={other} /></div>
 
+    <Interlude line="And what is there when you land?" route="climb" />
+
+    <div id="stop-landing" class="scene"><GroundDuel a={solo} b={other} /></div>
+
     <Interlude line="And how do they sell it?" route="loop" />
 
     <div id="stop-voices" class="scene"><VoiceDumbbell a={solo} b={other} /></div>
@@ -546,6 +543,7 @@
         <li>Theme numbers are mentions per 1,000 words, because the longest site is about 17 times the length of the shortest. Word counts on the two boards are the exception, and say so.</li>
         <li>“Big destination” and “hidden gem” are our own labels, and 10 of the 50 sit on the wrong side of the median for Wikipedia traffic. Chicago is tagged hidden on 3.6M views a year, so any gap between the two groups partly reflects how we labelled them.</li>
         <li>Each “sounds like” measure only ranks cities against each other. None of them is a percentage of similarity.</li>
+        <li>What is “on the ground” is not from the sites. Places are counted from Overture Maps and Wikidata, whose coverage varies by country, so we show ranks rather than exact comparisons; weather is the 1991–2020 average from Open-Meteo; population and airport passengers are the latest figures on Wikipedia and Wikidata, so their years differ. Bali, Penang and Tasmania are an island and two states, counted whole.</li>
       </ul>
     </footer>
 

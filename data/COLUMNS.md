@@ -1,10 +1,12 @@
-# Column reference — all 139 columns in CSV order
+# Column reference — all 157 columns in CSV order
 
 `3-story-analysis/city_master.csv`. Within each family (word types, vocabulary categories, themes)
 every extraction comes first, then every count, then every rate. See
 METHODOLOGY.md for reasoning and limitations.
 
-Regenerate with `python make_columns.py` after any pipeline change.
+Regenerate with `python make_columns.py` after any pipeline change. Columns
+140–157 are not the pipeline's: `scripts/collect_ground.py` in this repository
+appends them, and they are listed by hand at the end.
 
 ## Identity
 
@@ -229,3 +231,28 @@ Regenerate with `python make_columns.py` after any pipeline change.
 | 137 | `Vocabulary richness` | Distinct ÷ total lemmas | Type-token ratio. Length-sensitive (−0.72). |
 | 138 | `Rare word share` | Share of words no other city uses | Distinct descriptive lemmas with document frequency 1, ÷ distinct lemmas. |
 | 139 | `Self reference per 1k words` | How often it names itself | Case-insensitive count of the City string × 1000 / Word count. |
+
+## On the ground (not from the sites)
+
+See METHODOLOGY.md, "On the ground". The counts support a rank among the fifty, not a ratio.
+
+| # | Column | What it is | How it is computed |
+| --- | --- | --- | --- |
+| 140 | `Population` | Residents | Wikidata P1082 on the city's Wikipedia item; preferred rank, else latest. City proper. Bali, Penang, Tasmania: the whole region. |
+| 141 | `Population year` | Year of that figure | The statement's point in time. |
+| 142 | `Airports` | IATA codes counted | Hand list in the script. Empty for Ghent and Mecca (no airport of their own). |
+| 143 | `Air passengers` | Passengers a year, all those airports | Sum of each airport's English Wikipedia infobox figure. Empty, not zero, without an airport. |
+| 144 | `Air passengers year` | Year(s) of those figures | Mostly 2024–2025; a few infoboxes date from 2017–2019. |
+| 145 | `Air passengers per resident` | How busy with flights for its size | Air passengers ÷ Population. Counts residents and transfers too; a stand-in for the empty Annual tourists. |
+| 146 | `Elevation (m)` | Height of the centre | Open-Meteo elevation API (Copernicus DEM, 90 m). |
+| 147 | `Average high by month (°C)` | 12 values, Jan–Dec | Mean daily maximum 2 m temperature, 1991–2020, Open-Meteo archive (ERA5). |
+| 148 | `Average low by month (°C)` | 12 values, Jan–Dec | Mean daily minimum, same source. |
+| 149 | `Restaurants and cafes within 10 km` | Food on the ground | Overture Maps places of the eatery categories within 10 km. |
+| 150 | `Bars and clubs within 10 km` | Nightlife on the ground | Overture Maps bar, club, lounge and music-venue categories within 10 km. |
+| 151 | `Museums, galleries and theatres within 10 km` | Art & Culture on the ground | Overture Maps museum, gallery, theatre and cultural-centre categories within 10 km. |
+| 152 | `Shops within 10 km` | Shopping on the ground | Overture Maps shops a visitor browses (not hardware, car parts or groceries) within 10 km. |
+| 153 | `Buildings 150 m+ within 10 km` | Modern & Business on the ground | Wikidata buildings with a normalised height ≥ 150 m within 10 km. Patchy outside Europe and North America. |
+| 154 | `UNESCO World Heritage Sites within 50 km` | History on the ground | Wikidata items with a World Heritage ID within 50 km, folded to one per inscription. |
+| 155 | `Parks, peaks, lakes and trails within 50 km` | Nature on the ground | Overture Maps park, reserve, forest, mountain, lake, waterfall, hot-spring and trail categories within 50 km. |
+| 156 | `Beaches within 50 km` | Beach & Water on the ground | Overture Maps beach category within 50 km. |
+| 157 | `Zoos, aquariums and amusement parks within 50 km` | Family on the ground | Overture Maps zoo, aquarium, amusement and science-attraction categories within 50 km. |

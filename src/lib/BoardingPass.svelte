@@ -25,6 +25,8 @@
     flight = 'CS1710',
     terminal = 'XCZ | JZ | NZ',
     seat = 'A1',
+    /** Printed beside the seat once there is somewhere to fly, e.g. "5,312 KM". */
+    distance = '',
     time = '',
     date = ''
   } = $props();
@@ -111,6 +113,10 @@
     <text class="val" x="131" y="248">{terminal}</text>
     <text class="tag sm" x="262" y="228">SEAT</text>
     <text class="val" x="262" y="248">{seat}</text>
+    {#if distance}
+      <text class="tag sm" x="318" y="228">DISTANCE</text>
+      <text class="val" x="318" y="248">{distance}</text>
+    {/if}
 
     <!-- Right: the part the gate agent takes. -->
     <path

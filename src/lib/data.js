@@ -7,6 +7,7 @@
 import { csv, json } from 'd3-fetch';
 import { feature } from 'topojson-client';
 import { median } from 'd3-array';
+import { scaleLinear, scaleLog, scaleSymlog } from 'd3-scale';
 import { base } from '$app/paths';
 import { COORDS } from './coords.js';
 
@@ -493,6 +494,12 @@ const num = (s) => {
   const v = parseFloat(s);
   return Number.isFinite(v) ? v : 0;
 };
+// For the on-the-ground columns, where an empty cell means "no figure" (Ghent
+// has no airport) rather than zero.
+const numOrNull = (s) => {
+  const v = parseFloat(s);
+  return Number.isFinite(v) ? v : null;
+};
 // Multi-value cells are joined with " | ".
 const list = (s) => (s || '').split('|').map((d) => d.trim()).filter(Boolean);
 
@@ -589,6 +596,20 @@ export async function loadCities(fetchImpl = fetch) {
       ),
       twinRegion: r['Twin region'],
       crossRegionTwin: r['Cross-region twin'] === 'yes',
+
+      // Facts the site did not write, collected by scripts/collect_ground.py.
+      ground: {
+        population: num(r.Population),
+        populationYear: r['Population year'],
+        airports: list(r.Airports),
+        passengers: numOrNull(r['Air passengers']),
+        passengersYear: r['Air passengers year'],
+        perResident: numOrNull(r['Air passengers per resident']),
+        elevation: num(r['Elevation (m)']),
+        high: list(r['Average high by month (°C)']).map(Number),
+        low: list(r['Average low by month (°C)']).map(Number),
+        counts: Object.fromEntries(GROUND_THEMES.map((g) => [g.theme, num(r[g.col])]))
+      },
 
       description: r.Description,
       // Raw row kept so the personality z-scores below can read rate columns.
@@ -714,6 +735,141 @@ export function personalityProfileDistance(a, b) {
   return Math.sqrt(
     PERSONALITIES.reduce((s, p) => s + (a.voiceZ[p] - b.voiceZ[p]) ** 2, 0)
   );
+}
+
+// --- on the ground -----------------------------------------------------------
+
+/**
+ * One physical counterpart per theme that has an honest one, counted in the
+ * same circle round every centre (10 km "in town", 50 km "a day trip"), so a
+ * count is already a density. Architecture has no counterpart that is mapped
+ * consistently and is left out. Counts come from Overture Maps places and
+ * Wikidata, whose coverage varies by country, so they support a rank among the fifty,
+ * not an exact comparison. See data/METHODOLOGY.md, "On the ground".
+ */
+export const GROUND_THEMES = [
+  { theme: 'Food', col: 'Restaurants and cafes within 10 km', what: 'restaurants and cafés', one: 'restaurant or café', within: 10 },
+  { theme: 'History', col: 'UNESCO World Heritage Sites within 50 km', what: 'World Heritage Sites', one: 'World Heritage Site', within: 50 },
+  { theme: 'Art & Culture', col: 'Museums, galleries and theatres within 10 km', what: 'museums, galleries and theatres', one: 'museum, gallery or theatre', within: 10 },
+  { theme: 'Nature', col: 'Parks, peaks, lakes and trails within 50 km', what: 'parks, peaks, lakes and trails', one: 'park, peak, lake or trail', within: 50 },
+  { theme: 'Beach & Water', col: 'Beaches within 50 km', what: 'beaches', one: 'beach', within: 50 },
+  { theme: 'Nightlife', col: 'Bars and clubs within 10 km', what: 'bars, pubs and clubs', one: 'bar, pub or club', within: 10 },
+  { theme: 'Shopping', col: 'Shops within 10 km', what: 'shops', one: 'shop', within: 10 },
+  { theme: 'Modern & Business', col: 'Buildings 150 m+ within 10 km', what: 'buildings 150 m or taller', one: 'building 150 m or taller', within: 10 },
+  { theme: 'Family', col: 'Zoos, aquariums and amusement parks within 50 km', what: 'zoos, aquariums and amusement parks', one: 'zoo, aquarium or amusement park', within: 50 }
+];
+
+/** Every ticket leaves from here. Boston Logan, so a distance is airport to centre. */
+export const BOSTON = { city: 'Boston', country: 'United States', lat: 42.3656, lon: -71.0096 };
+
+/**
+ * Hours in the air for a great-circle distance: half an hour of taxi, climb
+ * and descent, then cruise at 850 km/h. A rough figure, printed as "about",
+ * since a real route is rarely the great circle and many need a connection.
+ */
+export const flightHours = (km) => 0.5 + km / 850;
+
+export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const toF = (c) => (c * 9) / 5 + 32;
+export const toFeet = (m) => m * 3.28084;
+
+/**
+ * Rank every city on any number, highest first, the way rankCities does:
+ * ties share the better rank, so 20 cities with no beach are all "#31", and
+ * `at` is the tied group's average position, for plotting. Cities without a
+ * figure (null) get neither and are left off.
+ */
+export function rankBy(cities, get) {
+  const have = cities.filter((c) => get(c) != null);
+  const sorted = [...have].sort((a, b) => get(b) - get(a) || a.city.localeCompare(b.city));
+  const rank = new Map();
+  const at = new Map();
+  let i = 0;
+  while (i < sorted.length) {
+    let j = i;
+    while (j + 1 < sorted.length && get(sorted[j + 1]) === get(sorted[i])) j++;
+    for (let k = i; k <= j; k++) {
+      rank.set(sorted[k].city, i + 1);
+      at.set(sorted[k].city, (i + j) / 2 + 1);
+    }
+    i = j + 1;
+  }
+  return { rank, at, n: sorted.length };
+}
+
+/**
+ * What Rank the 50 sorts by: the nine counts, then four facts about the place
+ * itself. Each is labelled by what is counted, never by the theme it stands
+ * beside, since a zoo count says nothing about how good a city is for a
+ * family. `log` spaces the axis in tenfold steps: the counts run from tens to
+ * tens of thousands, and on a straight axis forty cities would pile up at
+ * the left. `say` is the sentence a held city gets.
+ */
+const roundUS = (n) => Math.round(n).toLocaleString('en-US');
+export const GROUND_MEASURES = [
+  ...GROUND_THEMES.map((g) => ({
+    id: `count:${g.theme}`,
+    group: g.within === 10 ? 'In town (10 km)' : 'A day trip (50 km)',
+    label: {
+      'Food': 'Restaurants & cafés', 'History': 'World Heritage Sites', 'Art & Culture': 'Museums & theatres',
+      'Nature': 'Parks, peaks & trails', 'Beach & Water': 'Beaches', 'Nightlife': 'Bars & clubs',
+      'Shopping': 'Shops', 'Modern & Business': 'Towers 150 m+', 'Family': 'Zoos & theme parks'
+    }[g.theme],
+    unit: `${g.what} within ${g.within} km`,
+    theme: g.theme,
+    log: g.theme !== 'History',
+    get: (c) => c.ground.counts[g.theme],
+    fmt: roundUS,
+    say: (c) => {
+      const n = c.ground.counts[g.theme];
+      return `${c.city} has ${n === 0 ? 'no' : roundUS(n)} ${n === 1 ? g.one : g.what} within ${g.within} km`;
+    }
+  })),
+  {
+    id: 'people', group: 'The place', label: 'People', unit: 'residents', log: true,
+    get: (c) => c.ground.population,
+    fmt: (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : `${Math.round(n / 1e3)}k`),
+    say: (c) => `${c.city} has about ${c.ground.population >= 1e6 ? `${(c.ground.population / 1e6).toFixed(1)} million` : `${roundUS(c.ground.population / 1e3)},000`} residents`
+  },
+  {
+    id: 'busy', group: 'The place', label: 'Flyers per resident', unit: 'air passengers a year per resident',
+    get: (c) => c.ground.perResident,
+    fmt: (n) => (n < 10 ? n.toFixed(1) : roundUS(n)),
+    say: (c) => `${c.city}’s airports see ${c.ground.perResident < 10 ? c.ground.perResident.toFixed(1) : roundUS(c.ground.perResident)} passengers a year for every resident`
+  },
+  {
+    id: 'altitude', group: 'The place', label: 'Altitude', unit: 'metres above sea level',
+    get: (c) => c.ground.elevation,
+    fmt: roundUS,
+    say: (c) => `${c.city} sits ${roundUS(c.ground.elevation)} m above the sea`
+  },
+  {
+    id: 'warmth', group: 'The place', label: `${MONTHS[new Date().getMonth()]} highs`, unit: 'average high, °C, 1991–2020',
+    get: (c) => c.ground.high[new Date().getMonth()],
+    fmt: (n) => `${Math.round(n)}°`,
+    say: (c) => `${c.city} usually reaches ${Math.round(c.ground.high[new Date().getMonth()])}°C in ${new Date().toLocaleString('en-US', { month: 'long' })}`
+  }
+];
+
+/**
+ * The scale a ground measure is drawn on, shared by Rank the 50's strip and its
+ * bars so a dot and its bar agree. A `log` measure is spaced in tenfold steps
+ * from the power of ten below its smallest value; one that reaches zero uses a
+ * symmetric log, so zero still has a place at the left edge. Returns the scale
+ * and its ticks.
+ */
+export function measureScale(measure, values, range) {
+  const hi = Math.max(1e-9, ...values);
+  const lo = Math.min(...values);
+  if (measure.log) {
+    const floor = lo > 0 ? 10 ** Math.floor(Math.log10(lo)) : 0;
+    const scale = floor ? scaleLog().domain([floor, hi]).range(range) : scaleSymlog().domain([0, hi]).range(range);
+    const ticks = floor ? [] : [0];
+    for (let t = floor || 1; t <= hi; t *= 10) ticks.push(t);
+    return { scale, ticks };
+  }
+  const scale = scaleLinear().domain([Math.min(0, lo), hi]).range(range).nice();
+  return { scale, ticks: scale.ticks(8) };
 }
 
 /** Great-circle distance in km. */

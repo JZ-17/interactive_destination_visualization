@@ -24,10 +24,15 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
   a control); TO is the page's one dropdown at the gate, so a first-time reader
   makes exactly one choice. The destination gets a journey about how it
   compares to the other 49 (its shared words, the two word boards, what is
-  unique to it, who it sounds like, Rank the 50). Only then does an arrival
-  scene ("You've arrived in …") offer a second city, on two stacked passes
+  unique to it, what it talks about, how it sells, who it sounds like, then
+  Rank the 50, which ranks on what is on the ground rather than on the
+  site's words: the nine place counts, people, flyers per resident,
+  altitude and this month's highs). Only then does an arrival
+  scene ("You've arrived in …", with the distance, weather, altitude and
+  crowds the site never mentions) offer a second city, on two stacked passes
   leaving from that city: ROUND TRIP (in front) compares the two, adding a
-  second leg below (personality cards, themes, selling moves, shared words);
+  second leg below (personality cards, themes, on the ground, selling moves,
+  shared words);
   ONE WAY flies on and starts a fresh journey with the next city, its stamp
   and strip reading FROM the city just left. Do not reintroduce a second city at the gate: offering
   the comparison up front was found overwhelming. A stacked one-way /
@@ -111,7 +116,8 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
 
 ## Data constraints (from data/METHODOLOGY.md — read it before adding a measure)
 
-- 50 cities, 25 `popular` / 25 `hidden`, one row each. 139 columns.
+- 50 cities, 25 `popular` / 25 `hidden`, one row each. 157 columns: the
+  pipeline's 139, then 18 "on the ground" columns.
 - **Prefer `Obscurity` over `Category`** for any claim we intend to defend.
   `Category` is hand-assigned and ~20% disagrees with Wikipedia pageviews
   (Chicago is labelled hidden on 3.6M views/yr). We still *show* Category
@@ -145,6 +151,13 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
 - `Sustainability` appears for 7/50 cities — a flag, not a rate.
 - Self-reference misses renamed cities (Mecca scores 0.00 because the site
   writes "Makkah").
+- **The 18 "on the ground" columns are not from the sites** (population,
+  airports, climate, elevation, and one Overture Maps/Wikidata count per
+  theme). They come from `scripts/collect_ground.py`; see "On the ground" in
+  METHODOLOGY.md. The counts support a **rank among the fifty, not a ratio**:
+  map coverage varies by country. Architecture has no counterpart. Ghent and
+  Mecca have no airport, so their passenger columns are empty (not zero), and
+  Bali, Penang and Tasmania are regions counted whole.
 
 ## Definition of done
 

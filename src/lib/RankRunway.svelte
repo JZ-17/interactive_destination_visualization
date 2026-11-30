@@ -6,8 +6,10 @@
    * category, nothing else: a plain dot in blue or amber. The reader's cities
    * are the one exception, their ticket colour inside a ring in their
    * category colour, flagged and named.
+   *
+   * A measure marked `log` is spaced in tenfold steps (see measureScale).
    */
-  import { scaleLinear } from 'd3-scale';
+  import { measureScale } from './data.js';
 
   let {
     cities = [],
@@ -26,14 +28,12 @@
   const height = M.top + STACK_H + M.bottom;
   const BIN = 11;
 
-  let x = $derived(
-    scaleLinear()
-      // From zero for a rate; from below zero for a score that can be negative.
-      .domain([Math.min(0, ...cities.map(measure.get)), Math.max(1e-9, ...cities.map(measure.get))])
-      .range([M.left, width - M.right])
-      .nice()
-  );
-  let ticks = $derived(x.ticks(width < 520 ? 4 : 8));
+  let axis = $derived(measureScale(measure, cities.map(measure.get), [M.left, width - M.right]));
+  let x = $derived(axis.scale);
+  let ticks = $derived(measure.log || width >= 520 ? axis.ticks : x.ticks(4));
+  const tickText = (t) =>
+    measure.log && t >= 1e6 ? `${t / 1e6}M` : measure.log && t >= 1e3 ? `${t / 1e3}k` : t.toLocaleString('en-US');
+  const say = (c) => (measure.fmt ? measure.fmt(measure.get(c)) : measure.get(c).toFixed(1));
 
   let dots = $derived.by(() => {
     const bins = new Map();
@@ -73,11 +73,11 @@
     <line class="base" x1={M.left} x2={width - M.right} y1={M.top + STACK_H + 3} y2={M.top + STACK_H + 3} />
     {#each ticks as t (t)}
       <line class="tickmark" x1={x(t)} x2={x(t)} y1={M.top + STACK_H + 3} y2={M.top + STACK_H + 8} />
-      <text class="tick" x={x(t)} y={M.top + STACK_H + 21} text-anchor="middle">{t}</text>
+      <text class="tick" x={x(t)} y={M.top + STACK_H + 21} text-anchor="middle">{tickText(t)}</text>
     {/each}
-    <text class="unit" x={M.left} y={height - 4}>{measure.label}, {measure.unit}</text>
+    <text class="unit" x={M.left} y={height - 4}>{measure.unit}{measure.log ? ', spaced in tenfold steps' : ''}</text>
     {#if x.domain()[0] < 0}
-      <!-- The fifty-city average, when the scale runs either side of it. -->
+      <!-- Zero, when the scale runs either side of it. -->
       <line class="avg" x1={x(0)} x2={x(0)} y1={M.top - 6} y2={M.top + STACK_H + 3} />
     {/if}
 
@@ -92,7 +92,7 @@
           onmouseleave={() => onhover(null)}
           onclick={() => onpick(d.city.city)}
         >
-          <title>{d.city.city}: {measure.get(d.city).toFixed(1)}</title>
+          <title>{d.city.city}: {say(d.city)}</title>
           <circle class="ring" cx={d.x} cy={d.y} r="6.2" />
         </g>
       {/if}
@@ -101,7 +101,7 @@
     {#each flags as f (f.city.city)}
       <line class="flagpole" x1={f.x} x2={f.x} y1={f.y} y2={M.top - 10 - f.lift} />
       <g class="held" class:gem={f.city.category === 'hidden'} role="presentation" onclick={() => onpick(f.city.city)}>
-        <title>{f.city.city}: {measure.get(f.city).toFixed(1)}</title>
+        <title>{f.city.city}: {say(f.city)}</title>
         <circle class="ring" cx={f.x} cy={f.y} r="9" />
         <circle class="core" cx={f.x} cy={f.y} r="5.4" style="fill:{spots.get(f.city.city) ?? 'var(--text-primary)'}" />
       </g>
