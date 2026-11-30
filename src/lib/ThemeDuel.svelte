@@ -91,7 +91,6 @@
   <h3 class="card-title">How often each theme comes up</h3>
   <p class="card-hint">
     Each row is one theme, placed by how often each site mentions it per 1,000 words.
-    Each row is named for the label that theme awards; hover one to read what it counts.
   </p>
 
   <div class="plot" bind:clientWidth={width} style="height:{height}px">

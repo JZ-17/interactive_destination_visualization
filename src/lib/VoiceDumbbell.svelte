@@ -86,7 +86,6 @@
   <h3 class="card-title">How often each sales pitch comes up</h3>
   <p class="card-hint">
     Each row is one sales pitch, placed by how often each site uses it per 1,000 words.
-    Hover a pitch name to read what it means.
   </p>
 
   <div class="plot" bind:clientWidth={width} style="height:{height}px">

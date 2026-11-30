@@ -118,15 +118,10 @@
   <div
     class="board"
     bind:clientWidth={cardW}
-    style="--label-w:{narrow ? '7.2rem' : '17.5rem'}; --rank-w:{narrow ? '3.2rem' : '4.5rem'}"
+    style="--label-w:{narrow ? '7.2rem' : '12.5rem'}; --rank-w:{narrow ? '3.2rem' : '4.5rem'}"
   >
   <h3 class="card-title">Theme words through {city.city}’s description</h3>
-  <p class="card-hint">
-    Each strip is {city.city}’s whole description read left to right: the left end is
-    its opening words, the right end its last. A tick marks each spot where that row’s
-    theme comes up. Each row is named for the label that theme awards; hover a tick to
-    read the sentence around it, or a row name to read what it counts.
-  </p>
+  <p class="card-hint">Each mark is a word from the description, placed where it appears, first word to last. Hover a tick to see the sentence.</p>
   <div class="head" aria-hidden="true">
     <span></span>
     <span class="ends"><span>first word</span><span>last word</span></span>
@@ -136,7 +131,7 @@
   <ul>
     {#each rows as r, i (r.theme)}
       {@const silent = r.ticks.length === 0}
-      <li class="row" class:silent aria-label="{ARCHETYPE_OF_THEME[r.theme]}, {r.theme}: {r.ticks.length} {r.ticks.length === 1 ? 'mention' : 'mentions'}, {r.value.toFixed(1)} per 1,000 words, number {r.rank} of 50">
+      <li class="row" class:silent aria-label="{r.theme}: {r.ticks.length} {r.ticks.length === 1 ? 'mention' : 'mentions'}, {r.value.toFixed(1)} per 1,000 words, number {r.rank} of 50">
         <!-- A button, not a span: the bubble has to reach the keyboard and
              touch too. The row's own name is already in its aria-label. A theme
              the city never names has an empty strip, so there is nothing to
@@ -149,20 +144,18 @@
           aria-expanded={silent ? undefined : openTheme === r.theme}
           onclick={() => (openTheme = openTheme === r.theme ? null : r.theme)}
         >
-          <!-- Named and dressed like the theme duel's rows and the archetype
-               chart's: the emblem, the label the theme awards, then the theme
-               and the words it counts. Beside a narrow card the emblem and
-               the gloss go, and the theme's own name takes the small line. -->
+          <!-- Plain theme names: this chart is what the city talks about, and the
+               labels those themes award come in the next scene. The small line
+               says what the theme counts; beside a narrow card it goes. -->
           {#if !narrow}<span class="mini"><ArchetypeEmblem name={ARCHETYPE_OF_THEME[r.theme]} /></span>{/if}
           <span class="text">
-            <strong class:win={r.theme === leadTheme}>{ARCHETYPE_OF_THEME[r.theme]}</strong>
-            <small>{narrow ? r.theme : `${r.theme} \u00b7 ${THEME_SHORT[r.theme]}`}</small>
+            <strong class:win={r.theme === leadTheme}>{r.theme}</strong>
+            {#if !narrow}<small>{THEME_SHORT[r.theme]}</small>{/if}
           </span>
           {#if !silent}
             <!-- Below the first row, above the rest, so it never covers the hint. -->
             <span class="site-tip name-tip" class:down={i === 0} id="strip-tip-{r.theme}" role="tooltip"
-              ><strong>{ARCHETYPE_OF_THEME[r.theme]}</strong> is what a city is called when it leads
-              on {r.theme}, which counts words like {THEME_BLURB[r.theme]}.</span
+              ><strong>{r.theme}</strong> counts words like {THEME_BLURB[r.theme]}.</span
             >
           {/if}
         </button>
@@ -228,7 +221,7 @@
     display: grid;
     /* rem, not em: .head sets a smaller font-size, and em would resolve its
        columns against that, pulling the end labels off the ends of the strips. */
-    grid-template-columns: var(--label-w, 17.5rem) minmax(0, 1fr) var(--rank-w, 4.5rem);
+    grid-template-columns: var(--label-w, 12.5rem) minmax(0, 1fr) var(--rank-w, 4.5rem);
     column-gap: 18px;
   }
   /* Everything under the subtitle sits on one white card, so the strips read

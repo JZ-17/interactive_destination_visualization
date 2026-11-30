@@ -83,8 +83,7 @@
       <h3 class="card-title">Each theme against the fifty-city average</h3>
       <p class="card-hint">
         Each bar is how often {city.city} mentions a theme (per 1,000 words), as a multiple of
-        the fifty-city average for that theme. Each row is named for the label that theme
-        awards; hover one to read what it counts.
+        the fifty-city average for that theme.
       </p>
     </figcaption>
     <div class="plot" bind:clientWidth={W}>

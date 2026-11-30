@@ -122,7 +122,7 @@
       <h3 class="card-title">Each sales pitch against the fifty-city average</h3>
       <p class="card-hint">
         Each bar is how often {city.city} uses a sales pitch (per 1,000 words), as a multiple of
-        the fifty-city average for that pitch. Hover a pitch name to read what it means.
+        the fifty-city average for that pitch.
       </p>
     </figcaption>
     <div class="plot" bind:clientWidth={W}>

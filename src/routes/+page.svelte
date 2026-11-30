@@ -37,7 +37,6 @@
   import RankSection from '$lib/RankSection.svelte';
   import Stamp from '$lib/Stamp.svelte';
   import GlobeExplorer from '$lib/GlobeExplorer.svelte';
-  import FlyAgain from '$lib/FlyAgain.svelte';
 
   let cities = $state([]);
   let land = $state(null);        // country polygons, for the atlas map
@@ -115,8 +114,7 @@
     { id: 'twins', label: 'Who it sounds like' },
     { id: 'book', label: 'Where to next' },
     ...(other ? PAIR_STOPS : []),
-    { id: 'globe', label: 'All fifty on the globe' },
-    { id: 'again', label: 'Fly again' }
+    { id: 'globe', label: 'All fifty on the globe' }
   ]);
 
   // --- the globe at the end ----------------------------------------------
@@ -201,23 +199,6 @@
     origin = dest;
     compare = '';
     dest = name;
-  }
-
-  /**
-   * A round trip from the last stop, the one place both ends are the reader's
-   * to choose. The comparison is what they asked for, so the page opens on it;
-   * the first city's own journey is still above, where it always is.
-   */
-  function flyPair(a, b) {
-    // The pair already on screen: nothing to rebuild, just fly back up to it.
-    if (a === dest && b === compare) {
-      goTo('cards');
-      return;
-    }
-    boardTo = 'cards';
-    if (a !== dest) origin = dest;
-    dest = a;
-    compare = b;
   }
 
   function boardArrival() {
@@ -597,12 +578,6 @@
       />
     </div>
 
-    <!-- The way back round, before the page goes quiet: the arrival's two
-         passes again, the round trip now free at both ends. -->
-    <div id="stop-again">
-      <FlyAgain cities={sorted} here={solo} comparing={compare} {time} {date} onsolo={flyOn} onpair={flyPair} />
-    </div>
-
     <footer class="sunset">
       <h2>What this data can and can’t tell you</h2>
       <ul>
@@ -979,7 +954,6 @@
 
   /* The last stop already ends on a screen of its own, with the trip strip's
      clearance below the button, so the sunset follows it straight away. */
-  #stop-again + .sunset { margin-top: 0; }
   .sunset {
     margin-top: 80px;
     padding: 90px max(16px, calc((100% - 760px) / 2)) 130px;
