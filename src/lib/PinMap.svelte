@@ -1,12 +1,13 @@
 <script>
   /**
-   * The fifty cities on a world map. Pins are one neutral grey because nothing
-   * here encodes category; only the reader's destination wears its ticket colour.
+   * The fifty cities on a world map. Pins are one neutral grey; category is the
+   * hole's shape (round for a big destination, diamond for a hidden gem). Only
+   * the reader's destination wears its ticket colour.
    * Each pin is a real <button> in an HTML layer, so it gets focus and a card
    * with a working link; tabbing runs pin, its link, next pin.
    */
   import { geoNaturalEarth1, geoPath } from 'd3-geo';
-  import { PIN } from './ticketArt.js';
+  import { PIN, PIN_GEM } from './ticketArt.js';
 
   let { cities = [], land = null, selected = '' } = $props();
 
@@ -62,7 +63,7 @@
 
   function aim(e) {
     if (held) return;
-    if (e.target.closest?.('.card, .tag')) return;
+    if (e.target.closest?.('.card')) return;
     const r = plate.getBoundingClientRect();
     const mx = e.clientX - r.left;
     const my = e.clientY - r.top;
@@ -145,35 +146,20 @@
             onfocus={() => (hovered = p.city)}
             onclick={() => toggle(p.city)}
           >
-            <svg viewBox="0 0 46 53" aria-hidden="true"><path d={PIN} /></svg>
+            <svg viewBox="0 0 46 53" aria-hidden="true"><path d={p.gem ? PIN_GEM : PIN} /></svg>
           </button>
 
-          <!-- The destination's tag shows only at rest; any open card replaces
-               it, so two name boxes never compete. The halo keeps it marked. -->
-          {#if p.city === selected && !shown}
-            <span class="tag {sideOf(p)} {placeOf(p)}">
-              <span class="tag-kicker">Your destination</span>
-              <span class="tag-city">{p.city}</span>
-              <!-- Category, same dot-and-name pairing the hover card uses: the
-                   chosen city was the one place it did not appear. -->
-              <span class="kind"><i class:gem={p.gem}></i>{p.gem ? 'Hidden gem' : 'Big destination'}</span>
-              {#if p.link}
-                <a href={p.link} target="_blank" rel="noopener noreferrer">
-                  {host(p.link)}
-                  <svg class="out" viewBox="0 0 12 12" aria-hidden="true">
-                    <path d="M4 2h6v6M10 2 2.6 9.4" />
-                  </svg>
-                </a>
-              {/if}
-            </span>
-          {/if}
-
-          {#if shown === p.city}
+          <!-- One card for every city. The destination's carries a "Your
+               destination" line and stays up at rest; any other city's card
+               replaces it while that city is hovered or held. -->
+          {#if shown === p.city || (p.city === selected && !shown)}
             <div class="card {sideOf(p)} {placeOf(p)}">
+              {#if p.city === selected}<p class="kicker">Your destination</p>{/if}
               <p class="city">{p.city}</p>
               <p class="country">{p.country}</p>
-              <!-- Category: colour as a dot, always with its name beside it. -->
-              <p class="kind"><i class:gem={p.gem}></i>{p.gem ? 'Hidden gem' : 'Big destination'}</p>
+              <!-- Category as a grey shape, as across the site: circle for a big
+                   destination, diamond for a hidden gem, with its name beside it. -->
+              <p class="kind"><svg class="mk" viewBox="0 0 12 12" aria-hidden="true">{#if p.gem}<path d="M6 0.6 11.4 6 6 11.4 0.6 6Z" />{:else}<circle cx="6" cy="6" r="5" />{/if}</svg>{p.gem ? 'Hidden gem' : 'Big destination'}</p>
               {#if p.link}
                 <a href={p.link} target="_blank" rel="noopener noreferrer">
                   {host(p.link)}
@@ -305,55 +291,6 @@
     pointer-events: none;
   }
 
-  .tag {
-    position: absolute;
-    display: block;
-    width: max-content;
-    max-width: 190px;
-    padding: 5px 12px 7px;
-    background: #fff;
-    border-radius: 12px;
-    box-shadow:
-      0 5px 16px rgba(0, 0, 0, 0.13),
-      inset 0 -1.5px 0 rgba(0, 0, 0, 0.07);
-    font-family: var(--display);
-    text-align: center;
-    white-space: nowrap;
-    pointer-events: auto;
-  }
-  .tag a {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    margin-top: 2px;
-    font-size: 0.74rem;
-    color: var(--text-secondary, #4a5068);
-    text-decoration-color: rgba(25, 30, 59, 0.35);
-    text-underline-offset: 2px;
-  }
-  .tag a:hover { color: var(--text-primary, #191e3b); text-decoration-color: currentColor; }
-  /* Names what the marker is, so the halo needs no legend. */
-  .tag-kicker {
-    display: block;
-    font-size: 0.6rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #121212;
-    opacity: 0.45;
-  }
-  .tag-city {
-    display: block;
-    margin-top: 1px;
-    font-size: 0.86rem;
-    font-weight: 700;
-    color: var(--ticket, #4a2d1c);
-  }
-  .tag.above { bottom: calc(var(--pw) * 1.3); }
-  .tag.below { top: calc(var(--pw) * 0.42); }
-  .tag.mid   { left: 50%; transform: translateX(-50%); }
-  .tag.start { left: -10px; }
-  .tag.end   { right: -10px; }
-
   .card {
     position: absolute;
     width: max-content;
@@ -378,11 +315,24 @@
     margin: 0;
     line-height: 1.25;
   }
+  /* Marks the reader's destination; otherwise the card is the hover card. */
+  .kicker {
+    margin-bottom: 5px;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #121212;
+    opacity: 0.45;
+  }
   .city {
     font-family: var(--display);
     font-size: 1.02rem;
     font-weight: 700;
     color: #121212;
+  }
+  /* The destination's name in its ticket colour, like its pin and pass. */
+  .chosen .city {
+    color: var(--ticket, #121212);
   }
   .country {
     font-size: 0.78rem;
@@ -397,18 +347,9 @@
     font-size: 0.76rem;
     color: #121212;
   }
-  /* The tag is centred, so its category line centres with it. */
-  .tag .kind {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 3px;
-    font-size: 0.72rem;
-    color: #121212;
-  }
-  .kind i { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--big, #1668e3); }
-  .kind i.gem { background: var(--gem, #c77a00); }
+  /* Manjari sits its letters low in the line box, so centring on the box
+     leaves the shape low; the nudge centres it on the letters instead. */
+  .kind .mk { width: 9px; height: 9px; flex: none; fill: #8d95aa; transform: translateY(-0.11em); }
   .card a {
     display: inline-flex;
     align-items: center;

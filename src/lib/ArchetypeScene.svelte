@@ -62,9 +62,6 @@
 
 <section class="arch-scene">
   <header>
-    <!-- Which of the two labels this is. The key before these scenes sets out
-         both halves; without this the reader has no sign which one they are in. -->
-    <p class="kicker">What it talks about · label 1 of 2</p>
     <h2>{city.city} is <span class="persona">{city.archetype}</span></h2>
     <p class="lede">
       {#if allRounder}
@@ -75,7 +72,6 @@
         even though {lower(mostMentioned.theme)} comes up more often{/if}.
       {/if}
     </p>
-    <p class="next">Its other label, how {city.city} sells, comes next.</p>
   </header>
 
   <figure class="profile">
@@ -147,8 +143,6 @@
   h2 { font-family: var(--display); font-size: var(--scene-h2); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; text-wrap: balance; }
   .persona { color: var(--ticket); transition: color 0.4s ease; }
   .lede { margin-top: 8px; color: var(--text-secondary); line-height: 1.5; }
-  .kicker { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
-  .next { margin-top: 10px; font-size: 0.9rem; color: var(--text-muted); }
 
   /* The same white card and chart as the personality scene after it. */
   .profile {

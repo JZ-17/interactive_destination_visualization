@@ -898,7 +898,7 @@
   .arrive-book.boarding { background: linear-gradient(180deg in oklab, #f3f6fb 0%, #fbeef0 50%, #e8ebf7 100%); }
   .arrive-stamp { width: clamp(130px, 18vw, 180px); margin-bottom: 6px; }
   .arrive h2 { font-size: clamp(2.1rem, 5.6vw, 3.6rem); letter-spacing: -0.015em; line-height: 1.1; }
-  .arrive-lede { max-width: 46ch; font-size: 1.04rem; line-height: 1.5; color: var(--text-secondary); }
+  .arrive-lede { font-size: 1.04rem; line-height: 1.5; color: var(--text-secondary); }
   /* The pass behind is nudged up, right and turned so its fare shows above the
      front one. Top padding is the same share of the width (the pass is 297/671
      as tall as wide), so the peek always has room. */
@@ -937,7 +937,7 @@
   }
   .swap:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }
   .arrive .board { margin-top: 10px; }
-  .arrive-hint { max-width: 60ch; font-size: 0.92rem; line-height: 1.9; color: var(--text-secondary); }
+  .arrive-hint { font-size: 0.92rem; line-height: 1.9; color: var(--text-secondary); }
   .suggest {
     margin: 0 2px;
     padding: calc(4px + 0.14em) 12px calc(3px - 0.14em);

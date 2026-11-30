@@ -10,14 +10,21 @@ export const PLANE =
 
 /**
  * The map pin, in its own 46x53 box, shared so the atlas map and the flight
- * strip draw the same pin. The hole winds opposite the teardrop so the nonzero
+ * strip draw the same pin. Each hole winds opposite the teardrop so the nonzero
  * fill rule punches it. The tip, (23, 44.6), is what lands on the pinned point.
  */
-export const PIN =
+const TEARDROP =
   'M23 8C31.2843 8 38 14.7157 38 23C38 27.1702 36.2968 30.9414 33.5498 33.6602L23.0996 '
-  + '44.6006L12.5391 33.749C9.73952 31.024 8 27.2154 8 23C8.00003 14.7157 14.7157 8.00003 23 8ZM22.7646 '
-  + '15.0703C18.2856 15.0704 14.6543 18.7016 14.6543 23.1807C14.6543 27.6597 18.2856 31.2909 22.7646 '
+  + '44.6006L12.5391 33.749C9.73952 31.024 8 27.2154 8 23C8.00003 14.7157 14.7157 8.00003 23 8Z';
+
+/** A round hole: the pin for a big destination, and the flight strip's pin. */
+export const PIN =
+  TEARDROP
+  + 'M22.7646 15.0703C18.2856 15.0704 14.6543 18.7016 14.6543 23.1807C14.6543 27.6597 18.2856 31.2909 22.7646 '
   + '31.291C27.2438 31.291 30.875 27.6598 30.875 23.1807C30.875 18.7015 27.2438 15.0703 22.7646 15.0703Z';
+
+/** A diamond hole, for a hidden gem, as in the category key elsewhere. */
+export const PIN_GEM = TEARDROP + 'M22.7646 13.9L13.5 23.18L22.7646 32.46L32.03 23.18Z';
 
 /**
  * The world behind the FROM/TO block, as a faint wash. Nine paths: the

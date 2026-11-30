@@ -203,7 +203,7 @@
   .explore { --surface: #fff; width: 100%; padding-inline: clamp(16px, 3.5vw, 56px); }
   .scene-head { width: 100%; }
   h2 { font-family: var(--display); font-size: var(--scene-h2); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; text-wrap: balance; }
-  .lede { margin-top: 8px; max-width: 80ch; line-height: 1.5; color: var(--text-secondary); }
+  .lede { margin-top: 8px; line-height: 1.5; color: var(--text-secondary); }
 
   .board {
     margin-top: 32px;

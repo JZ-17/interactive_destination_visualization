@@ -39,7 +39,7 @@
   );
 
   let boards = $derived([
-    { id: 'city', title: `${city.city}’s most-written words`, unit: '# times', hint: `Hover a word to find it on both boards. “Only here” marks words no other site writes.`, rows: ranked, value: (w) => w.own, max: cityMax },
+    { id: 'city', title: `${city.city}’s most-written words`, unit: '# times', hint: `Hover a word to find it on both boards.`, rows: ranked, value: (w) => w.own, max: cityMax },
     { id: 'all', title: 'All fifty’s most-written words', unit: '# times', hint: `Faded words are ones ${city.city} doesn’t use.`, rows: corpus, value: (w) => w.mentions, max: corpusMax }
   ]);
 
@@ -139,7 +139,7 @@
 <style>
   .wrap { width: min(var(--scene-w), 100%); margin-inline: auto; padding-inline: 16px; }
   h2 { font-family: var(--display); font-size: var(--scene-h2); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; text-wrap: balance; }
-  .lede { margin-top: 8px; max-width: 62ch; line-height: 1.5; color: var(--text-secondary); }
+  .lede { margin-top: 8px; line-height: 1.5; color: var(--text-secondary); }
 
   .boards { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 24px; }
   .board {
@@ -189,13 +189,13 @@
   .w { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .only { margin-left: 7px; padding: calc(1px + 0.14em) 6px calc(1px - 0.14em); border-radius: 6px; background: #eef1f7; font-size: 0.68rem; font-weight: 400; color: var(--text-secondary); }
   .bar { display: block; height: 8px; border-radius: 4px; background: #eef1f7; }
-  .bar span { display: block; height: 100%; border-radius: 4px; background: #b8c1d4; }
+  .bar span { display: block; height: 100%; border-radius: 4px; background: #8d95aa; }
   .mine .bar span, .row.lit .bar span { background: var(--ticket); }
   .c { text-align: right; }
-  /* Faded by lightness, not hue, so it reads the same to every eye; dark
-     enough (3.4:1 on white) to stay legible. */
-  .row.theirs:not(.lit) .w, .row.theirs:not(.lit) .c { color: #858a9c; }
-  .row.theirs:not(.lit) .bar span { background: #d3d9e5; }
+  /* Faded by lightness, not hue, so it reads the same to every eye. Hovering
+     a faded word brings it back to full ink. */
+  .row.theirs:not(.lit) .w, .row.theirs:not(.lit) .c { color: #b4b9c7; }
+  .row.theirs:not(.lit) .bar span { background: #dfe3eb; }
 
   .pin { min-height: 32px; margin-top: 10px; }
   .pin-hint { display: block; padding: 3px 8px; font-size: 0.76rem; color: var(--text-muted); }

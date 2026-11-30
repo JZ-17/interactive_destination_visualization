@@ -8,7 +8,7 @@
    */
   import ArchetypeEmblem from './ArchetypeEmblem.svelte';
   import {
-    THEMES, THEME_BLURB, THEME_SHORT, ARCHETYPE_OF_THEME, ALL_ROUNDER,
+    THEMES, THEME_BLURB, ARCHETYPE_OF_THEME, ALL_ROUNDER,
     axisById, rankCities, themeMentions, mentionWords
   } from './data.js';
 
@@ -145,12 +145,12 @@
           onclick={() => (openTheme = openTheme === r.theme ? null : r.theme)}
         >
           <!-- Plain theme names: this chart is what the city talks about, and the
-               labels those themes award come in the next scene. The small line
-               says what the theme counts; beside a narrow card it goes. -->
+               labels those themes award come in the next scene. The rate sits
+               under the name; what the theme counts is in its hover tip. -->
           {#if !narrow}<span class="mini"><ArchetypeEmblem name={ARCHETYPE_OF_THEME[r.theme]} /></span>{/if}
           <span class="text">
             <strong class:win={r.theme === leadTheme}>{r.theme}</strong>
-            {#if !narrow}<small>{THEME_SHORT[r.theme]}</small>{/if}
+            <small>{r.value.toFixed(1)} per 1,000 words</small>
           </span>
           {#if !silent}
             <!-- Below the first row, above the rest, so it never covers the hint. -->
@@ -195,9 +195,6 @@
           {#if r.words.length}
             {#each r.words.slice(0, 6) as w (w)}<span>{w}</span>{/each}
             {#if r.words.length > 6}<span class="more">+{r.words.length - 6}</span>{/if}
-            <!-- The rate follows the words it is counted from, now that the
-                 label carries the name and the gloss instead. -->
-            <span class="rate">{r.value.toFixed(1)} per 1,000 words</span>
           {:else}
             <span class="none">never mentioned</span>
           {/if}
@@ -274,7 +271,7 @@
     text-underline-offset: 2px;
   }
   .text strong.win { font-weight: 700; }
-  .text small { font-size: 0.7rem; color: var(--text-secondary); }
+  .text small { font-size: 0.7rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
   .label:hover .text strong, .label.open .text strong, .label:focus-visible .text strong {
     text-decoration: underline solid;
     text-decoration-color: currentColor;
@@ -345,9 +342,8 @@
   /* The words sit under the strip, in its column, so they read as its evidence. */
   .words { grid-column: 2; grid-row: 2; display: flex; flex-wrap: wrap; gap: 4px; }
   .words span { font-size: 0.78rem; padding: calc(1px + 0.14em) 8px calc(1px - 0.14em); border-radius: 6px; background: #e8edf5; color: var(--text-secondary); }
-  .words .more, .words .none, .words .rate { background: none; padding-inline: 2px; color: var(--text-muted); }
+  .words .more, .words .none { background: none; padding-inline: 2px; color: var(--text-muted); }
   /* Set off from the chips it is counted from, not another chip. */
-  .words .rate { margin-left: 6px; font-variant-numeric: tabular-nums; }
 
 
   /* The columns themselves come from --label-w / --rank-w; only the gutter
