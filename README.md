@@ -46,15 +46,18 @@ vaderSentiment, Beautiful Soup and certifi. Setup is in
 | `src/routes/+page.svelte` | The main page |
 | `src/lib/` | One component per file. `data.js` loads the CSVs and works out everything the charts use. |
 | `src/routes/board`, `prototype-a`, `prototype-b`, `story` | Earlier drafts, still served at their own URLs but not linked from the main page |
-| `static/` | Files the site loads: `city_master.csv`, `pair_ranks.csv` and two map outlines |
+| `static/` | Files the site serves: `city_master.csv`, `pair_ranks.csv`, the downloadable `city_descriptions.csv` and two map outlines |
 | `data/` | The dataset and its documentation ([`data/README.md`](data/README.md)) |
 | `pipeline/` | The Python that scraped the sites and built the dataset |
 | `docs/` | Process book, screenshots and deploy notes |
 
 ## Data
 
-One row per city in `data/city_master.csv` (136 columns), plus
-`data/pair_ranks.csv`, which ranks every city against every other.
+`data/city_descriptions.csv` is the clean version: one row per city with its
+country, category, tourism site and the text we read from it. This is the file
+the site's download link offers. `data/city_master.csv` adds every computed
+column (136 in all), and `data/pair_ranks.csv` ranks every city against every
+other.
 [`data/README.md`](data/README.md) explains each file, and
 [`data/COLUMNS.md`](data/COLUMNS.md) describes every column.
 

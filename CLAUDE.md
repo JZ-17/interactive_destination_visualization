@@ -44,8 +44,9 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
   **only pass free at both ends** (`onpickHome` on `TicketPicker` turns FROM
   into a second dropdown), so a comparison can be made between any two of the
   fifty without including the city the reader is standing in; it lands on the
-  personality cards, a one way on the first scene. Then the data caveats,
-  which link `city_master.csv`.
+  personality cards, a one way on the first scene. Then the data caveats, whose
+  download link offers `city_descriptions.csv` (City, Country, Category, Site
+  link, Description only).
 - `/board`, `/prototype-a`, `/prototype-b` and `/story` are earlier drafts, still
   served at their URLs but no longer linked: there is no menu bar. Prototype B's
   dark skin predates the light-only rule and stays with the draft.
@@ -55,7 +56,8 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
 The Python pipeline that builds the dataset lives in `pipeline/` (scrape and
 rank → word extraction → story analysis; `pipeline/README.md`). Its output,
 `pipeline/3-story-analysis/city_master.csv`, is copied to `data/` and `static/`;
-keep the three identical. Its Python 3.12 environment (`pipeline/.venv`) and
+keep the three identical. The same goes for `pair_ranks.csv` and
+`city_descriptions.csv`, the clean five-column table the download link offers. Its Python 3.12 environment (`pipeline/.venv`) and
 caches are not committed; rebuild them from `pipeline/requirements.txt`.
 
 ## Stack

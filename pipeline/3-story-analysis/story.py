@@ -33,6 +33,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
 from countries import COUNTRY_OF
 
 SEP = " | "
+# The columns of city_descriptions.csv.
+DESCRIPTION_FIELDS = ["City", "Country", "Category", "Site link", "Description"]
 
 # The cliches the piece calls out, plus close variants that mean the same move.
 CLICHES = {
@@ -353,6 +355,8 @@ def main() -> int:
                     help="combined CSV: every input column plus every story column")
     ap.add_argument("--pairs", default="pair_ranks.csv",
                     help="every ordered pair's rank on the four twin measures")
+    ap.add_argument("--descriptions", default="city_descriptions.csv",
+                    help="the cities and their site text only, for the site's download link")
     args = ap.parse_args()
 
     import spacy
@@ -812,6 +816,15 @@ def main() -> int:
             merged.update(story_columns[r["City"]])
             mw.writerow({f: merged.get(f, "") for f in master_fields})
     print(f"wrote {args.master}: {len(rows)} rows x {len(master_fields)} columns")
+
+    # The download link on the site: who each city is and what its site says,
+    # without the computed columns.
+    with open(args.descriptions, "w", newline="", encoding="utf-8") as fh:
+        dw = csv.writer(fh)
+        dw.writerow(DESCRIPTION_FIELDS)
+        for r in rows:
+            dw.writerow([r.get(f, "") for f in DESCRIPTION_FIELDS])
+    print(f"wrote {args.descriptions}: {len(rows)} rows x {len(DESCRIPTION_FIELDS)} columns")
 
     # Every ordered pair's rank on the four twin measures, 1 = closest of 49.
     # Rank 1 reproduces the twin columns. Ties share the better rank.

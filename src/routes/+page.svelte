@@ -631,7 +631,7 @@
       </details>
 
       <p class="data-link">
-        <a href="{base}/city_master.csv" download>Download the full table</a> (one row per city).
+        <a href="{base}/city_descriptions.csv" download>Download the city descriptions</a>: each city’s country, category, tourism site and the text we read from it.
       </p>
     </footer>
 

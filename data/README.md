@@ -4,12 +4,13 @@
 
 | File | Rows | What it is |
 | --- | --- | --- |
+| `city_descriptions.csv` | 50, one per city | The clean version: `City`, `Country`, `Category`, `Site link` and `Description` (the text we read from the site). This is what the site's download link offers. |
 | `city_master.csv` | 50, one per city | Everything measured for each city: its site text, the words pulled from it, theme and sales-pitch rates, its labels and its closest matches. 136 columns. |
 | `pair_ranks.csv` | 2,450, one per ordered pair | How close each city is to every other on the four "sounds like" measures |
 | `COLUMNS.md` | | Every column in `city_master.csv`: what it is and how it is computed |
 | `METHODOLOGY.md` | | How the data was collected and measured, with worked examples and known limitations |
 
-The same two CSVs are in `static/` (what the site loads) and in
+The same three CSVs are in `static/` (what the site serves) and in
 `pipeline/3-story-analysis/` (where the pipeline writes them). All three copies
 are identical.
 

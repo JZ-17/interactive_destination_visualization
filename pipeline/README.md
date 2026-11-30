@@ -74,25 +74,29 @@ archetype, sales pitch, signature word, distinctive words and closest matches.
 
 ```bash
 cd 3-story-analysis
-../.venv/bin/python story.py                           # writes all three CSVs below
+../.venv/bin/python story.py                           # writes the four CSVs below
 ../.venv/bin/python story.py --inspect Ghent,Sydney    # prints detail, writes nothing
 ```
 
 It writes:
 
 - `city_master.csv`: every input column plus every computed one, one row per city
+- `city_descriptions.csv`: just `City`, `Country`, `Category`, `Site link` and `Description`, for the site's download link
 - `pair_ranks.csv`: each city's rank for every other city on the four similarity measures
 - `city_story_data.csv`: a shorter summary table
 
 ## Into the site
 
-The site reads two copies of the outputs. After a re-run, from the repo root:
+The repo keeps two more copies of the outputs, in `data/` and `static/`. After
+a re-run, from the repo root:
 
 ```bash
 cp pipeline/3-story-analysis/city_master.csv data/city_master.csv
 cp pipeline/3-story-analysis/city_master.csv static/city_master.csv
 cp pipeline/3-story-analysis/pair_ranks.csv data/pair_ranks.csv
 cp pipeline/3-story-analysis/pair_ranks.csv static/pair_ranks.csv
+cp pipeline/3-story-analysis/city_descriptions.csv data/city_descriptions.csv
+cp pipeline/3-story-analysis/city_descriptions.csv static/city_descriptions.csv
 ```
 
 Then regenerate the column reference with `python make_columns.py` and copy
