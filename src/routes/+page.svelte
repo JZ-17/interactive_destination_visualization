@@ -659,11 +659,6 @@
   :global(html:has(main.trip)),
   :global(body:has(main.trip)) { background: #f3f6fb; }
 
-  /* Every section's top is a snap point, so a flick lands on the next one.
-     A taller section still scrolls freely inside. */
-  :global(html:has(main.trip)) { scroll-snap-type: y mandatory; }
-  main.trip > :global(*) { scroll-snap-align: start; }
-
   main.trip {
     /* Every white button on the page sits on the same solid lip: a soft
        shadow below and a darker band along its bottom edge. */

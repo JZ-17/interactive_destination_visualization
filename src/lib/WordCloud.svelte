@@ -235,7 +235,6 @@
     gap: clamp(20px, 4vw, 48px);
     min-height: 100svh;
     padding-block: 48px;
-    /* No snap point: one here would make the page jump past the cloud. */
   }
   .big { font-family: var(--display); font-size: clamp(1.5rem, 3.2vw, 2.3rem); line-height: 1.16; letter-spacing: -0.012em; }
   .rank { margin-top: 14px; font-size: 1.05rem; line-height: 1.45; color: var(--text-primary); }
