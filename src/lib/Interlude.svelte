@@ -8,7 +8,8 @@
   import { PLANE } from './ticketArt.js';
   import { trackScroll, clamp01 } from './scroll.js';
 
-  let { line, route = 'swoop' } = $props();
+  /** `chapter` names the part of the journey this breath opens, if any. */
+  let { line, route = 'swoop', chapter = '' } = $props();
 
   const ROUTES = {
     swoop: 'M-20 320 C 200 320, 300 60, 520 120 S 860 340, 1020 80',
@@ -62,19 +63,22 @@
       />
     {/if}
   </svg>
-  <p>{line}</p>
+  <div class="words">
+    {#if chapter}<span class="chapter">{chapter}</span>{/if}
+    <p>{line}</p>
+  </div>
 </div>
 
 <style>
   /* Nothing in here is interactive, and the band paints over the foot of the
      scene above it (the personality card's Flip button hangs there), so it
      lets every click through. */
-  /* A full screen each, so the sentence reads as its own moment rather than a
-     caption squeezed between two scenes. */
+  /* Most of a screen each, so the sentence reads as its own moment rather
+     than a caption squeezed between two scenes, without a screen of empty sky. */
   .interlude {
     pointer-events: none;
     position: relative;
-    min-height: 100svh;
+    min-height: 72svh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -91,6 +95,17 @@
     transition: stroke 0.4s ease;
   }
   .jet { fill: var(--ticket); transition: fill 0.4s ease; }
+  .words { position: relative; display: grid; justify-items: center; gap: 14px; }
+  .chapter {
+    padding: calc(5px + 0.14em) 14px calc(5px - 0.14em);
+    border-radius: 999px;
+    background: var(--ticket);
+    color: #fff;
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: background-color 0.4s ease;
+  }
   p {
     position: relative;
     max-width: 22ch;

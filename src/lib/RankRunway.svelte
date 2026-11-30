@@ -18,8 +18,7 @@
     /** The reader's cities and their ticket colours. */
     spots = new Map(),
     hoveredCity = null,
-    onhover = () => {},
-    onpick = () => {}
+    onhover = () => {}
   } = $props();
 
   let width = $state(900);
@@ -90,7 +89,6 @@
           role="presentation"
           onmouseenter={() => onhover(d.city.city)}
           onmouseleave={() => onhover(null)}
-          onclick={() => onpick(d.city.city)}
         >
           <title>{d.city.city}: {say(d.city)}</title>
           <circle class="ring" cx={d.x} cy={d.y} r="6.2" />
@@ -100,7 +98,7 @@
 
     {#each flags as f (f.city.city)}
       <line class="flagpole" x1={f.x} x2={f.x} y1={f.y} y2={M.top - 10 - f.lift} />
-      <g class="held" class:gem={f.city.category === 'hidden'} role="presentation" onclick={() => onpick(f.city.city)}>
+      <g class="held" class:gem={f.city.category === 'hidden'} role="presentation">
         <title>{f.city.city}: {say(f.city)}</title>
         <circle class="ring" cx={f.x} cy={f.y} r="9" />
         <circle class="core" cx={f.x} cy={f.y} r="5.4" style="fill:{spots.get(f.city.city) ?? 'var(--text-primary)'}" />
@@ -123,7 +121,6 @@
   .avg { stroke: var(--axis); stroke-dasharray: 3 3; }
   /* The dot is the category. The page-coloured edge separates dots that
      stack; a held city's ticket core sits inside its ring behind a white gap. */
-  .dot, .held { cursor: pointer; }
   .ring { fill: var(--big); stroke: var(--surface, #f3f6fb); stroke-width: 1.2; }
   .gem .ring { fill: var(--gem); }
   .core { stroke: #fff; stroke-width: 1.1; }

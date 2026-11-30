@@ -69,7 +69,7 @@
     'Modern & Business': 'business and modern life', 'Family': 'family'
   };
   const SELLS = {
-    'The Braggart': 'sells with rankings and big numbers',
+    'The Headliner': 'sells with rankings and big numbers',
     'The Name-Dropper': 'sells on awards and UNESCO status',
     'The Closer': 'sells with urgency and commands',
     'The Host': 'sells by talking straight to you',
@@ -77,7 +77,7 @@
     'The Underdog': 'sells by heading off low expectations',
     'The Bargain': 'sells on price and value',
     'The Good Citizen': 'sells on sustainability',
-    'The Cliche Machine': 'sells in stock travel phrases',
+    'The Postcard': 'sells in stock travel phrases',
     'The Understated': 'leans on no one selling move'
   };
   let talks = $derived(

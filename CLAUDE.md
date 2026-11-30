@@ -23,11 +23,17 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
   flight that starts at the boarding pass. FROM is always Boston (printed, not
   a control); TO is the page's one dropdown at the gate, so a first-time reader
   makes exactly one choice. The destination gets a journey about how it
-  compares to the other 49 (its shared words, the two word boards, what is
-  unique to it, what it talks about, how it sells, then Rank the 50, which
-  ranks on what is on the ground rather than on the site's words: the nine
-  place counts, people, flyers per resident, altitude and this month's highs).
-  `LabelKey` sits between the
+  compares to the other 49, in named parts (each opened by an interlude's
+  `chapter` pill): its words (shared words, the two word boards, what is
+  unique to it); **Its quirks** (`Postcards`: the word it leans on, the words
+  no other site writes, the ground fact where it is most extreme); **Its
+  labels** (what it talks about, how it sells); **On the ground** (`PitchPlace`,
+  a slope chart of its talk rank against its ground rank per theme, then Rank
+  the 50, which ranks on what is on the ground rather than on the site's
+  words: the nine place counts, people, flyers per resident, altitude and this
+  month's highs; hover only, since a click that jumped to the comparison lost
+  testers their place); **Its company** (who it sounds like, after the arrival);
+  then **Round trip**. `LabelKey` sits between the
   word cloud and the theme scenes, before any city wears a name we invented: it
   says in two columns that both labels are ours and how each is assigned. The
   per-name bubbles elsewhere are reference; this is the only place that answers
@@ -178,6 +184,14 @@ caches are not committed; rebuild them from `pipeline/requirements.txt`.
   `Dominant theme` still naming the theme it leans on most.
   History, Nature and Food lead corpus-wide (13 cities each by raw rate), so raw
   counts would split nearly everyone between three labels.
+- The page shows two personalities under kinder names than the CSV's
+  (`SHOWN_AS` in `data.js`): The Braggart is **The Headliner** and The Cliche
+  Machine is **The Postcard**. A tester read "The Braggart" as a verdict on the
+  city. The measures are unchanged.
+- **Word size means "how many of the fifty sites use it"** (the word flight)
+  or "how often this one site uses it" (the word fingerprint), and each card
+  says which. Nowhere does bigger mean rarer: shared words in the round trip
+  are one size with a rarity bar.
 - `Personality` is the rhetorical counterpart: how a city sells, from the tagged
   vocabulary rates: the move with the highest ratio to the fifty-city average,
   among moves at 3+ per 1,000 words (`VOICE_RATE_FLOOR`), if it reaches 1.5×

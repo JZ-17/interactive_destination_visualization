@@ -51,7 +51,7 @@
   <!-- One box, so the slider stays pinned over the cloud and lets go before the stamp. -->
   <div class="cloud-area">
   <h3 class="card-title">Notable words in {city.city}’s site description</h3>
-  <p class="card-hint">Sized by how often it appears. Drag the slider to fade out the words other cities use too.</p>
+  <p class="card-hint">Bigger word = more times on this one site. Drag the slider to fade out the words other cities use too.</p>
   <div class="dial">
     <label for="others">
       <span>

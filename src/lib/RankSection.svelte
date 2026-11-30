@@ -28,7 +28,6 @@
     compare = '',
     by = GROUND_MEASURES[0].id,
     onby = () => {},
-    onpick = () => {}
   } = $props();
 
   const GROUPS = [...new Set(GROUND_MEASURES.map((m) => m.group))];
@@ -139,7 +138,6 @@
     {spots}
     {hoveredCity}
     onhover={(c) => (hoveredCity = c)}
-    {onpick}
   />
 
   <div class="legend" role="group" aria-label="Show category">
@@ -169,14 +167,15 @@
         <li class="gap" aria-hidden="true">···</li>
       {:else}
         <li>
-          <button
+          <!-- Hover only. A click here used to start the comparison, and testers
+               lost their place when it jumped them to the second leg. -->
+          <div
             class="r"
             class:mine={picks.includes(row.c.city)}
             class:hovered={hoveredCity === row.c.city}
+            role="presentation"
             onmouseenter={() => (hoveredCity = row.c.city)}
             onmouseleave={() => (hoveredCity = null)}
-            onclick={() => onpick(row.c.city)}
-            disabled={row.c.city === dest}
           >
             <span class="n">#{rank.get(row.c.city)}</span>
             <span class="name">{row.c.city}</span>
@@ -188,13 +187,12 @@
               ></span>
             </span>
             <span class="v">{measure.fmt(row.value)}</span>
-          </button>
+          </div>
         </li>
       {/if}
     {/each}
   </ol>
   <p class="hint">
-    {compare ? `Click a city to compare it with ${dest} instead.` : `Click a city to compare it with ${dest}.`}
     Ranks are out of all {ranking.n}, and ties share one.
     {#if measure.theme}
       Counts come from open maps (Overture Maps and Wikidata), which some countries fill in more thoroughly than
@@ -263,12 +261,9 @@
     font-size: 0.92rem;
     text-align: left;
     font-variant-numeric: tabular-nums;
-    cursor: pointer;
   }
-  .r:hover:not(:disabled), .r.hovered { background: rgba(25, 30, 59, 0.05); }
-  .r:disabled { cursor: default; opacity: 1; }
+  .r:hover, .r.hovered { background: rgba(25, 30, 59, 0.05); }
   .r.mine { font-weight: 650; }
-  .r:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
   .n { color: var(--text-muted); text-align: right; }
   .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .v { text-align: right; }

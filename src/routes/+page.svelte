@@ -36,6 +36,8 @@
   import VoiceDumbbell from '$lib/VoiceDumbbell.svelte';
   import PairWords from '$lib/PairWords.svelte';
   import RankSection from '$lib/RankSection.svelte';
+  import PitchPlace from '$lib/PitchPlace.svelte';
+  import Postcards from '$lib/Postcards.svelte';
   import Stamp from '$lib/Stamp.svelte';
   import ArrivalFacts from '$lib/ArrivalFacts.svelte';
   import GroundDuel from '$lib/GroundDuel.svelte';
@@ -109,10 +111,12 @@
     { id: 'flight', label: 'Shared words' },
     { id: 'boards', label: 'Most common words' },
     { id: 'left', label: 'What is left' },
+    { id: 'quirks', label: 'Postcards' },
     { id: 'key', label: 'The two labels' },
     { id: 'talk', label: 'What it talks about' },
     { id: 'arch', label: 'Its archetype' },
     { id: 'sells', label: 'How it sells' },
+    { id: 'pitch', label: 'Says vs. has' },
     { id: 'rank', label: 'Rank the 50' },
     { id: 'arrive', label: 'Arrival' },
     { id: 'twins', label: 'Who it sounds like' },
@@ -231,18 +235,6 @@
     compare = name === dest ? '' : name;
   }
 
-  /** A card or a dot in the ranking: compare with it, or put it back if held. */
-  let keepRank = false;
-  function pickFromRank(name) {
-    if (name === dest) return;
-    if (name === compare) {
-      keepRank = true;
-      setCompare('');
-      return;
-    }
-    setCompare(name);
-  }
-
   // Picking or dropping a city replaces scenes the reader may be standing in,
   // so land them on purpose instead of wherever the old scroll position falls.
   let lastDest = '';
@@ -265,14 +257,12 @@
       return;
     }
     if (c === wasC) return;
-    const stay = keepRank;
-    keepRank = false;
     if (c) {
       // Fly to the cards for a first comparison, or when the pick was made
       // above them; someone already reading the second leg stays put.
       const cards = document.getElementById('stop-cards');
       if (!wasC || !cards || cards.getBoundingClientRect().top > 0) tick().then(() => goTo('cards', true));
-    } else if (!stay) {
+    } else {
       tick().then(() => goTo('book', true));
     }
   });
@@ -400,6 +390,8 @@
         <svg class="jet" viewBox="188 107 38 37" aria-hidden="true"><path d={PLANE} /></svg>
         TAKE OFF
       </button>
+      <!-- A tester waited to be clicked through; the journey is a scroll. -->
+      <p class="scroll-cue" aria-hidden="true">or just scroll <span>↓</span></p>
 
       <!-- The map takes whatever height the words and the button leave. -->
       <div class="map-box"><PinMap {cities} {land} selected={solo.city} /></div>
@@ -424,7 +416,13 @@
       <WordCloud city={solo} {cloudIndex} ticket={ticketColor} />
     </div>
 
-    <Interlude line="Are there patterns in the words {solo.city} uses?" route="swoop" />
+    <Interlude chapter="Its quirks" line="Now for what only {solo.city} does." route="climb" />
+
+    <div id="stop-quirks" class="scene">
+      <Postcards {cities} city={solo} {ranked} ticket={ticketColor} />
+    </div>
+
+    <Interlude chapter="Its labels" line="Are there patterns in the words {solo.city} uses?" route="swoop" />
 
     <!-- The key, before any city wears a label: the two scenes after this one
          both hand out a name we invented, and a tooltip on each name only ever
@@ -451,14 +449,18 @@
       <PersonalityScene city={solo} />
     </div>
 
-    <Interlude line="Talk is cheap. What is actually in {solo.city}?" route="swoop" />
+    <Interlude chapter="On the ground" line="Talk is cheap. What is actually in {solo.city}?" route="swoop" />
+
+    <!-- The pitch held up against the place, before the full ranking. -->
+    <div id="stop-pitch" class="scene">
+      <PitchPlace {cities} city={solo} ticket={ticketColor} />
+    </div>
 
     <div id="stop-rank" class="scene">
       <RankSection
         {cities} {dest} {compare}
         by={rankMeasure}
         onby={(by) => (rankPick = { dest, by })}
-        onpick={pickFromRank}
       />
     </div>
 
@@ -475,6 +477,7 @@
     <div id="stop-twins" class="scene twin-scene">
       <div class="own-card">{#key solo.city}<PersonalityCard city={solo} />{/key}</div>
       <div class="twin-side">
+        <p class="chapter-tag">Its company</p>
         <h2>Who {solo.city} sounds like</h2>
         <!-- Read-only; the booking passes below do the picking. -->
         <TwinTags city={solo} {cities} />
@@ -548,7 +551,7 @@
     <div id="stop-cards"><PairFlight a={solo} b={other} {km} /></div>
 
     <div class="descent">
-      <Interlude line="Let’s start with what they talk about." route="swoop" />
+      <Interlude chapter="Round trip" line="Let’s start with what they talk about." route="swoop" />
     </div>
 
     <div id="stop-themes" class="scene"><ThemeDuel a={solo} b={other} /></div>
@@ -869,6 +872,22 @@
     align-items: center;
     gap: clamp(28px, 5vw, 64px);
     padding-inline: 16px;
+  }
+  .scroll-cue { margin-top: -4px; font-size: 0.82rem; color: var(--text-muted); text-align: center; }
+  .scroll-cue span { display: inline-block; animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { .scroll-cue span { animation: none; } }
+  /* The same pill the interludes open a part of the journey with. */
+  .chapter-tag {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: calc(5px + 0.14em) 14px calc(5px - 0.14em);
+    border-radius: 999px;
+    background: var(--ticket);
+    color: #fff;
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
   h2 {
     font-family: var(--display);

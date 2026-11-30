@@ -2,8 +2,9 @@
   /**
    * Two ranked lists: this city's most-written words and all fifty's. The city's
    * bars wear its ticket colour; all fifty's are neutral, faded where the city
-   * never uses the word. Pointing at a word lights it on both boards; if it is
-   * out of view on the other, a row at that board's foot shows it and scrolls to it.
+   * never uses the word. Pointing at a word lights it on both boards and, after
+   * a short pause so a sweep of the mouse does not shake the page, scrolls the
+   * other board to it. The row at that board's foot stays as a fallback.
    */
   let { city, cities = [], ranked = [], corpus = [] } = $props();
 
@@ -39,7 +40,7 @@
   );
 
   let boards = $derived([
-    { id: 'city', title: `${city.city}’s most-written words`, unit: '# times', hint: `Hover a word to find it on both boards.`, rows: ranked, value: (w) => w.own, max: cityMax },
+    { id: 'city', title: `${city.city}’s most-written words`, unit: '# times', hint: `Hover a word and the other board scrolls to it.`, rows: ranked, value: (w) => w.own, max: cityMax },
     { id: 'all', title: 'All fifty’s most-written words', unit: '# times', hint: `Faded words are ones ${city.city} doesn’t use.`, rows: corpus, value: (w) => w.mentions, max: corpusMax }
   ]);
 
@@ -61,6 +62,19 @@
     const ol = lists[board.id];
     const li = ol?.children[n - 1];
     if (li) ol.scrollTo({ top: li.offsetTop - (ol.clientHeight - li.offsetHeight) / 2, behavior: 'smooth' });
+  }
+
+  /** Light a word, then bring its row into view on the board not being pointed at. */
+  let follow;
+  function point(from, word) {
+    lit = word;
+    clearTimeout(follow);
+    follow = setTimeout(() => {
+      if (lit !== word) return;
+      const other = boards.find((b) => b.id !== from);
+      const at = other.rows.findIndex((w) => w.word === word);
+      if (at >= 0 && pinned(other)) reveal(other, at + 1);
+    }, 180);
   }
 
 </script>
@@ -100,9 +114,9 @@
                 class="row"
                 class:lit={lit === w.word}
                 class:theirs={b.id === 'all' && !own.has(w.word)}
-                onmouseenter={() => (lit = w.word)}
-                onfocus={() => (lit = w.word)}
-                onclick={() => (lit = w.word)}
+                onmouseenter={() => point(b.id, w.word)}
+                onfocus={() => point(b.id, w.word)}
+                onclick={() => point(b.id, w.word)}
                 style="--wcol:{b.id === 'city' ? wcolCity : wcol}"
               >
                 <span class="n">{i + 1}</span>

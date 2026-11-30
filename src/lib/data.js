@@ -176,8 +176,15 @@ export function mentionWords(list) {
  * built from (the pipeline's VOICE map). A dimension built from two columns
  * takes the mean of their z-scores.
  */
+/**
+ * Two of the pipeline's personality names read as a verdict on the city (a
+ * tester took "The Braggart" as a reason not to go), so the page shows kinder
+ * names for the same measures. The CSV keeps the pipeline's.
+ */
+const SHOWN_AS = { 'The Braggart': 'The Headliner', 'The Cliche Machine': 'The Postcard' };
+
 const VOICE = {
-  'The Braggart':       ['Rank words per 1k words', 'Numeric scale per 1k words'],
+  'The Headliner':       ['Rank words per 1k words', 'Numeric scale per 1k words'],
   // UNESCO sits inside Authority borrowing and Surprise inside Defensive
   // qualifiers (vocab.py), so the parent alone counts each mention once.
   'The Name-Dropper':   ['Authority borrowing per 1k words'],
@@ -187,7 +194,7 @@ const VOICE = {
   'The Underdog':       ['Defensive qualifiers per 1k words'],
   'The Bargain':        ['Price and value per 1k words'],
   'The Good Citizen':   ['Sustainability per 1k words', 'Inclusivity per 1k words'],
-  'The Cliche Machine': ['Cliches per 1k words']
+  'The Postcard': ['Cliches per 1k words']
 };
 export const PERSONALITIES = Object.keys(VOICE);
 
@@ -206,7 +213,7 @@ export function voiceRate(city, p) {
 
 /** Plain-English gloss for each personality, restating what VOICE measures. */
 export const VOICE_BLURB = {
-  'The Braggart': 'ranks itself and quotes big numbers',
+  'The Headliner': 'ranks itself and quotes big numbers',
   'The Name-Dropper': 'cites outside authorities and UNESCO status',
   'The Closer': 'pushes urgency and tells you to act',
   'The Host': 'talks straight to "you"',
@@ -214,13 +221,13 @@ export const VOICE_BLURB = {
   'The Underdog': 'pre-empts low expectations with words like "underrated" and "more than just"',
   'The Bargain': 'frames itself on price and value',
   'The Good Citizen': 'sells sustainability and who it is for',
-  'The Cliche Machine': 'reaches for the stock travel phrases',
+  'The Postcard': 'reaches for the stock travel phrases',
   'The Understated': 'leans on no particular move; nothing reaches 1.5× the average'
 };
 
 /** Very short gloss, for secondary moves where the full sentence won't fit. */
 export const VOICE_SHORT = {
-  'The Braggart': 'rankings, big numbers',
+  'The Headliner': 'rankings, big numbers',
   'The Name-Dropper': 'outside authorities, UNESCO',
   'The Closer': 'urgency, commands',
   'The Host': 'talks straight to "you"',
@@ -228,7 +235,7 @@ export const VOICE_SHORT = {
   'The Underdog': 'pre-empts low expectations',
   'The Bargain': 'price and value',
   'The Good Citizen': 'sustainability, who it is for',
-  'The Cliche Machine': 'stock travel phrases',
+  'The Postcard': 'stock travel phrases',
   'The Understated': 'no strong move'
 };
 
@@ -261,7 +268,7 @@ const VOICE_TERMS = {
  * white type at 5:1 or better and sits away from the category colours.
  */
 export const VOICE_TICKET = {
-  'The Braggart': '#8a3a4a',
+  'The Headliner': '#8a3a4a',
   'The Name-Dropper': '#5d4f7d',
   'The Closer': '#a8432f',
   'The Host': '#9c5670',
@@ -269,7 +276,7 @@ export const VOICE_TICKET = {
   'The Underdog': '#5f6b3a',
   'The Bargain': '#2f7566',
   'The Good Citizen': '#3f7350',
-  'The Cliche Machine': '#6f6478',
+  'The Postcard': '#6f6478',
   'The Understated': '#7b6a60'
 };
 export const TICKET_DEFAULT = VOICE_TICKET['The Understated'];
@@ -621,7 +628,7 @@ export async function loadCities(fetchImpl = fetch) {
       themeWords,
 
       // How it sells.
-      personality: r.Personality,
+      personality: SHOWN_AS[r.Personality] ?? r.Personality,
       personalityStrength: num(r['Personality strength']),
 
       // Distinctiveness. `distinctiveness` and `vocabularyRichness` are kept for
@@ -1316,4 +1323,78 @@ export function litWords(field, { maxOthers = 2, types } = {}) {
     lit.add(w.word);
   }
   return lit;
+}
+
+/**
+ * Pitch against place, theme by theme: where a city ranks among the fifty for
+ * talking about a theme, and where it ranks for how much that theme stands out
+ * among the things on the ground round it. The ground side is a profile, the
+ * way the talk side is: each count on a log scale, z-scored across the fifty,
+ * less the city's own mean over the nine. So a big city does not win every row
+ * by being big, one huge count (Tokyo's restaurants) does not flatten the rest
+ * as it would in a share, and a country whose open map is thin is thin across
+ * the board. Rank against rank, because the counts support nothing finer.
+ * A theme the site never names, or a place with none of a thing, has no rank:
+ * half the fifty can tie at zero, and that tie is not a standing.
+ * `gap` > 0 means the ground ranks better than the talk (an undersell).
+ */
+export function pitchVsPlace(cities, city) {
+  const logs = (c) => GROUND_THEMES.map((g) => Math.log1p(c.ground.counts[g.theme] ?? 0));
+  const all = cities.map(logs);
+  const mean = GROUND_THEMES.map((_, t) => all.reduce((s, l) => s + l[t], 0) / all.length);
+  const sd = GROUND_THEMES.map((_, t) => Math.sqrt(all.reduce((s, l) => s + (l[t] - mean[t]) ** 2, 0) / all.length) || 1);
+  const profile = new Map(
+    cities.map((c, i) => {
+      const z = all[i].map((l, t) => (l - mean[t]) / sd[t]);
+      const own = z.reduce((s, v) => s + v, 0) / z.length;
+      return [c.city, z.map((v) => v - own)];
+    })
+  );
+  return GROUND_THEMES.map((g, t) => {
+    const talk = axisById(`theme:${g.theme}`);
+    const rate = talk.get(city);
+    const count = city.ground.counts[g.theme];
+    const talkRank = rate > 0 ? rankBy(cities, talk.get).rank.get(city.city) : null;
+    const placeRank = count > 0 ? rankBy(cities, (c) => profile.get(c.city)?.[t]).rank.get(city.city) : null;
+    const place = GROUND_MEASURES.find((m) => m.id === `count:${g.theme}`).label;
+    return { ...g, place, rate, count, talkRank, placeRank, gap: (talkRank ?? 51) - (placeRank ?? 51) };
+  });
+}
+
+/**
+ * Three quirks for the postcards: the word the site leans on that few others
+ * use, with the sentence it sits in; the words no other site writes; and the
+ * fact on the ground where the city is most extreme among the fifty.
+ */
+export function quirksOf(cities, city, ranked = []) {
+  const ws = (w) => new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'iu');
+  const only = ranked.filter((w) => w.only).map((w) => w.word);
+
+  // The pipeline's signature word, or failing that its most-written word no
+  // other site uses.
+  const word = city.signatureWord || only[0] || '';
+  let signature = null;
+  if (word) {
+    const re = ws(word);
+    const text = city.description ?? '';
+    const sentence = text.split(/(?<=[.!?])\s+/).find((s) => re.test(s)) ?? '';
+    const times = (text.match(new RegExp(ws(word).source, 'giu')) ?? []).length;
+    const others = cities.filter((c) => c.city !== city.city && re.test(c.description ?? '')).length;
+    signature = { word, sentence: sentence.length > 220 ? `${sentence.slice(0, 217).trimEnd()}…` : sentence, times, others };
+  }
+
+  const rare = rankBy(cities, (c) => c.rareWordShare);
+  const alone = { share: city.rareWordShare, rank: rare.rank.get(city.city), n: rare.n, words: only.slice(0, 5) };
+
+  // The measure where the city sits nearest either end of the fifty.
+  let extreme = null;
+  for (const m of GROUND_MEASURES) {
+    if (m.get(city) == null) continue;
+    const { rank, n } = rankBy(cities, m.get);
+    const r = rank.get(city.city);
+    const top = r <= n + 1 - r;
+    const score = top ? r : n + 1 - r + 0.5;
+    if (!extreme || score < extreme.score) extreme = { m, rank: r, n, top, score };
+  }
+  return { signature, alone, extreme };
 }

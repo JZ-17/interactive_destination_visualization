@@ -11,7 +11,7 @@
 </script>
 
 <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  {#if name === 'The Braggart'}
+  {#if name === 'The Headliner'}
     <path d="M22 72 L17 34 L36 50 L50 24 L64 50 L83 34 L78 72 Z" />
     <path d="M24 81 H76" />
     <circle cx="50" cy="60" r="4" />
@@ -47,7 +47,7 @@
     <path d="M22 78 C14 40 42 16 82 18 C84 58 60 86 22 78 Z" />
     <path d="M14 88 C30 66 44 52 62 38" />
     <path d="M38 62 L36 46 M48 53 L47 38 M38 62 L54 64 M48 53 L64 54" />
-  {:else if name === 'The Cliche Machine'}
+  {:else if name === 'The Postcard'}
     {#each teeth as a (a)}
       <rect x="44" y="12" width="12" height="13" rx="2" transform="rotate({a} 50 50)" />
     {/each}
