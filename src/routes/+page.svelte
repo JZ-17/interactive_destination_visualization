@@ -34,6 +34,8 @@
   import RankSection from '$lib/RankSection.svelte';
   import PitchPlace from '$lib/PitchPlace.svelte';
   import GroundTwins from '$lib/GroundTwins.svelte';
+  import LabelKey from '$lib/LabelKey.svelte';
+  import PairTwins from '$lib/PairTwins.svelte';
   import Postcards from '$lib/Postcards.svelte';
   import Stamp from '$lib/Stamp.svelte';
   import ArrivalFacts from '$lib/ArrivalFacts.svelte';
@@ -96,10 +98,12 @@
 
   const PAIR_STOPS = [
     { id: 'cards', label: 'Personality cards' },
+    { id: 'key', label: 'The two labels' },
     { id: 'themes', label: 'What they talk about' },
     { id: 'landing', label: 'On the ground' },
     { id: 'voices', label: 'How they sell it' },
-    { id: 'meet', label: 'Where their words meet' }
+    { id: 'meet', label: 'Where their words meet' },
+    { id: 'pairtwins', label: 'Who they sound like' }
   ];
 
   /** The scenes in this journey, for the strip's dots. */
@@ -521,8 +525,15 @@
     <div id="stop-cards"><PairFlight a={solo} b={other} {km} /></div>
 
     <div class="descent">
-      <Interlude chapter="Round trip" line="Let’s start with what they talk about." route="swoop" />
+      <Interlude chapter="Round trip" line="First, what the labels on these cards mean." route="swoop" />
     </div>
+
+    <!-- The cards above print two coined names each; this is where they are explained. -->
+    <div id="stop-key" class="scene">
+      <LabelKey {cities} />
+    </div>
+
+    <Interlude line="Now, what each one talks about." route="climb" />
 
     <div id="stop-themes" class="scene"><ThemeDuel a={solo} b={other} /></div>
 
@@ -559,6 +570,12 @@
         <PairWords a={solo} b={other} {index} />
         <PairCloseness a={solo} b={other} {pairRanks} {cities} />
       </div>
+    </div>
+
+    <Interlude line="And who else each one sounds like." route="loop" />
+
+    <div id="stop-pairtwins" class="scene">
+      <PairTwins a={solo} b={other} {cities} />
     </div>
   {/if}
 

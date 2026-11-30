@@ -39,14 +39,16 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
   and marks the reader's one or two cities. It is hover only, since a click
   that jumped to the comparison lost testers their place. The label key (`LabelKey`), the
   archetype scene ("Bali is The Sailor", `ArchetypeScene`) and the single-city
-  "Who it sounds like" scene were cut to shorten the middle; the components
-  stay in `src/lib/`, and the booking still suggests the city's twins as
-  one-click picks. Only then does an arrival
+  "Who it sounds like" scene were cut from the single-city part to shorten it;
+  the booking still suggests the city's twins as one-click picks. The label
+  key and the twins came back in the round trip instead: `LabelKey` right
+  after the personality cards (whose coined names it explains), and
+  `PairTwins` (both cities' four twins on two rails) after the shared words. Only then does an arrival
   scene ("You've arrived in …", with the distance, weather, altitude and
   crowds the site never mentions) offer a second city, on two stacked passes
   leaving from that city: ROUND TRIP (in front) compares the two, adding a
-  second leg below (personality cards, themes, on the ground, selling moves,
-  shared words);
+  second leg below (personality cards, the label key, themes, on the ground,
+  selling moves, shared words, who each sounds like);
   ONE WAY flies on and starts a fresh journey with the next city, its stamp
   and strip reading FROM the city just left. Do not reintroduce a second city at the gate: offering
   the comparison up front was found overwhelming. A stacked one-way /
