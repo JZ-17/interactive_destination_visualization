@@ -25,14 +25,10 @@
   import Interlude from '$lib/Interlude.svelte';
   import WordBoards from '$lib/WordBoards.svelte';
   import WordCloud from '$lib/WordCloud.svelte';
-  import PersonalityCard from '$lib/PersonalityCard.svelte';
   import PairCloseness from '$lib/PairCloseness.svelte';
-  import TwinTags from '$lib/TwinTags.svelte';
   import ThemeProfile from '$lib/ThemeProfile.svelte';
   import PersonalityScene from '$lib/PersonalityScene.svelte';
-  import ArchetypeScene from '$lib/ArchetypeScene.svelte';
   import ThemeDuel from '$lib/ThemeDuel.svelte';
-  import LabelKey from '$lib/LabelKey.svelte';
   import VoiceDumbbell from '$lib/VoiceDumbbell.svelte';
   import PairWords from '$lib/PairWords.svelte';
   import RankSection from '$lib/RankSection.svelte';
@@ -112,14 +108,11 @@
     { id: 'boards', label: 'Most common words' },
     { id: 'left', label: 'What is left' },
     { id: 'quirks', label: 'Postcards' },
-    { id: 'key', label: 'The two labels' },
     { id: 'talk', label: 'What it talks about' },
-    { id: 'arch', label: 'Its archetype' },
     { id: 'sells', label: 'How it sells' },
     { id: 'pitch', label: 'Says vs. has' },
     { id: 'rank', label: 'Rank the 50' },
     { id: 'arrive', label: 'Arrival' },
-    { id: 'twins', label: 'Who it sounds like' },
     { id: 'book', label: 'Where to next' },
     ...(other ? PAIR_STOPS : []),
     { id: 'globe', label: 'All fifty on the globe' }
@@ -424,22 +417,10 @@
 
     <Interlude chapter="Its labels" line="Are there patterns in the words {solo.city} uses?" route="swoop" />
 
-    <!-- The key, before any city wears a label: the two scenes after this one
-         both hand out a name we invented, and a tooltip on each name only ever
-         answers "what is this one?". -->
-    <div id="stop-key" class="scene">
-      <LabelKey {cities} />
-    </div>
-
     <!-- Themes come before the personality: what a city talks about is the
          ground its selling stands on. -->
     <div id="stop-talk" class="scene">
       <ThemeProfile {cities} city={solo} />
-    </div>
-
-    <!-- What the themes add up to: the one the city leans on hardest. -->
-    <div id="stop-arch" class="scene">
-      <ArchetypeScene {cities} city={solo} />
     </div>
 
     <Interlude line="How does {solo.city} sell itself?" route="loop" />
@@ -473,16 +454,6 @@
       <!-- What the captain says on landing: none of it from the site. -->
       <ArrivalFacts {cities} city={solo} from={origin ? (byName.get(origin) ?? null) : null} />
     </section>
-
-    <div id="stop-twins" class="scene twin-scene">
-      <div class="own-card">{#key solo.city}<PersonalityCard city={solo} />{/key}</div>
-      <div class="twin-side">
-        <p class="chapter-tag">Its company</p>
-        <h2>Who {solo.city} sounds like</h2>
-        <!-- Read-only; the booking passes below do the picking. -->
-        <TwinTags city={solo} {cities} />
-      </div>
-    </div>
 
     <!-- The only place a second city is asked for. With a comparison picked
          it fades into the sky the second leg flies in. -->
@@ -865,30 +836,10 @@
     padding-block: clamp(56px, 9vh, 104px);
   }
 
-  .twin-scene {
-    display: grid;
-    grid-template-columns: minmax(220px, 300px) minmax(0, 700px);
-    justify-content: center;
-    align-items: center;
-    gap: clamp(28px, 5vw, 64px);
-    padding-inline: 16px;
-  }
   .scroll-cue { margin-top: -4px; font-size: 0.82rem; color: var(--text-muted); text-align: center; }
   .scroll-cue span { display: inline-block; animation: nudge 1.6s ease-in-out infinite; }
   @keyframes nudge { 50% { transform: translateY(4px); } }
   @media (prefers-reduced-motion: reduce) { .scroll-cue span { animation: none; } }
-  /* The same pill the interludes open a part of the journey with. */
-  .chapter-tag {
-    display: inline-block;
-    margin-bottom: 12px;
-    padding: calc(5px + 0.14em) 14px calc(5px - 0.14em);
-    border-radius: 999px;
-    background: var(--ticket);
-    color: #fff;
-    font-size: 0.74rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
   h2 {
     font-family: var(--display);
     font-size: var(--scene-h2);
@@ -931,7 +882,7 @@
     scroll-margin-top: 16px;
   }
   /* Landing and booking each get a screen: the stamp and "You've arrived",
-     then (after the twins) the passes. */
+     then the passes. */
   .arrive-land, .arrive-book { min-height: 100svh; justify-content: center; margin-top: 0; }
   /* With a comparison picked, the booking fades into the sky's first stop so
      the second leg takes off without a seam. */
@@ -1018,11 +969,6 @@
   .data-link a { color: var(--text-primary); font-weight: 650; text-underline-offset: 3px; }
   .data-link a:hover { color: var(--text-primary); text-decoration-thickness: 2px; }
 
-  @media (max-width: 760px) {
-    .twin-scene { grid-template-columns: 1fr; justify-items: center; }
-    .own-card { width: min(280px, 80vw); }
-    .twin-side { width: 100%; }
-  }
   @media (prefers-reduced-motion: reduce) {
     .board, .slot { transition: none; }
   }

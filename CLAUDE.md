@@ -32,15 +32,13 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
   the 50, which ranks on what is on the ground rather than on the site's
   words: the nine place counts, people, flyers per resident, altitude and this
   month's highs; hover only, since a click that jumped to the comparison lost
-  testers their place); **Its company** (who it sounds like, after the arrival);
-  then **Round trip**. `LabelKey` sits between the
-  word cloud and the theme scenes, before any city wears a name we invented: it
-  says in two columns that both labels are ours and how each is assigned. The
-  per-name bubbles elsewhere are reference; this is the only place that answers
-  "what *are* these?". Only then does an arrival
+  testers their place); then **Round trip**. The label key (`LabelKey`), the
+  archetype scene ("Bali is The Sailor", `ArchetypeScene`) and the single-city
+  "Who it sounds like" scene were cut to shorten the middle; the components
+  stay in `src/lib/`, and the booking still suggests the city's twins as
+  one-click picks. Only then does an arrival
   scene ("You've arrived in …", with the distance, weather, altitude and
-  crowds the site never mentions, then who it sounds like) offer a second
-  city, on two stacked passes
+  crowds the site never mentions) offer a second city, on two stacked passes
   leaving from that city: ROUND TRIP (in front) compares the two, adding a
   second leg below (personality cards, themes, on the ground, selling moves,
   shared words);
