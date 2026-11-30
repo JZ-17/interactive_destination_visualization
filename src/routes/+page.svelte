@@ -33,6 +33,7 @@
   import PairWords from '$lib/PairWords.svelte';
   import RankSection from '$lib/RankSection.svelte';
   import PitchPlace from '$lib/PitchPlace.svelte';
+  import GroundTwins from '$lib/GroundTwins.svelte';
   import Postcards from '$lib/Postcards.svelte';
   import Stamp from '$lib/Stamp.svelte';
   import ArrivalFacts from '$lib/ArrivalFacts.svelte';
@@ -111,10 +112,11 @@
     { id: 'talk', label: 'What it talks about' },
     { id: 'sells', label: 'How it sells' },
     { id: 'pitch', label: 'Says vs. has' },
-    { id: 'rank', label: 'Rank the 50' },
+    { id: 'likes', label: 'Who it is like' },
     { id: 'arrive', label: 'Arrival' },
     { id: 'book', label: 'Where to next' },
     ...(other ? PAIR_STOPS : []),
+    { id: 'rank', label: 'Rank the 50' },
     { id: 'globe', label: 'All fifty on the globe' }
   ]);
 
@@ -437,12 +439,9 @@
       <PitchPlace {cities} city={solo} ticket={ticketColor} />
     </div>
 
-    <div id="stop-rank" class="scene">
-      <RankSection
-        {cities} {dest} {compare}
-        by={rankMeasure}
-        onby={(by) => (rankPick = { dest, by })}
-      />
+    <!-- Who it is like, on what is there rather than on what the site says. -->
+    <div id="stop-likes" class="scene">
+      <GroundTwins {cities} city={solo} ticket={ticketColor} />
     </div>
 
     <!-- The end of the first leg. -->
@@ -564,6 +563,18 @@
   {/if}
 
   {#if solo}
+    <!-- The last word on the ground: all fifty ranked, with the reader's one
+         or two cities marked, whichever way the trip went. -->
+    <Interlude chapter="All fifty" line="Now line up all fifty on what is actually there." route="swoop" />
+
+    <div id="stop-rank" class="scene">
+      <RankSection
+        {cities} {dest} {compare}
+        by={rankMeasure}
+        onby={(by) => (rankPick = { dest, by })}
+      />
+    </div>
+
     <Interlude line="See all fifty cities on the globe." route="loop" />
 
     <div id="stop-globe" class="scene globe-scene">

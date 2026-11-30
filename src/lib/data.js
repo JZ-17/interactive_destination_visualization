@@ -1398,3 +1398,70 @@ export function quirksOf(cities, city, ranked = []) {
   }
   return { signature, alone, extreme };
 }
+
+/**
+ * Ground twins: for one city, the closest of the other 49 on things a
+ * traveller can feel, none of them from the sites. Each is its own measure and
+ * they are meant to disagree, like the four twins on the words.
+ *
+ *   place    the nine place counts as a profile: log counts, z-scored across
+ *            the fifty, Euclidean. Lower is closer.
+ *   weather  the twelve monthly highs and lows, mean gap in °C.
+ *   size     residents, on a log scale (a city twice the size is as far away
+ *            as one half the size).
+ *   themes   the two counts where the city ranks highest among the fifty,
+ *            each with its nearest city on a log scale. Zero counts sit out:
+ *            two cities with no beach are not beach twins.
+ *
+ * Each twin carries both cities' values so a card can draw the pair.
+ */
+export function groundTwins(cities, city) {
+  const others = cities.filter((c) => c.city !== city.city);
+  const nearest = (dist) => {
+    let best = null;
+    for (const c of others) {
+      const d = dist(c);
+      if (d != null && Number.isFinite(d) && (!best || d < best.d)) best = { c, d };
+    }
+    return best;
+  };
+
+  const logs = (c) => GROUND_THEMES.map((g) => Math.log1p(c.ground.counts[g.theme] ?? 0));
+  const all = cities.map(logs);
+  const mean = GROUND_THEMES.map((_, t) => all.reduce((s, l) => s + l[t], 0) / all.length);
+  const sd = GROUND_THEMES.map((_, t) => Math.sqrt(all.reduce((s, l) => s + (l[t] - mean[t]) ** 2, 0) / all.length) || 1);
+  const z = (c) => logs(c).map((l, t) => (l - mean[t]) / sd[t]);
+  const mine = z(city);
+  const placeBest = nearest((c) => Math.hypot(...z(c).map((v, t) => v - mine[t])));
+  const place = placeBest && {
+    twin: placeBest.c,
+    rows: GROUND_THEMES.map((g) => ({ theme: g.theme, label: GROUND_MEASURES.find((m) => m.id === `count:${g.theme}`).label, a: city.ground.counts[g.theme], b: placeBest.c.ground.counts[g.theme] }))
+  };
+
+  const months = (c) => (c.ground.high.length === 12 && c.ground.low.length === 12 ? [...c.ground.high, ...c.ground.low] : null);
+  const myMonths = months(city);
+  const weatherBest = myMonths && nearest((c) => {
+    const m = months(c);
+    return m ? m.reduce((s, v, i) => s + Math.abs(v - myMonths[i]), 0) / m.length : null;
+  });
+  const weather = weatherBest && { twin: weatherBest.c, gap: weatherBest.d };
+
+  const sizeBest = city.ground.population
+    ? nearest((c) => (c.ground.population ? Math.abs(Math.log(c.ground.population / city.ground.population)) : null))
+    : null;
+  const size = sizeBest && { twin: sizeBest.c, a: city.ground.population, b: sizeBest.c.ground.population };
+
+  const themes = GROUND_THEMES
+    .filter((g) => city.ground.counts[g.theme] > 0)
+    .map((g) => ({ g, rank: rankBy(cities, (c) => c.ground.counts[g.theme]).rank.get(city.city) }))
+    .sort((x, y) => x.rank - y.rank)
+    .slice(0, 2)
+    .map(({ g, rank }) => {
+      const a = city.ground.counts[g.theme];
+      const best = nearest((c) => (c.ground.counts[g.theme] > 0 ? Math.abs(Math.log(c.ground.counts[g.theme] / a)) : null));
+      return best && { ...g, rank, twin: best.c, a, b: best.c.ground.counts[g.theme] };
+    })
+    .filter(Boolean);
+
+  return { place, weather, size, themes };
+}

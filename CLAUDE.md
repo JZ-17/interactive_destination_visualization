@@ -28,11 +28,15 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
   unique to it); **Its quirks** (`Postcards`: the word it leans on, the words
   no other site writes, the ground fact where it is most extreme); **Its
   labels** (what it talks about, how it sells); **On the ground** (`PitchPlace`,
-  a slope chart of its talk rank against its ground rank per theme, then Rank
-  the 50, which ranks on what is on the ground rather than on the site's
-  words: the nine place counts, people, flyers per resident, altitude and this
-  month's highs; hover only, since a click that jumped to the comparison lost
-  testers their place); then **Round trip**. The label key (`LabelKey`), the
+  a slope chart of its talk rank against its ground rank per theme, then
+  `GroundTwins`: cards naming the closest of the other 49 on the place mix,
+  the weather, size and its two strongest counts, none of it from the sites);
+  then **Round trip**. **Rank the 50** comes last, after the round trip (or
+  straight after the booking when there is none) and before the globe: it
+  ranks on what is on the ground rather than on the site's words (the nine
+  place counts, people, flyers per resident, altitude and this month's highs)
+  and marks the reader's one or two cities. It is hover only, since a click
+  that jumped to the comparison lost testers their place. The label key (`LabelKey`), the
   archetype scene ("Bali is The Sailor", `ArchetypeScene`) and the single-city
   "Who it sounds like" scene were cut to shorten the middle; the components
   stay in `src/lib/`, and the booking still suggests the city's twins as
