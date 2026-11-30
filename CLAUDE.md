@@ -125,10 +125,9 @@ caches are not committed; rebuild them from `pipeline/requirements.txt`.
   value bar, with category moved to a translucent border round the card. Same
   device as the country tints: identity only, no legend, no meaning. Hues are
   assigned off alphabetical order so they never shift when the deck re-sorts.
-  Rank the 50's dot strip on the main page is the exception to colour-as-
-  category: category is the mark's SHAPE (circle = big destination, diamond =
-  hidden gem) in one neutral ink, and the reader's cities alone carry colour
-  (their ticket colour inside a ring).
+  Rank the 50's dot strip on the main page keeps colour as category: a plain
+  dot in blue or amber, and the reader's cities their ticket colour inside a
+  ring in their category colour, flagged and named.
   The globe's deck draws each city as a small sideways boarding pass (`ticket`
   on CityCard), kept sparse: its code and name on a left panel in its ticket
   colour (the city's hue at low saturation, darkened until white type clears
