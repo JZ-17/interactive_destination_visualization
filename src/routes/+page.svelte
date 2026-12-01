@@ -13,7 +13,7 @@
   import {
     loadCities, loadCountries, loadPairRanks, wordIndex, commonWords, corpusWords, cityWords, mentionIndex,
     descriptionIndex, greatCircleKm, sharedWords, DESCRIBING_POOL, VOICE_TICKET, TICKET_DEFAULT, SCRAPED,
-    TWIN_METHODS, IATA, THEMES, axisById, rankCities, GROUND_MEASURES, rankBy
+    TWIN_METHODS, IATA, GROUND_MEASURES, rankBy
   } from '$lib/data.js';
   import { prefersStill } from '$lib/scroll.js';
   import { PLANE } from '$lib/ticketArt.js';
@@ -40,7 +40,6 @@
   import Stamp from '$lib/Stamp.svelte';
   import ArrivalFacts from '$lib/ArrivalFacts.svelte';
   import GroundDuel from '$lib/GroundDuel.svelte';
-  import GlobeExplorer from '$lib/GlobeExplorer.svelte';
 
   let cities = $state([]);
   let land = $state(null);        // country polygons, for the atlas map
@@ -120,43 +119,8 @@
     { id: 'arrive', label: 'Arrival' },
     { id: 'book', label: 'Where to next' },
     ...(other ? PAIR_STOPS : []),
-    { id: 'rank', label: 'Rank the 50' },
-    { id: 'globe', label: 'All fifty on the globe' }
+    { id: 'rank', label: 'Rank the 50' }
   ]);
-
-  // --- the globe at the end ----------------------------------------------
-  // Its two seats open on the reader's own cities. Picks made there are kept
-  // with the trip they were made on, so a new journey reopens on its cities.
-  let explore = $state({ dest: '', compare: '', slots: null });
-  let exploreSlots = $derived(
-    explore.dest === dest && explore.compare === compare && explore.slots
-      ? explore.slots
-      : [dest || null, compare || null]
-  );
-  const setExplore = (slots) => (explore = { dest, compare, slots });
-  /** The reader's own cities wear their ticket colours in the globe's deck and seats. */
-  let spots = $derived(
-    new Map([solo, other].filter(Boolean).map((c) => [c.city, VOICE_TICKET[c.personality]]))
-  );
-
-  // --- the theme the globe opens on --------------------------------------
-  // The destination's strongest theme.
-  let topTheme = $derived.by(() => {
-    if (!solo) return THEMES[0];
-    let best = null;
-    for (const theme of THEMES) {
-      const m = axisById(`theme:${theme}`);
-      const rank = rankCities(cities, m).rank.get(solo.city);
-      const value = m.get(solo);
-      // A theme the city never mentions can still tie high when most sites skip
-      // it too, so mentioned themes always win over unmentioned ones.
-      const better = !best
-        || (value > 0) > (best.value > 0)
-        || ((value > 0) === (best.value > 0) && (rank < best.rank || (rank === best.rank && value > best.value)));
-      if (better) best = { theme, rank, value };
-    }
-    return best.theme;
-  });
 
   // --- the measure Rank the 50 opens on ----------------------------------
   // It opens on the count where the destination ranks highest. A pick is
@@ -592,19 +556,6 @@
       />
     </div>
 
-    <Interlude line="See all fifty cities on the globe." route="loop" />
-
-    <div id="stop-globe" class="scene globe-scene">
-      <GlobeExplorer
-        {cities}
-        countries={land}
-        slots={exploreSlots}
-        {spots}
-        start="theme:{topTheme}"
-        onslots={setExplore}
-      />
-    </div>
-
     <footer class="sunset">
       <h2>What this data can and can’t tell you</h2>
       <ul>
@@ -874,24 +825,6 @@
     font-weight: 400;
     letter-spacing: -0.01em;
     line-height: 1.1;
-  }
-  /* The globe's scene is the one white band on the pale page, edge to edge,
-     faded in and out of the page colour rather than cut. */
-  .globe-scene {
-    background: linear-gradient(180deg, #f3f6fb 0, #fff 120px, #fff calc(100% - 60px), #f3f6fb 100%);
-  }
-  /* Deck, globe and cards side by side: the section is exactly one screen,
-     and GlobeExplorer fills it (see its own wide-screen rule). */
-  @media (min-width: 1181px) {
-    .globe-scene {
-      height: 100svh;
-      min-height: 620px;
-      scroll-margin-top: 0;
-      /* The bottom clears the trip bar, which floats over the last 60px. */
-      padding-block: clamp(20px, 3.5vh, 40px) 72px;
-      grid-template-rows: minmax(0, 1fr);
-      align-content: stretch;
-    }
   }
   .meet-head { width: min(var(--scene-w), 100%); margin: 0 auto 28px; padding-inline: 16px; }
   .meet-lede { margin-top: 8px; line-height: 1.5; color: var(--text-secondary); }

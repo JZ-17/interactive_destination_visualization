@@ -33,7 +33,7 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
   mix, the weather and size, none of it from the sites. A card per place count
   read as a dashboard, and the overall card already shows every count);
   then **Round trip**. **Rank the 50** comes last, after the round trip (or
-  straight after the booking when there is none) and before the globe: it
+  straight after the booking when there is none) and ends the journey: it
   ranks on what is on the ground rather than on the site's words (the nine
   place counts, people, flyers per resident, altitude and this month's highs)
   and marks the reader's one or two cities. It is hover only, since a click
@@ -53,12 +53,12 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
   and strip reading FROM the city just left. Do not reintroduce a second city at the gate: offering
   the comparison up front was found overwhelming. A stacked one-way /
   round-trip pair of passes was tried at the gate and moved to the arrival. Add new views slowly.
-  The journey ends on Prototype B's globe ("Pick any two of the fifty",
-  `GlobeExplorer`), in the light skin, where any two of the fifty can be
-  compared; its two seats open on the reader's own cities. Then the data
-  caveats, whose download link offers `city_descriptions.csv` (City, Country,
-  Category, Site link, Description only). There is no repeat of the arrival's
-  passes after the globe: it would be a third way to start a comparison.
+  The globe that once closed the page (`GlobeExplorer`, "Pick any two of the
+  fifty") was cut as redundant with the round trip; it stays in `src/lib/`.
+  After Rank the 50 come the data caveats, whose download link offers
+  `city_descriptions.csv` (City, Country, Category, Site link, Description
+  only). Do not add a closing "compare any two" view or repeat the arrival's
+  passes at the end: the round trip already is the comparison.
 - `/board`, `/prototype-a`, `/prototype-b` and `/story` are earlier drafts, still
   served at their URLs but no longer linked: there is no menu bar. Prototype B's
   dark skin predates the light-only rule and stays with the draft.
