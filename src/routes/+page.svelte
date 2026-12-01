@@ -33,7 +33,6 @@
   import ThemeDuel from '$lib/ThemeDuel.svelte';
   import LabelKey from '$lib/LabelKey.svelte';
   import VoiceDumbbell from '$lib/VoiceDumbbell.svelte';
-  import PairWords from '$lib/PairWords.svelte';
   import RankSection from '$lib/RankSection.svelte';
   import Stamp from '$lib/Stamp.svelte';
   import ArrivalFacts from '$lib/ArrivalFacts.svelte';
@@ -98,7 +97,7 @@
     { id: 'cards', label: 'Personality cards' },
     { id: 'themes', label: 'What they talk about' },
     { id: 'voices', label: 'How they sell it' },
-    { id: 'meet', label: 'Where their words meet' }
+    { id: 'meet', label: 'Where their descriptions meet' }
   ];
 
   /** The scenes in this journey, for the strip's dots. */
@@ -553,7 +552,7 @@
       <!-- Heading and result above; each chart below is a card with its own
            title and how-to-read line. -->
       <header class="meet-head">
-        <h2>Where {solo.city} and {other.city}’s words meet</h2>
+        <h2>Where {solo.city} and {other.city}’s descriptions meet</h2>
         <p class="meet-lede">
           They share {sharedCount || 'no'} describing {sharedCount === 1 ? 'word' : 'words'}.
           <!-- A city with no noun or adjective used twice (Bangkok) has no
@@ -569,7 +568,6 @@
         </p>
       </header>
       <div class="pair-charts">
-        <PairWords a={solo} b={other} {index} />
         <PairCloseness a={solo} b={other} {pairRanks} {cities} />
       </div>
     </div>
