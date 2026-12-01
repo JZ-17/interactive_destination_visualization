@@ -37,7 +37,6 @@
   import RankSection from '$lib/RankSection.svelte';
   import Stamp from '$lib/Stamp.svelte';
   import ArrivalFacts from '$lib/ArrivalFacts.svelte';
-  import Postcards from '$lib/Postcards.svelte';
   import PitchPlace from '$lib/PitchPlace.svelte';
   import GlobeExplorer from '$lib/GlobeExplorer.svelte';
 
@@ -116,7 +115,6 @@
     { id: 'rank', label: 'Rank the 50' },
     { id: 'arrive', label: 'Arrival' },
     { id: 'pitch', label: 'Says vs. has' },
-    { id: 'quirks', label: 'Postcards' },
     { id: 'book', label: 'Where to next' },
     ...(other ? [...PAIR_STOPS, { id: 'globe', label: 'All fifty on the globe' }] : [])
   ]);
@@ -471,10 +469,6 @@
     <!-- Now on the ground: the pitch held up against what is there. -->
     <div id="stop-pitch" class="scene">
       <PitchPlace {cities} city={solo} ticket={ticketColor} />
-    </div>
-
-    <div id="stop-quirks" class="scene">
-      <Postcards {cities} city={solo} {ranked} ticket={ticketColor} />
     </div>
 
     <!-- The only place a second city is asked for. With a comparison picked

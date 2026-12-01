@@ -879,69 +879,6 @@ export function pitchVsPlace(cities, city) {
   });
 }
 
-/** How the last postcard names each word measure, after "for". */
-const PITCH_PHRASE = {
-  'The Braggart': 'ranking itself and quoting big numbers',
-  'The Name-Dropper': 'citing outside authorities',
-  'The Closer': 'urgency and commands',
-  'The Host': 'talking straight to “you”',
-  'The Sensualist': 'the senses and charged nouns',
-  'The Underdog': 'pre-empting low expectations',
-  'The Bargain': 'talking price and value',
-  'The Good Citizen': 'sustainability and who it is for',
-  'The Cliche Machine': 'stock travel phrases'
-};
-const WORD_MEASURES = [
-  ...THEMES.map((t) => ({ phrase: `talking about ${t.replace('&', 'and').toLowerCase()}`, get: (c) => c.themes[t], words: (c) => c.themeWords[t] })),
-  ...Object.keys(PITCH_PHRASE).map((p) => ({ phrase: PITCH_PHRASE[p], get: (c) => voiceRate(c, p), words: (c) => c.voiceTerms[p].flatMap((t) => t.words) })),
-  { phrase: 'superlatives', get: (c) => c.superlativesPer1k, words: (c) => c.superlatives },
-  { phrase: 'adjectives', get: (c) => c.adjectivesPer1k, words: (c) => c.adjectives },
-  { phrase: 'comparing itself with other places', get: (c) => c.comparisonsPer1k, words: (c) => c.comparedTo },
-  { phrase: 'naming itself', get: (c) => c.selfReferencePer1k, words: () => [] }
-];
-
-/**
- * Three quirks for the postcards, all from the site's words: the word it leans
- * on that few others use; the words no other site writes; and the measure
- * (theme, sales pitch or kind of word, per 1,000 words) where it ranks highest
- * among the fifty, ties broken by how far above the average it is.
- */
-export function quirksOf(cities, city, ranked = []) {
-  const ws = (w) => new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'iu');
-  const only = ranked.filter((w) => w.only).map((w) => w.word);
-
-  // The pipeline's signature word, or failing that its most-written word no
-  // other site uses.
-  const word = city.signatureWord || only[0] || '';
-  let signature = null;
-  if (word) {
-    const re = ws(word);
-    const text = city.description ?? '';
-    const times = (text.match(new RegExp(re.source, 'giu')) ?? []).length;
-    const others = cities.filter((c) => c.city !== city.city && re.test(c.description ?? '')).length;
-    signature = { word, times, others };
-  }
-
-  const rare = rankBy(cities, (c) => c.rareWordShare);
-  const alone = { share: city.rareWordShare, rank: rare.rank.get(city.city), n: rare.n, words: only.slice(0, 5) };
-
-  let peak = null;
-  for (const m of WORD_MEASURES) {
-    const rate = m.get(city);
-    if (!(rate > 0)) continue;
-    const { rank, n } = rankBy(cities, m.get);
-    const mean = cities.reduce((t, c) => t + (m.get(c) || 0), 0) / cities.length;
-    const r = rank.get(city.city);
-    const ratio = rate / mean;
-    if (!peak || r < peak.rank || (r === peak.rank && ratio > peak.ratio)) {
-      const seen = new Set();
-      const words = m.words(city).filter((w) => !seen.has(w.toLowerCase()) && seen.add(w.toLowerCase()));
-      peak = { phrase: m.phrase, rank: r, n, rate, ratio, words: words.slice(0, 4) };
-    }
-  }
-  return { signature, alone, peak };
-}
-
 /** Words both cities use distinctively (intersection of descriptive fingerprints). */
 export function sharedDescriptiveWords(a, b) {
   const other = new Set(b.descriptiveFingerprint);
