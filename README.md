@@ -10,7 +10,8 @@ Live site: https://jz-17.github.io/interactive_destination_visualization/
 
 ## Run it locally
 
-You need Node.js 18 or newer. The deploy workflow builds on Node 22.
+You need Node.js 18.13 or newer, which is SvelteKit's own floor. Tested on
+18, 20, 22 and 23; the deploy workflow builds on 22.
 
 ```bash
 npm install
