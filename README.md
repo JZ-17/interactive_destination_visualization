@@ -2,8 +2,9 @@
 
 **Website: [https://jz-17.github.io/interactive_destination_visualization/](https://jz-17.github.io/interactive_destination_visualization/)**
 
-Process book: [`docs/process-book.docx`](docs/process-book.docx) ·
-Demo video: [`docs/demo-video.mp4`](docs/demo-video.mp4)
+**Video: [watch on Google Drive](https://drive.google.com/file/d/1537-IoatMcMB5p5TCSbZlch0PnZdNiAa/view?usp=sharing)** (also in [`docs/demo-video.mp4`](docs/demo-video.mp4))
+
+Process book: [`docs/process-book.docx`](docs/process-book.docx)
 
 An interactive data story about how 50 cities describe themselves on their
 official tourism websites. Pick a destination and the page shows what its site
