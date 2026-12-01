@@ -436,14 +436,10 @@ Sorting longest-first makes "second largest" match as one rank claim, not as
 Facts about each place that its tourism site did not write. The page uses the
 population, airport, elevation and climate columns on the arrival screen, and
 "What it says, and what is actually there" ranks each place count against the
-city's rate for the matching theme. That chart's ground side is a profile, not
-a raw count: each count is logged, z-scored across the fifty, and the city's
-own mean over the nine is taken off, so it ranks how much a thing stands out
-among what is round that city. A big city can therefore rank low for something
-it has a lot of. Not produced by the pipeline: they come from
-`scripts/collect_ground.py` in this repository (standard library plus DuckDB,
-responses cached in `.ground-cache/`), which appends or replaces these columns
-in all three copies of `city_master.csv` and leaves every other column
+city's rate for the matching theme. Not produced by the pipeline: they come
+from `scripts/collect_ground.py` in this repository (standard library plus
+DuckDB, responses cached in `.ground-cache/`), which appends or replaces these
+columns in all three copies of `city_master.csv` and leaves every other column
 untouched. Rerun it after the pipeline, which writes `city_master.csv` without
 them. Collected 15 November 2026.
 

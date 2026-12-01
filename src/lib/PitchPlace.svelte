@@ -2,8 +2,9 @@
   /**
    * Pitch against place: a slope chart with one line per theme. The left end
    * is where the city ranks among the fifty for talking about the theme, the
-   * right end where it ranks for how much of what is round it is that thing
-   * (see pitchVsPlace in data.js). A line that climbs is an undersell: more is
+   * right end where it ranks for how many of the matching places lie within
+   * 10 or 50 km (see pitchVsPlace in data.js). Both ends name the theme; the
+   * right one adds what was counted and how far out. A line that climbs is an undersell: more is
    * there than the site lets on.
    *
    * Rank 1 sits at the top of both axes. A theme the site never names, or a
@@ -34,7 +35,7 @@
   // theme, so the plot between them keeps some width.
   let narrow = $derived(width < 640);
   let x0 = $derived(narrow ? 44 : 204);
-  let x1 = $derived(width - (narrow ? 132 : 204));
+  let x1 = $derived(width - (narrow ? 132 : 340));
 
   /** The two widest gaps either way, drawn in the ticket colour. */
   let loud = $derived(
@@ -63,6 +64,8 @@
   let rightY = $derived(spread('placeRank'));
 
   const rk = (r) => (r == null ? '–' : `#${r}`);
+  /** "bars & clubs within 10 km": what the right end counts and how far out. */
+  const counted = (r) => `${r.theme === 'History' ? r.place : r.place[0].toLowerCase() + r.place.slice(1)} within ${r.within} km`;
   const lower = (t) => t.replace('&', 'and').toLowerCase();
 
   // A headline needs a real strength on one side: being #37 for zoos is not
@@ -95,15 +98,15 @@
   <div class="card">
     <h3 class="card-title">Pitch against place, theme by theme</h3>
     <p class="card-hint">
-      Each line is a theme: its rank among the 50 for talking about it (left) and for having it, given its size
-      (right). A rising line means more there than the site lets on.
+      Each line is a theme: its rank among the 50 for talking about it (left) and for how many of those places
+      lie within 10 or 50 km of the city centre (right). A rising line means more is there than the site lets on.
     </p>
 
     <div class="chart" bind:clientWidth={width}>
       <svg viewBox="0 0 {width} {H}" role="img" aria-label="Slope chart of {city.city}'s rank for talking about each theme against its rank for that theme on the ground">
         <g class="axis">
           <text class="head" x={narrow ? 0 : x0} y="14" text-anchor={narrow ? 'start' : 'middle'}>{narrow ? 'Site' : 'On its site'}</text>
-          <text class="head" x={narrow ? width : x1} y="14" text-anchor={narrow ? 'end' : 'middle'}>{narrow ? 'Ground, for its size' : 'On the ground, for its size'}</text>
+          <text class="head" x={narrow ? width : x1} y="14" text-anchor={narrow ? 'end' : 'middle'}>{narrow ? 'Ground' : 'On the ground'}</text>
           <line class="guide" x1={x0} x2={x1} y1={top} y2={top} />
           <line class="guide" x1={x0} x2={x1} y1={bottom} y2={bottom} />
           {#each [x0, x1] as x (x)}
@@ -137,7 +140,7 @@
               {#if !narrow}{r.theme}{/if}<tspan class="rk" dx={narrow ? 0 : 6}>{rk(r.talkRank)}</tspan>
             </text>
             <text class="lab" x={x1 + 12} y={rightY.get(r.theme) + 4}>
-              <tspan class="rk">{rk(r.placeRank)}</tspan><tspan dx="6">{narrow ? r.theme : r.place}</tspan>
+              <tspan class="rk">{rk(r.placeRank)}</tspan><tspan dx="6">{r.theme}</tspan>{#if !narrow}<tspan class="sub" dx="6">{counted(r)}</tspan>{/if}
             </text>
           </g>
         {/each}
@@ -149,7 +152,7 @@
         {@const r = rows.find((d) => d.theme === hovered)}
         <strong>{r.theme}.</strong>
         Site: {r.talkRank ? `#${r.talkRank} (${r.rate.toFixed(1)} per 1,000 words)` : 'never mentioned'} ·
-        Ground: {r.placeRank ? `#${r.placeRank} (${r.count.toLocaleString('en-US')} ${r.what}, ${r.within} km)` : `none within ${r.within} km`}
+        Ground: {r.placeRank ? `#${r.placeRank} (${r.count.toLocaleString('en-US')} ${r.what} within ${r.within} km of the centre)` : `none within ${r.within} km of the centre`}
       {:else}
         Hover a line for its numbers.
       {/if}
@@ -181,6 +184,7 @@
   .lab { font-size: 12.5px; fill: var(--text-secondary); }
   @media (max-width: 640px) { .lab { font-size: 11px; } .head { font-size: 11px; } }
   .theme.lit .lab { fill: var(--text-primary); font-weight: 650; }
+  .sub { fill: var(--text-muted); font-weight: 400; }
   .rk { fill: var(--text-muted); font-variant-numeric: tabular-nums; font-weight: 400; }
   .readout { min-height: 3em; margin-top: 10px; font-size: 0.92rem; line-height: 1.5; color: var(--text-primary); }
   .readout.muted { color: var(--text-muted); }

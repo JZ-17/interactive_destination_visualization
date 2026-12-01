@@ -149,9 +149,8 @@ caches are not committed; rebuild them from `pipeline/requirements.txt`.
   `scripts/collect_ground.py`. The page uses population, airports,
   elevation and climate in `ArrivalFacts` under "You've arrived". `PitchPlace` ("What
   <city> says, and what is actually there", right after the arrival) ranks each
-  theme's rate against a ground profile (log counts, z-scored, less the
-  city's own mean), so "#33 for food" means food stands out little among
-  what is there, not that there is little food. Place counts appear only as
+  theme's rate against the count of matching places within 10 or 50 km of
+  the centre (the same circle for every city). Place counts appear only as
   ranks: Overture coverage varies by country, so never print one count as a
   multiple of another.
 - **`Category` is hand-assigned, and the dataset has no external measure of

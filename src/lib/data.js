@@ -861,34 +861,20 @@ export const GROUND_THEMES = [
 
 /**
  * Pitch against place, theme by theme: where a city ranks among the fifty for
- * talking about a theme, and where it ranks for how much that theme stands out
- * among the things on the ground round it. The ground side is a profile, the
- * way the talk side is: each count on a log scale, z-scored across the fifty,
- * less the city's own mean over the nine. So a big city does not win every row
- * by being big, one huge count does not flatten the rest, and a country whose
- * open map is thin is thin across the board. Rank against rank, because the
- * counts support nothing finer. A theme the site never names, or a place with
- * none of a thing, has no rank. `gap` > 0 means the ground ranks better than
- * the talk (an undersell).
+ * talking about a theme (per 1,000 words), and where it ranks for how many of
+ * the matching places lie within 10 or 50 km of its centre. Every city gets
+ * the same circle, so a count is already a density. Rank against rank, because
+ * map coverage varies by country and the counts support nothing finer. A theme
+ * the site never names, or a place with none of a thing, has no rank.
+ * `gap` > 0 means the ground ranks better than the talk (an undersell).
  */
 export function pitchVsPlace(cities, city) {
-  const logs = (c) => GROUND_THEMES.map((g) => Math.log1p(c.ground.counts[g.theme] ?? 0));
-  const all = cities.map(logs);
-  const mean = GROUND_THEMES.map((_, t) => all.reduce((s, l) => s + l[t], 0) / all.length);
-  const sd = GROUND_THEMES.map((_, t) => Math.sqrt(all.reduce((s, l) => s + (l[t] - mean[t]) ** 2, 0) / all.length) || 1);
-  const profile = new Map(
-    cities.map((c, i) => {
-      const z = all[i].map((l, t) => (l - mean[t]) / sd[t]);
-      const own = z.reduce((s, v) => s + v, 0) / z.length;
-      return [c.city, z.map((v) => v - own)];
-    })
-  );
-  return GROUND_THEMES.map((g, t) => {
+  return GROUND_THEMES.map((g) => {
     const talk = axisById(`theme:${g.theme}`);
     const rate = talk.get(city);
     const count = city.ground.counts[g.theme];
     const talkRank = rate > 0 ? rankBy(cities, talk.get).rank.get(city.city) : null;
-    const placeRank = count > 0 ? rankBy(cities, (c) => profile.get(c.city)?.[t]).rank.get(city.city) : null;
+    const placeRank = count > 0 ? rankBy(cities, (c) => c.ground.counts[g.theme]).rank.get(city.city) : null;
     return { ...g, place: g.label, rate, count, talkRank, placeRank, gap: (talkRank ?? 51) - (placeRank ?? 51) };
   });
 }

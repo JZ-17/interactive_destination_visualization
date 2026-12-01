@@ -75,7 +75,7 @@
 </script>
 
 <figure class="board">
-  <h3 class="card-title">Where {b.city} falls among {a.city}’s 49</h3>
+  <h3 class="card-title">How close {b.city} is to {a.city}, compared with every other city</h3>
   {#if rows.length}
     <p class="card-hint">
       Each dot is one of the other 49 cities, lined up by how close it is to {a.city} on each measure,
