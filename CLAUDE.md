@@ -133,8 +133,9 @@ caches are not committed; rebuild them from `pipeline/requirements.txt`.
   at fixed low saturation / high lightness, the way a political map gives
   neighbours different colours. There is no legend for them and nothing in the
   UI invites reading meaning into them. Never add one.
-- Archetype (8 values) and theme (10 values) have too many levels for colour.
-  They get **position, grouping, or text** — never an 8- or 10-hue ramp.
+- Archetype (9 values in the data) and theme (10 values) have too many levels
+  for colour.
+  They get **position, grouping, or text** — never a 9- or 10-hue ramp.
 - Selection thickens the ring and adds an ink halo, never a new hue. Hover is
   opacity and scale.
 - Legend present whenever two categories are on screen; direct-label where
@@ -162,14 +163,15 @@ caches are not committed; rebuild them from `pipeline/requirements.txt`.
 - **Similarity is cosine on descriptive TF-IDF and its corpus maximum is 0.169.**
   It is a *ranking*, not a percentage. Never render it as "95% similar" or as a
   percentage of anything. Show rank and the shared words instead.
-- **`Distinctiveness` correlates −0.76 with description length** and
-  `Vocabulary richness` −0.72. Do not put either on an axis. Use
+- **`Distinctiveness` correlates −0.72 with description length** and
+  `Vocabulary richness` −0.70. Do not put either on an axis. Use
   `Rare word share` when we need a distinctiveness-like measure.
 - **Four twin definitions disagree on purpose** — `Sounds most like` (cosine
   TF-IDF), `Twin (vocabulary overlap)` (Jaccard), `Twin (theme profile)` and
-  `Twin (personality profile)` (Euclidean, **lower is closer**). They agree for
-  at most 8 of 50 cities. Never present one as "the" twin; show them together
-  so the disagreement is visible.
+  `Twin (personality profile)` (Euclidean, **lower is closer**). No two of
+  them name the same city more than 8 times out of 50, and for no city do all
+  four agree. Never present one as "the" twin; show them together so the
+  disagreement is visible.
 - `pair_ranks.csv` (pipeline output, copied to `data/` and `static/`) holds every
   ordered pair's rank on those four measures (1 = closest of 49). Its rank-1
   rows reproduce the twin columns for all 50 cities; the round trip's "How close
@@ -179,8 +181,9 @@ caches are not committed; rebuild them from `pipeline/requirements.txt`.
   The winner must also reach 1.5× its average (`ARCHETYPE_FLOOR`, matching
   `VOICE_FLOOR`); otherwise the city is **The All-Rounder** (7 of 50), with
   `Dominant theme` still naming the theme it leans on most.
-  History, Nature and Food lead corpus-wide (13 cities each by raw rate), so raw
-  counts would split nearly everyone between three labels.
+  History, Nature and Food lead corpus-wide by raw rate (16, 14 and 10 of the
+  50 cities), so raw counts would split four cities in five between three
+  labels.
 - `Personality` is the rhetorical counterpart: how a city sells, from the tagged
   vocabulary rates: the move with the highest ratio to the fifty-city average,
   among moves at 3+ per 1,000 words (`VOICE_RATE_FLOOR`), if it reaches 1.5×

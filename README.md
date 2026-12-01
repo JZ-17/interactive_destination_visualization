@@ -3,14 +3,14 @@
 An interactive data story about how 50 cities describe themselves on their
 official tourism websites. Pick a destination and the page shows what its site
 talks about, how it sells itself, which words only it uses, and which cities
-sound like it. You can then compare it with a second city, or explore all fifty
-on a globe.
+sound like it. You can then compare it with a second city, which opens a globe
+where any two of the fifty can be put side by side.
 
 Live site: https://jz-17.github.io/interactive_destination_visualization/
 
 ## Run it locally
 
-You need Node.js 22 or newer.
+You need Node.js 18 or newer. The deploy workflow builds on Node 22.
 
 ```bash
 npm install
