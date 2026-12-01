@@ -118,8 +118,7 @@
     { id: 'pitch', label: 'Says vs. has' },
     { id: 'quirks', label: 'Postcards' },
     { id: 'book', label: 'Where to next' },
-    ...(other ? PAIR_STOPS : []),
-    { id: 'globe', label: 'All fifty on the globe' }
+    ...(other ? [...PAIR_STOPS, { id: 'globe', label: 'All fifty on the globe' }] : [])
   ]);
 
   // --- the globe at the end ----------------------------------------------
@@ -583,18 +582,21 @@
   {/if}
 
   {#if solo}
-    <Interlude line="See all fifty cities on the globe." route="loop" />
+    <!-- The globe comes last, and only once a round trip has compared two cities. -->
+    {#if other}
+      <Interlude line="See all fifty cities on the globe." route="loop" />
 
-    <div id="stop-globe" class="scene globe-scene">
-      <GlobeExplorer
-        {cities}
-        countries={land}
-        slots={exploreSlots}
-        {spots}
-        start="theme:{topTheme}"
-        onslots={setExplore}
-      />
-    </div>
+      <div id="stop-globe" class="scene globe-scene">
+        <GlobeExplorer
+          {cities}
+          countries={land}
+          slots={exploreSlots}
+          {spots}
+          start="theme:{topTheme}"
+          onslots={setExplore}
+        />
+      </div>
+    {/if}
 
     <footer class="sunset">
       <h2>What this data can and can’t tell you</h2>

@@ -36,9 +36,10 @@ How 50 cities' official tourism sites describe themselves, and which cities soun
   and strip reading FROM the city just left. Do not reintroduce a second city at the gate: offering
   the comparison up front was found overwhelming. A stacked one-way /
   round-trip pair of passes was tried at the gate and moved to the arrival. Add new views slowly.
-  The journey ends on Prototype B's globe ("Pick any two of the fifty",
-  `GlobeExplorer`), in the light skin, where any two of the fifty can be
-  compared; its two seats open on the reader's own cities. Then the data
+  Once a round trip is on screen, the journey ends on Prototype B's globe
+  ("Compare any two of the 50 cities", `GlobeExplorer`), in the light skin,
+  where any two of the fifty can be compared; its two seats open on the
+  reader's own cities. A solo journey has no globe. Then the data
   caveats, whose download link offers `city_descriptions.csv` (City, Country,
   Category, Site link, Description only). There is no repeat of the arrival's
   passes after the globe: it would be a third way to start a comparison.
