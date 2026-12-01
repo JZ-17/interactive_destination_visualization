@@ -1,12 +1,15 @@
 # How cities sell themselves
 
+**Website: [https://jz-17.github.io/interactive_destination_visualization/](https://jz-17.github.io/interactive_destination_visualization/)**
+
+Process book: [`docs/process-book.docx`](docs/process-book.docx) ·
+Demo video: [`docs/demo-video.mp4`](docs/demo-video.mp4)
+
 An interactive data story about how 50 cities describe themselves on their
 official tourism websites. Pick a destination and the page shows what its site
 talks about, how it sells itself, which words only it uses, and which cities
 sound like it. You can then compare it with a second city, which opens a globe
 where any two of the fifty can be put side by side.
-
-Live site: https://jz-17.github.io/interactive_destination_visualization/
 
 ## Run it locally
 
@@ -40,6 +43,10 @@ The data pipeline (Python 3.12): spaCy with the `en_core_web_sm` model,
 vaderSentiment, Beautiful Soup and certifi. Setup is in
 [`pipeline/README.md`](pipeline/README.md).
 
+The facts about each place (`scripts/collect_ground.py`): the Python standard
+library plus DuckDB (`pip install duckdb`), reading Wikidata, Wikipedia,
+Open-Meteo and Overture Maps.
+
 ## What's where
 
 | Path | Contents |
@@ -50,15 +57,16 @@ vaderSentiment, Beautiful Soup and certifi. Setup is in
 | `static/` | Files the site serves: `city_master.csv`, `pair_ranks.csv`, the downloadable `city_descriptions.csv` and two map outlines |
 | `data/` | The dataset and its documentation ([`data/README.md`](data/README.md)) |
 | `pipeline/` | The Python that scraped the sites and built the dataset |
-| `docs/` | Process book, screenshots and deploy notes |
+| `scripts/collect_ground.py` | Adds the 18 facts about each place (population, airports, climate, places nearby) to `city_master.csv`. Run it after the pipeline. |
+| `docs/` | The final process book (`process-book.docx`), the demo video (`demo-video.mp4`), the Milestone 6 write-up, screenshots and deploy notes |
 
 ## Data
 
 `data/city_descriptions.csv` is the clean version: one row per city with its
 country, category, tourism site and the text we read from it. This is the file
 the site's download link offers. `data/city_master.csv` adds every computed
-column plus 18 facts about each place (154 in all), and `data/pair_ranks.csv` ranks every city against every
-other.
+column plus 18 facts about each place (154 in all), and `data/pair_ranks.csv`
+ranks every city against every other.
 [`data/README.md`](data/README.md) explains each file, and
 [`data/COLUMNS.md`](data/COLUMNS.md) describes every column.
 
