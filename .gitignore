@@ -5,3 +5,5 @@ build/
 .env
 .env.*
 !.env.example
+.ground-cache/
+__pycache__/

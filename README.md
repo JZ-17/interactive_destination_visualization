@@ -56,7 +56,7 @@ vaderSentiment, Beautiful Soup and certifi. Setup is in
 `data/city_descriptions.csv` is the clean version: one row per city with its
 country, category, tourism site and the text we read from it. This is the file
 the site's download link offers. `data/city_master.csv` adds every computed
-column (136 in all), and `data/pair_ranks.csv` ranks every city against every
+column plus 18 facts about each place (154 in all), and `data/pair_ranks.csv` ranks every city against every
 other.
 [`data/README.md`](data/README.md) explains each file, and
 [`data/COLUMNS.md`](data/COLUMNS.md) describes every column.

@@ -5,7 +5,7 @@
 | File | Rows | What it is |
 | --- | --- | --- |
 | `city_descriptions.csv` | 50, one per city | The clean version: `City`, `Country`, `Category`, `Site link` and `Description` (the text we read from the site). This is what the site's download link offers. |
-| `city_master.csv` | 50, one per city | Everything measured for each city: its site text, the words pulled from it, theme and sales-pitch rates, its labels and its closest matches. 136 columns. |
+| `city_master.csv` | 50, one per city | Everything measured for each city: its site text, the words pulled from it, theme and sales-pitch rates, its labels and its closest matches, then 18 facts about the place itself. 154 columns. |
 | `pair_ranks.csv` | 2,450, one per ordered pair | How close each city is to every other on the four "sounds like" measures |
 | `COLUMNS.md` | | Every column in `city_master.csv`: what it is and how it is computed |
 | `METHODOLOGY.md` | | How the data was collected and measured, with worked examples and known limitations |
@@ -22,7 +22,12 @@ are identical.
   cities (`pipeline/1-scraping-and-ranking/popular.txt`), and 25 hidden gems,
   picked from cities that Reddit travel threads called underrated. Which group a
   city is in is our label.
-- **Everything else** is computed from the text by the pipeline in `pipeline/`.
+- **Everything measured from the text** is computed by the pipeline in `pipeline/`.
+- **The 18 facts about the place** (population, airports, elevation, climate
+  and counts of places nearby) come from Wikidata, Wikipedia, Open-Meteo and
+  Overture Maps, collected by `scripts/collect_ground.py`. The site shows them
+  on the arrival screen and, as ranks among the fifty, in the "says vs. has"
+  chart.
 - **Map outlines** in `static/` are Natural Earth 1:110m country and land shapes
   from the `world-atlas` package.
 

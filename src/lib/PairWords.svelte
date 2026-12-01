@@ -8,18 +8,21 @@
   let { a, b, index } = $props();
 
   let words = $derived(sharedWords(a, b, index, 14));
-  let top = $derived(Math.max(2, ...words.map((w) => w.cities)));
-  // Rarer word = bigger word, on the page's one display face.
-  const sizeOf = (n) => 16 + ((top - n) / Math.max(1, top - 2)) * 26;
+  // Every word is one size: elsewhere on the page size means "how many cities
+  // use it", and rarer-is-bigger here read backwards to testers. Rarity is a bar.
 </script>
 
 <div class="meet">
   <h3 class="card-title">Describing words both write</h3>
   {#if words.length}
-    <p class="card-hint">Bigger word = fewer of the fifty cities use it, with how many shown in the superscript.</p>
+    <p class="card-hint">Rarest first. The bar shows how many of the fifty sites use the word: the shorter it is, the more these two stand apart.</p>
     <ul>
       {#each words as w (w.word)}
-        <li style="font-size:{sizeOf(w.cities)}px">{w.word}<span>{w.cities}</span></li>
+        <li>
+          <span class="w">{w.word}</span>
+          <span class="bar" aria-hidden="true"><i style="width:{(w.cities / 50) * 100}%"></i></span>
+          <span class="n">{w.cities} of 50 sites</span>
+        </li>
       {/each}
     </ul>
   {:else}
@@ -37,7 +40,11 @@
     box-shadow: var(--card-shadow);
     text-align: left;
   }
-  ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 8px 24px; margin: 0; padding: 8px 0 4px; list-style: none; font-family: var(--display); }
-  li span { margin-left: 3px; font-size: 0.5em; vertical-align: super; opacity: 0.7; }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+  li { display: grid; gap: 5px; padding: 10px 12px 9px; border-radius: 12px; background: #f4f6fb; }
+  .w { font-family: var(--display); font-size: 1.2rem; line-height: 1.1; }
+  .bar { display: block; height: 5px; border-radius: 3px; background: #e1e6ef; }
+  .bar i { display: block; height: 100%; border-radius: 3px; background: var(--text-primary); }
+  .n { font-size: 0.74rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .none { margin-top: 8px; color: var(--text-secondary); }
 </style>

@@ -83,18 +83,22 @@
   }
   .lede { margin-top: 8px; color: var(--text-secondary); line-height: 1.5; }
 
-  /* The same white card as every chart on the page. */
+  /* Two white cards, the same as every chart on the page, with the
+     personality card's × between them. */
   .board {
     display: flex;
-    align-items: flex-start;
-    gap: clamp(16px, 3vw, 36px);
+    align-items: stretch;
+    gap: clamp(12px, 2vw, 24px);
     margin-top: 28px;
+  }
+  .side {
+    flex: 1;
+    min-width: 0;
     padding: var(--card-pad);
     border-radius: var(--card-radius);
     background: #fff;
     box-shadow: var(--card-shadow);
   }
-  .side { flex: 1; min-width: 0; }
   .times {
     flex: none;
     align-self: center;
@@ -146,10 +150,9 @@
   .dots i { width: 7px; height: 7px; border-radius: 50%; background: #8d95aa; }
 
   @media (max-width: 860px) {
-    .board { flex-direction: column; gap: 22px; }
-    /* Stacked, a lone × reads as a close button, so a rule separates them. */
+    .board { flex-direction: column; gap: 16px; }
+    /* Stacked, a lone × reads as a close button; the gap between cards is enough. */
     .times { display: none; }
-    .side ~ .side { padding-top: 22px; border-top: 1px solid rgba(25, 30, 59, 0.12); }
   }
   @media (max-width: 480px) {
     .dots { gap: 2px; }

@@ -131,7 +131,7 @@
   <ul>
     {#each rows as r, i (r.theme)}
       {@const silent = r.ticks.length === 0}
-      <li class="row" class:silent aria-label="{r.theme}: {r.ticks.length} {r.ticks.length === 1 ? 'mention' : 'mentions'}, {r.value.toFixed(1)} per 1,000 words, number {r.rank} of 50">
+      <li class="row" class:silent aria-label="{r.theme}: {r.ticks.length} {r.ticks.length === 1 ? 'mention' : 'mentions'}, {r.value.toFixed(1)} per 1,000 words, {r.ticks.length ? `number ${r.rank} of 50` : 'never mentioned'}">
         <!-- A button, not a span: the bubble has to reach the keyboard and
              touch too. The row's own name is already in its aria-label. A theme
              the city never names has an empty strip, so there is nothing to
@@ -190,7 +190,8 @@
             {/if}
           {/if}
         </span>
-        <span class="rank" aria-hidden="true">#{r.rank}</span>
+        <!-- A tie at zero is not a rank worth printing: half the fifty can share it. -->
+        <span class="rank" aria-hidden="true">{r.ticks.length ? `#${r.rank}` : '–'}</span>
         <span class="words" aria-hidden="true">
           {#if r.words.length}
             {#each r.words.slice(0, 6) as w (w)}<span>{w}</span>{/each}

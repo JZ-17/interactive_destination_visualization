@@ -567,6 +567,12 @@ const num = (s) => {
   const v = parseFloat(s);
   return Number.isFinite(v) ? v : 0;
 };
+// For the on-the-ground columns, where an empty cell means "no figure" (Ghent
+// has no airport) rather than zero.
+const numOrNull = (s) => {
+  const v = parseFloat(s);
+  return Number.isFinite(v) ? v : null;
+};
 // Multi-value cells are joined with " | ".
 const list = (s) => (s || '').split('|').map((d) => d.trim()).filter(Boolean);
 
@@ -659,6 +665,18 @@ export async function loadCities(fetchImpl = fetch) {
       ),
       twinRegion: r['Twin region'],
       crossRegionTwin: r['Cross-region twin'] === 'yes',
+
+      // Facts the site did not write (scripts/collect_ground.py).
+      ground: {
+        population: num(r.Population),
+        airports: list(r.Airports),
+        passengers: numOrNull(r['Air passengers']),
+        perResident: numOrNull(r['Air passengers per resident']),
+        elevation: num(r['Elevation (m)']),
+        high: list(r['Average high by month (°C)']).map(Number),
+        low: list(r['Average low by month (°C)']).map(Number),
+        counts: Object.fromEntries(GROUND_THEMES.map((g) => [g.theme, num(r[g.col])]))
+      },
 
       description: r.Description,
       // Raw row kept so the personality z-scores below can read rate columns.
@@ -788,6 +806,154 @@ export function greatCircleKm(a, b) {
     Math.sin(dLat / 2) ** 2 +
     Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+/** Every ticket leaves from here. Boston Logan, so a distance is airport to centre. */
+export const BOSTON = { city: 'Boston', country: 'United States', lat: 42.3656, lon: -71.0096 };
+
+/**
+ * Hours in the air for a great-circle distance: half an hour of taxi, climb
+ * and descent, then cruise at 850 km/h. A rough figure, printed as "about",
+ * since a real route is rarely the great circle and many need a connection.
+ */
+export const flightHours = (km) => 0.5 + km / 850;
+
+export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const toF = (c) => (c * 9) / 5 + 32;
+export const toFeet = (m) => m * 3.28084;
+
+/**
+ * Rank every city on any number, highest first: ties share the better rank.
+ * Cities without a figure (null) are left off.
+ */
+export function rankBy(cities, get) {
+  const have = cities.filter((c) => get(c) != null);
+  const sorted = [...have].sort((a, b) => get(b) - get(a) || a.city.localeCompare(b.city));
+  const rank = new Map();
+  let i = 0;
+  while (i < sorted.length) {
+    let j = i;
+    while (j + 1 < sorted.length && get(sorted[j + 1]) === get(sorted[i])) j++;
+    for (let k = i; k <= j; k++) rank.set(sorted[k].city, i + 1);
+    i = j + 1;
+  }
+  return { rank, n: sorted.length };
+}
+
+/**
+ * One physical counterpart per theme, counted in the same circle round every
+ * centre (10 km "in town", 50 km "a day trip"). Architecture has none that is
+ * mapped consistently. Counts come from Overture Maps and Wikidata, whose
+ * coverage varies by country, so they support a rank among the fifty, not a
+ * ratio. See data/METHODOLOGY.md, "On the ground".
+ */
+export const GROUND_THEMES = [
+  { theme: 'Food', col: 'Restaurants and cafes within 10 km', label: 'Restaurants & cafés', what: 'restaurants and cafés', one: 'restaurant or café', within: 10 },
+  { theme: 'History', col: 'UNESCO World Heritage Sites within 50 km', label: 'World Heritage Sites', what: 'World Heritage Sites', one: 'World Heritage Site', within: 50 },
+  { theme: 'Art & Culture', col: 'Museums, galleries and theatres within 10 km', label: 'Museums & theatres', what: 'museums, galleries and theatres', one: 'museum, gallery or theatre', within: 10 },
+  { theme: 'Nature', col: 'Parks, peaks, lakes and trails within 50 km', label: 'Parks, peaks & trails', what: 'parks, peaks, lakes and trails', one: 'park, peak, lake or trail', within: 50 },
+  { theme: 'Beach & Water', col: 'Beaches within 50 km', label: 'Beaches', what: 'beaches', one: 'beach', within: 50 },
+  { theme: 'Nightlife', col: 'Bars and clubs within 10 km', label: 'Bars & clubs', what: 'bars, pubs and clubs', one: 'bar, pub or club', within: 10 },
+  { theme: 'Shopping', col: 'Shops within 10 km', label: 'Shops', what: 'shops', one: 'shop', within: 10 },
+  { theme: 'Modern & Business', col: 'Buildings 150 m+ within 10 km', label: 'Towers 150 m+', what: 'buildings 150 m or taller', one: 'building 150 m or taller', within: 10 },
+  { theme: 'Family', col: 'Zoos, aquariums and amusement parks within 50 km', label: 'Zoos & theme parks', what: 'zoos, aquariums and amusement parks', one: 'zoo, aquarium or amusement park', within: 50 }
+];
+
+/**
+ * Pitch against place, theme by theme: where a city ranks among the fifty for
+ * talking about a theme, and where it ranks for how much that theme stands out
+ * among the things on the ground round it. The ground side is a profile, the
+ * way the talk side is: each count on a log scale, z-scored across the fifty,
+ * less the city's own mean over the nine. So a big city does not win every row
+ * by being big, one huge count does not flatten the rest, and a country whose
+ * open map is thin is thin across the board. Rank against rank, because the
+ * counts support nothing finer. A theme the site never names, or a place with
+ * none of a thing, has no rank. `gap` > 0 means the ground ranks better than
+ * the talk (an undersell).
+ */
+export function pitchVsPlace(cities, city) {
+  const logs = (c) => GROUND_THEMES.map((g) => Math.log1p(c.ground.counts[g.theme] ?? 0));
+  const all = cities.map(logs);
+  const mean = GROUND_THEMES.map((_, t) => all.reduce((s, l) => s + l[t], 0) / all.length);
+  const sd = GROUND_THEMES.map((_, t) => Math.sqrt(all.reduce((s, l) => s + (l[t] - mean[t]) ** 2, 0) / all.length) || 1);
+  const profile = new Map(
+    cities.map((c, i) => {
+      const z = all[i].map((l, t) => (l - mean[t]) / sd[t]);
+      const own = z.reduce((s, v) => s + v, 0) / z.length;
+      return [c.city, z.map((v) => v - own)];
+    })
+  );
+  return GROUND_THEMES.map((g, t) => {
+    const talk = axisById(`theme:${g.theme}`);
+    const rate = talk.get(city);
+    const count = city.ground.counts[g.theme];
+    const talkRank = rate > 0 ? rankBy(cities, talk.get).rank.get(city.city) : null;
+    const placeRank = count > 0 ? rankBy(cities, (c) => profile.get(c.city)?.[t]).rank.get(city.city) : null;
+    return { ...g, place: g.label, rate, count, talkRank, placeRank, gap: (talkRank ?? 51) - (placeRank ?? 51) };
+  });
+}
+
+/** How the last postcard names each word measure, after "for". */
+const PITCH_PHRASE = {
+  'The Braggart': 'ranking itself and quoting big numbers',
+  'The Name-Dropper': 'citing outside authorities',
+  'The Closer': 'urgency and commands',
+  'The Host': 'talking straight to “you”',
+  'The Sensualist': 'the senses and charged nouns',
+  'The Underdog': 'pre-empting low expectations',
+  'The Bargain': 'talking price and value',
+  'The Good Citizen': 'sustainability and who it is for',
+  'The Cliche Machine': 'stock travel phrases'
+};
+const WORD_MEASURES = [
+  ...THEMES.map((t) => ({ phrase: `talking about ${t.replace('&', 'and').toLowerCase()}`, get: (c) => c.themes[t], words: (c) => c.themeWords[t] })),
+  ...Object.keys(PITCH_PHRASE).map((p) => ({ phrase: PITCH_PHRASE[p], get: (c) => voiceRate(c, p), words: (c) => c.voiceTerms[p].flatMap((t) => t.words) })),
+  { phrase: 'superlatives', get: (c) => c.superlativesPer1k, words: (c) => c.superlatives },
+  { phrase: 'adjectives', get: (c) => c.adjectivesPer1k, words: (c) => c.adjectives },
+  { phrase: 'comparing itself with other places', get: (c) => c.comparisonsPer1k, words: (c) => c.comparedTo },
+  { phrase: 'naming itself', get: (c) => c.selfReferencePer1k, words: () => [] }
+];
+
+/**
+ * Three quirks for the postcards, all from the site's words: the word it leans
+ * on that few others use; the words no other site writes; and the measure
+ * (theme, sales pitch or kind of word, per 1,000 words) where it ranks highest
+ * among the fifty, ties broken by how far above the average it is.
+ */
+export function quirksOf(cities, city, ranked = []) {
+  const ws = (w) => new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'iu');
+  const only = ranked.filter((w) => w.only).map((w) => w.word);
+
+  // The pipeline's signature word, or failing that its most-written word no
+  // other site uses.
+  const word = city.signatureWord || only[0] || '';
+  let signature = null;
+  if (word) {
+    const re = ws(word);
+    const text = city.description ?? '';
+    const times = (text.match(new RegExp(re.source, 'giu')) ?? []).length;
+    const others = cities.filter((c) => c.city !== city.city && re.test(c.description ?? '')).length;
+    signature = { word, times, others };
+  }
+
+  const rare = rankBy(cities, (c) => c.rareWordShare);
+  const alone = { share: city.rareWordShare, rank: rare.rank.get(city.city), n: rare.n, words: only.slice(0, 5) };
+
+  let peak = null;
+  for (const m of WORD_MEASURES) {
+    const rate = m.get(city);
+    if (!(rate > 0)) continue;
+    const { rank, n } = rankBy(cities, m.get);
+    const mean = cities.reduce((t, c) => t + (m.get(c) || 0), 0) / cities.length;
+    const r = rank.get(city.city);
+    const ratio = rate / mean;
+    if (!peak || r < peak.rank || (r === peak.rank && ratio > peak.ratio)) {
+      const seen = new Set();
+      const words = m.words(city).filter((w) => !seen.has(w.toLowerCase()) && seen.add(w.toLowerCase()));
+      peak = { phrase: m.phrase, rank: r, n, rate, ratio, words: words.slice(0, 4) };
+    }
+  }
+  return { signature, alone, peak };
 }
 
 /** Words both cities use distinctively (intersection of descriptive fingerprints). */

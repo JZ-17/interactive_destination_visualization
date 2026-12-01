@@ -80,7 +80,10 @@
       <p class="line payoff" class:in={landed}>
         But <strong>{echoes}</strong> of the other 49 cities reach for the same words.
       </p>
-      <p class="note-line">Bigger word = more of the fifty cities use it, with how many shown in the superscript.</p>
+      <p class="note-line">
+        Bigger word = more of the fifty sites use it.
+        {#if words.length}The small number is how many: {words[0].word}<sup>{words[0].cities}</sup> means {words[0].cities} of the 50 sites write “{words[0].word}”.{/if}
+      </p>
     </div>
   </div>
 </section>

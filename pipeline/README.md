@@ -99,8 +99,17 @@ cp pipeline/3-story-analysis/city_descriptions.csv data/city_descriptions.csv
 cp pipeline/3-story-analysis/city_descriptions.csv static/city_descriptions.csv
 ```
 
+The pipeline writes `city_master.csv` without the 18 "On the ground" columns,
+so add them back from the repo root (needs `pip install duckdb`; responses are
+cached in `.ground-cache/`):
+
+```bash
+python3 scripts/collect_ground.py
+```
+
 Then regenerate the column reference with `python make_columns.py` and copy
-`COLUMNS.md` to `data/`.
+`COLUMNS.md` to `data/`. `make_columns.py` does not know the 18 ground
+columns, so keep their rows at the end of `COLUMNS.md` by hand.
 
 A re-run can list the words in `Shared with twin` and `Shared distinctive
 words` in a different order. The words themselves don't change.

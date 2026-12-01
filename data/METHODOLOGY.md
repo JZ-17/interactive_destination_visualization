@@ -1,6 +1,7 @@
 # Column reference and methodology
 
-`3-story-analysis/city_master.csv` has 50 cities × 136 columns. Two programs
+`3-story-analysis/city_master.csv` has 50 cities × 136 columns, plus the
+18 "On the ground" columns this repository appends (see that section). Two programs
 build it from one input column, `Description` (the scraped homepage text of
 each city's official tourism site):
 
@@ -429,6 +430,75 @@ Sorting longest-first makes "second largest" match as one rank claim, not as
 | `Comparison count` | number of such sentences |
 | `Compared to` | the gazetteer places named in those sentences, sorted and de-duplicated |
 | `Nickname claims` | sentences not already counted as comparisons that match `NICKNAME_CUE` (`known as`/`nicknamed`/`dubbed`/`called` + optional quote + "the" + up to 70 characters). Trim the capture: drop the opening quote, and cut at a closing quote, at `:` or `;`, at a comma **not** followed by "the", at a sentence break, or before a relative pronoun |
+
+## On the ground (18)
+
+Facts about each place that its tourism site did not write. The page uses the
+population, airport, elevation and climate columns on the arrival screen, and
+"What it says, and what is actually there" ranks each place count against the
+city's rate for the matching theme. That chart's ground side is a profile, not
+a raw count: each count is logged, z-scored across the fifty, and the city's
+own mean over the nine is taken off, so it ranks how much a thing stands out
+among what is round that city. A big city can therefore rank low for something
+it has a lot of. Not produced by the pipeline: they come from
+`scripts/collect_ground.py` in this repository (standard library plus DuckDB,
+responses cached in `.ground-cache/`), which appends or replaces these columns
+in all three copies of `city_master.csv` and leaves every other column
+untouched. Rerun it after the pipeline, which writes `city_master.csv` without
+them. Collected 15 November 2026.
+
+**Where a place is measured from.** The same centres as `src/lib/coords.js`,
+except Bali, whose map pin sits mid-island in the mountains; it is measured
+from Denpasar. Tasmania is measured from Hobart and Penang from George Town.
+Bali, Penang and Tasmania are an island and two states, so their population is
+the whole region's.
+
+| column | source and procedure |
+| --- | --- |
+| `Population` | Wikidata `P1082` on the item behind the city's English Wikipedia article (`WIKIPEDIA` in the script): the preferred-rank statement if there is one, else the most recent `point in time`. City proper, not metro area, because no metro definition is consistent across fifty countries |
+| `Population year` | that statement's `point in time` |
+| `Airports` | the commercial airports serving the place (hand list in the script, joined with ` \| `). **Ghent and Mecca have none of their own**: travellers land at Brussels and Jeddah, cities with millions of their own, so they get no figure rather than someone else's. Rotterdam The Hague is named for both cities and counted for The Hague. Dubai's Al Maktoum is left out (almost only cargo, no published passenger figure) |
+| `Air passengers` | sum over `Airports` of the passenger figure in each airport's English Wikipedia infobox (`stat*_header` mentioning passengers, not their change or rank) |
+| `Air passengers year` | the infobox years, as a range when the airports differ. Most are 2024–2025; a few infoboxes have not been updated since 2017–2019 (Mendoza, Malmö, Gimpo, Rotterdam The Hague, Vilnius) |
+| `Air passengers per resident` | `Air passengers` ÷ `Population`. A stand-in for the empty `Annual tourists`: it counts residents flying out and transfers too, and divides by city proper while an airport serves a whole region, so read it as "how busy with flights for its size", not as tourists per head |
+| `Elevation (m)` | Open-Meteo elevation API (Copernicus DEM, 90 m) at the centre |
+| `Average high by month (°C)` / `Average low by month (°C)` | 12 values, Jan–Dec, joined with ` \| `: the mean of each day's maximum (minimum) 2 m temperature, 1991–2020, from the Open-Meteo historical archive (ERA5 reanalysis, downscaled to the point's elevation). Reanalysis runs a degree or two milder than a city-centre weather station; it is consistent across all fifty |
+
+**One counterpart per theme.** Nine of the ten themes have a physical
+counterpart that can be counted the same way everywhere. Every count is taken in
+the same circle round the centre, 10 km for things you would walk to ("in
+town") and 50 km for a day trip, so every place gets the same area and a count is
+already a density: no population is needed to compare them, and none is used.
+Architecture has no counterpart that is mapped consistently and is left out.
+
+| column | theme | source |
+| --- | --- | --- |
+| `Restaurants and cafes within 10 km` | Food | restaurant, cafe, coffee_shop, casual_eatery, fast_food_restaurant, food_court, food_truck_stand |
+| `Bars and clubs within 10 km` | Nightlife | bar, dance_club, lounge, nightlife_venue, alcoholic_beverage_venue, comedy_club, music_venue |
+| `Museums, galleries and theatres within 10 km` | Art & Culture | museum, art_gallery, theatre_venue, performing_arts_venue, cultural_center |
+| `Shops within 10 km` | Shopping | the shops a visitor browses, not hardware, car parts or groceries: fashion_and_apparel_store, shopping, shopping_mall, department_store, specialty_store, flowers_and_gifts_store, books_music_and_video_store, arts_crafts_and_hobby_store, second_hand_store, toys_and_games_store, sporting_goods_store, market, farmers_market |
+| `Buildings 150 m+ within 10 km` | Modern & Business | Wikidata items that are buildings (`P31/P279*` building) with a unit-normalised height (`P2048`) of at least 150 m and a coordinate within 10 km, excluding proposed and under-construction ones |
+| `UNESCO World Heritage Sites within 50 km` | History | Wikidata items with a World Heritage ID (`P757`) and any coordinate within 50 km. A serial site has one item per component (`91-002a`) and an extension its own suffix (`99bis`, `1133ter-017`), so IDs are folded to their leading number: one inscription, one site. whc.unesco.org refuses scripted requests, hence Wikidata |
+| `Parks, peaks, lakes and trails within 50 km` | Nature | national_park, nature_reserve, forest, mountain, lake, waterfall, hot_springs, recreational_trail_or_path |
+| `Beaches within 50 km` | Beach & Water | beach (lake and river beaches included) |
+| `Zoos, aquariums and amusement parks within 50 km` | Family | zoo, aquarium, amusement_park, amusement_attraction, animal_attraction, science_attraction, planetarium |
+
+**Where the place counts come from.** Every row above except the two Wikidata
+ones counts places in the Overture Maps places theme (release `2026-10-21.0`):
+one global, openly licensed dataset merged from OpenStreetMap, Meta, Microsoft
+and others under one category scheme, which is what lets a count in Ohrid stand
+next to one in Tokyo. The categories are Overture's `basic_category` values,
+listed per row. Places marked closed are dropped; the rest are counted by
+great-circle distance from the centre, read with DuckDB straight from
+Overture's public Parquet files. (The public Overpass API was tried first and
+could not answer fifty cities' queries in an evening.)
+
+**These support a rank, not a ratio.** Overture is filled in more thoroughly in
+some countries than others (its listings lean on business pages, which are
+denser where more people post them), Wikidata's tall-building coverage is
+patchy outside Europe and North America (it lists 29 for central Dubai, which
+has far more), and a coastal circle is partly sea. Compare cities on these by
+rank, never as one count a multiple of another.
 
 ## Limitations
 

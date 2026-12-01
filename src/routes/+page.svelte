@@ -36,6 +36,9 @@
   import PairWords from '$lib/PairWords.svelte';
   import RankSection from '$lib/RankSection.svelte';
   import Stamp from '$lib/Stamp.svelte';
+  import ArrivalFacts from '$lib/ArrivalFacts.svelte';
+  import Postcards from '$lib/Postcards.svelte';
+  import PitchPlace from '$lib/PitchPlace.svelte';
   import GlobeExplorer from '$lib/GlobeExplorer.svelte';
 
   let cities = $state([]);
@@ -111,7 +114,9 @@
     { id: 'sells', label: 'How it sells' },
     { id: 'rank', label: 'Rank the 50' },
     { id: 'arrive', label: 'Arrival' },
+    { id: 'pitch', label: 'Says vs. has' },
     { id: 'twins', label: 'Who it sounds like' },
+    { id: 'quirks', label: 'Postcards' },
     { id: 'book', label: 'Where to next' },
     ...(other ? PAIR_STOPS : []),
     { id: 'globe', label: 'All fifty on the globe' }
@@ -380,6 +385,8 @@
         <svg class="jet" viewBox="188 107 38 37" aria-hidden="true"><path d={PLANE} /></svg>
         TAKE OFF
       </button>
+      <!-- A tester waited to be clicked through; the journey is a scroll. -->
+      <p class="scroll-cue" aria-hidden="true">or just scroll <span>↓</span></p>
 
       <!-- The map takes whatever height the words and the button leave. -->
       <div class="map-box"><PinMap {cities} {land} selected={solo.city} /></div>
@@ -449,7 +456,14 @@
         <Stamp value={IATA[solo.city]} rim="ARRIVED • {solo.city.toUpperCase()} • ARRIVED • {solo.city.toUpperCase()} •" code="FROM {origin ? IATA[origin] : 'BOS'}" />
       </div>
       <h2>You’ve arrived in {solo.city}.</h2>
+      <!-- What the captain says on landing: none of it from the site. -->
+      <ArrivalFacts {cities} city={solo} from={origin ? (byName.get(origin) ?? null) : null} />
     </section>
+
+    <!-- Now on the ground: the pitch held up against what is there. -->
+    <div id="stop-pitch" class="scene">
+      <PitchPlace {cities} city={solo} ticket={ticketColor} />
+    </div>
 
     <div id="stop-twins" class="scene twin-scene">
       <div class="own-card">{#key solo.city}<PersonalityCard city={solo} />{/key}</div>
@@ -458,6 +472,10 @@
         <!-- Read-only; the booking passes below do the picking. -->
         <TwinTags city={solo} {cities} />
       </div>
+    </div>
+
+    <div id="stop-quirks" class="scene">
+      <Postcards {cities} city={solo} {ranked} ticket={ticketColor} />
     </div>
 
     <!-- The only place a second city is asked for. With a comparison picked
@@ -898,6 +916,10 @@
   .arrive-book.boarding { background: linear-gradient(180deg in oklab, #f3f6fb 0%, #fbeef0 50%, #e8ebf7 100%); }
   .arrive-stamp { width: clamp(130px, 18vw, 180px); margin-bottom: 6px; }
   .arrive h2 { font-size: clamp(2.1rem, 5.6vw, 3.6rem); letter-spacing: -0.015em; line-height: 1.1; }
+  .scroll-cue { margin-top: 14px; font-size: 0.82rem; color: var(--text-muted); text-align: center; }
+  .scroll-cue span { display: inline-block; animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { .scroll-cue span { animation: none; } }
   .arrive-lede { font-size: 1.04rem; line-height: 1.5; color: var(--text-secondary); }
   /* The pass behind is nudged up, right and turned so its fare shows above the
      front one. Top padding is the same share of the width (the pass is 297/671

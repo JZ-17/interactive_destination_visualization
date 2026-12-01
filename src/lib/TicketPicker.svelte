@@ -6,7 +6,7 @@
    * percentages of the 671x297 artboard so they stay registered at any width.
    */
   import BoardingPass from './BoardingPass.svelte';
-  import { IATA } from './data.js';
+  import { IATA, BOSTON, greatCircleKm } from './data.js';
 
   let {
     cities = [],
@@ -30,6 +30,7 @@
   const H = 42;
 
   let value = $derived(to?.city ?? '');
+  let distance = $derived(to ? `${Math.round(greatCircleKm(home ?? BOSTON, to)).toLocaleString('en-US')} KM` : '');
   let id = $derived(`${idPrefix}-to`);
 </script>
 
@@ -45,6 +46,7 @@
     fromCountry={home ? home.country : 'United States'}
     vibeOf={vibeCity?.city ?? ''}
     vibe={vibeCity?.personality ?? ''}
+    {distance}
     {time}
     {date}
   />

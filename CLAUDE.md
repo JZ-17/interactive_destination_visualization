@@ -144,7 +144,16 @@ caches are not committed; rebuild them from `pipeline/requirements.txt`.
 
 ## Data constraints (from data/METHODOLOGY.md — read it before adding a measure)
 
-- 50 cities, 25 `popular` / 25 `hidden`, one row each. 136 columns.
+- 50 cities, 25 `popular` / 25 `hidden`, one row each. 154 columns: the
+  pipeline's 136 plus 18 "On the ground" facts appended by
+  `scripts/collect_ground.py`. The page uses population, airports,
+  elevation and climate in `ArrivalFacts` under "You've arrived". `PitchPlace` ("What
+  <city> says, and what is actually there", right after the arrival) ranks each
+  theme's rate against a ground profile (log counts, z-scored, less the
+  city's own mean), so "#33 for food" means food stands out little among
+  what is there, not that there is little food. Place counts appear only as
+  ranks: Overture coverage varies by country, so never print one count as a
+  multiple of another.
 - **`Category` is hand-assigned, and the dataset has no external measure of
   how known a city is** (the Wikipedia pageview and obscurity columns were
   removed). We still *show* Category because the project's question is framed
