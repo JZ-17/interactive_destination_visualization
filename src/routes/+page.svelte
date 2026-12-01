@@ -112,10 +112,10 @@
     { id: 'talk', label: 'What it talks about' },
     { id: 'arch', label: 'Its archetype' },
     { id: 'sells', label: 'How it sells' },
+    { id: 'twins', label: 'Who it sounds like' },
     { id: 'rank', label: 'Rank the 50' },
     { id: 'arrive', label: 'Arrival' },
     { id: 'pitch', label: 'Says vs. has' },
-    { id: 'twins', label: 'Who it sounds like' },
     { id: 'quirks', label: 'Postcards' },
     { id: 'book', label: 'Where to next' },
     ...(other ? PAIR_STOPS : []),
@@ -440,6 +440,15 @@
 
     <Interlude line="Now find {solo.city} among the 50 cities." route="swoop" />
 
+    <div id="stop-twins" class="scene twin-scene">
+      <div class="own-card">{#key solo.city}<PersonalityCard city={solo} />{/key}</div>
+      <div class="twin-side">
+        <h2>Who {solo.city} sounds like</h2>
+        <!-- Read-only; the booking passes further down do the picking. -->
+        <TwinTags city={solo} {cities} />
+      </div>
+    </div>
+
     <div id="stop-rank" class="scene">
       <RankSection
         {cities} {dest} {compare}
@@ -463,15 +472,6 @@
     <!-- Now on the ground: the pitch held up against what is there. -->
     <div id="stop-pitch" class="scene">
       <PitchPlace {cities} city={solo} ticket={ticketColor} />
-    </div>
-
-    <div id="stop-twins" class="scene twin-scene">
-      <div class="own-card">{#key solo.city}<PersonalityCard city={solo} />{/key}</div>
-      <div class="twin-side">
-        <h2>Who {solo.city} sounds like</h2>
-        <!-- Read-only; the booking passes below do the picking. -->
-        <TwinTags city={solo} {cities} />
-      </div>
     </div>
 
     <div id="stop-quirks" class="scene">
