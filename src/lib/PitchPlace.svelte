@@ -99,7 +99,7 @@
     <h3 class="card-title">Pitch against place, theme by theme</h3>
     <p class="card-hint">
       Each line is a theme: its rank among the 50 for talking about it (left) and for how many of those places
-      lie within 10 or 50 km of the city centre (right). A rising line means more is there than the site lets on.
+      lie within 10 or 50 km of the city centre (right).
     </p>
 
     <div class="chart" bind:clientWidth={width}>
